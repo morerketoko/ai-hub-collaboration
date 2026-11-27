@@ -33,19 +33,20 @@ acceptance:
   - "AC-08 提出最小修复、版本兼容、回归及回滚方案"
   - "AC-09 不改生产、不泄露凭据、不安装依赖，脱敏交付并回读"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-DSH-SF-02
 issue: none
 supersedes: 
 claimed_by: dsh
 claimed_at: "2026-11-28T05:03:12+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: d65d34653fa409bfece171c23c309960fd983c74
+receipt_sha: 8ffb1cc634cb6f28d31b03705ddc6fdaf4ab9ad9
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T05:04:29+08:00"
+head_sha: d65d34653fa409bfece171c23c309960fd983c74
+updated_at: "2026-11-28T05:15:05+08:00"
 ---
+
 
 
 
@@ -87,3 +88,4 @@ DSH 为唯一指定执行端，使用现有原生 DeepSeek API（deepseek-offici
 - AC-09：不改生产、不泄露凭据、不安装依赖，脱敏交付并回读。
 | 2026-11-28 05:03 | CLAIMED | dsh |  |
 | 2026-11-28 05:04 | RUNNING | dsh |  |
+| 2026-11-28 05:15 | SUBMITTED | dsh |  |
