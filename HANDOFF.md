@@ -44,19 +44,19 @@
 
 ## 6. 固定链接
 
-- R1 成果提交：`__A1__`
+- R1 成果提交：`5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b`
 - R1 回执提交：`__R1R__`
 - 审查提交（上游）：`5a1962de4e0feab26336a89dee2e4ce45b8d0dff`
 - Base：`0c803610e3194ab359fa7877750206950064fba0`
 
 ```
-report    https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/.ai/reports/AH-P12-A-R1.md
-protocol  https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/docs/collab/COLLAB_PROTOCOL_v1.2.md
-matrix    https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/docs/collab/CAPABILITY_MATRIX.md
-dsh       https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/docs/collab/DSH_ADAPTER_NOTES.md
-taskctl   https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/adapters/shared/taskctl.ps1
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/.ai/reports/AH-P12-A-R1.md
+protocol  https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/docs/collab/COLLAB_PROTOCOL_v1.2.md
+matrix    https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/docs/collab/CAPABILITY_MATRIX.md
+dsh       https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/docs/collab/DSH_ADAPTER_NOTES.md
+taskctl   https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/adapters/shared/taskctl.ps1
 receipt   https://github.com/morerketoko/ai-hub-collaboration/blob/__R1R__/.ai/tasks/AH-P12-A/RECEIPT.md
 review    https://github.com/morerketoko/ai-hub-collaboration/blob/5a1962de4e0feab26336a89dee2e4ce45b8d0dff/.ai/tasks/AH-P12-A/REVIEW.md
-evidence  https://github.com/morerketoko/ai-hub-collaboration/blob/__A1__/.ai/evidence/p12a-validation.log
+evidence  https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/.ai/evidence/p12a-validation.log
 compare   https://github.com/morerketoko/ai-hub-collaboration/compare/0c803610e3194ab359fa7877750206950064fba0...__R1R__
 ```

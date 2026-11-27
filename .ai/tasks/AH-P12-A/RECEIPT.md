@@ -3,97 +3,99 @@ task_id: AH-P12-A
 status: SUBMITTED
 result: PASS
 base_sha: 0c803610e3194ab359fa7877750206950064fba0
-head_sha: 84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6
+artifact_sha: 5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b
 branch: task/AH-P12-A
 executor: doubao
-submitted_at: 2026-11-28T02:36:00+08:00
+submitted_at: 2026-11-28T02:52:00+08:00
 sync:
   local_commit: true
   remote_push: true
 workspace_state: clean
 ---
+<!-- 注意：本文件不写 receipt_sha（回执无法包含自己所在提交）；receipt_sha 由 TASK.md 记录。
+     head_sha 仅旧版兼容别名，本轮回执不再输出该字段。 -->
 
-# AH-P12-A 执行回执
+# AH-P12-A 执行回执（R1 修订轮）
 
 ## 1. 结论
 
-协议升到 v1.1（双向协作、任务包、八态生命周期、模板、同步安全口径、并发隔离）、任务状态机脚本落地、沙箱 14 项断言全 PASS；`main` 未动，仅推 `task/AH-P12-A`。
+按 `REVIEW.md`（verdict `CHANGES_REQUESTED`，基线 `42228be`，固定成果 `84cdcff`）完成修订：R12-01..R12-04 四条必须修复全部落地，10 条其他裁定逐条有处置；协议升 v1.2（24 字段、三 SHA 规则、CHECKPOINT 领取门禁），`taskctl.ps1` 重写为 12 动作状态机，`checkpoint-sync.ps1` 改 fetch≠push 硬拦截，回归从 14 项扩到 31 项且全 PASS。`main` 未改，未合并，未强推。
 
 ## 2. 验收矩阵
 
 | 编号 | 条目 | 结果 | 证据 |
 |---|---|---|---|
-| AC-1 | 协议 v1.1 落盘且保留 v1.0 规则 | PASS | `F:\AI-Hub\protocols\EXECUTION_PROTOCOL.md` 13,461 B / 256 行；相对 v1.0 +164/−10，删除行仅标题/版本措辞 |
-| AC-2 | 状态机与 PASS/PARTIAL/FAIL/BLOCKED 正交 | PASS | §10 转移表 + `taskctl.ps1` 分别校验 `status`/`result`；T9 证明 `RUNNING` 与 `result=PASS` 并存合法 |
-| AC-3 | 最小验证全 PASS | PASS | `validate-p12a.ps1` exit 0，14/14；日志 `.ai/evidence/p12a-validation.log` |
-| AC-4 | 门禁通过且只推任务分支 | PASS | precheck PASS（20 文件）→ history-scan PASS → push URL 唯一 → `ls-remote` 复核；`main` 仍 `0c80361` |
-| AC-5 | 能力矩阵 8 项齐全、判定有依据 | PASS | `docs/collab/CAPABILITY_MATRIX.md`（REUSE 3 / EXTEND 4 / GAP→EXTEND 1） |
-| AC-6 | 模板三件套可用 | PASS | `docs/collab/templates/*`，T1/T7/T9 实际用其字段 |
-| AC-7 | R2 复用而非第二实现 | PASS | `precheck.ps1` 未改；`history-scan.ps1` 唯一实现，两副本同哈希 `1EA52BA2…` |
-| AC-8 | R3 判定顺序明确 | PASS | §13 四步；`checkpoint-sync.ps1` L256–273 强制 push URL 唯一且逐字相等 |
-| AC-9 | R5 复现并给出规避 | PASS | 本轮两次踩到（多值截断、带引号参数名），§13 固化 `-Command` 形态 |
-| AC-10 | 未改源数据/主分支/他人分支 | PASS | `E:\ob` 0 写入；`main`=`0c80361`；`task/AH-P11-01`=`97a66fa` 未变 |
-| AC-11 | 无新 Skill、注册表只改哈希 | PASS | `_registry.json` 仅 `history-scan.ps1` → `1EA52BA2…` |
-| AC-12 | 报告含审计/矩阵/偏离/待决 | PASS | `.ai/reports/AH-P12-A.md` §2/§3/§8/§9 |
-| AC-13 | 旧任务与旧 Skill 兼容 | PASS | T12（v1.0 任务包 WARN 不报错）、T13（`-WhatIfOnly` exit 0、索引/HEAD 不变） |
-| AC-14 | 本轮无定时任务/无自动唤醒 | PASS | 未创建任何计划任务；协议 §11 明确人工触发 |
+| AC-1 | 协议 v1.1 落盘并保留 v1.0 原文 | PASS | `docs/collab/COLLAB_PROTOCOL_v1.1.md` 13,461 B 原样保留；v1.2 新文件 19,763 B |
+| AC-2 | 状态机与 PASS/PARTIAL/FAIL/BLOCKED 正交 | PASS | `taskctl.ps1` 分列 `status`/`result`；T12 同一提交内 `status=SUBMITTED` + `result=PASS` |
+| AC-3 | 沙箱回归全 PASS（v1.1 为 14 项，R1 扩至 31 项） | PASS | `validate-p12a.ps1` exit 0，`checked 31 item(s) -> PASS 31 / FAIL 0`；日志 `.ai/evidence/p12a-validation.log` |
+| AC-4 | 门禁通过且只推任务分支 | PASS | `checkpoint-sync -Stage -Commit` precheck PASS 19 文件；push 仅 `task/AH-P12-A` |
+| AC-5 | R12-01 角色/领取人/状态前置校验且 dry-run 无写入 | PASS | T4/T16/T18/T20/T21/T25 + T23 九个 dry-run 全 exit 0 且树与 HEAD 不变 |
+| AC-6 | R12-02 三 SHA 分离、禁止自引用、submit 先校验后改状态 | PASS | T8/T9/T10/T11/T12/T15；`taskctl.ps1` submit 顺序 L512–L650 |
+| AC-7 | R12-03 CHECKPOINT 领取门禁与双 clone 并发、非快进即停 | PASS | T24/T25/T26；裸仓 ref 在拒绝前后逐字一致 |
+| AC-8 | R12-04 按任务 ID 定位远端分支、依赖读批准版本 | PASS | T27 `remote` 直查/枚举/未知 ID exit 2；T5/T22 依赖读 `artifact_sha` 批次 |
 
-统计：PASS 14 / PARTIAL 0 / FAIL 0 / BLOCKED 0
+统计：PASS 8 / PARTIAL 0 / FAIL 0 / BLOCKED 0
 
 ## 3. 改动清单
 
 | 路径 | 动作 | 原因 |
 |---|---|---|
-| `adapters/shared/taskctl.ps1` | create | 任务状态机（11 动作），协议 §9–§12 的可执行约束 |
-| `adapters/shared/tests/validate-p12a.ps1` | create | 14 项沙箱验证，产出证据日志 |
-| `adapters/doubao/history-scan.ps1` | update | 端口中文路径修复（`core.quotepath=false`），消除双副本漂移 |
-| `adapters/doubao/PROVENANCE.md` | update | 记录新哈希 `1EA52BA2…` |
-| `docs/collab/COLLAB_PROTOCOL_v1.1.md` | create | 协议 v1.1 仓库镜像（权威副本在 `F:\AI-Hub\protocols\`） |
-| `docs/collab/PROTOCOL_CHANGELOG.md` | create | v1.0 → v1.1 变更记录 |
-| `docs/collab/CAPABILITY_MATRIX.md` | create | 8 项能力判定 |
-| `docs/collab/DSH_ADAPTER_NOTES.md` | create | DSH 接入说明与已知坑 |
-| `docs/collab/README.md` | create | 目录索引 + 快速开始 |
-| `docs/collab/templates/{TASK,RECEIPT,REVIEW}.md` | create | 模板三件套 |
-| `.ai/tasks/AH-P12-A/TASK.md` | create | 本任务的任务包（dogfooding） |
-| `.ai/tasks/index.json` | create | 任务索引（count/by_status） |
-| `.ai/reports/AH-P12-A.md` | create | 本轮报告全文 |
-| `.ai/evidence/p12a-validation.log` | create | 14 项验证证据 |
-| `.ai/{STATE.md,REPORT.md,DECISIONS.md}`、`HANDOFF.md` | update | 状态、历史归档指针、D-10/D-11、交接 |
+| `adapters/shared/taskctl.ps1` | update（v1.1→v1.2，20,490 B） | 12 动作、角色表、三 SHA、远端直查、blob 级回执比对 |
+| `adapters/shared/tests/validate-p12a.ps1` | update（14→31 项） | 补负面、并发、dry-run、远端、索引断言 |
+| `adapters/doubao/checkpoint-sync.ps1` | update | fetch≠push 由 WARN 改 `E_URL_MISMATCH` exit 4 |
+| `docs/collab/COLLAB_PROTOCOL_v1.2.md` | create | 协议 v1.2 镜像（权威副本 `F:\AI-Hub\protocols\`） |
+| `docs/collab/COLLAB_PROTOCOL_v1.1.md` | skip（保留） | 历史版本不删不改 |
+| `docs/collab/{PROTOCOL_CHANGELOG,CAPABILITY_MATRIX,DSH_ADAPTER_NOTES,README}.md` | update | v1.2 条目、矩阵 +3 行、DSH 边界、索引重写 |
+| `docs/collab/templates/{TASK,RECEIPT,REVIEW}.md` | update | 三 SHA 字段与"禁止回执内 `receipt_sha`"注释 |
+| `.ai/reports/AH-P12-A-R1.md` | create | 本轮报告（11 节，含 10 条裁定处置表与 7 条未覆盖） |
+| `.ai/evidence/p12a-validation.log` | update | 31 项逐条命令与退出码 |
+| `.ai/{STATE,DECISIONS,REPORT}.md`、`HANDOFF.md` | update | 状态、D-12..D-15、banner、交接 |
+| `.ai/tasks/AH-P12-A/TASK.md`、`.ai/tasks/index.json` | update | RUNNING→SUBMITTED、三 SHA、schema 1.2 索引 |
+| `.ai/tasks/AH-P12-A/RECEIPT.md` | update | 本文件 |
 
 ## 4. 证据
 
 | 类型 | 内容 |
 |---|---|
-| 真实运行 | `validate-p12a.ps1` exit 0（14/14）；`taskctl` 全动作实跑；`checkpoint-sync -Stage -Commit` exit 0（20 文件 blob 对账一致）；`-Push` 门禁 PASS |
-| 静态检查 | 协议 v1.0↔v1.1 `git diff --no-index --numstat` = 164/10；适配层 5 文件哈希比对；远端 smoke 文件 blob 复算 `c4dca3c7…` 一致 |
-| 设计建议 | Issue 自动化、`CANCELLED` 态、fetch/push 硬拦截、把 `protocols/` 纳入白名单——均未实施，见报告 §9 |
+| 真实运行 | `validate-p12a.ps1` exit 0（31/31）；`taskctl` 12 动作实跑（含 `remote` 对真实 origin）；`checkpoint-sync -Stage -Commit` exit 0，19 文件 blob 与索引逐一对账一致 |
+| 静态检查 | 协议权威副本与镜像同为 19,763 B；`taskctl.ps1` 12 动作 + 24 字段 KEY_ORDER 语法解析通过；`index.json` 无盘符路径（T28） |
+| 设计建议 | 身份认证、worktree 并发、Issue 镜像、`CANCELLED` 语义——未实施，见报告 §6 与 §11 |
 
 ## 5. 成果与 SHA
 
-- 分支：`task/AH-P12-A`
-- 成果提交（Head）：`84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6`（Base `0c80361`）
+- 成果提交 `artifact_sha`：`5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b`（分支祖先，父提交 `5a1962d`）
+- 回执提交 `receipt_sha`：见 `TASK.md`（不在本文件内记录）
+- 分支：`task/AH-P12-A`；`base_sha`：`0c803610e3194ab359fa7877750206950064fba0`
 - 固定链接：
-  - 报告 `https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/.ai/reports/AH-P12-A.md`
-  - 协议 `https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/docs/collab/COLLAB_PROTOCOL_v1.1.md`
-  - 矩阵 `https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/docs/collab/CAPABILITY_MATRIX.md`
-  - 脚本 `https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/adapters/shared/taskctl.ps1`
-  - 证据 `https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/.ai/evidence/p12a-validation.log`
-  - 对比 `https://github.com/morerketoko/ai-hub-collaboration/compare/0c803610e3194ab359fa7877750206950064fba0...84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6`
+  - 报告 `https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/.ai/reports/AH-P12-A-R1.md`
+  - 协议 `https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/docs/collab/COLLAB_PROTOCOL_v1.2.md`
+  - 脚本 `https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/adapters/shared/taskctl.ps1`
+  - 测试 `https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/adapters/shared/tests/validate-p12a.ps1`
+  - 证据 `https://github.com/morerketoko/ai-hub-collaboration/blob/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b/.ai/evidence/p12a-validation.log`
+  - 对比 `https://github.com/morerketoko/ai-hub-collaboration/compare/5a1962de4e0feab26336a89dee2e4ce45b8d0dff...5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b`
 
 ## 6. 未完成
 
 | 项 | 原因 |
 |---|---|
-| Issue 自动创建/标签同步 | OUT-OF-SCOPE（本轮不调 GitHub API，Issue 为可选镜像） |
-| worktree 并发实测 | OUT-OF-SCOPE（只验证分支隔离与"不碰他端文件"） |
-| HTML/ZIP 写入 + 上游侧回读 | BLOCKED-BY-DEP（需 ChatGPT 侧补测；本端只能复算现有 Markdown） |
+| 身份认证（签名/令牌） | OUT-OF-SCOPE：本轮只做逻辑角色校验，`REVIEW.md` 明确不要求身份认证 |
+| `git worktree` 双开 | OUT-OF-SCOPE：等价的并发场景用两个独立 clone 验证（T25） |
+| HTML/ZIP 写入与上游侧回读 | BLOCKED-BY-DEP：按裁定 ⑤ 由 ChatGPT 负责 |
+| Issue 镜像 | NEED-CONFIRM：仓库未启用 Issue 流程，保持 `issue: none` |
+| `CANCELLED` 状态 | NEED-CONFIRM：裁定 ④ 明确不新增 |
+| `protocols/`、`templates/` 权威副本入库 | NEED-CONFIRM：裁定 ① 明确不扩白名单，只入脱敏镜像 |
 
 ## 7. 待上游决策
 
-见 `.ai/reports/AH-P12-A.md` §9（6 条），其中影响下一轮的是前两条：仓库白名单是否纳入 `protocols/`，以及 `history-scan` 修复是否回流 DSH 原件。
+1. `receipt_sha` 记在 `TASK.md`（回执提交内、需第三笔提交回填）是否合预期，或改用"回执提交由审查端记录"。
+2. `-SyncVerified` 是否要求附 `ls-remote` 原始输出作为证据。
+3. fetch≠push 硬拦截是否允许"经 issuer 书面批准的例外"（当前定 D-13 无例外）。
+4. `CANCELLED` 是否改设"放弃/撤回"语义（当前用 BLOCKED + `result=FAIL`）。
+5. `protocols/`、`templates/` 是否正式纳入入库白名单（当前只入 `docs/collab/` 脱敏镜像）。
 
 ## 8. 同步状态
 
-- 本地提交：是（`task/AH-P12-A`，2 个提交：成果 + 本回执）
-- 远端推送：是（仅 `task/AH-P12-A`）
-- `main`：未推、未合并、未强推；远端 `main` 仍 `0c80361`
+- 本地提交：是（`task/AH-P12-A`，本轮 3 个提交：成果 + 回执 + 观测回填）
+- 远端推送：是（仅 `task/AH-P12-A`，fast-forward，未强推）
+- `main`：未推、未合并；未自动合并、未创建 PR
+- 观测口径：`remote_head_sha` 记推送前观测到的远端头（= 回执提交），推送后远端头前进到观测回填提交，符合正常前向推进
