@@ -5,17 +5,17 @@ executor: doubao
 objective: "豆包常驻协作规则升级及共享兼容性收尾"
 base_commit: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/DSH_ADAPTER_NOTES.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/shared/taskctl.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/shared/tests/validate-p12a.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/doubao/checkpoint-sync.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/doubao/history-scan.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/dsh/AGENTS-CHANGES.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-A/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/reports/AH-P12-B.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/evidence/p12b-validation.log
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/DSH_ADAPTER_NOTES.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/shared/taskctl.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/shared/tests/validate-p12a.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/doubao/checkpoint-sync.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/doubao/history-scan.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/adapters/dsh/AGENTS-CHANGES.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-A/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/reports/AH-P12-B.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/evidence/p12b-validation.log"
 allowed_scope:
   - .ai/tasks/AH-P12-D/
   - .ai/reports/AH-P12-D.md
@@ -49,18 +49,20 @@ acceptance:
   - "AC-11 不影响既有 Skills、知识库、他端工作区和 main"
   - "AC-12 脱敏交付、回滚说明、剩余缺口与冻结建议"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/AH-P12-D
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T03:19:21+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T03:19:21+08:00"
 ---
+
 
 # AH-P12-D · 豆包常驻指令升级及兼容性收尾
 
@@ -113,3 +115,4 @@ DSH AC-02 必须在真正新 DSH 会话验证其实际加载与触发（用户�
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 发布 | PENDING | chatgpt | 用户授权 |
+| 2026-11-28 03:19 | CLAIMED | doubao |  |
