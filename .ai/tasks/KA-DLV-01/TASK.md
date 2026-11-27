@@ -34,7 +34,7 @@ acceptance:
   - "AC-08 隔离端到端与远端固定 SHA 回读，保留现有索引及旧交付可读"
   - "AC-09 生产启用审批清单、回滚和可持续维护方案"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PASS
 branch: task/KA-DLV-01
 issue: none
@@ -45,8 +45,9 @@ artifact_sha: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
 receipt_sha: 9dde0f0bd571bea4973f2ca68b24471d797135c7
 remote_head_sha: 9dde0f0bd571bea4973f2ca68b24471d797135c7
 head_sha: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
-updated_at: "2026-11-28T06:30:52+08:00"
+updated_at: "2026-11-28T06:47:30+08:00"
 ---
+
 
 
 
@@ -96,3 +97,4 @@ updated_at: "2026-11-28T06:30:52+08:00"
 
 ## R2 上游复审
 见最新 REVIEW.md（R1 固定成果复审，CHANGES_REQUESTED / 上游 PARTIAL）；原 result PASS 为执行端自评。最小安全收尾，生产未批准。
+| 2026-11-28 06:47 | RUNNING | doubao |  |

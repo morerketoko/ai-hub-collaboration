@@ -147,3 +147,59 @@
 | AC-09 | PASS | 五份设计文档已补 R1 门禁/状态/回滚章节 |
 
 统计：73/73 PASS。自报 SUBMITTED，等待上游复审，不自标 ACCEPTED。
+
+# R2 收尾（REVIEW `29392e0` 四条必修）
+
+本轮只做规定四项：统一发布校验、远端内容确认与持久队列、最小增量覆盖、并发回滚与精确暂存；不扩大架构、不启用生产、不上传真实全量知识。私有实现 `262e1e1f97aa2a7f2e8c89f18215693c394cdba7`（`morerketoko/knowledge-atlas` 的 `task/KA-DLV-01`，远端已回读）。
+
+## R2-1 P0 补推与统一发布校验
+
+- 新增 `verify_commit`：只读**待推送提交对象**，校验索引路径/ID 唯一、大小写碰撞、镜像 blob 字节 SHA256、提交内隐私重扫、旧索引存在、链接引用可落地；结构/元数据条目只核对记录形态，不复制正文。
+- 首推、无变化但领先、`push_existing` 补推三条路径都先过同一门禁：锁内重检 repo/private/传输/分支/远端固定 head，再校验完整树；失败零推送并保留队列。
+- 历史扫描增加 `-m` 覆盖 merge 引入的 blob，并保留全 HEAD 树扫描；读取失败一律阻断，不放行。
+- `gh_repo_identity` 严格校验 `full_name`(str)、`private`/`archived`(bool)、`id`(int)，类型不符即 `E_IDENTITY_API_INVALID`。
+- 验证契约：`verify_commit` 复用 `verify_export.py` 相同的“索引↔镜像↔来源哈希↔隐私”语义，但作用域为单个提交对象、只读 tree/blob，且不要求工作区镜像存在；差异已在代码注释与本节说明。
+
+## R2-2 P0 远端文件确认与持久队列
+
+- 新增 `remote_confirm`：`ls-remote` 取远端固定 head → `fetch` 到 `FETCH_HEAD` → 读取目标 blob 字节并比对 SHA256；结构/元数据按远端索引记录哈希比对。`ls-remote` 相等、`cat-file -e`、祖先关系均不再单独作为确认依据。
+- `DELIVERED` 只在 `remote_confirm` 通过后返回；补推后逐事件核对，只有内容确证的事件才出队。
+- 事件持久化 `target`（相对镜像路径或条目路径）、`blob_sha256`、`commit`、操作结果；`run_tick` 不再凭祖先关系清队列。
+- `needs_manual` 持久阻塞：`discover` 不再重新排队，`push_existing` 不清理；读取失败的新文件直接进 `needs_manual` 并告警；损坏队列维持 `QUEUE_CORRUPT` fail closed。
+
+## R2-3 P1 最小增量覆盖
+
+- `discover_changes` 覆盖 fulltext / structure / metadata：新增、变更、缺失、重命名按类别记录；结构变更只更新结构计数与记录，元数据只读大小/时间戳，不读附件正文。
+- 同大小、同 mtime 的全文/结构变更用 SHA256 复核（Windows `st_ctime` 为创建时间，不能作为变更依据，已在实现与证据中说明）。
+- 隔离/敏感新文件在入队前扫描并跳过，避免每轮重复排队；无变化时零提交。
+- 队列事件按类别路由到同一交付事务（`derived` 入口），不新增系统。
+
+## R2-4 P0 并发回滚与精确暂存核查
+
+- 门禁与预检移入统一锁内；预检拒绝任何已跟踪/已暂存改动（含允许路径上的预置修改与 `manifests/`），但保留他端暂存不动。
+- 写入后复查是否出现非本事务改动；只对本次实际变化的镜像与索引文件 `git add`，并逐个比对暂存 blob 与工作区字节一致，禁止提交未知暂存/未跟踪资产。
+- `_rollback` 改为按文件：先解除本次路径的暂存，删除本次新建镜像，再 `checkout <head0> -- <本次触碰的已跟踪文件>`；不再全仓 `reset --mixed`/`checkout`。
+- 提交失败、提交树校验失败、暂存校验失败均恢复本次写入（含旧镜像更新），HEAD 不变。
+
+## R2 验证
+
+- 保留 AC-01..AC-08 的 73 项断言（未删除、未弱化）；追加 14 项负面/故障注入，合计 **87/87 PASS**（exit 0）。
+- 既有 `selftest_sync.py` **14/14 PASS**（exit 0）。
+- 真实运行：Windows + Python 3.13 + PyYAML 6.0.4；合成 Vault + 临时 git 仓 + 本地裸远端 + gh 桩。
+- 未覆盖（如实记 PARTIAL）：真实新会话 Skill hook 未在生产启用；生产 gh 身份与真实远端仅由等价桩验证；元数据在同大小同时间戳下的内容变化无法在不读正文的前提下检出（按策略不读附件正文）；真实全量导出未执行。
+
+## R2 验收矩阵
+
+| AC | 结果 | R2 证据 |
+| --- | --- | --- |
+| AC-01 | PASS | selftest 14/14 + 87 项套件 |
+| AC-02 | PASS | 分级 10 项未变；隔离文件不再被增量重复排队 |
+| AC-03 | PASS | 索引/隐私 17 项；`verify_commit` 提交级重扫 |
+| AC-04 | PASS（边界：真实会话） | 8 项；交付状态与远端确认解耦，`blob_ok=false` 不再报 DELIVERED |
+| AC-05 | PASS（边界：未注册调度） | 16 项；远端文件删除不确认、队列持久阻塞、损坏队列 fail closed |
+| AC-06 | PASS | 12 项；补推零推送负面用例、身份字段类型 fail closed |
+| AC-07 | PASS | 5 项；预置暂存/manifests 夹带/提交失败回滚/双进程并发 |
+| AC-08 | PASS | 4 项；旧索引与固定 SHA 回读 |
+| AC-09 | PASS | 五份设计文档补 R2 收尾；新增 `docs/ka-dlv/video-note-pilot.md`（仅方案，不授权上线） |
+
+统计：87/87 + 14/14 PASS。自报 SUBMITTED，等待上游复审，不自标 ACCEPTED。

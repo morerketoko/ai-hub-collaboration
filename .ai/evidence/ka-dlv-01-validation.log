@@ -178,3 +178,142 @@ PASS  AC-08-02 新条目可检索（快照可发现）
 PASS  AC-08-03 结束时镜像一致（缺失条目为 source-missing）  | []
 PASS  AC-08-04 远端分支固定 SHA 可回读
 TOTAL 73  PASS 73  FAIL 0
+
+
+===== R2 (2026-11-28T06:47:40+08:00) =====
+# KA-DLV-01 R2 证据（合成 Vault + 临时 git 仓 + 本地裸远端 + gh 桩；真实 Vault 只读未参与）
+
+## 命令与退出码
+- python tests/test_ka_dlv_01.py  ->  exit 0  (TOTAL 87 PASS 87 FAIL 0)
+- python scripts/selftest_sync.py ->  exit 0  (14 项，RESULT: PASS)
+- 运行环境：Windows，[LOCAL_PATH]\python.exe 3.13 + pyyaml 6.0.4；git 版本见 git --version
+
+## R2 新增用例（在 R1 73 项全部保留的前提下追加）
+R2-01 提交镜像哈希不符即拒绝发布
+R2-02 提交缺失镜像 blob 视为暴露并拒绝
+R2-03 提交内含凭据即拒绝且标记暴露
+R2-04 补推前完整树校验失败则零实际推送
+R2-05 远端目标文件被删除则不确认（祖先关系不充分）
+R2-06 身份 API 字段类型异常 fail closed
+R2-07 允许路径上的预置暂存被拒绝且不被清理
+R2-08 夹带 manifests 改动被拒绝
+R2-09 提交失败回滚本次写入且 HEAD 不变
+R2-10 两进程并发串行化且索引无重复
+R2-11 无变化时零增量
+R2-12 结构文件变更被发现
+R2-13 元数据（附件）变更被发现且不读正文
+R2-14 同大小且 mtime 被复原仍检出变更
+
+## 复跑输出（全量，已脱敏）PASS  AC-01-01 既有 Atlas 1.0 自测复跑（14 项）  | exit=0 pass=14
+PASS  AC-02-01 未知目录默认拒绝
+PASS  AC-02-02 日记目录拒绝
+PASS  AC-02-03 状态快照 glob 拒绝
+PASS  AC-02-04 图片降级元数据
+PASS  AC-02-05 路径穿越拒绝
+PASS  AC-02-06 绝对路径拒绝
+PASS  AC-02-07 Windows 保留名拒绝
+PASS  AC-02-08 复合扩展名 .excalidraw.md 按结构解析
+PASS  AC-02-09 只读盘点覆盖排除目录
+PASS  AC-02-10 脱敏投影使用占位名
+PASS  AC-03-01 索引构建成功  | counts={'total': 12, 'fulltext': 7, 'metadata': 3, 'structure': 2}
+PASS  AC-03-02 凭据文档不进索引且无镜像
+PASS  AC-03-03 个人信息文档同样隔离（R1）
+PASS  AC-03-04 属性/标题命中凭据同样隔离（R1）
+PASS  AC-03-05 画布文本命中凭据被隔离（R1）
+PASS  AC-03-06 标签/属性/标题可检索
+PASS  AC-03-07 双链/反链/未解析链接
+PASS  AC-03-08 来源哈希与镜像一致
+PASS  AC-03-09 Canvas 仅结构计数
+PASS  AC-03-10 附件仅元数据且不读取内容（R1）
+PASS  AC-03-11 超限全文降级为元数据且不复制
+PASS  AC-03-12 旧索引保留
+PASS  AC-03-13 重复构建幂等且不重写
+PASS  AC-03-14 按标签检索命中
+PASS  AC-03-15 镜像一致性校验 PASS
+PASS  AC-03-16 索引不含 Vault 绝对路径（R1）
+PASS  AC-03-17 隔离记录不含路径或哈希（R1）
+PASS  AC-04-01 完成事件产生本地提交  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-02 无变化零提交  | SKIPPED_UNCHANGED ['内容无变化，零提交']
+PASS  AC-04-03 凭据事件隔离且无提交
+PASS  AC-04-04 个人信息事件隔离（R1）
+PASS  AC-04-05 视频笔记严格规范（H2 不足即拒绝）
+PASS  AC-04-06 合规视频笔记可交付  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-07 非视频笔记按自身规范（无 H2 要求）（R1）  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-08 文件变化中 PENDING_SYNC 并入队
+PASS  AC-06-01 未授权 URL 拒绝
+PASS  AC-06-02 公开仓拒绝（R1）
+PASS  AC-06-03 身份 API 失败 fail closed（R1）
+PASS  AC-06-04 身份不匹配拒绝（R1）
+PASS  AC-06-05 非授权分支拒绝（R1）
+PASS  AC-06-06 禁推 main
+PASS  AC-06-07 授权推送成功且远端回读一致  | DELIVERED ['内容无变化但本地领先，补推已审核提交'] None
+PASS  AC-06-08 远端目标 blob 真实存在（R1）
+PASS  AC-06-09 输出不含凭据或原始 stderr（R1）
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS  AC-06-10 远端分叉即非快进拒绝（R1）  | ['E_NON_FAST_FORWARD']
+PASS  AC-06-11 快进恢复后可再次交付  | DELIVERED []
+PASS  AC-06-12 连续交付 AHEAD 不累积（R1）  | [None, None, None, None]
+PASS  AC-05-01 单实例锁可获取
+PASS  AC-05-02 第二实例被锁拒绝
+PASS  AC-05-03 离线模拟进入 OFFLINE
+PASS  AC-05-04 下一轮恢复 RECOVERED
+PASS  AC-05-05 日志轮转
+PASS  AC-05-06 拒绝注册生产任务
+PASS  AC-05-07 无变化零提交
+PASS  AC-05-08 队列损坏 fail closed（R1）
+PASS  AC-05-09 损坏队列被移出并告警（R1）
+PASS  AC-05-10 源缺失退避重试（R1）
+PASS  AC-05-11 达到上限转人工且停止自动重试（R1）
+PASS  AC-05-12 外部编辑自动发现并交付（R1）  | {"at": "2026-11-28T06:48:23+08:00", "status": "OK", "processed": 1, "deferred": 0, "failed": 0, "confirmed": 0, "discovered": 1, "halted": false}
+PASS  AC-05-13 本地领先自动补推（R1）  | local=a47d191 remote=a47d191
+PASS  AC-05-14 推送失败事件不被清除（R1）
+PASS  AC-05-15 远端确认后事件清除（R1）  | [{"path": "02 错题与重点题/gone.md", "event": "note-completed", "at": "2026-11-28T06:46:22+08:00", "reason": "test", "state": "needs_manual", "attempts": 2, "next_ret || {"status": "SIMULATED", "ticks": [{"at": "2026-11-28T07:46:31+08:00", "status": "OK", "processed": 2, "deferred": 0, "failed": 0, "confirmed": 2, "discovered": 0, "halted": false, "push_existing": "OK", "pushed_existing": "a47d19189a1619117891296ac1dc20d16a3a48c0"}], "queue": "[LOCAL_PATH]\\workspace\
+PASS  AC-05-16 异常批量缺失即停止（R1）
+PASS  AC-07-01 事件路径穿越拒绝
+PASS  AC-07-02 Vault 与仓库重叠拒绝（R1）
+PASS  AC-07-03 非本次改动阻止写入
+PASS  AC-07-04 并发写被同一把锁串行化（R1）  | p1=pec": {"ok": true, "problems": [], "h1": 1, "h2": 2, "anchors": 1, "strict_video": false}} | p2={"result": "BLOCKED", "reasons": ["E_LOCKED"]}
+PASS  AC-07-05 镜像重分类即校验失败并标记暴露（R1）
+PASS  AC-08-01 旧索引与旧条目仍可读
+PASS  AC-08-02 新条目可检索（快照可发现）
+PASS  AC-08-03 结束时镜像一致（缺失条目为 source-missing）  | []
+PASS  AC-08-04 远端分支固定 SHA 可回读
+PASS  R2-01 提交镜像哈希不符即拒绝发布  | [{'id': 'kb-3a6aa9ac825d', 'issue': 'mirror blob sha mismatch in commit'}]
+PASS  R2-02 提交缺失镜像 blob 视为暴露并拒绝
+PASS  R2-03 提交内含凭据即拒绝且标记暴露
+PASS  R2-04 补推前完整树校验失败则零实际推送  | BLOCKED refs=
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS  R2-05 远端目标文件被删除则不确认（祖先关系不充分）  | 远端目标文件缺失
+PASS  R2-06 身份 API 字段类型异常 fail closed
+PASS  R2-07 允许路径上的预置暂存被拒绝且不被清理
+PASS  R2-08 夹带 manifests 改动被拒绝
+PASS  R2-09 提交失败回滚本次写入且 HEAD 不变
+PASS  R2-10 两进程并发串行化且索引无重复  | ['LOCAL_ONLY', 'PENDING_SYNC']
+PASS  R2-11 无变化时零增量  | []
+PASS  R2-12 结构文件变更被发现
+PASS  R2-13 元数据（附件）变更被发现且不读正文
+PASS  R2-14 同大小且 mtime 被复原仍检出变更  | [{'path': '02 错题与重点题/c.md', 'reason': 'modified', 'class': 'fulltext'}, {'path': '04 附件/pic.png', 'reason': 'metadata_changed', 'class': 'metadata'}]
+
+TOTAL 87  PASS 87  FAIL 0
+
+
+## Atlas 1.0 自测（14 项，已脱敏）
+[PASS] T1-1 首次导出 exit 0 — privacy    : secret_hits=0 personal_flags=0
+[PASS] T1-2 首次全部新增 = 6（目录内共 7 个文件，1 个被排除） — files=6 excluded=1
+[PASS] T1-3 副本与源逐字节一致
+[PASS] T1-4 排除桩未导出
+[PASS] T2 重复执行 0 added / 0 updated / 0 removed — {'source_files': 6, 'added': 0, 'updated': 0, 'skipped_unchanged': 6, 'removed': 0, 'renamed': 0, 'failed': 0, 'excluded': 1, 'missing_source_dirs': 2, 'secret_hits': 0, 'personal_flags': 0}
+[PASS] T3 只更新被改文件 — updated=1 skipped=5
+[PASS] T3 更新后副本仍逐字节一致
+[PASS] T4 识别为重命名而不是删除 — renamed=1 removed=0
+[PASS] T4 新导出副本存在、旧副本已移除
+[PASS] T5 记录删除、副本被移除 — removed=1
+[PASS] T5 写入 removed_history — history=2
+[PASS] T6 伪造凭据被命中（不静默通过） — secret_hits=1
+[PASS] T7 dry-run 不修改索引与清单
+[PASS] T8 --full 重写全部副本 — 6
+
+RESULT: PASS
+
+
+
