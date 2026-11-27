@@ -2,14 +2,14 @@
   "schema_version": "1.2",
   "generated_at": "2026-11-28T05:15:14+08:00",
   "root": ".ai/tasks",
-  "count": 3,
+  "count": 4,
   "by_status": {
     "REVIEWING": 0,
     "ACCEPTED": 3,
     "BLOCKED": 0,
     "SUBMITTED": 0,
     "CLAIMED": 0,
-    "PENDING": 0,
+    "PENDING": 1,
     "RUNNING": 0,
     "CHANGES_REQUESTED": 0
   },
@@ -52,6 +52,19 @@
       "artifact_sha": "c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0",
       "receipt_sha": "940d2bccbed464e6fef682187634ac07303aee15",
       "updated": "2026-11-28T03:26:00+08:00"
+    },
+    {
+      "task_id": "AH-DSH-SF-03",
+      "status": "PENDING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "dsh",
+      "claimed_by": "",
+      "base": "5cdf386599ff6d779860061cef99147b26453c0a",
+      "branch": "task/AH-DSH-SF-03",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": ""
     }
   ]
 }
