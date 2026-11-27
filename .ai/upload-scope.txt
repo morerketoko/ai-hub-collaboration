@@ -3,6 +3,7 @@
 # 规则：只允许出现在这份清单里的路径被 git add；越界文件一律不暂存、不提交
 .ai/
 docs/
+adapters/
 README.md
 HANDOFF.md
 .gitignore
