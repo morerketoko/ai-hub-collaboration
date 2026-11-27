@@ -62,7 +62,7 @@ PASS  AC-05-01 单实例锁可获取
 PASS  AC-05-02 第二实例被锁拒绝  | {"status": "SKIP_LOCKED", "reason": "另一实例持有锁且进程存活"}
 PASS  AC-05-03 锁释放后可获取
 PASS  AC-05-04 离线模拟进入 OFFLINE
-PASS  AC-05-05 下一轮自动恢复并处理积压  | {"status": "SIMULATED", "ticks": [{"at": "2026-11-28T06:05:18+08:00", "status": "OK", "processed": 1, "deferred": 0, "failed": 0, "recovered": true}], "lock": "F:\\ka-dlv\\workspace\\ka-dlv01-test\\repo\\state\\compensate.lock", "queue": "F:\\ka-dlv\\workspace
+PASS  AC-05-05 下一轮自动恢复并处理积压  | {"status": "SIMULATED", "ticks": [{"at": "2026-11-28T06:05:18+08:00", "status": "OK", "processed": 1, "deferred": 0, "failed": 0, "recovered": true}], "lock": "[LOCAL_PATH]", "queue": "[LOCAL_PATH]
 PASS  AC-05-06 失败进入队列并按退避重试  | [{"path": "02 错题与重点题/x2.md", "event": "note-completed", "at": "2026-11-28T06:04:20+08:00", "reason": "unstable", "attempts": 1, "next_retry_at": "2026-11-28T08:05:20+08:00", "last_error": "source miss
 PASS  AC-05-07 无变化时 NO_CHANGE 且零提交  | [{"at": "2026-11-29T09:50:59+08:00", "status": "OK", "processed": 0, "deferred": 0, "failed": 1}]
 PASS  AC-05-08 日志超过阈值即轮转
@@ -96,3 +96,85 @@ U1 AC-04 真实新会话 Skill 完成事件：本机未启用生产 hook，仅�
 U2 15 分钟调度：仅 --simulate 与单实例/退避/离线/日志轮转验证；未注册 Windows 计划任务
 U3 真实全量导出：未执行；仅只读盘点与分类计数
 U4 R1 反向导入：未启用，仅静态复审
+
+[7] R1 隔离套件复跑（run-r1）
+command: python tests/test_ka_dlv_01.py
+exit_code: 0
+suite: 73 assertions (AC-01..AC-08)
+note: 合成 Vault + 临时仓 + 本地裸远端 + gh 桩；不含真实 Vault 路径或凭据
+
+PASS  AC-01-01 既有 Atlas 1.0 自测复跑（14 项）  | exit=0 pass=14
+PASS  AC-02-01 未知目录默认拒绝
+PASS  AC-02-02 日记目录拒绝
+PASS  AC-02-03 状态快照 glob 拒绝
+PASS  AC-02-04 图片降级元数据
+PASS  AC-02-05 路径穿越拒绝
+PASS  AC-02-06 绝对路径拒绝
+PASS  AC-02-07 Windows 保留名拒绝
+PASS  AC-02-08 复合扩展名 .excalidraw.md 按结构解析
+PASS  AC-02-09 只读盘点覆盖排除目录
+PASS  AC-02-10 脱敏投影使用占位名
+PASS  AC-03-01 索引构建成功  | counts={'total': 12, 'fulltext': 7, 'metadata': 3, 'structure': 2}
+PASS  AC-03-02 凭据文档不进索引且无镜像
+PASS  AC-03-03 个人信息文档同样隔离（R1）
+PASS  AC-03-04 属性/标题命中凭据同样隔离（R1）
+PASS  AC-03-05 画布文本命中凭据被隔离（R1）
+PASS  AC-03-06 标签/属性/标题可检索
+PASS  AC-03-07 双链/反链/未解析链接
+PASS  AC-03-08 来源哈希与镜像一致
+PASS  AC-03-09 Canvas 仅结构计数
+PASS  AC-03-10 附件仅元数据且不读取内容（R1）
+PASS  AC-03-11 超限全文降级为元数据且不复制
+PASS  AC-03-12 旧索引保留
+PASS  AC-03-13 重复构建幂等且不重写
+PASS  AC-03-14 按标签检索命中
+PASS  AC-03-15 镜像一致性校验 PASS
+PASS  AC-03-16 索引不含 Vault 绝对路径（R1）
+PASS  AC-03-17 隔离记录不含路径或哈希（R1）
+PASS  AC-04-01 完成事件产生本地提交  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-02 无变化零提交  | SKIPPED_UNCHANGED ['内容无变化，零提交']
+PASS  AC-04-03 凭据事件隔离且无提交
+PASS  AC-04-04 个人信息事件隔离（R1）
+PASS  AC-04-05 视频笔记严格规范（H2 不足即拒绝）
+PASS  AC-04-06 合规视频笔记可交付  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-07 非视频笔记按自身规范（无 H2 要求）（R1）  | LOCAL_ONLY ['未请求推送（--no-push）']
+PASS  AC-04-08 文件变化中 PENDING_SYNC 并入队
+PASS  AC-06-01 未授权 URL 拒绝
+PASS  AC-06-02 公开仓拒绝（R1）
+PASS  AC-06-03 身份 API 失败 fail closed（R1）
+PASS  AC-06-04 身份不匹配拒绝（R1）
+PASS  AC-06-05 非授权分支拒绝（R1）
+PASS  AC-06-06 禁推 main
+PASS  AC-06-07 授权推送成功且远端回读一致  | DELIVERED [] None
+PASS  AC-06-08 远端目标 blob 真实存在（R1）
+PASS  AC-06-09 输出不含凭据或原始 stderr（R1）
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS  AC-06-10 远端分叉即非快进拒绝（R1）  | ['E_NON_FAST_FORWARD']
+PASS  AC-06-11 快进恢复后可再次交付  | DELIVERED []
+PASS  AC-06-12 连续交付 AHEAD 不累积（R1）  | [None, 1, None, None]
+PASS  AC-05-01 单实例锁可获取
+PASS  AC-05-02 第二实例被锁拒绝
+PASS  AC-05-03 离线模拟进入 OFFLINE
+PASS  AC-05-04 下一轮恢复 RECOVERED
+PASS  AC-05-05 日志轮转
+PASS  AC-05-06 拒绝注册生产任务
+PASS  AC-05-07 无变化零提交
+PASS  AC-05-08 队列损坏 fail closed（R1）
+PASS  AC-05-09 损坏队列被移出并告警（R1）
+PASS  AC-05-10 源缺失退避重试（R1）
+PASS  AC-05-11 达到上限转人工且停止自动重试（R1）
+PASS  AC-05-12 外部编辑自动发现并交付（R1）  | {"at": "2026-11-28T06:28:36+08:00", "status": "OK", "processed": 4, "deferred": 0, "failed": 0, "confirmed": 0, "discovered": 4, "halted": false}
+PASS  AC-05-13 本地领先自动补推（R1）  | local=da572b7 remote=da572b7
+PASS  AC-05-14 推送失败事件不被清除（R1）
+PASS  AC-05-15 远端确认后事件清除（R1）  | [{"path": "01 盒子/personal.md", "event": "discovered", "at": "2026-11-28T06:28:36+08:00", "reason": "new", "state": "needs_manual", "attempts": 0, "next_retry_at || {"status": "SIMULATED", "ticks": [{"at": "2026-11-28T07:26:41+08:00", "status": "OK", "processed": 1, "deferred": 0, "failed": 0, "confirmed": 2, "discovered": 0, "halted": false, "push_existing": "OK", "pushed_existing": "da572b786bae1dd2d9cf7c07365f7508e6849542"}], "queue": "[LOCAL_PATH]
+PASS  AC-05-16 异常批量缺失即停止（R1）
+PASS  AC-07-01 事件路径穿越拒绝
+PASS  AC-07-02 Vault 与仓库重叠拒绝（R1）
+PASS  AC-07-03 非本次改动阻止写入
+PASS  AC-07-04 并发写被同一把锁串行化（R1）  | p1=pec": {"ok": true, "problems": [], "h1": 1, "h2": 2, "anchors": 1, "strict_video": false}} | p2={"result": "BLOCKED", "reasons": ["E_LOCKED"]}
+PASS  AC-07-05 镜像重分类即校验失败并标记暴露（R1）
+PASS  AC-08-01 旧索引与旧条目仍可读
+PASS  AC-08-02 新条目可检索（快照可发现）
+PASS  AC-08-03 结束时镜像一致（缺失条目为 source-missing）  | []
+PASS  AC-08-04 远端分支固定 SHA 可回读
+TOTAL 73  PASS 73  FAIL 0

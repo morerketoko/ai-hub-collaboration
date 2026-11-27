@@ -77,3 +77,73 @@
 
 - 私有仓：`task/KA-DLV-01` 已推送并 `ls-remote` 回读一致（`9c9a4e0`），`main` 未动。
 - 公开仓：仅本报告、回执、脱敏证据与索引；无私人笔记、真实路径、凭据或原始日志。
+
+---
+
+# R1 修订（对 REVIEW 8 条必修的整改）
+
+上游 `06a9da7`（REVIEW, verdict CHANGES_REQUESTED）的 8 条已全部落到既有实现，不另建系统。私有实现提交 `6746db6cff6ce31398fc633003bc08aa4ceb0767`（`task/KA-DLV-01`，远端已回读）；隔离套件 `TOTAL 73 PASS 73 FAIL 0`（exit 0），既有 `selftest_sync.py` 仍 14/14 PASS。
+
+## R1-1 P0 私有仓与授权门禁
+
+- 每次实际推送前在线校验：`gh api repos/<slug>` 读取全名、`private`、`archived`；API 失败、非法 JSON、改名、公开、归档分别返回独立错误码，全部 fail closed。
+- fetch/push URL 必须唯一且归一化后一致；身份取自配置 URL，传输地址被重写不得改变身份，传输目标另需落在显式白名单。
+- 分支必须精确命中 `--authorize-branch` 清单且禁止 main/master；仅有 `task/`、`delivery/` 前缀不构成授权。
+- 远端 head 祖先校验；输出脱敏，不回显原始 stderr；推送不使用 `--no-verify`。
+
+## R1-2 P0 隐私与快照
+
+- `personal_kinds` 与 `secret_kinds` 同等阻断，命中即隔离且不复制；目录级放行不再替代逐篇扫描。
+- 扫描面覆盖正文、标题、相对路径、frontmatter/属性、标签、外链、wikilink/embed 目标、Canvas 节点文本与资源元数据。
+- 隔离记录只保留计数与理由；真实路径仅写本地 gitignore 日志；索引以 `vault_label` 取代真实绝对路径。
+- 镜像重分类或命中秘密时 `verify` 标记 `exposure: true`，停止发布并报告风险，不改写历史。
+- 扩展名与体积：支持 `.excalidraw.md`；metadata 不读正文；超限降级不复制；拒绝 reparse、穿越、Windows 保留名与大小写碰撞；拒绝 repo 与 vault 重叠。
+
+## R1-3 P0 未推送提交补偿
+
+- 队列三态 `pending` / `local_committed` / `needs_manual`，记录 commit、attempts、next_retry_at、last_status。
+- 仅远端固定 SHA 回读一致且目标 blob 存在才清除事件；`SKIPPED_UNCHANGED` 不再清队列。
+- 本地领先先门禁 + 历史扫描再补推；失败保留事件不 reset。
+- 队列原子写；结束时重读并合并新入队事件；损坏队列移出并 exit 1；达到上限转人工告警。
+
+## R1-4 P0 真实增量发现
+
+- 每轮比对稳定清单与 sha，发现新增/修改/重命名/缺失，与完成事件共用同一流水线；非视频笔记用自身规范。
+- 删除默认不发布；缺失超过 20 个或 25% 即 HALT 并报告；大附件走 metadata 不读正文。
+
+## R1-5 P0 统一并发与事务
+
+- deliver/index/compensate 共用同一把锁，补偿内部复用避免自死锁；持锁者身份记录，不按锁龄释放。
+- 写入前完成工作区与暂存预检；已跟踪/已暂存改动必须精确命中本次范围，否则回滚。
+
+## R1-6 P1 AHEAD 与历史扫描
+
+- AHEAD 以授权远端分支当前 head 为基线，阈值 5；连续成功推送 ahead 实测 ≤ 1。
+- 首次发布扫描全部引入历史与文件，读取失败即阻断。
+
+## R1-7 P1 强制验证与全局索引
+
+- verify 与索引完整性/隐私检查进入发布硬门禁，显式合成 Vault，不回落真实库。
+- 每次合并后对全部允许条目重解析双链/反链/未解析；区分 retained 与 source-missing；范围内源变更阻断。
+
+## R1-8 证据与隐私边界
+
+- 保留原 47 项 + 14 项，新增 26 项 R1 用例，逐项记录断言、命令与退出码。
+- 未验证：真实新会话 hook、生产计划任务，仍记 PARTIAL。
+- 历史暴露风险：首轮公开回执曾含真实本机路径。R1 不改写历史，仅在此声明；本轮报告与证据已脱敏。
+
+## R1 验收矩阵
+
+| AC | 结果 | R1 证据 |
+| --- | --- | --- |
+| AC-01 | PASS | selftest 14/14；R1 套件复跑 |
+| AC-02 | PASS | 10 项：未知目录、日记、状态快照、降级、穿越、盘符、保留名、复合扩展名、脱敏盘点 |
+| AC-03 | PASS | 17 项：personal 阻断、属性/画布阻断、元数据不读、索引无绝对路径、隔离记录无路径、幂等、verify |
+| AC-04 | PASS（边界：真实会话） | 8 项：本地提交、零提交、隔离、视频严格/非视频宽松、不稳定入队 |
+| AC-05 | PASS（边界：未注册调度） | 16 项：锁、离线恢复、损坏队列、退避、上限、外部编辑发现、本地领先补推、推送失败不清队列、远端确认清除、批量缺失 HALT |
+| AC-06 | PASS | 12 项：错误 URL、公开仓、API 失败、身份不匹配、未授权分支、禁推 main、远端 blob、非快进、AHEAD ≤ 1 |
+| AC-07 | PASS | 5 项：穿越、根重叠、脏工作区、并发锁、镜像重分类暴露 |
+| AC-08 | PASS | 4 项：旧索引、新条目可检索、结束 verify PASS、远端固定 SHA 回读 |
+| AC-09 | PASS | 五份设计文档已补 R1 门禁/状态/回滚章节 |
+
+统计：73/73 PASS。自报 SUBMITTED，等待上游复审，不自标 ACCEPTED。
