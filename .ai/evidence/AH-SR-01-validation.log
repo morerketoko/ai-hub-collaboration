@@ -1,0 +1,77 @@
+AH-SR-01 验证日志（DSH 端只读盘点）
+generated_at: 2026-11-28T05:10:00+08:00
+executor: dsh
+
+[0] 环境
+  dsh --version                     -> 0.1.5-rc.1 (exit 0)
+  profile                           -> desktop (Electron 独占)
+  PowerShell                        -> 5.1.26100.8875（无 pwsh 7）
+  node                              -> v24.20.0
+  python                            -> 3.12.0
+  workspace                         -> <WORKSPACE>/ah-sr-01/repo
+
+[1] 技能根枚举（只读）
+  dsh-home   <DSH_HOME>/skills                         -> 14 项（目录 + SKILL.md）
+  dsh-agents <DSH_ROOT>/agents/skills                  -> 35 项
+  dsh-core   app.asar 内 assets/<id>/SKILL.md          -> 6 项
+  dsh-plugin @unison777/dsh-mineru/skill               -> 1 项
+  会话技能目录可见但磁盘无正文                          -> 5 项（xyq-skill / xyq-marketing-skill /
+                                                          xyq-short-drama-skill / zgks-data-refresh /
+                                                          openai-codex-loop）
+  total                                              = 61
+
+[2] 内置技能定位方法（只读，未解包写盘）
+  app.asar 大小 209,021,953 B；读取 16 字节头 + JSON 目录区
+  正则 /skill\.md$/i 命中 6 条，全部位于 node_modules/@deepseek-ai/*
+  逐条按 offset/size 读取内容并计算 sha256（写入临时导出目录，仅用于解析与哈希）
+  -> 结论：核心捆绑技能只有 dsh-doc / office ×4 / diagnose-windows-sandbox-acl
+
+[3] 依赖探测（Get-Command，只读）
+  lark-cli   PRESENT   npm-global 下
+  cutcli     FILE-ONLY <DSH_ROOT>/cutcli/cutcli.exe 存在，PATH 未含该目录
+  knap       MISSING
+  defuddle   MISSING
+  ob         MISSING
+  obsidian   PRESENT   Obsidian.com
+  yt-dlp     PRESENT
+  python     PRESENT   3.12.0
+  node       PRESENT   v24.20.0
+  git        PRESENT
+  ffmpeg     PRESENT
+  pwsh7      MISSING
+
+[4] 清单生成
+  tools/build-inventory.ps1 -> .ai/tasks/AH-SR-01/skills-inventory.json
+  total=61
+  by_source_type: user-level 14 / platform-bundled 35 / core-bundled 6 / plugin-provided 1 / session-catalog-only 5
+  by_validation: VERIFIED 2 / LOADED 3 / DEP-PRESENT 3 / BLOCKED-DEP 3 / VISIBLE 45 / UNKNOWN 5
+  blocked: defuddle / knap / obsidian-headless
+  inventory sha256 = 7AF8CEF99E4547AFA9DC07D5173A2461B797F9BE678AE55637F68098F7B6A20E (119,183 B)
+  JSON 解析校验：ConvertFrom-Json 成功；盘符路径命中 0、明文凭据模式命中 0
+
+[5] 复用现有真源（未新建注册表）
+  <AI_HUB>/skills/_registry.json      -> 21 项（shared 9 / adapted 11 / platform 1），本清单纯读取比对
+  <AI_HUB>/scripts/Sync-Skills.ps1 -Target dsh   -> DRY-RUN
+      ADD 7 : find-skills / frontend-design / humanizer-zh / video-note-exporter /
+              dify-workflow-builder / memory-cleanup / zgks-data-refresh
+      SKIP 13: 已存在于 dsh-home
+      exit 0
+  <AI_HUB>/scripts/Sync-Skills.ps1 -Check        -> DRIFT COUNT = 1 (video-note-exporter)
+      src 00985AFE...E615747B64  vs  hub 95BDFB16...（哈希不一致）
+      exit 0
+  docs/phase1/SKILLS_COMPATIBILITY.md -> 历史统计：豆包内置 105 / 豆包用户 4 / DSH 14 / Codex 9 / hub 21
+      本任务实测 DSH 可见 61（含平台捆绑与核心捆绑），历史 14 只覆盖用户级目录，不能当作实时总量
+
+[6] 冲突与重复（发现，未自动处理）
+  F1  Sync-Skills -Target dsh 的 ADD 判定只看 dsh-home，不看 dsh-agents
+      -> 若 -Apply，会把 6 个已由平台捆绑提供的技能复制到用户级目录，形成同名双份并改变优先级
+      -> 本任务不执行 -Apply，也不合并
+  F2  video-note-exporter：hub 副本与 DSH 可见副本哈希不同（DRIFT 1）
+      -> 仅记录，不覆盖，待上游决定以哪份为准
+  F3  mineru 由插件提供（@unison777/dsh-mineru），与 hub 的 adapted 副本不是同一来源，未做替换
+
+[7] 未验证项（不标 PASS）
+  - 61 项中仅 5 项有运行级证据（2 VERIFIED + 3 LOADED），其余仅证明"文件存在且进入会话目录"
+  - lark-* 27 项依赖 lark-cli 且需已登录用户态，本任务未调用（避免副作用）
+  - 5 个 session-catalog-only 项来源未核实
+  - 未在 GUI 技能管理页逐项核对

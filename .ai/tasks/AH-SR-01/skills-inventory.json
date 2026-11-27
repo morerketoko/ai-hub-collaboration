@@ -1,0 +1,1898 @@
+{
+    "schema":  "dsh-skills-inventory/1.0",
+    "task_id":  "AH-SR-01",
+    "executor":  "dsh",
+    "generated_at":  "2026-11-28T05:05:00+08:00",
+    "runtime":  {
+                    "dsh_version":  "0.1.5-rc.1",
+                    "profile":  "desktop",
+                    "skill_roots":  [
+                                        {
+                                            "count":  14,
+                                            "key":  "dsh-home",
+                                            "ref":  "dsh-home:skills/\u003cid\u003e",
+                                            "type":  "user-level"
+                                        },
+                                        {
+                                            "count":  35,
+                                            "key":  "dsh-agents",
+                                            "ref":  "dsh-agents:skills/\u003cid\u003e",
+                                            "type":  "platform-bundled"
+                                        },
+                                        {
+                                            "count":  6,
+                                            "key":  "dsh-core",
+                                            "ref":  "dsh-core:asar/\u003cpkg\u003e/assets/\u003cid\u003e",
+                                            "type":  "core-bundled"
+                                        },
+                                        {
+                                            "count":  1,
+                                            "key":  "dsh-plugin",
+                                            "ref":  "dsh-plugin:@unison777/dsh-mineru",
+                                            "type":  "plugin-provided"
+                                        }
+                                    ],
+                    "load_mechanism":  "DSH 扫描各技能根下 \u003cid\u003e/SKILL.md，读取 frontmatter 的 name/description 进入会话技能目录；正文仅在调用时载入；用户级同名技能优先于捆绑项",
+                    "catalog_only":  "会话目录中另有 5 项无本地正文，记为 UNKNOWN 来源"
+                },
+    "summary":  {
+                    "total":  61,
+                    "by_source_type":  {
+                                           "session-catalog-only":  5,
+                                           "platform-bundled":  35,
+                                           "user-level":  14,
+                                           "plugin-provided":  1,
+                                           "core-bundled":  6
+                                       },
+                    "by_validation":  {
+                                          "UNKNOWN":  5,
+                                          "VISIBLE":  45,
+                                          "LOADED":  3,
+                                          "DEP-PRESENT":  3,
+                                          "BLOCKED-DEP":  3,
+                                          "VERIFIED":  2
+                                      },
+                    "by_availability":  {
+                                            "BLOCKED-DEP":  3,
+                                            "VISIBLE":  53,
+                                            "UNKNOWN":  5
+                                        }
+                },
+    "fields_note":  "trigger/inputs/outputs/version 未在 SKILL.md 中结构化声明的一律写 UNKNOWN，不做推测；sha256 为单个 SKILL.md 的哈希",
+    "skills":  [
+                   {
+                       "id":  "cut-draft",
+                       "name":  "cut-draft",
+                       "description":  "\u003e-",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/cut-draft",
+                       "category":  "media",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:7339778dbf320c512e9306792672aa3bba91e8db526417c0c034bf8f75cd7b05",
+                       "size_bytes":  18129,
+                       "dependencies":  [
+                                            {
+                                                "name":  "cutcli",
+                                                "present":  false,
+                                                "note":  "本地已存在 cutcli.exe，需把其所在目录加入 PATH"
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "DEP-PRESENT",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "本地已存在 cutcli.exe，当前 PATH 未包含其目录"
+                   },
+                   {
+                       "id":  "defuddle",
+                       "name":  "defuddle",
+                       "description":  "Extract clean Markdown from HTML pages with Defuddle CLI.",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/defuddle",
+                       "category":  "knowledge",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:58902192d0433d133a35efc1b46cc49ceef891a465f9fd4e709d6e824c9561fb",
+                       "size_bytes":  961,
+                       "dependencies":  [
+                                            {
+                                                "name":  "defuddle",
+                                                "present":  false,
+                                                "note":  "未安装"
+                                            }
+                                        ],
+                       "availability":  "BLOCKED-DEP",
+                       "validation_level":  "BLOCKED-DEP",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "defuddle CLI 未安装，可用 web_fetch 兜底"
+                   },
+                   {
+                       "id":  "diagnose-windows-sandbox-acl",
+                       "name":  "diagnose-windows-sandbox-acl",
+                       "description":  "Use on Windows for unexpected DSH sandbox access denials: workspace writes or listing fail, or an ordinarily readable path cannot be read. One bundled command inspects the path and every ancestor and repairs the ACL p...",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-sandbox-windows-acl/assets/diagnose-windows-sandbox-acl",
+                       "category":  "system",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:9c616c78892daeaea864a9b2d6baaea91ff133cf83cde0b725c6caee2d4933cb",
+                       "size_bytes":  6982,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "dify-workflow-builder",
+                       "name":  "dify-workflow-builder",
+                       "description":  "用于在本地/自建 Dify 上创建、调试和发布工作流（workflow）。覆盖 Console API 认证（密码 Base64、cookie/CSRF/Bearer）、DSL 导入、start/http-request/llm/code/end 节点 DSL 写法、文件上传、SSRF 白名单等实测要点。当用户要求创建或修改 Dify 工作流、把视频/音频/文本经 LLM 或外部 API（如 SiliconFlow）编排成自动化流...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/dify-workflow-builder",
+                       "category":  "dev",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:54cf2c4af9c2e1194069a9bb219e8ba845ff674c6b647a654f5e1e36d2f276e7",
+                       "size_bytes":  6184,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "dsh-doc",
+                       "name":  "dsh-doc",
+                       "description":  "Use when a task needs facts about DeepSeek Harness (DSH) itself, such as how a feature, setting, plugin, agent preset, tool, or Cordis API of the running installation works; when the user asks to design, review, build...",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-agent-preset/skills/dsh-doc/SKILL.md/assets/dsh-doc",
+                       "category":  "other",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:85fce40c8072ecf821ca92d5c596cc28c0ffa2b63fbd7098e3d47926f05bda29",
+                       "size_bytes":  4627,
+                       "dependencies":  [
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "LOADED",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "本次会话加载并按其事实撰写 DSH 插件报告"
+                   },
+                   {
+                       "id":  "find-skills",
+                       "name":  "find-skills",
+                       "description":  "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be use...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/find-skills",
+                       "category":  "system",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:1e85f6f9686e145aca4a124e3b704b9bbea9aa87e08515c1e352eee70f6e6e7a",
+                       "size_bytes":  5446,
+                       "dependencies":  [
+                                            {
+                                                "name":  "git",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "frontend-design",
+                       "name":  "frontend-design",
+                       "description":  "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don\u0027t read as templated defaults.",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/frontend-design",
+                       "category":  "design",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd",
+                       "size_bytes":  8260,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "github-checkpoint-sync",
+                       "name":  "github-checkpoint-sync",
+                       "description":  "下游执行端协议 Skill：执行上游任务包，记录真实命令/退出码/Diff 证据，按 PASS/PARTIAL/FAIL/BLOCKED/UNKNOWN 出验收矩阵，并在用户明确授权后把 .ai/STATE.md 与 .ai/REPORT.md 固化为 GitHub 检查点。当用户给出任务包要求\"执行并出报告\"、说\"建立检查点 / checkpoint / 同步状态到仓库 / 推送报告\"，或需要按 02 协议写执行报告时使用。默认...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/github-checkpoint-sync",
+                       "category":  "collab",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:9592cf683ebec24e0c33fca39a5ecfa361d97a1814fbd5c9aa7ea645c68f7eff",
+                       "size_bytes":  7533,
+                       "dependencies":  [
+                                            {
+                                                "name":  "git",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VERIFIED",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "AH-P12-B / AH-DSH-01 / AH-DSH-SF-01 多次执行 precheck 与推送门禁"
+                   },
+                   {
+                       "id":  "humanizer-zh",
+                       "name":  "humanizer-zh",
+                       "description":  "|",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/humanizer-zh",
+                       "category":  "writing",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:e0edbdbc9008644263d5573fb59beac95794e188fd99c35012bfd79e9ae4beeb",
+                       "size_bytes":  18898,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "jiaozimianshi-jiaoan",
+                       "name":  "jiaozimianshi-jiaoan",
+                       "description":  "初中语文三题型备课与写稿：①4 分钟结构化题（班主任/时政）②10 分钟段落试讲（考场，含\"各位评委老师好\"开场）③不限时长的完整教学设计（真实课堂，课标导向、按文体共性与个性搭思路）。当用户给出课文、段落或题干，要求写文字稿/教案/教学设计/结构化答题稿，或做成 docx 时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/jiaozimianshi-jiaoan",
+                       "category":  "teaching",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:cb7164d4989fc3da20eb389d21ee868b1b12d5506f72c765193cca19b07ceed3",
+                       "size_bytes":  32138,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "json-canvas",
+                       "name":  "json-canvas",
+                       "description":  "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in O...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/json-canvas",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+                       "size_bytes":  8748,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "knap",
+                       "name":  "knap",
+                       "description":  "Render Markdown from templates and structured data using Knap CLI. Use when the user asks to apply a Knap template, turn JSON or CSV data into notes, batch-generate Markdown files, or format Defuddle output into a note.",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/knap",
+                       "category":  "knowledge",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:252d2146d9acc76e1b184bd75e4212a3eae3a8b2a77ad8c578b1d8d6a813e22a",
+                       "size_bytes":  4108,
+                       "dependencies":  [
+                                            {
+                                                "name":  "knap",
+                                                "present":  false,
+                                                "note":  "未安装"
+                                            },
+                                            {
+                                                "name":  "defuddle",
+                                                "present":  false,
+                                                "note":  "未安装"
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "BLOCKED-DEP",
+                       "validation_level":  "BLOCKED-DEP",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "knap CLI 未安装"
+                   },
+                   {
+                       "id":  "knowledge-radar",
+                       "name":  "knowledge-radar",
+                       "description":  "每日跨 YouTube 与 Bilibili 发现高质量知识视频，筛选、生成精美 HTML 日报，并将少量重点视频交给既有 Obsidian 视频笔记 Skills 深度加工；适用于每日自动化、视频研究、英语学习与跨视频知识整合。",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/knowledge-radar",
+                       "category":  "knowledge",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:ccd1e32cf6431c5bdcba019751556ff6c8d3bfb752bb34ce22e3dd6cc8d5f87a",
+                       "size_bytes":  31942,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            },
+                                            {
+                                                "name":  "yt-dlp",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VERIFIED",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "--pages 1 冒烟运行：采集 150+154、保留 34、退出码 0"
+                   },
+                   {
+                       "id":  "lark-approval",
+                       "name":  "lark-approval",
+                       "description":  "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-approval",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.2.0",
+                       "sha256":  "sha256:2ac464c970291bf38e9a5ce7e2fb013c13abaf03d736ad75f64dd93a635aa5f7",
+                       "size_bytes":  6969,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-apps",
+                       "name":  "lark-apps",
+                       "description":  "妙搭（Spark/Miaoda）应用开发与托管：应用创建、本地全栈开发、云端生成迭代、创意设计（UI mockup / 可交互原型 / 线框图 / 落地页 / 仪表盘 / 幻灯片 deck / 视觉探索）、AI相关能力和飞书平台能力或者其他外部能力集成、日志/Trace/监控指标/PV/UV 查询、环境变量管理、应用协作者与协作权限设置、应用角色与成员管理、自动化触发器（定时/记录变更/Webhook/飞书审批）。当用户要开发/新...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-apps",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:ec93c646ddc2c723f93469f49edaf48e4d0f0e4d3c38b80a518d1d154e584d28",
+                       "size_bytes":  25040,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "git",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-attendance",
+                       "name":  "lark-attendance",
+                       "description":  "飞书考勤打卡：查询自己的考勤打卡记录",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-attendance",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:a0ea5f3fa176496dda31d912f7e55ad7cfed5243b30567d16e7f9dc96eebbe8b",
+                       "size_bytes":  1620,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-base",
+                       "name":  "lark-base",
+                       "description":  "飞书多维表格（Base）操作：建表、字段、记录、视图、统计、公式/lookup、表单、仪表盘、应用模式（BaseApp/AppMode 页面与组件）、Workspace 目录、workflow、角色权限、模板中心（多维表格模板分类/列表/搜索）；遇到 Base/多维表格/bitable、BaseApp/AppMode、/base/ 或 /app/ 链接时使用。BaseApp 不走 lark-apps；文件导入/导出转 lark-d...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-base",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.2.21",
+                       "sha256":  "sha256:663f104c93934a9d3e732f865abc835bebed770a33ec9290273d33178edf363c",
+                       "size_bytes":  23775,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-calendar",
+                       "name":  "lark-calendar",
+                       "description":  "飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-calendar",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:970f93e1f32c83010a515d0afde634281cfd550393ce460cb7b5d7afa6dd63bb",
+                       "size_bytes":  17866,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-contact",
+                       "name":  "lark-contact",
+                       "description":  "飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent)。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息时使用。不负责部门树遍历、按部门列员工、组织架构图,这类需求走原生 OpenAPI。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-contact",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:79041173aad9df428f51adc0435a9bdec2b45366b2003447c18af1ea1f55e7b6",
+                       "size_bytes":  3760,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-doc",
+                       "name":  "lark-doc",
+                       "description":  "飞书云文档（Docx / Wiki）内容操作：读取、创建、编辑文档，插入或下载图片附件，以及操作思维笔记。用户提供文档 URL/token（包括 doubao.com 的 /docx/、/wiki/）时使用；按 URL 路径/token 而非域名路由。文档内嵌资源按读取参考中的统一规则分流。独立评论操作走 lark-drive；随正文读取评论使用 docs +fetch。表格或 Base 内部数据操作不在本 skill。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-doc",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:1c2aa910831a117b6ef4484469a3456775cef26a00beb8b38f470ee74654fb96",
+                       "size_bytes":  4009,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-drive",
+                       "name":  "lark-drive",
+                       "description":  "飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入。用户需要整理云盘目录、处理云空间资源 URL/token、判断链接类型/真实 token/标题，或导入 Word/Markdown/Excel/CSV/PPTX/.base 为 docx/sheet/bitab...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-drive",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:b140cd55b62be7f001384fb47627dc269ef08db3b943d0eb8c6aa4ef1bc9b685",
+                       "size_bytes":  25249,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-event",
+                       "name":  "lark-event",
+                       "description":  "Lark/Feishu real-time event listening / subscribing / consuming: stream events as NDJSON via `lark-cli event consume \u003cEventKey\u003e` (covers IM messages/reactions/chat changes, Approval status changes, Task updates, VC me...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-event",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:e82b31451938a5c6bc5e65c1bc1ea241c75d0097d7deb1406f2ca3876c9802e3",
+                       "size_bytes":  11475,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-im",
+                       "name":  "lark-im",
+                       "description":  "飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送和处理交互卡片（Interactive Card）、监听卡片按钮回调（card.action.trigger）。当用户需要发消息、查看或搜索聊天记录、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会话）、管理标签数据、处理卡...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-im",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:8d272993a64bd892c120da2bb8c1c11083b23aefa51d5e32f2f27e9a47519791",
+                       "size_bytes":  24540,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-mail",
+                       "name":  "lark-mail",
+                       "description":  "飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、监听新邮件、邮件收信规则等；use for mail/email intent only. Do not use for docs/sheets/calendar/auth setup/pure contact lookup/IM chat tasks.",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-mail",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:3bc941ebcb7b83bfa6e61f773b0a6c3b405b291ae7bfb5842d62310230df5a97",
+                       "size_bytes":  25921,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-markdown",
+                       "name":  "lark-markdown",
+                       "description":  "飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管理操作。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-markdown",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.2.2",
+                       "sha256":  "sha256:dd533844109c1b46e23c84171da7ea2ad2faa9f75999c27d7c7cc1fe8ec32709",
+                       "size_bytes":  4973,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-meeting",
+                       "name":  "lark-meeting",
+                       "description":  "飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑、机器人参与会议；查询进行中的会议、实时会议内容(发言/聊天/共享文档)问答(会上/会里)、发送会中聊天/表情；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-node-id 或妙记 URL 查询相关信息。预约会议、忙闲和会议室管理走 lark-calendar。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-meeting",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:663b44f1cc62c5f213052d602ff76161a77de282260863d731936956e2f300bb",
+                       "size_bytes":  12141,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-minutes",
+                       "name":  "lark-minutes",
+                       "description":  "仅当用户或上游配置显式指定 lark-minutes 时使用，相关请求统一交由 lark-meeting 技能处理。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-minutes",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:1058e122bb7d3f8d857fa9af7470082c2ce59673455bdaf5305f912dd3b9920f",
+                       "size_bytes":  464,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-note",
+                       "name":  "lark-note",
+                       "description":  "仅当用户或上游配置显式指定 lark-note 时使用，相关请求统一交由 lark-meeting 技能处理。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-note",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:4d55ad009f7475e55240ad9f6be7b25b73f2974553325be84db372dd3c08248b",
+                       "size_bytes":  458,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-okr",
+                       "name":  "lark-okr",
+                       "description":  "飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-okr",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:898fc8886d9c095a1a690e6606860d6073b76d374a0343993ab632813d81b187",
+                       "size_bytes":  15175,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-openapi-explorer",
+                       "name":  "lark-openapi-explorer",
+                       "description":  "飞书/Lark 原生 OpenAPI 探索：从官方文档库中挖掘未经 CLI 封装的原生 OpenAPI 接口。当用户的需求无法被现有 lark-* skill 或 lark-cli 已注册命令满足，需要查找并调用原生飞书 OpenAPI 时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-openapi-explorer",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:ae89debc3f807f9947831b4525e1c118bc14544877c14c14aaa47298b1e863b4",
+                       "size_bytes":  4927,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-shared",
+                       "name":  "lark-shared",
+                       "description":  "Use for lark-cli setup/auth tasks: auth login/status/logout, user vs bot identity, business-domain permissions (--domain, including all/docs/drive), missing scopes, revoking authorization, or handling _notice JSON.",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-shared",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.1.0",
+                       "sha256":  "sha256:9fa68bb1f3ce564602c6df6c303ea4d2759de02442772f332fe5041d65720a1f",
+                       "size_bytes":  4282,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-sheets",
+                       "name":  "lark-sheets",
+                       "description":  "飞书电子表格：创建和操作电子表格。支持创建表格、管理工作表与行列结构（增删/合并/调整尺寸/隐藏/冻结）、读写单元格（值/公式/样式/批注/单元格图片）、查找替换、多操作批量更新，以及图表、透视表、条件格式、筛选器、迷你图、浮动图片等对象的创建与维护。当用户需要创建电子表格、管理工作表、批量读写或编辑数据、统计汇总与可视化、表格美化、公式计算（含 Excel 公式迁移）、金融/财务建模（DCF、三张表、预算、Sensitivity...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-sheets",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "3.1.8",
+                       "sha256":  "sha256:09393e1be0523ee46aeb31c1a5dbbc816ca9f70c58b10d3ebf9be398bd88e27f",
+                       "size_bytes":  46245,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-skill-maker",
+                       "name":  "lark-skill-maker",
+                       "description":  "创建 lark-cli 的自定义 Skill。当用户需要把飞书 API 操作封装成可复用的 Skill（包装原子 API 或编排多步流程）时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-skill-maker",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:8591158289a3cb003c7ac18001ce6b42837c780d2567492cea87bf98982b3678",
+                       "size_bytes":  2460,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-slides",
+                       "name":  "lark-slides",
+                       "description":  "飞书幻灯片：创建和编辑幻灯片。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。当用户给出 doubao.com 的 /slides/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。不负责：云文档内容编辑（走 lark-doc）、云文档里的独立...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-slides",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:1f49aad386ac83154bbdb80e68ebe61561c86efcbbb358274706bff25518f401",
+                       "size_bytes":  28487,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-task",
+                       "name":  "lark-task",
+                       "description":  "飞书任务：管理任务、清单和任务智能体。创建待办任务、查看和更新任务状态、拆分子任务、组织任务清单、分配协作成员、上传任务附件、注册或注销任务智能体、更新任务智能体的主页数据、写入智能体任务记录。当用户需要创建待办事项、查看任务列表、跟踪任务进度、管理项目清单或给他人分配任务、为任务上传附件文件、注册注销任务智能体、更新智能体主页数据、写入任务记录时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-task",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:f69e7f68432723240710a90ad390d97f777f5511868743d00a8478180a6a0d7a",
+                       "size_bytes":  13569,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-vc",
+                       "name":  "lark-vc",
+                       "description":  "仅当用户或上游配置显式指定 lark-vc 时使用，相关请求统一交由 lark-meeting 技能处理。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-vc",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:46b56963508d7a89ce291020993f9c22fb46f52db2632443f9e81495a5469123",
+                       "size_bytes":  454,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-vc-agent",
+                       "name":  "lark-vc-agent",
+                       "description":  "仅当用户或上游配置显式指定 lark-vc-agent 时使用，相关请求统一交由 lark-meeting 技能处理。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-vc-agent",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:ca7478c596f989999562099cf9c56650f3c2b4f13aead4817d18974ba861ab01",
+                       "size_bytes":  466,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-whiteboard",
+                       "name":  "lark-whiteboard",
+                       "description":  "\u003e",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-whiteboard",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:78a3fbffa0da5c561b3e7035543fe1e80dbd7854c38d84e35e1392598b288f07",
+                       "size_bytes":  3114,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-wiki",
+                       "name":  "lark-wiki",
+                       "description":  "飞书知识库：管理知识空间、空间成员和文档节点。创建和查询知识空间、查看和管理空间成员、管理节点层级结构、在知识库中组织文档和快捷方式。当用户需要在知识库中查找或创建文档、浏览知识空间结构、查看或管理空间成员、移动或复制节点时使用。当用户给出 doubao.com 的 /wiki/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-wiki",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.3",
+                       "sha256":  "sha256:d77b966ab246078b7ef050e4fbdf3f8dfa74ed76e03dab1e4f793c1a0a7bf2c2",
+                       "size_bytes":  12776,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-workflow-meeting-summary",
+                       "name":  "lark-workflow-meeting-summary",
+                       "description":  "会议纪要整理工作流：汇总指定时间范围内的会议纪要并生成结构化报告。当用户需要整理会议纪要、生成会议周报、回顾一段时间内的会议内容时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-workflow-meeting-summary",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:2cc95a5db67b9cb73bc4d3f3d38f49b348e56f99cadca5cd998ed8c443f6e166",
+                       "size_bytes":  7150,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "lark-workflow-standup-report",
+                       "name":  "lark-workflow-standup-report",
+                       "description":  "日程待办摘要：编排 calendar +agenda 和 task +get-my-tasks，生成指定日期的日程与未完成任务摘要。适用于了解今天/明天/本周的安排。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/lark-workflow-standup-report",
+                       "category":  "feishu",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "1.0.0",
+                       "sha256":  "sha256:a283de746e65f97d7d25c3b9e351c2e5c16702be81c0f004d5be718c50994690",
+                       "size_bytes":  4626,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "mc-blueprint-dump",
+                       "name":  "mc-blueprint-dump",
+                       "description":  "把 Minecraft 存档里的建筑/机器离线导出成可复用数据包蓝图（mcfunction），或用它把蓝图铺到新位置。用户说“把这座塔做成原理图/可复用”“把农场搬到别处”“导出一份结构”时使用。",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/mc-blueprint-dump",
+                       "category":  "dev",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:d53f55a89399c5f0140bfdaa2b9c6d08ec761ae823e2b35c57927d05144910ff",
+                       "size_bytes":  3367,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "memory-cleanup",
+                       "name":  "memory-cleanup",
+                       "description":  "|",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/memory-cleanup",
+                       "category":  "dev",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:2219e893a0697c4f50632f67bd62733e9731e6e003ed6c194a4ba019561c26bc",
+                       "size_bytes":  3775,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "mineru",
+                       "name":  "mineru",
+                       "description":  "用 MinerU 云解析读文档：mcp__mineru__* 工具把 PDF、扫描件、图片、Office 文件转成 Markdown（含表格/公式/OCR），支持 URL 与本地文件批量、超 200 页切片合并，并把结果落盘供后续引用。",
+                       "executor":  "dsh",
+                       "source_type":  "plugin-provided",
+                       "canonical_source_ref":  "dsh-plugin:@unison777/dsh-mineru",
+                       "category":  "documents",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:f0d7b74e4925f2bd11a95eea47cdc7e8951860908f468b3d23fa2e37db86ba72",
+                       "size_bytes":  5738,
+                       "dependencies":  [
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "MCP 已登记，本任务未调用"
+                   },
+                   {
+                       "id":  "obsidian-bases",
+                       "name":  "obsidian-bases",
+                       "description":  "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card v...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/obsidian-bases",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:7a1659e2c00e7b74c8767002213dd977967ddd30dd15a7f33b693e783a4546e9",
+                       "size_bytes":  17121,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "obsidian-cli",
+                       "name":  "obsidian-cli",
+                       "description":  "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, ...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/obsidian-cli",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:28f66289b1cf1d245807766d4dafb6f5f76eadc986fe4a7f224da51f50aa7524",
+                       "size_bytes":  6412,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "DEP-PRESENT",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "Obsidian.com 存在，PATH 需补充"
+                   },
+                   {
+                       "id":  "obsidian-excalidraw-cli",
+                       "name":  "obsidian-excalidraw-cli",
+                       "description":  "Discover, create, inspect, edit, and export editable Obsidian Excalidraw drawings through the running app\u0027s native CLI. Use for local vault drawing tasks, revision-safe changes, and visual verification.",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/obsidian-excalidraw-cli",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:8b30d05ff20542fb5e0fd5e54c23cb49698eac0e828db09f3cf5006b86b52e8c",
+                       "size_bytes":  8185,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "DEP-PRESENT",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "Obsidian.com + Excalidraw 插件 + node 均在位"
+                   },
+                   {
+                       "id":  "obsidian-headless",
+                       "name":  "obsidian-headless",
+                       "description":  "Sync and publish Obsidian vaults from the command line with Obsidian Headless (`ob`), without the desktop app. Use when the user wants to set up or run Obsidian Sync or Obsidian Publish on a server, in CI, or from a t...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/obsidian-headless",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:8baf2318c12a085e260684ccb4f95012d7d8217f677188f58b1de22f31db4754",
+                       "size_bytes":  4512,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "BLOCKED-DEP",
+                       "validation_level":  "BLOCKED-DEP",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "ob CLI 未安装"
+                   },
+                   {
+                       "id":  "obsidian-markdown",
+                       "name":  "obsidian-markdown",
+                       "description":  "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, ...",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/obsidian-markdown",
+                       "category":  "obsidian",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:f1c4ff5257d3f9743af797d755cabeef129f553704d5ff67ebf1239f9569f081",
+                       "size_bytes":  6120,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "office",
+                       "name":  "office",
+                       "description":  "Create or edit Office files; inspect Office files and PDFs. Load before rendering, conversion, or recalculation to enable office_render, office_convert, and office_recalculate next step.",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-skill-office/assets/office",
+                       "category":  "documents",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:62489e93485b86332380677cf889c67188fe9d0e6f48ed40b5811e7981f8f2f3",
+                       "size_bytes":  995,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "LOADED",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "加载后注入 office_render/convert/recalculate 工具"
+                   },
+                   {
+                       "id":  "office-docx",
+                       "name":  "office-docx",
+                       "description":  "Create, read, edit, and validate Word documents (.docx).",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-skill-office/assets/office-docx",
+                       "category":  "documents",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:4a057d4b0f3f5c960f71b153dd6162192259fdb69d30e77327447e1382d14936",
+                       "size_bytes":  4231,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "LOADED",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "工具注入已验证（同 office）"
+                   },
+                   {
+                       "id":  "office-pptx",
+                       "name":  "office-pptx",
+                       "description":  "Create, read, edit, and validate PowerPoint presentations (.pptx).",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-skill-office/assets/office-pptx",
+                       "category":  "documents",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:060e1d44b8d5a5952351d690cb2d15bdb211af2c0d2de65f0751d7030631649d",
+                       "size_bytes":  4865,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "office-xlsx",
+                       "name":  "office-xlsx",
+                       "description":  "Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).",
+                       "executor":  "dsh",
+                       "source_type":  "core-bundled",
+                       "canonical_source_ref":  "dsh-core:asar/dsh/node_modules/@deepseek-ai/dsh-skill-office/assets/office-xlsx",
+                       "category":  "documents",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:7b5a828e5fb028d375e88eac4ce371e1a59154528113e57ff6e98ece8dbf69d1",
+                       "size_bytes":  5320,
+                       "dependencies":  [
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "openai-codex-loop",
+                       "name":  "openai-codex-loop",
+                       "description":  "UNKNOWN",
+                       "executor":  "dsh",
+                       "source_type":  "session-catalog-only",
+                       "canonical_source_ref":  "UNKNOWN",
+                       "category":  "dev",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "UNKNOWN",
+                       "size_bytes":  0,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "UNKNOWN",
+                       "validation_level":  "UNKNOWN",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "会话技能目录可见，本机磁盘未找到正文；疑为远程/市场技能，未核实来源"
+                   },
+                   {
+                       "id":  "podcast-ielts-critique",
+                       "name":  "podcast-ielts-critique",
+                       "description":  "基于英文播客、访谈视频、讲座、演讲等素材做英中思辨分析并输出雅思学术材料。当用户提供英文音视频素材（链接、转录文本、字幕、笔记或摘要），或要求提炼核心论点、英中双语总结、雅思写作金句、思辨提问、拓展检索方向时使用。适用于雅思写作/口语备考（大作文论点与句型积累、口语Part3辩证思考）、课堂讨论、议论文素材积累、批判性阅读训练、视频材料分析作业。",
+                       "executor":  "dsh",
+                       "source_type":  "user-level",
+                       "canonical_source_ref":  "dsh-home:skills/podcast-ielts-critique",
+                       "category":  "knowledge",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:ae879322baa514d89f105b9b351da603c2499aa856b5fd76de236c422de774c2",
+                       "size_bytes":  13145,
+                       "dependencies":  [
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "smartedu-course-notes",
+                       "name":  "smartedu-course-notes",
+                       "description":  "国家中小学智慧教育平台（basic.smartedu.cn）课程视频内容获取与笔记生成。当用户给出 basic.smartedu.cn 的 classActivity / syncClassroom 链接（尤其带 classHourId 的课时链接），要求\"读这个视频 / 做笔记 / 提取课件教学设计\"时使用。覆盖：登录 token 提取、CDN 鉴权绕行、wav 音轨走飞书妙记 ASR、配套 PDF 课件下载、DRM 视频的兜底路径。",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/smartedu-course-notes",
+                       "category":  "knowledge",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:6a37dac29dcf4b6afaa1869321e1f720fc6284d691cc85a96ee77f063f3b8de1",
+                       "size_bytes":  7210,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "ffmpeg",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "video-note-exporter",
+                       "name":  "video-note-exporter",
+                       "description":  "把视频字幕（SRT/ASS/字幕 JSON）、ASR 逐字稿、网页文本或粗糙纪要，转成结构清晰、时间戳可跳转（兼容 Obsidian Media Extended）的视频笔记。用户只给 B 站链接/BV 号时自动抓字幕（0.5），无中文字幕走飞书妙记 ASR（0.6），素材全拿不到按 0.8 降级或停止。同一课多课时默认合并为一篇（2.4）。用户要求\"评论区精选/摘几条有价值的评论/看看不同观点\"时按 0.9 抓 B 站评论区、按...",
+                       "executor":  "dsh",
+                       "source_type":  "platform-bundled",
+                       "canonical_source_ref":  "dsh-agents:skills/video-note-exporter",
+                       "category":  "media",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "sha256:4124b42e57b04575078f5ebdad504a9158192e288870e7ffce6ea84b64596a3d",
+                       "size_bytes":  35281,
+                       "dependencies":  [
+                                            {
+                                                "name":  "lark-cli",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "obsidian",
+                                                "present":  true,
+                                                "note":  "Obsidian.com CLI 存在，需把安装目录加入 PATH"
+                                            },
+                                            {
+                                                "name":  "yt-dlp",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "python",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "node",
+                                                "present":  true,
+                                                "note":  ""
+                                            },
+                                            {
+                                                "name":  "ffmpeg",
+                                                "present":  true,
+                                                "note":  ""
+                                            }
+                                        ],
+                       "availability":  "VISIBLE",
+                       "validation_level":  "VISIBLE",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "目录与 SKILL.md 存在，本任务未执行"
+                   },
+                   {
+                       "id":  "xyq-marketing-skill",
+                       "name":  "xyq-marketing-skill",
+                       "description":  "UNKNOWN",
+                       "executor":  "dsh",
+                       "source_type":  "session-catalog-only",
+                       "canonical_source_ref":  "UNKNOWN",
+                       "category":  "media",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "UNKNOWN",
+                       "size_bytes":  0,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "UNKNOWN",
+                       "validation_level":  "UNKNOWN",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "会话技能目录可见，本机磁盘未找到正文；疑为远程/市场技能，未核实来源"
+                   },
+                   {
+                       "id":  "xyq-short-drama-skill",
+                       "name":  "xyq-short-drama-skill",
+                       "description":  "UNKNOWN",
+                       "executor":  "dsh",
+                       "source_type":  "session-catalog-only",
+                       "canonical_source_ref":  "UNKNOWN",
+                       "category":  "media",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "UNKNOWN",
+                       "size_bytes":  0,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "UNKNOWN",
+                       "validation_level":  "UNKNOWN",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "会话技能目录可见，本机磁盘未找到正文；疑为远程/市场技能，未核实来源"
+                   },
+                   {
+                       "id":  "xyq-skill",
+                       "name":  "xyq-skill",
+                       "description":  "UNKNOWN",
+                       "executor":  "dsh",
+                       "source_type":  "session-catalog-only",
+                       "canonical_source_ref":  "UNKNOWN",
+                       "category":  "media",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "UNKNOWN",
+                       "size_bytes":  0,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "UNKNOWN",
+                       "validation_level":  "UNKNOWN",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "会话技能目录可见，本机磁盘未找到正文；疑为远程/市场技能，未核实来源"
+                   },
+                   {
+                       "id":  "zgks-data-refresh",
+                       "name":  "zgks-data-refresh",
+                       "description":  "UNKNOWN",
+                       "executor":  "dsh",
+                       "source_type":  "session-catalog-only",
+                       "canonical_source_ref":  "UNKNOWN",
+                       "category":  "dev",
+                       "trigger":  "UNKNOWN",
+                       "inputs":  "UNKNOWN",
+                       "outputs":  "UNKNOWN",
+                       "version":  "UNKNOWN",
+                       "sha256":  "UNKNOWN",
+                       "size_bytes":  0,
+                       "dependencies":  [
+
+                                        ],
+                       "availability":  "UNKNOWN",
+                       "validation_level":  "UNKNOWN",
+                       "validated_at":  "2026-11-28",
+                       "evidence_ref":  "evidence/AH-SR-01-validation.log",
+                       "visibility":  "public-metadata",
+                       "overlap_or_alias":  "UNKNOWN",
+                       "notes":  "会话技能目录可见，本机磁盘未找到正文；疑为远程/市场技能，未核实来源"
+                   }
+               ]
+}
