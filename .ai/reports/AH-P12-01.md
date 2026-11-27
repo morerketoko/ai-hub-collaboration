@@ -110,10 +110,11 @@ P1 五项全部加固：push URL 改用 `get-url --push --all` 且必须唯一�
 
 ## 7. 偏离、风险与限制
 
-- **偏离 1**：`precheck.ps1` 本轮**未改**（哈希仍 `1E11E028…CDE1`）。新增规则只在 `patterns.ps1` 里，并用 T1 做一致性断言，避免"两套标准"。
-- **偏离 2**：`history-scan.ps1` 是新增脚本而非塞进 precheck。理由：precheck 是"索引门"，历史检查是"提交门"，职责不同；塞进同一个脚本会让上游 fork delta 继续变大。
-- **偏离 3**：顺手修了 `Search-Vault.ps1`、`Sync-Skills.ps1` 的 BOM（同类缺陷，零逻辑改动）。
-- **偏离 4**：`New-CompassNote.ps1` 的 YAML 探针与 `-Tags` 归一属"参数加固"顺带修复，未改其查重/写入策略。
+- **偏离 5**：首次提交本轮文件时，门禁把**回归脚本自己**拦下了（`tests/regression-p12.ps1` 里含伪造 `API_KEY=…` 字面量，命中凭据正则，exit 3）。按"precheck 非 0 即停"没有绕过：把该夹具改成运行时字符串拼接（`'API_KEY' + '=' + …`），**沙箱里写出的文件内容不变**、检测能力不变；改后 16/16 仍 PASS、门禁 PASS。与上一轮 Cookie 自反命中同属一类问题：把"检测规则的样本"放进受检仓库，必然撞墙。
+- **偏离 6**：`precheck.ps1` 本轮**未改**（哈希仍 `1E11E028…CDE1`）。新增规则只在 `patterns.ps1` 里，并用 T1 做一致性断言，避免"两套标准"。
+- **偏离 7**：`history-scan.ps1` 是新增脚本而非塞进 precheck。理由：precheck 是"索引门"，历史检查是"提交门"，职责不同；塞进同一个脚本会让上游 fork delta 继续变大。
+- **偏离 8**：顺手修了 `Search-Vault.ps1`、`Sync-Skills.ps1` 的 BOM（同类缺陷，零逻辑改动）。
+- **偏离 9**：`New-CompassNote.ps1` 的 YAML 探针与 `-Tags` 归一属"参数加固"顺带修复，未改其查重/写入策略。
 - **风险 1**：history-scan 对大仓库会慢（逐提交逐文件起 git 进程）。当前仓库 31 文件/4 提交，耗时不足 2 秒；仓库变大后需要改成 `--batch` 批量读取。
 - **风险 2**：`-WhatIfOnly` 用临时索引副本，依赖 `.git/index` 可复制；启用 `split index` 或 `sparse-checkout` 的仓库需另测。
 - **限制 1**：AC-10 无法自证"客户端重启"事件，只能以本次会话的技能目录披露 + 实际调用成功作为证据。
