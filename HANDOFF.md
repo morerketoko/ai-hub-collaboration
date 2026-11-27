@@ -3,7 +3,7 @@
 - 任务：`AH-P11-01`（AI-Hub Phase 1.1：继承 GitHub 检查点协作机制）
 - 执行端：豆包工作（Windows 本机，完全访问模式）
 - 更新时间：2026-11-28T01:00+08:00
-- 总体状态：**PARTIAL**（本地 15 项 PASS / 1 项 PARTIAL / 1 项 BLOCKED；推送未授权，`SYNC = NONE`）
+- 总体状态：**PARTIAL**（`AC-1…AC-13`：PASS 10 / PARTIAL 1 / BLOCKED 2；推送未获授权，`SYNC = NONE`）
 
 ## 1. 本轮做完了什么（上游可直接读）
 
