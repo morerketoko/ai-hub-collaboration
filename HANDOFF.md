@@ -26,6 +26,8 @@
 
 执行结果：`gh repo create --public` exit 0 → `checkpoint-sync.ps1 -Push -AllowPush ...` exit 0（`* [new branch] HEAD -> main`）→ `ls-remote` 复核一致；任务分支 `task/AH-P11-01` 同步推送。全程未用 `git add -A`、未强推、未改可见性。
 
+回填提交：首次推送后把 `REPORT` 的 AC-12/AC-13 更正为 `PASS`、`STATE` 更新为推送后状态、`HANDOFF` 补固定链接，作为 `f94a6b2` 二次推送（`1493dcf..f94a6b2`，precheck PASS，`ls-remote` 复核 `main` 与 `task/AH-P11-01` 同指该提交）。
+
 注意：仓库为 **public**，本端按公开标准做了一遍可见性预检（用户名绝对路径 / 邮箱 / 令牌 / 私钥 / Cookie 头 → 命中 0），含本机用户名路径的 `obsidian-env.md` 未入仓。
 
 ## 4. 数据边界（本轮实际执行）
@@ -50,15 +52,17 @@
 仓库：https://github.com/morerketoko/ai-hub-collaboration
 
 ```
-report   https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/REPORT.md
-state    https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/STATE.md
-decisions https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/DECISIONS.md
-phase1   https://github.com/morerketoko/ai-hub-collaboration/tree/1493dcffb3f040666a1b58dea46a1a8f794c06f2/docs/phase1
-adapters https://github.com/morerketoko/ai-hub-collaboration/tree/1493dcffb3f040666a1b58dea46a1a8f794c06f2/adapters/doubao
-summary  https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/docs/manifest/ASSET_MANIFEST.summary.json
-本文件   https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/HANDOFF.md
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/REPORT.md
+state     https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/STATE.md
+decisions https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/DECISIONS.md
+archive   https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/reports/AH-P11-01.md
+phase1    https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/docs/phase1
+adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/adapters/doubao
+evidence  https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/evidence
+summary   https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/docs/manifest/ASSET_MANIFEST.summary.json
+本文件    https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/HANDOFF.md
 ```
 
-说明：上表指向 `1493dcf`（内容提交）。`HANDOFF.md` 在该提交里 §3/§6 为推送前版本，**带链接的最新版在分支头** `task/AH-P11-01` / `main`——这是"报告不写自身提交 SHA"规则的必然结果，不是漏填。
+说明：链接指向 `f94a6b2`（含回填的提交），`REPORT` / `STATE` / 归档副本在该提交里均为更正后的版本。本文件只能指向"上一个提交"的自引用限制不适用于 REPORT/STATE，仅 §6 本行所述链接表随末次提交微调——因此以 `task/AH-P11-01` 分支头为准读取 §6。
 
 本地位置：`F:\AI-Hub\collab\ai-hub-collaboration\`（白名单与门禁脚本 `F:\AI-Hub\adapters\doubao\checkpoint-sync.ps1`）。
