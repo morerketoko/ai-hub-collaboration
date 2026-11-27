@@ -1,83 +1,83 @@
 ---
 task_id: KA-DLV-01
 status: SUBMITTED
-result: PASS
+result: PARTIAL
 base_sha: e63ff185dcf3d8022c97e4a370170a233431ac31
-artifact_sha: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
+artifact_sha: f3857b4ac5b51a734ab734d68d4704adfef37432
 artifact_repo: morerketoko/knowledge-atlas
 artifact_branch: task/KA-DLV-01
 branch: task/KA-DLV-01
 executor: doubao
-submitted_at: "2026-11-28T06:28:11+08:00"
+submitted_at: "2026-11-28T07:55:00+08:00"
 sync:
-  local_commit: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
-  private_artifact_commit: 6746db6cff6ce31398fc633003bc08aa4ceb0767
+  local_commit: f3857b4ac5b51a734ab734d68d4704adfef37432
+  private_artifact_commit: 262e1e1f97aa2a7f2e8c89f18215693c394cdba7
   remote_push: "private task/KA-DLV-01 pushed and read back; public task/KA-DLV-01 pushed and read back"
 workspace_state: clean
 ---
 
-# KA-DLV-01 执行回执（R1 修订）
+# KA-DLV-01 执行回执（R2 收尾）
 
 ## 1. 结论
 
-按上游 REVIEW 的 8 条必修完成 R1 整改，复用既有实现，不新建系统、不启用生产。私有实现提交 `6746db6`（`task/KA-DLV-01`，远端已回读），公开成果提交 `e2a6ddc`（报告 + 脱敏证据）。隔离套件 73/73 PASS（exit 0），既有 `selftest_sync.py` 14/14 PASS。
+按 REVIEW `29392e0` 的四条必修完成收尾：统一发布校验、远端内容确认与持久队列、最小增量覆盖、并发回滚与精确暂存。复用既有实现，不扩大架构、不启用生产、不上传真实全量知识。
 
-结果 **PASS（自报，等待上游复审）**；不启用生产同步、不注册计划任务、不合并 main、不推送原始知识库历史。
+- 私有实现：`262e1e1f97aa2a7f2e8c89f18215693c394cdba7`（`task/KA-DLV-01`，远端已回读）
+- 公开成果（报告 + 脱敏证据）：`f3857b4ac5b51a734ab734d68d4704adfef37432`
+- 套件：**87/87 PASS**（exit 0，R1 73 项断言全部保留 + R2 新增 14 项）；`selftest_sync.py` **14/14 PASS**
 
-## 2. R1 必修对照
+自报 **PARTIAL**：四项代码与负面测试已完成，真实新会话 hook、生产 gh 身份/真实远端、真实全量导出仍未执行，不以合成测试替代。
+
+## 2. 四条必修对照
 
 | 编号 | 要求 | 状态 | 落点 |
 |---|---|---|---|
-| R1-1 | 私有仓运行时身份/可见性/分支精确授权 | 完成 | `push_gate`：`gh api` 校验 full_name/private/archived；fetch==push；分支必须命中 `--authorize-branch`；禁止 main/master；远端 head 祖先校验；输出脱敏 |
-| R1-2 | personal 阻断、全字段扫描、隔离最小化、无绝对路径 | 完成 | `scan_payload` 合并正文/路径/标题/属性/标签/链接/Canvas；quarantine 仅计数；索引用 `vault_label`；镜像重分类置 `exposure` |
-| R1-3 | 未推送提交补偿与队列状态机 | 完成 | 三态队列 + 远端 SHA 与目标 blob 双确认才清除；本地领先补推；原子写；损坏队列 fail closed；上限转人工 |
-| R1-4 | 真实增量发现 | 完成 | 稳定清单差异（新增/修改/重命名/缺失）与事件同流水线；非视频笔记用自身规范；缺失阈值 HALT |
-| R1-5 | 统一锁与事务 | 完成 | deliver/index/compensate 同一把锁；补偿内部复用；写前预检；失败回滚 |
-| R1-6 | AHEAD 基线与完整历史扫描 | 完成 | 以授权远端分支 head 为基线，阈值 5；首推扫描全部历史与文件，读取失败阻断 |
-| R1-7 | 强制 verify 与全局索引 | 完成 | verify 作为发布硬门禁；合并后全局重解析；retained/source-missing 区分 |
-| R1-8 | 证据与隐私边界 | 完成 | 保留 47+14 项并新增 26 项；报告与证据全量脱敏；历史路径风险单独声明，不改写历史 |
+| R2-1 | 补推与统一发布校验 | 完成 | `verify_commit` 只读待推送提交树（索引/镜像哈希/隐私/旧索引/链接）；首推、无变化领先、`push_existing` 同门禁；历史扫描 `-m` 覆盖 merge；身份字段类型严格 |
+| R2-2 | 远端文件确认与持久队列 | 完成 | `remote_confirm` fetch 固定 head 后比对目标 blob SHA256（结构/元数据比对记录哈希）；DELIVERED 仅由确认产生；事件持久化 target/blob/commit；`needs_manual` 不被重新排队或补推清除 |
+| R2-3 | 最小增量覆盖 | 完成 | `discover_changes` 覆盖 fulltext/structure/metadata；同大小同 mtime 用 SHA256 复核；隔离文件不重复入队；无变化零提交 |
+| R2-4 | 并发回滚与精确暂存 | 完成 | 门禁/预检在锁内；拒绝预置暂存与 manifests 夹带；仅暂存本次变化文件并核对暂存 blob；按文件回滚，不再全仓 reset/checkout |
 
 ## 3. 验收矩阵
 
 | AC | 结果 | 证据 |
 |---|---|---|
-| AC-01 | PASS | 既有自测 14/14；R1 套件复跑 |
-| AC-02 | PASS | 分级 10 项（未知目录、日记、快照、降级、穿越、盘符、保留名、复合扩展名、脱敏盘点） |
-| AC-03 | PASS | 索引与隐私 17 项（personal/属性/画布阻断、元数据不读、无绝对路径、隔离无路径、幂等、verify） |
-| AC-04 | PASS（边界：真实会话） | 事件交付 8 项（本地提交、零提交、隔离、视频严格/非视频宽松、不稳定入队） |
-| AC-05 | PASS（边界：未注册调度） | 补偿 16 项（锁、离线恢复、损坏队列、退避、上限、外部编辑发现、补推、失败保留、确认清除、批量缺失 HALT） |
-| AC-06 | PASS | 门禁 12 项（错误 URL、公开仓、API 失败、身份不匹配、未授权分支、禁推 main、远端 blob、非快进、AHEAD ≤ 1） |
-| AC-07 | PASS | 负面 5 项（穿越、根重叠、脏工作区、并发锁、镜像重分类暴露） |
-| AC-08 | PASS | 端到端 4 项（旧索引、新条目可检索、结束 verify PASS、远端固定 SHA 回读） |
-| AC-09 | PASS | 五份设计文档补齐 R1 门禁、状态语义与回滚 |
+| AC-01 | PASS | selftest 14/14；87 项套件 |
+| AC-02 | PASS | 分级 10 项 |
+| AC-03 | PASS | 索引/隐私 17 项；提交级隐私重扫 |
+| AC-04 | PASS（边界：真实会话） | 8 项；交付与远端确认解耦 |
+| AC-05 | PASS（边界：未注册调度） | 16 项；远端删除不确认、队列持久阻塞 |
+| AC-06 | PASS | 12 项；补推零推送、身份类型 fail closed |
+| AC-07 | PASS | 5 项；预置暂存、manifests、回滚、双进程 |
+| AC-08 | PASS | 4 项；旧索引与固定 SHA 回读 |
+| AC-09 | PASS | 五份文档补 R2；新增试运行方案（仅方案） |
 
 ## 4. 证据
 
 | 类型 | 内容 |
 |---|---|
-| 真实运行 | `test_ka_dlv_01.py` exit 0（73/73）；`selftest_sync.py` exit 0（14/14） |
-| 只读盘点 | `inventory --vault [VAULT_ROOT] --anonymize`：合成测试不写真实库；真实盘点仅计数 |
-| 远端回读 | 私有 `ls-remote` == `6746db6cff6ce31398fc633003bc08aa4ceb0767`；用例内远端 head == 本地 commit 且目标 blob 存在 |
-| 未变证据 | 私有 `main`、`delivery/notes-20261128`、真实 Vault 均未由本任务改写 |
+| 真实运行 | `test_ka_dlv_01.py` exit 0（87/87）；`selftest_sync.py` exit 0（14/14） |
+| 合成隔离 | 合成 Vault + 临时 git 仓 + 本地裸远端 + gh 桩；真实 `E:\ob` 只读未参与 |
+| 远端回读 | 私有 `ls-remote` == `262e1e1`；用例内远端固定 head 与目标 blob 逐篇核对 |
+| 未变证据 | 两仓 `main`、`delivery/notes-20261128`、真实 Vault 均未由本任务改写 |
 
 ## 5. 成果与 SHA
 
-- 公开成果提交 `artifact_sha`：`e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa`
-- 私有实现提交：`6746db6cff6ce31398fc633003bc08aa4ceb0767`
-- 回执提交 `receipt_sha`：见 `TASK.md`（不在本文件内自引用）
-- 固定链接：`https://github.com/morerketoko/ai-hub-collaboration/blob/e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa/.ai/reports/KA-DLV-01.md`
+- 公开 `artifact_sha`：`f3857b4ac5b51a734ab734d68d4704adfef37432`
+- 私有实现：`262e1e1f97aa2a7f2e8c89f18215693c394cdba7`
+- 回执提交 `receipt_sha`：见 `TASK.md`（本文件不自引用）
+- 固定链接：`https://github.com/morerketoko/ai-hub-collaboration/blob/f3857b4ac5b51a734ab734d68d4704adfef37432/.ai/reports/KA-DLV-01.md`
 
 ## 6. 未完成 / 边界
 
 | 项 | 原因 |
 |---|---|
-| 真实新会话 Skill 完成事件 | 生产 hook 未批准，仅等价调用路径验证 |
-| 15 分钟生产调度 | 未注册系统任务，仅 `--simulate` 与单实例/退避/离线验证 |
-| 真实全量导出 | 未执行，待 A1–A7 批准 |
-| 生产环境 gh 身份校验 | 隔离测试使用 gh 桩与本地裸仓；生产须已登录 gh CLI |
+| 真实新会话 Skill 完成事件 | 生产 hook 未批准；仅准备试运行方案，未注册 |
+| 15 分钟生产调度 | 未注册；试运行期间明确不启用，需单独门禁 |
+| 真实全量导出/真实远端 | 未执行，待上游复审与用户另行批准 |
+| 元数据同大小同时间戳内容变化 | 按策略不读附件正文，无法检出；只保证全文/结构 |
 
 ## 7. 同步状态
 
-- 本地提交：是（公开 `e2a6ddc`，私有 `6746db6`）
+- 本地提交：是（公开 `f3857b4`，私有 `262e1e1`）
 - 远端推送：是（两仓 `task/KA-DLV-01`，均 `ls-remote` 回读一致）
 - 生产：未启用；`main`、原库历史、`delivery/notes-20261128` 未触碰
