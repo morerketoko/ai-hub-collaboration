@@ -47,19 +47,20 @@ acceptance:
   - "AC-15 不影响 Vault、他端工作区或 main"
   - "AC-16 不新增独立 Skill，例外须提供证据"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/AH-P12-B
 issue: none
 supersedes: 
 claimed_by: dsh
 claimed_at: "2026-11-28T02:50:04+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0
+receipt_sha: 940d2bccbed464e6fef682187634ac07303aee15
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T02:50:40+08:00"
+head_sha: c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0
+updated_at: "2026-11-28T03:12:59+08:00"
 ---
+
 
 
 
@@ -117,3 +118,4 @@ AGENTS 仅保存触发规则和协议入口；修改前备份，检测冲突，�
 | 2026-11-28 02:46 | PENDING | chatgpt | 用户授权发布 |
 | 2026-11-28 02:50 | CLAIMED | dsh |  |
 | 2026-11-28 02:50 | RUNNING | dsh |  |
+| 2026-11-28 03:12 | SUBMITTED | dsh |  |

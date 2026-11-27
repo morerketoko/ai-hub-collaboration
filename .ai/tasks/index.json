@@ -1,15 +1,15 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T02:46:27+08:00",
+  "generated_at": "2026-11-28T03:24:00+08:00",
   "root": ".ai/tasks",
   "count": 2,
   "by_status": {
-    "PENDING": 1,
+    "PENDING": 0,
     "CLAIMED": 0,
     "CHANGES_REQUESTED": 0,
     "RUNNING": 0,
     "BLOCKED": 0,
-    "SUBMITTED": 0,
+    "SUBMITTED": 1,
     "REVIEWING": 0,
     "ACCEPTED": 1
   },
@@ -29,16 +29,16 @@
     },
     {
       "task_id": "AH-P12-B",
-      "status": "PENDING",
-      "result": "",
+      "status": "SUBMITTED",
+      "result": "PASS",
       "issuer": "chatgpt",
       "executor": "dsh",
-      "claimed_by": "",
+      "claimed_by": "dsh",
       "base": "fc0378f6a4bc710e9341f08b84e9a370831096f5",
       "branch": "task/AH-P12-B",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2026-11-28T02:46:27+08:00"
+      "artifact_sha": "c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0",
+      "receipt_sha": "940d2bccbed464e6fef682187634ac07303aee15",
+      "updated": "2026-11-28T03:24:00+08:00"
     }
   ]
 }
