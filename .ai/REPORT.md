@@ -2,7 +2,7 @@
 
 - 任务 ID：`AH-P12-01`
 - 执行端：豆包（Windows 本机，pwsh 7 + Windows PowerShell 5.1 交叉验证）
-- 任务模式：**B**（执行 + 出报告 + 按授权固化；本轮未获推送授权，`SYNC = NONE`）
+- 任务模式：**B**（执行 + 出报告 + 按授权固化；本轮以 `SYNC = NONE` 起步，用户授权后推送一次 → `CHECKPOINT`）
 - 上游：ChatGPT（经 GitHub 读取 `97a66fa` 固定提交）
 - 日期：2026-11-28
 - 上一轮：`AH-P11-01`（归档于 `.ai/reports/AH-P11-01.md`）
@@ -102,7 +102,7 @@ P1 五项全部加固：push URL 改用 `get-url --push --all` 且必须唯一�
 | AC-11 | 知识罗盘测试 Vault 闭环 | **PASS** | `NO_MATCH → CREATE（YAML_OK(strict)，tags 2 项）→ 回读一致 → SKIP（EXACT_DUPLICATE，文件数仍 1）→ MATCH` |
 | AC-12 | 真实 Vault 未发生测试性写入 | **PASS** | 全部写入落在 `F:\AI-Hub\test-workspace\compass-p12`；`E:\ob` 今日唯一被改文件早于本轮开始（00:20:29） |
 | AC-13 | 上游维护建议已整理且未改 DSH 原件 | **PASS** | `adapters/doubao/UPSTREAM_NOTES.md`；DSH 原件 SHA256 仍 `A91B9FAC…10D7` |
-| AC-14 | 只做本地固化，未推送 | **PASS** | 本地 commit；`git ls-remote` 仍为 `97a66fa`（远端未动） |
+| AC-14 | 先本地固化，推送须经单独授权 | **PASS** | 本地 commit 经门禁校验；用户回复"授权"后才执行 `-Push`（`97a66fa..9b8e134` clean）；未授权阶段 `ls-remote` 始终为 `97a66fa` |
 
 **状态口径：PASS 14 / PARTIAL 0 / BLOCKED 0 / FAIL 0。** AC-10 的 PASS 附带一句限制说明，不夸大。
 
