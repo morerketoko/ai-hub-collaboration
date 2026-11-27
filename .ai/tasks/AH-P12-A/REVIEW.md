@@ -1,34 +1,24 @@
 ---
 task_id: AH-P12-A
 reviewer: chatgpt
-verdict: CHANGES_REQUESTED
+verdict: ACCEPTED
 result_confirmed: PARTIAL
-head_sha: 84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6
+artifact_sha: 5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b
+reviewed_at: "2026-11-28T02:46:27+08:00"
 ---
-# AH-P12-A-R1 — 上游正式审查与修订任务
+# AH-P12-A-R1 上游复审：有条件通过
 
-审查基线：42228be6f54f4ad9efa9e776285d449e45e479d7
-固定成果：https://github.com/morerketoko/ai-hub-collaboration/tree/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6
+仅批准共享协议 v1.2 作为 AH-P12-B 受控接入测试基线，不代表 AH-P12 整体验收或生产启用。执行端原始 PASS 回执保留；上游结果为 PARTIAL，原因是跨端领取后的远程确认尚未闭环。已回读 31 项测试日志、回执及关键源码，未在 Windows 独立重跑。
 
-执行端：doubao。R1 是原任务的修订轮次，不另建任务状态或独立 Skill。保留原有执行回执及历史。主体架构、复用方案及 14 项执行端测试证据认可，但未独立复跑。
+固定成果：https://github.com/morerketoko/ai-hub-collaboration/tree/5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b
+回执：https://github.com/morerketoko/ai-hub-collaboration/blob/4e1f05397278f30b265d5eab1f8d4e2a79ead7fa/.ai/tasks/AH-P12-A/RECEIPT.md
+审查基线：8380423776f7f67d8afebec15acf4f44b829d0c4
+上一轮审查：https://github.com/morerketoko/ai-hub-collaboration/blob/5a1962de4e0feab26336a89dee2e4ce45b8d0dff/.ai/tasks/AH-P12-A/REVIEW.md
 
-## 必须修复
-- R12-01 P0：claim/start/submit/review/accept/changes/block 验证 issuer、executor、claimed_by 与状态；逻辑角色校验不等于身份认证。accept/changes 传播 DryRun；所有 dry-run 无写入。负面测试覆盖错误角色、错误领取人、非法状态。
-- R12-02 P0：区分 artifact_sha（成果）、receipt_sha（回执所在提交，由外部记录）、remote_head_sha（观测值）。验证对象存在、成果是交付分支历史中的祖先；禁止 SHA 自引用。submit 必须在状态更新前验证回执字段和 SHA，不仅检查存在。保留 head_sha 兼容映射，补缺失、伪造、非祖先和多次回执提交测试。
-- R12-03 P1：用隔离 worktree/clone 验证两个执行者同时领取；CHECKPOINT 领取需成功同步并回读后方可开工；非快进拒绝时停止，不覆盖、不强推。NONE 只保证本地协作。不得引入锁服务。
-- R12-04 P1：按任务 ID 直接定位远端 task/<id>；枚举远程任务分支发现待办，不局限 main；依赖检查读取批准版本。Issue 仅作可选镜像。
-
-## 其他裁定
-1. 不扩大整个根目录的 Git 白名单；仅脱敏的协议与脚本镜像。
-2. history-scan 中文路径修复经版本对比和回归后可回流共享原件，不覆盖 DSH 已安装副本。
-3. 未经明确授权的 fetch/push URL 不一致须阻塞同步。
-4. 不新增 CANCELLED 状态。
-5. HTML/ZIP 测试由 ChatGPT 负责。
-6. 正式审查引用固定成果 SHA。
-7. 修正协议字段数量、SYNC=NONE 与实际 CHECKPOINT 推送记录等矛盾；历史记录不得伪造。
-8. 仓库公开，仅脱敏工程资产；禁止个人数据、凭据、知识库内容。
-9. 修复状态索引与 TASK.md 一致性；避免将本地绝对路径写入公开索引。
-10. 原有 14 项回归加上述负面与并发测试，报告实际命令、退出码、证据及未覆盖项。
-
-## 交付
-沿用 task/AH-P12-A 分支，先读取最新远端头与本审查，保留已有成果及其他执行端修改。仅在现有授权和 CHECKPOINT 门禁满足后提交独立任务分支；禁止修改 main、自动合并、强推。更新协议、适配说明、模板、脚本、回执、测试日志及 HANDOFF；重新提交后等待上游复审。DSH 正式适配暂缓。
+## 条件与裁定
+- R12-01/02/04 接受现有实现作为试验基线；角色校验不是身份认证，远端枚举还需在 DSH 侧读取实际任务摘要。
+- R12-03 未完全闭环：-SyncVerified 只检查领取前跟踪引用。B 必须先提交并推送领取记录，再以 ls-remote 和固定 SHA 回读 claimed_by，确认成功后方可 RUNNING；双端同时从相同 PENDING 基线竞争，失败端绝不执行任务。禁止 force push。
+- receipt_sha 写入 TASK.md，回执不得自引用；remote_head_sha 附观测时点和原始 ls-remote 证据，禁止将推送前旧头冒充推送后新头。
+- fetch/push URL 不一致硬拦截，无例外；不新增 CANCELLED；不扩公开仓库白名单。
+- AH-GPT-01 已验证 HTML/ZIP 远程字节回读；浏览器运行及大型文件未验证。独立测试分支不合并。
+- AH-P12-B 完成并由上游复审前，不扩大自动交付范围。无后台轮询、无主分支修改。

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T02:44:18+08:00",
+  "generated_at": "2026-11-28T02:46:27+08:00",
   "root": ".ai/tasks",
   "count": 1,
   "by_status": {
@@ -9,15 +9,15 @@
     "CHANGES_REQUESTED": 0,
     "RUNNING": 0,
     "BLOCKED": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "REVIEWING": 0,
-    "ACCEPTED": 0
+    "ACCEPTED": 1
   },
   "tasks": [
     {
       "task_id": "AH-P12-A",
-      "status": "SUBMITTED",
-      "result": "PASS",
+      "status": "ACCEPTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
       "claimed_by": "doubao",
@@ -25,7 +25,7 @@
       "branch": "task/AH-P12-A",
       "artifact_sha": "5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b",
       "receipt_sha": "4e1f05397278f30b265d5eab1f8d4e2a79ead7fa",
-      "updated": "2026-11-28T02:44:15+08:00"
+      "updated": "2026-11-28T02:46:27+08:00"
     }
   ]
 }

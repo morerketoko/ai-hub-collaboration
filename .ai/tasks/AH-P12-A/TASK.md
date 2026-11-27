@@ -31,8 +31,8 @@ acceptance:
   - "AC-7 R12-03 CHECKPOINT 领取门禁与双 clone 并发、非快进即停"
   - "AC-8 R12-04 按任务 ID 定位远端分支、依赖读批准版本"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: PASS
+status: ACCEPTED
+result: PARTIAL
 branch: task/AH-P12-A
 issue: none
 supersedes: 
@@ -42,7 +42,7 @@ artifact_sha: 5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b
 receipt_sha: 4e1f05397278f30b265d5eab1f8d4e2a79ead7fa
 remote_head_sha: 5a1962de4e0feab26336a89dee2e4ce45b8d0dff
 head_sha: 5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b
-updated_at: "2026-11-28T02:44:15+08:00"
+updated_at: "2026-11-28T02:46:27+08:00"
 ---
 
 
@@ -82,3 +82,4 @@ updated_at: "2026-11-28T02:44:15+08:00"
 | 2026-11-28 02:33 | CHANGES_REQUESTED | chatgpt | AH-P12-A-R1: see REVIEW.md |
 | 2026-11-28 02:43 | RUNNING | doubao |  |
 | 2026-11-28 02:44 | SUBMITTED | doubao |  |
+| 2026-11-28 02:46 | ACCEPTED | chatgpt | Conditional: DSH controlled pilot only; see REVIEW.md |
