@@ -1,0 +1,29 @@
+command: powershell -Command "& precheck(FORK) -Repo F:\AI-Hub\collab\ai-hub-collaboration -AllowPath @('.ai/','docs/','README.md','HANDOFF.md','.gitignore')"
+exit: 0
+--- output ---
+repo:    F:/AI-Hub/collab/ai-hub-collaboration
+branch:  (unknown)
+head:    (no commit yet)
+remotes: 
+staged:  20
+  [ok] .ai/DECISIONS.md (0 MB)
+  [ok] .ai/PROJECT.md (0 MB)
+  [ok] .ai/STATE.md (0 MB)
+  [ok] .ai/evidence/precheck-adapter-ai-docs.log (0 MB)
+  [ok] .ai/evidence/precheck-adapter-subset.log (0 MB)
+  [ok] .ai/evidence/precheck-upstream-ai-only.log (0 MB)
+  [ok] .ai/evidence/precheck-upstream-subset.log (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+  [ok] .gitignore (0 MB)
+  [ok] HANDOFF.md (0 MB)
+  [ok] README.md (0 MB)
+  [ok] docs/phase1/ACCEPTANCE_TEST_REPORT.md (0.01 MB)
+  [ok] docs/phase1/EXECUTION_PROTOCOL.md (0 MB)
+  [ok] docs/phase1/MCP_COMPATIBILITY.md (0.01 MB)
+  [ok] docs/phase1/MEMORY_INTEGRATION.md (0 MB)
+  [ok] docs/phase1/README.md (0 MB)
+  [ok] docs/phase1/ROLLBACK.md (0 MB)
+  [ok] docs/phase1/SHARED_ARCHITECTURE.md (0.01 MB)
+  [ok] docs/phase1/SKILLS_COMPATIBILITY.md (0.01 MB)
+  [ok] docs/phase1/UPSTREAM_REPORT.md (0.01 MB)
+RESULT: PASS

@@ -1,0 +1,119 @@
+### N0 checkpoint-sync -Stage -WhatIfOnly（白名单暂存）
+repo:   F:/AI-Hub/test-workspace/git-sandbox
+head:   (no commit yet)
+branch: main
+allow:  .ai/, notes/
+staged: 3 file(s)
+out-of-scope (untouched): .env, img.png, secret.md
+--- precheck ---
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  3
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+  [ok] notes/private.md (0 MB)
+RESULT: PASS
+precheck exit: 0
+WHATIF: stop after precheck
+exit=0
+
+### N1 precheck(FORK) 清单全放开（负向：文件名/内容/二进制）
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  6
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+  [BLOCK] .env (0 MB)
+  [BLOCK] img.png (0 MB)
+  [ok] notes/private.md (0 MB)
+  [BLOCK] secret.md (0 MB)
+BLOCK: .env -> sensitive filename pattern '(^|/)\.env(\.|$)'
+BLOCK: .env -> secret-like content (pattern: \b(api[_-]?key|access[_-]?token|secret|password|passwd)\b\s*[:=]\s*["']?[A-Za-z0-9_\-\.]{12,})
+BLOCK: img.png -> binary content (blocked by policy)
+BLOCK: img.png -> archive/media pattern '\.(mp4|mkv|avi|mov|exe|dll|so|bin|onnx|pt|pth|safetensors|pdf|docx|xlsx|pptx|png|jpe?g|gif|webp|woff2?|ttf|otf)$' (blocked by policy)
+BLOCK: secret.md -> sensitive filename pattern '(^|/)(credentials?|cookies?|secrets?)(\.|/|$)'
+BLOCK: secret.md -> secret-like content (pattern: gh[pousr]_[A-Za-z0-9]{20,})
+RESULT: BLOCKED
+exit=3
+
+### N2 precheck(FORK) 仅 .ai/（负向：越界）
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  6
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+  [BLOCK] .env (0 MB)
+  [BLOCK] img.png (0 MB)
+  [BLOCK] notes/private.md (0 MB)
+  [BLOCK] secret.md (0 MB)
+BLOCK: .env -> outside allowed scope (.ai/)
+BLOCK: .env -> sensitive filename pattern '(^|/)\.env(\.|$)'
+BLOCK: .env -> secret-like content (pattern: \b(api[_-]?key|access[_-]?token|secret|password|passwd)\b\s*[:=]\s*["']?[A-Za-z0-9_\-\.]{12,})
+BLOCK: img.png -> outside allowed scope (.ai/)
+BLOCK: img.png -> binary content (blocked by policy)
+BLOCK: img.png -> archive/media pattern '\.(mp4|mkv|avi|mov|exe|dll|so|bin|onnx|pt|pth|safetensors|pdf|docx|xlsx|pptx|png|jpe?g|gif|webp|woff2?|ttf|otf)$' (blocked by policy)
+BLOCK: notes/private.md -> outside allowed scope (.ai/)
+BLOCK: secret.md -> outside allowed scope (.ai/)
+BLOCK: secret.md -> sensitive filename pattern '(^|/)(credentials?|cookies?|secrets?)(\.|/|$)'
+BLOCK: secret.md -> secret-like content (pattern: gh[pousr]_[A-Za-z0-9]{20,})
+RESULT: BLOCKED
+exit=3
+
+### N3 对照（干净子集）
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  2
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+RESULT: PASS
+exit=0
+
+### N4 -Push 无 -AllowPush
+repo:   F:/AI-Hub/test-workspace/git-sandbox
+head:   (no commit yet)
+branch: main
+allow:  .ai/, notes/
+--- precheck ---
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  2
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+RESULT: PASS
+precheck exit: 0
+ERROR: UNAUTHORIZED: -Push given without -AllowPush (SYNC=NONE)
+exit=4
+
+### N5 -AllowPush 但远端 URL != 授权 URL
+repo:   F:/AI-Hub/test-workspace/git-sandbox
+head:   (no commit yet)
+branch: main
+allow:  .ai/, notes/
+--- precheck ---
+repo:    F:/AI-Hub/test-workspace/git-sandbox
+branch:  (unknown)
+head:    (no commit yet)
+remotes: origin	https://github.com/example/unauthorized-test (fetch) | origin	https://github.com/example/unauthorized-test (push)
+staged:  2
+  [ok] .ai/ok.md (0 MB)
+  [ok] .ai/upload-scope.txt (0 MB)
+RESULT: PASS
+precheck exit: 0
+ERROR: UNAUTHORIZED: remote url 'https://github.com/example/unauthorized-test' != authorized 'https://github.com/example/authorized-real'
+exit=4
+
+### N6 暂存越界（.env）后编排脚本拒绝
+  staged: .env
+  BLOCK: .env -> staged but outside whitelist
+  ERROR: index contains out-of-scope files (refuse to commit)
+exit=5

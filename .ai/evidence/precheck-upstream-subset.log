@@ -1,0 +1,35 @@
+command: powershell -File <DSH>/scripts/precheck.ps1 -Repo F:\AI-Hub\collab\ai-hub-collaboration -AllowPath .ai/ docs/
+exit: 3
+--- output ---
+repo:    F:/AI-Hub/collab/ai-hub-collaboration
+branch:  (unknown)
+head:    (no commit yet)
+remotes: 
+staged:  13
+  [BLOCK] .ai/DECISIONS.md (0 MB)
+  [BLOCK] .ai/PROJECT.md (0 MB)
+  [BLOCK] .ai/STATE.md (0 MB)
+  [BLOCK] .ai/upload-scope.txt (0 MB)
+  [BLOCK] docs/phase1/ACCEPTANCE_TEST_REPORT.md (0.01 MB)
+  [BLOCK] docs/phase1/EXECUTION_PROTOCOL.md (0 MB)
+  [BLOCK] docs/phase1/MCP_COMPATIBILITY.md (0.01 MB)
+  [BLOCK] docs/phase1/MEMORY_INTEGRATION.md (0 MB)
+  [BLOCK] docs/phase1/README.md (0 MB)
+  [BLOCK] docs/phase1/ROLLBACK.md (0 MB)
+  [BLOCK] docs/phase1/SHARED_ARCHITECTURE.md (0.01 MB)
+  [BLOCK] docs/phase1/SKILLS_COMPATIBILITY.md (0.01 MB)
+  [BLOCK] docs/phase1/UPSTREAM_REPORT.md (0.01 MB)
+BLOCK: .ai/DECISIONS.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: .ai/PROJECT.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: .ai/STATE.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: .ai/upload-scope.txt -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/ACCEPTANCE_TEST_REPORT.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/EXECUTION_PROTOCOL.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/MCP_COMPATIBILITY.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/MEMORY_INTEGRATION.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/README.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/ROLLBACK.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/SHARED_ARCHITECTURE.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/SKILLS_COMPATIBILITY.md -> outside allowed scope ('.ai/','docs/'/)
+BLOCK: docs/phase1/UPSTREAM_REPORT.md -> outside allowed scope ('.ai/','docs/'/)
+RESULT: BLOCKED
