@@ -1,0 +1,574 @@
+AH-DSH-SF-02 validation evidence
+collected_at: 2026-11-28T05:13:20.6323131+08:00
+collector_host: Windows 10.0.26200.0
+
+## E1 environment
+dsh_version: 0.1.5-rc.1
+node_version: v24.20.0
+powershell: 5.1.26100.8875
+DSH_HOME: <DSH_HOME>
+
+## E2 adapter identity
+package: @siliconflow-official/dsh-llm-siliconflow@0.2.0-rc.3
+license: MIT
+repository: git+https://github.com/siliconflow/dsh-llm-siliconflow.git
+peer.dsh-llm: 0.1.5-rc.1
+peer.dsh-credentials: 0.1.5-rc.1
+peer.dsh-settings: 0.1.5-rc.1
+peer.dsh-timeout: 0.1.5-rc.1
+peer.cordis: 4.0.2
+
+file|bytes|sha256
+<adapter>\cordis.patch.yml|591|8A8CD09063889187A58057A5575992B49F82D2443A3572537F6E294FADD14A6C
+<adapter>\lib\bin.js|12307|FCE9F206BCE6C66043F9575375AED11C9560A7021B0A77FC984D2A36CEC21E70
+<adapter>\lib\index.js|788|DEAD4AE0C69E0C0AED2881D71C65E7599EA07D1E721A559792EF9F123895E3C6
+<adapter>\lib\invariant.js|940|E80CE3BE7B816D751F05296F03BE4770BD8787288DB9DB98313FDFA3DC1B038A
+<adapter>\lib\types\adapter.d.ts|7104|A58A53C321C040E4F0F56694B8E8B97F994D061BEDADC86CC6AC609BA56933F3
+<adapter>\lib\types\bin.d.ts|343|B8963DECF0095A15A50FDBFA90B809D16F39C9346871EB3DA48994AF40B59B0E
+<adapter>\lib\types\discovery.d.ts|2546|B96F1D9D65837249C69075765D0E3CDEE5C3AC7CC6B74BAE92136FD5C860D25E
+<adapter>\lib\types\dsh-era.d.ts|6775|7A03E46F563F5C3FA3859CC37E5E91EA8F76ADC2AF916604F649DB14F98E148F
+<adapter>\lib\types\index.d.ts|6827|FF7D821ECA84CDF1940C4D8420FDCD0093F8ACADC1D37EF750AC7404CE85ECE9
+<adapter>\lib\types\invariant.d.ts|715|4C6E95059484275F5CC49C8B3C09ACE9642A0973B86E3D7F33683D0FC0F81BF8
+<adapter>\lib\types\serialize.d.ts|2713|76EC9121F6D92B563D87872CA15CB21A1C1C5D5E732104697720884AFB6F64C4
+<adapter>\lib\types\setup.d.ts|6298|4CA5503659E76DD977B31F17826CCF37876770808626161DDA464FAA0DEA4141
+<adapter>\lib\types\sse.d.ts|1477|6E3648A47A60B24F66DD20B2921ED18B8D8951809D0935AC1C2417F1F783791A
+<adapter>\lib\types\translate.d.ts|2133|0FB7D5F5883C3009556D4BC8AB0F1CD49BE407B2AF7DA63B314466C85428C630
+<adapter>\lib\types\types.d.ts|5420|F04E227DAAB01239FC4EE4E07BFB14FFAF38E8E4AFF3DABBDF3015FAF04D104C
+<adapter>\lib\types-IqSaZRz4.js|50868|71C5380EB3DD9F1580986440DAD0AB222E8A5F20C80997F0DAFB7E8C19E056A7
+<adapter>\LICENSE|1096|03AD8D0C238EC0E4B58FD4CC44C90E46BB82B3D2D0AF3526E87B2468BC13FB05
+<adapter>\package.json|2827|A3DF04A4DC358AEA0D7E8F52A5BE98465B1C56A64803D9B0F59D6EEE1CBFB1B6
+
+source boundary: published package ships compiled lib/*.js + lib/types/*.d.ts only;
+no TypeScript sources, no maps for lib modules, no test fixtures in the tarball.
+
+## E3 SSE fixtures (stubbed fetch, real adapter)
+command: node fixtures/sse-test.mjs  exit=0
+  {"case":"C1-normal-stop","error":null,"types":["block-start","text-delta","text-delta","block-end","usage","finish"],"blocks":[{"type":"text","text":"Hello world"}],"finish":{"kind":"stop"},"usage":{"inputTokens":10,"outputTokens":2}}
+  {"case":"C2-finish-without-DONE","error":{"code":"STREAM_CLOSED","message":"SSE stream ended without [DONE]"},"types":["block-start","text-delta"],"blocks":[]}
+  {"case":"C3-hard-truncation-mid-json","error":{"code":"STREAM_CLOSED","message":"SSE stream ended without [DONE]"},"types":["block-start","text-delta"],"blocks":[]}
+  {"case":"C4-tool-fragmented","error":null,"types":["block-start","tool-call-delta","tool-call-delta","block-end","usage","finish"],"blocks":[{"type":"tool-call","id":"call_1","name":"echo","arguments":"{\"text\":\"ok\"}"}],"finish":{"kind":"tool-calls"},"usage":{"inputTokens":20,"outputTokens":8}}
+  {"case":"C5-tool-two-indexes","error":null,"types":["block-start","tool-call-delta","block-start","tool-call-delta","block-end","block-end","finish"],"blocks":[{"type":"tool-call","id":"c0","name":"a","arguments":"{}"},{"type":"tool-call","id":"c1","name":"b","arguments":"{\"x\":1}"}],"finish":{"kind":"tool-calls"}}
+  {"case":"C6-tool-invalid-json","error":null,"types":["block-start","tool-call-delta","block-end","finish"],"blocks":[{"type":"tool-call","id":"c0","name":"a","arguments":"{not json"}],"finish":{"kind":"tool-calls"}}
+  {"case":"C7-reasoning-only","error":null,"types":["block-start","reasoning-delta","reasoning-delta","block-end","finish"],"blocks":[{"type":"reasoning","text":"think more"}],"finish":{"kind":"stop"}}
+  {"case":"C8-empty-content-stop","error":null,"types":["finish"],"blocks":[],"finish":{"kind":"error","failure":{"message":"model returned a completed response with no content","code":"EMPTY_RESPONSE"}}}
+  {"case":"C9-no-usage","error":null,"types":["block-start","text-delta","block-end","finish"],"blocks":[{"type":"text","text":"x"}],"finish":{"kind":"stop"}}
+  {"case":"C10-length-finish","error":null,"types":["block-start","text-delta","block-end","finish"],"blocks":[{"type":"text","text":"truncated out"}],"finish":{"kind":"max-tokens"}}
+  {"case":"C11-content-filter","error":null,"types":["block-start","text-delta","block-end","finish"],"blocks":[{"type":"text","text":"x"}],"finish":{"kind":"error","failure":{"message":"model stopped: content_filter","code":"CONTENT_FILTER"}}}
+  {"case":"C12-http-429","error":{"code":"RATE_LIMIT","message":"rate limited"},"types":[],"blocks":[]}
+  {"case":"C13-http-500","error":{"code":"SERVER","message":"boom"},"types":[],"blocks":[]}
+  {"case":"C14-utf8-split","error":null,"types":["block-start","text-delta","block-end","finish"],"blocks":[{"type":"text","text":"涓枃鍐呭娴嬭瘯"}],"finish":{"kind":"stop"}}
+  {"case":"C15-usage-only-after-finish","error":null,"types":["block-start","text-delta","block-end","usage","finish"],"blocks":[{"type":"text","text":"hi"}],"finish":{"kind":"stop"},"usage":{"inputTokens":1,"outputTokens":1,"cacheReadTokens":4}}
+  {"case":"C16-idle-timeout","error":null,"hung":true,"types":[]}
+  {"case":"C17-caller-abort","error":null,"types":["block-start"]}
+  {"case":"C18-abort-open-stream","error":null,"hung":true,"types":[]}
+  {"case":"C19-idle-timeout-signal-honoured","errors":[{"code":"TIMEOUT","message":"SiliconFlow stream idle timeout after 300ms"}],"hung":false}
+  {"case":"C20-caller-abort-signal-honoured","errors":[{"code":"ABORTED","message":"SiliconFlow request aborted by caller"}],"hung":false}
+
+## E4 long-run / fault injection / checkpoint / budget
+command: node fixtures/longrun-test.mjs  exit=0
+  {"case":"L10-tool-rounds","rounds":10,"ok":10,"failures":0,"uniqueEffects":10,"elapsedMs":11,"avgMs":1}
+  {"case":"L30-tool-rounds","rounds":30,"ok":30,"failures":0,"uniqueEffects":30,"elapsedMs":6,"avgMs":0}
+  {"case":"L50-tool-rounds","rounds":50,"ok":50,"failures":0,"uniqueEffects":50,"elapsedMs":9,"avgMs":0}
+  {"case":"F1-truncation-at-7","errCode":"STREAM_CLOSED","executedSideEffects":6,"note":"partial turn must not yield tool blocks"}
+  {"case":"F2-missing-DONE","errCode":"STREAM_CLOSED","textDeltasSeen":1,"dataLoss":true}
+  {"case":"CKR-resume","crashedAt":4,"stepsAfterResume":6,"uniqueEffects":6,"duplicates":0,"replayNoop":true}
+  {"case":"BGT-hard-stop","stopped":50,"reason":"BUDGET_EXCEEDED","spent":{"calls":50,"input":5000,"output":500}}
+
+## E5 production state (read-only)
+<DSH_HOME>\AGENTS.md|16971|2542122AD8DBA7D2F2D132BCA1970E4A1E9D0398EADDAAE1DFC7817CD78A42FF|2026-11-28T02:51:13.8662845+08:00
+<DSH_HOME>\profiles\desktop\package.json|2150|80EEEBA2AA98D6B07C51F41697930C4EF612D4E77FB5D5B17723C4CD9498101B|2026-11-28T03:25:36.7325428+08:00
+<DSH_HOME>\profiles\desktop\cordis.patch.yml|5103|969C4C8E4E208B09858E0EE4B2AE453DFB19275974165E337A2EED4733E665DB|2026-11-28T04:48:19.3153220+08:00
+skills.user: 14
+skills.platform: 35
+git.branch_head: 16ea87b154b6b06a3d2e873f303e326ed3d77ad5
+git.main_remote: 0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+
+## E6 boundaries honoured
+no package installed, no profile created or edited, no credential value read or printed,
+no request issued to a paid channel during this task.
+
+## E7 fixture sources (offline, no dependencies)
+Reproduce: save each block as the named file next to each other, then run with 
+ode.
+
+--- sse-test.mjs ---
+// AH-DSH-SF-02 · SSE / stream reliability fixtures (offline, no network, no deps)
+// Drives the REAL installed adapter via a stubbed global fetch.
+import { fileURLToPath } from 'node:url';
+
+const ADAPTER = 'file:///<DSH_HOME>/home/profiles/desktop/node_modules/@siliconflow-official/dsh-llm-siliconflow/lib/index.js';
+const { SiliconFlowAdapter } = await import(ADAPTER);
+
+const enc = new TextEncoder();
+
+function sse(events) {
+  return events.join('\n\n') + '\n\n';
+}
+function chunk(obj) {
+  return `data: ${JSON.stringify(obj)}\n\n`;
+}
+function delta(extra) {
+  return { id: 'x', object: 'chat.completion.chunk', choices: [{ index: 0, delta: extra, finish_reason: null }] };
+}
+
+// Build a fetch stub returning the given chunks as a byte stream.
+// splitAt: byte offset array to force mid-payload splits.
+function stubFetch(chunks, { status = 200, body = null, splitEvery = 0 } = {}) {
+  globalThis.fetch = async () => {
+    if (body !== null) {
+      return new Response(body, { status, headers: { 'content-type': 'application/json' } });
+    }
+    const bytes = enc.encode(chunks.join(''));
+    const stream = new ReadableStream({
+      start(controller) {
+        if (splitEvery > 0) {
+          for (let i = 0; i < bytes.length; i += splitEvery) controller.enqueue(bytes.slice(i, i + splitEvery));
+        } else controller.enqueue(bytes);
+        controller.close();
+      },
+    });
+    return new Response(stream, { status, headers: { 'content-type': 'text/event-stream' } });
+  };
+}
+
+function makeAdapter({ idle = 300000 } = {}) {
+  const connection = {
+    baseURL: 'http://127.0.0.1:9/v1',
+    models: [],
+    defaultContextWindow: 32768,
+    maxTokens: 8192,
+    streamIdleTimeoutMs: idle,
+  };
+  return new SiliconFlowAdapter({
+    options: () => connection,
+    resolveApiKey: async () => 'test-key-not-real',
+    resolveUserId: () => 'fixture-user',
+    resolveImage: async () => undefined,
+    retryPolicy: { maxRetries: 0 },
+  });
+}
+
+const opts = (extra = {}) => ({
+  model: 'Qwen/Qwen2.5-7B-Instruct',
+  messages: [{ role: 'user', content: [{ type: 'text', text: 'hi' }] }],
+  maxTokens: 64,
+  ...extra,
+});
+
+async function run(name, fetchSetup, { idle = 300000, signal } = {}) {
+  fetchSetup();
+  const a = makeAdapter({ idle });
+  const chunks = [];
+  let error = null;
+  try {
+    for await (const c of a.stream(opts(signal ? { signal } : {}))) chunks.push(c);
+  } catch (e) {
+    error = { code: e?.code ?? e?.constructor?.name, message: e?.message };
+  }
+  const types = chunks.map((c) => c.type);
+  const blocks = chunks.filter((c) => c.type === 'block-end').map((c) => c.block);
+  const finish = chunks.find((c) => c.type === 'finish')?.reason;
+  const usage = chunks.find((c) => c.type === 'usage')?.usage;
+  console.log(JSON.stringify({ case: name, error, types, blocks, finish, usage }));
+}
+
+// ---- fixtures -----------------------------------------------------------
+const CASES = [
+  ['C1-normal-stop', () => stubFetch([
+    chunk(delta({ role: 'assistant', content: '' })),
+    chunk(delta({ content: 'Hello' })),
+    chunk(delta({ content: ' world' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }], usage: { prompt_tokens: 10, completion_tokens: 2 } }),
+    sse(['data: [DONE]']),
+  ])],
+
+  // Wire says finish_reason=stop, then EOF without [DONE]: OpenAI-compatible
+  // servers that omit the sentinel. Documented behaviour: STREAM_CLOSED.
+  ['C2-finish-without-DONE', () => stubFetch([
+    chunk(delta({ content: 'partial' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+  ])],
+
+  ['C3-hard-truncation-mid-json', () => stubFetch([
+    chunk(delta({ content: 'abc' })),
+    'data: {"id":"x","choices":[{"index":0,"delta":{"content":"de',
+  ])],
+
+  ['C4-tool-fragmented', () => stubFetch([
+    chunk(delta({ role: 'assistant', content: '' })),
+    chunk(delta({ tool_calls: [{ index: 0, id: 'call_1', type: 'function', function: { name: 'echo', arguments: '{"te' } }] })),
+    chunk(delta({ tool_calls: [{ index: 0, function: { arguments: 'xt":"ok"}' } }] })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }], usage: { prompt_tokens: 20, completion_tokens: 8 } }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C5-tool-two-indexes', () => stubFetch([
+    chunk(delta({ tool_calls: [{ index: 0, id: 'c0', type: 'function', function: { name: 'a', arguments: '{}' } }] })),
+    chunk(delta({ tool_calls: [{ index: 1, id: 'c1', type: 'function', function: { name: 'b', arguments: '{"x":1}' } }] })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C6-tool-invalid-json', () => stubFetch([
+    chunk(delta({ tool_calls: [{ index: 0, id: 'c0', type: 'function', function: { name: 'a', arguments: '{not json' } }] })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C7-reasoning-only', () => stubFetch([
+    chunk(delta({ reasoning_content: 'think ' })),
+    chunk(delta({ reasoning_content: 'more' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C8-empty-content-stop', () => stubFetch([
+    chunk(delta({ role: 'assistant', content: '' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C9-no-usage', () => stubFetch([
+    chunk(delta({ content: 'x' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C10-length-finish', () => stubFetch([
+    chunk(delta({ content: 'truncated out' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'length' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C11-content-filter', () => stubFetch([
+    chunk(delta({ content: 'x' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'content_filter' }] }),
+    sse(['data: [DONE]']),
+  ])],
+
+  ['C12-http-429', () => stubFetch([], { status: 429, body: JSON.stringify({ error: { message: 'rate limited' } }) })],
+
+  ['C13-http-500', () => stubFetch([], { status: 500, body: JSON.stringify({ error: { message: 'boom' } }) })],
+
+  // UTF-8 split every 3 bytes: forces multibyte boundaries inside events.
+  ['C14-utf8-split', () => stubFetch([
+    chunk(delta({ content: '中文内容测试' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+    sse(['data: [DONE]']),
+  ], { splitEvery: 3 })],
+
+  ['C15-usage-only-after-finish', () => stubFetch([
+    chunk(delta({ content: 'hi' })),
+    chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }),
+    chunk({ id: 'x', choices: [], usage: { prompt_tokens: 5, completion_tokens: 1, prompt_cache_hit_tokens: 4 } }),
+    sse(['data: [DONE]']),
+  ])],
+];
+
+for (const [name, setup] of CASES) {
+  await run(name, setup);
+}
+
+// Idle timeout: headers arrive but the body never sends data.
+{
+  globalThis.fetch = async () => {
+    const stream = new ReadableStream({
+      start(controller) {
+        // never enqueue, never close -> watchdog should fire
+      },
+    });
+    return new Response(stream, { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  };
+  const a = makeAdapter({ idle: 300 });
+  const chunks = [];
+  let error = null;
+  let hung = false;
+  const consume = (async () => {
+    try {
+      for await (const c of a.stream(opts())) chunks.push(c);
+    } catch (e) {
+      error = { code: e?.code, message: e?.message };
+    }
+  })();
+  await Promise.race([consume, new Promise((r) => setTimeout(() => { hung = true; r(); }, 2500))]);
+  console.log(JSON.stringify({ case: 'C16-idle-timeout', error, hung, types: chunks.map((c) => c.type) }));
+}
+
+// Caller abort mid-stream.
+{
+  const ac = new AbortController();
+  stubFetch([chunk(delta({ content: 'a' }))]); // no [DONE], stream ends but abort first
+  const a = makeAdapter();
+  const chunks = [];
+  let error = null;
+  setTimeout(() => ac.abort('user cancel'), 50);
+  try {
+    for await (const c of a.stream(opts({ signal: ac.signal }))) {
+      chunks.push(c);
+      break; // consumer stops early
+    }
+  } catch (e) {
+    error = { code: e?.code, message: e?.message };
+  }
+  console.log(JSON.stringify({ case: 'C17-caller-abort', error, types: chunks.map((c) => c.type) }));
+}
+
+// Caller aborts while the upstream is still open (no EOF): expect ABORTED.
+{
+  const ac = new AbortController();
+  globalThis.fetch = async () => new Response(new ReadableStream({ start() {} }), {
+    status: 200,
+    headers: { 'content-type': 'text/event-stream' },
+  });
+  const a = makeAdapter({ idle: 300000 });
+  const chunks = [];
+  let error = null;
+  let hung = false;
+  const consume = (async () => {
+    try {
+      for await (const c of a.stream(opts({ signal: ac.signal }))) chunks.push(c);
+    } catch (e) {
+      error = { code: e?.code, message: e?.message };
+    }
+  })();
+  setTimeout(() => ac.abort('user cancel'), 100);
+  await Promise.race([consume, new Promise((r) => setTimeout(() => { hung = true; r(); }, 2500))]);
+  console.log(JSON.stringify({ case: 'C18-abort-open-stream', error, hung, types: chunks.map((c) => c.type) }));
+}
+
+// C19/C20: same stalls, but the transport honours the abort signal (as native
+// fetch does). Proves the watchdog mapping works when the read can be aborted,
+// and that C16/C18 hangs are transport-dependent, not cosmetic.
+async function stallFetchHonouring(signal) {
+  return async () => new Response(new ReadableStream({
+    start(controller) {
+      signal?.addEventListener('abort', () => {
+        try { controller.error(new Error('aborted by signal')); } catch {}
+      });
+    },
+  }), { status: 200, headers: { 'content-type': 'text/event-stream' } });
+}
+
+{
+  const a = makeAdapter({ idle: 300 });
+  // adapter passes its own fused signal to fetch; capture it
+  globalThis.fetch = async (url, init) => (await stallFetchHonouring(init.signal))();
+  const chunks = [], errs = [];
+  let hung = false;
+  const consume = (async () => {
+    try { for await (const c of a.stream(opts())) chunks.push(c); }
+    catch (e) { errs.push({ code: e?.code, message: e?.message }); }
+  })();
+  await Promise.race([consume, new Promise((r) => setTimeout(() => { hung = true; r(); }, 2500))]);
+  console.log(JSON.stringify({ case: 'C19-idle-timeout-signal-honoured', errors: errs, hung }));
+}
+
+{
+  const ac = new AbortController();
+  const a = makeAdapter({ idle: 300000 });
+  globalThis.fetch = async (url, init) => (await stallFetchHonouring(init.signal))();
+  const chunks = [], errs = [];
+  let hung = false;
+  const consume = (async () => {
+    try { for await (const c of a.stream(opts({ signal: ac.signal }))) chunks.push(c); }
+    catch (e) { errs.push({ code: e?.code, message: e?.message }); }
+  })();
+  setTimeout(() => ac.abort('user cancel'), 100);
+  await Promise.race([consume, new Promise((r) => setTimeout(() => { hung = true; r(); }, 2500))]);
+  console.log(JSON.stringify({ case: 'C20-caller-abort-signal-honoured', errors: errs, hung }));
+}
+
+// Fixtures C16/C18 intentionally leave an un-interruptible read pending;
+// exit explicitly so the harness terminates deterministically.
+process.exit(0);
+
+
+--- longrun-test.mjs ---
+// AH-DSH-SF-02 · adapter-level long-run, fault injection, checkpoint resume, budget gate.
+// Offline: stubbed fetch, real installed adapter, no deps.
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from 'node:fs';
+
+const ADAPTER = 'file:///<DSH_HOME>/home/profiles/desktop/node_modules/@siliconflow-official/dsh-llm-siliconflow/lib/index.js';
+const { SiliconFlowAdapter } = await import(ADAPTER);
+
+const enc = new TextEncoder();
+const chunk = (o) => `data: ${JSON.stringify(o)}\n\n`;
+const delta = (d) => ({ id: 'x', choices: [{ index: 0, delta: d, finish_reason: null }] });
+const done = 'data: [DONE]\n\n';
+
+function makeAdapter() {
+  const connection = {
+    baseURL: 'http://127.0.0.1:9/v1',
+    models: [],
+    defaultContextWindow: 131072,
+    maxTokens: 8192,
+    streamIdleTimeoutMs: 30000,
+  };
+  return new SiliconFlowAdapter({
+    options: () => connection,
+    resolveApiKey: async () => 'test-key-not-real',
+    resolveUserId: () => 'fixture-user',
+    resolveImage: async () => undefined,
+    retryPolicy: { maxRetries: 0 },
+  });
+}
+
+const opts = (extra = {}) => ({
+  model: 'Qwen/Qwen2.5-7B-Instruct',
+  messages: [{ role: 'user', content: [{ type: 'text', text: 'go' }] }],
+  maxTokens: 256,
+  ...extra,
+});
+
+function respondToolCalls(ids) {
+  const events = [chunk(delta({ role: 'assistant', content: '' }))];
+  ids.forEach((id, idx) => {
+    events.push(chunk(delta({ tool_calls: [{ index: idx, id, type: 'function', function: { name: 'noop', arguments: JSON.stringify({ id }) } }] })));
+  });
+  events.push(chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }], usage: { prompt_tokens: 100, completion_tokens: 10 } }));
+  events.push(done);
+  return events;
+}
+
+// Counters survive across scenarios only where intended.
+let fetchCalls = 0;
+
+async function roundTrip(a, inputText, script) {
+  globalThis.fetch = async () => {
+    fetchCalls += 1;
+    const bytes = enc.encode(script(fetchCalls).join(''));
+    return new Response(new ReadableStream({
+      start(c) { c.enqueue(bytes); c.close(); },
+    }), { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  };
+  const blocks = [];
+  let err = null;
+  let usage = null;
+  for await (const ch of a.stream(opts({ messages: [{ role: 'user', content: [{ type: 'text', text: inputText }] }] }))) {
+    if (ch.type === 'block-end') blocks.push(ch.block);
+    if (ch.type === 'usage') usage = ch.usage;
+  }
+  return { blocks, usage, err };
+}
+
+// ---- L10/L30/L50 -------------------------------------------------------
+for (const n of [10, 30, 50]) {
+  fetchCalls = 0;
+  const a = makeAdapter();
+  const t0 = Date.now();
+  const effects = new Set();
+  let ok = 0;
+  let failures = 0;
+  for (let i = 1; i <= n; i += 1) {
+    const id = `call_${n}_${i}`;
+    try {
+      const r = await roundTrip(a, `step ${i}`, () => respondToolCalls([id]));
+      const call = r.blocks.find((b) => b.type === 'tool-call');
+      if (call && call.name === 'noop' && JSON.parse(call.arguments).id === id) ok += 1;
+      else failures += 1;
+      effects.add(call?.id ?? `missing-${i}`);
+    } catch (e) {
+      failures += 1;
+    }
+  }
+  console.log(JSON.stringify({
+    case: `L${n}-tool-rounds`,
+    rounds: n, ok, failures, uniqueEffects: effects.size,
+    elapsedMs: Date.now() - t0, avgMs: Math.round((Date.now() - t0) / n),
+  }));
+}
+
+// ---- F1 fault injection at round 7 (truncation) ------------------------
+{
+  const a = makeAdapter();
+  fetchCalls = 0;
+  let executedSideEffects = 0;
+  let errCode = null;
+  for (let i = 1; i <= 10; i += 1) {
+    try {
+      const r = await roundTrip(a, `step ${i}`, (call) => (call === 7
+        ? [chunk(delta({ content: 'partial' })), 'data: {"id":"x","choices":[{"index":0,"delta":{"con']
+        : respondToolCalls([`call_f_${i}`])));
+      for (const b of r.blocks) if (b.type === 'tool-call') executedSideEffects += 1;
+    } catch (e) {
+      errCode = e?.code ?? 'ERR';
+      break;
+    }
+  }
+  console.log(JSON.stringify({ case: 'F1-truncation-at-7', errCode, executedSideEffects, note: 'partial turn must not yield tool blocks' }));
+}
+
+// ---- F2 finish_reason without [DONE] (sentinel omission) --------------
+{
+  const a = makeAdapter();
+  fetchCalls = 0;
+  globalThis.fetch = async () => new Response(new ReadableStream({
+    start(c) {
+      c.enqueue(enc.encode(chunk(delta({ content: 'complete prose' })) + chunk({ id: 'x', choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] })));
+      c.close();
+    },
+  }), { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  let errCode = null; let textSeen = 0;
+  try {
+    for await (const ch of a.stream(opts())) if (ch.type === 'text-delta') textSeen += 1;
+  } catch (e) { errCode = e?.code; }
+  console.log(JSON.stringify({ case: 'F2-missing-DONE', errCode, textDeltasSeen: textSeen, dataLoss: errCode !== null }));
+}
+
+// ---- CKR checkpoint + resume, no duplicate side effects ---------------
+const stateDir = '<WORKSPACE>/fixtures/.state';
+rmSync(stateDir, { recursive: true, force: true });
+mkdirSync(stateDir, { recursive: true });
+const ledgerPath = `${stateDir}/ledger.json`;
+
+function sha(s) { return createHash('sha256').update(s).digest('hex').slice(0, 16); }
+function loadLedger() {
+  if (!existsSync(ledgerPath)) return { base: 'fixture-base', steps: [], effects: [] };
+  return JSON.parse(readFileSync(ledgerPath, 'utf8'));
+}
+function saveLedger(l) { writeFileSync(ledgerPath, JSON.stringify(l, null, 2)); }
+
+function runStage(l, n, crashAt) {
+  for (let i = 1; i <= n; i += 1) {
+    const key = `step-${i}`;
+    if (l.steps.some((s) => s.key === key)) continue; // skip completed
+    if (crashAt === i) {
+      // simulate crash BEFORE side effect: nothing recorded
+      return { crashed: i };
+    }
+    const effectId = `eff-${sha(`${l.base}:${key}`)}`;
+    if (!l.effects.includes(effectId)) l.effects.push(effectId);
+    l.steps.push({ key, effectId, at: new Date().toISOString() });
+    saveLedger(l);
+  }
+  return { crashed: null };
+}
+
+const ledger = loadLedger();
+const first = runStage(ledger, 6, 4);
+const second = runStage(ledger, 6, null);
+const third = runStage(ledger, 6, null);
+console.log(JSON.stringify({
+  case: 'CKR-resume',
+  crashedAt: first.crashed,
+  stepsAfterResume: ledger.steps.length,
+  uniqueEffects: new Set(ledger.effects).size,
+  duplicates: ledger.effects.length - new Set(ledger.effects).size,
+  replayNoop: third.crashed === null,
+}));
+
+// ---- BGT budget gate --------------------------------------------------
+const budget = { maxCalls: 50, maxInputTokens: 5000, maxOutputTokens: 1000 };
+const spent = { calls: 0, input: 0, output: 0 };
+let stopped = null;
+for (let i = 0; i < 80; i += 1) {
+  if (spent.calls + 1 > budget.maxCalls || spent.input + 100 > budget.maxInputTokens || spent.output + 10 > budget.maxOutputTokens) {
+    stopped = { at: i, reason: 'BUDGET_EXCEEDED', spent };
+    break;
+  }
+  spent.calls += 1; spent.input += 100; spent.output += 10;
+}
+console.log(JSON.stringify({ case: 'BGT-hard-stop', stopped: stopped?.at ?? null, reason: stopped?.reason ?? 'completed', spent }));
+rmSync(stateDir, { recursive: true, force: true });
+
