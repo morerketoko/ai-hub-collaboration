@@ -5,13 +5,13 @@ executor: dsh
 objective: "调查 Obsidian Web Viewer 网页及视频翻译故障、原版浏览器扩展复用能力"
 base_commit: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/CAPABILITY_MATRIX.md
-  - https://github.com/tlatndms2-droid/obsidian-immersive-youtube/tree/1db366845eac86927ba170c1d8f2ec28b308fe6e
-  - https://www.electronjs.org/docs/latest/api/extensions
-  - https://immersivetranslate.com/zh-Hans/docs/CHANGELOG/
-  - https://www.doubao.com/browser-extension/landing
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/CAPABILITY_MATRIX.md"
+  - "https://github.com/tlatndms2-droid/obsidian-immersive-youtube/tree/1db366845eac86927ba170c1d8f2ec28b308fe6e"
+  - "https://www.electronjs.org/docs/latest/api/extensions"
+  - "https://immersivetranslate.com/zh-Hans/docs/CHANGELOG/"
+  - "https://www.doubao.com/browser-extension/landing"
 allowed_scope:
   - .ai/tasks/OBWEB-20261128-01/
   - .ai/reports/OBWEB-20261128-01.md
@@ -37,19 +37,20 @@ acceptance:
   - "AC-7 至少两条后续路线及相对成本"
   - "AC-8 正式环境及既有插件无修改；脱敏交付与固定 SHA 回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/OBWEB-20261128-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T04:39:33+08:00"
+supersedes: 
+claimed_by: dsh
+claimed_at: "2026-11-28T04:43:28+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T04:43:28+08:00"
 ---
+
 
 # OBWEB-20261128-01 · 浏览器扩展兼容性调查
 
@@ -78,3 +79,4 @@ G 汇总：逐项给出 PASS/PARTIAL/FAIL/BLOCKED/UNKNOWN、可重复证据及�
 
 ## 交付
 报告包含 A–G、AC-1～8、实际版本和哈希、API 矩阵、故障层、命令/退出码、证据、未完成及原因、备份回滚、建议路线。完整本地日志留本地。按 v1.2 先成果 commit，再回执 commit，再状态及索引；artifact_sha 指成果，receipt_sha 仅外部记录，remote_head_sha 为真实观测，固定 SHA 回读。仅本任务分支提交，完成置 SUBMITTED，等上游审查。不合并 main、不发布、不调度。
+| 2026-11-28 04:43 | CLAIMED | dsh |  |
