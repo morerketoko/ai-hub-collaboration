@@ -49,19 +49,20 @@ acceptance:
   - "AC-11 不影响既有 Skills、知识库、他端工作区和 main"
   - "AC-12 脱敏交付、回滚说明、剩余缺口与冻结建议"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-P12-D
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T03:19:21+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T03:19:46+08:00"
+artifact_sha: ff0815db0edb4b2b473a03493ea7024c57ab46a1
+receipt_sha: da38ea592431c4b5e675fd2e82e3d3fbb1ba5634
+remote_head_sha: 7a0fa4d1e4195dd76055dca691a49a9b0141903f
+head_sha: ff0815db0edb4b2b473a03493ea7024c57ab46a1
+updated_at: "2026-11-28T04:06:07+08:00"
 ---
+
 
 
 
@@ -118,3 +119,4 @@ DSH AC-02 必须在真正新 DSH 会话验证其实际加载与触发（用户�
 | 发布 | PENDING | chatgpt | 用户授权 |
 | 2026-11-28 03:19 | CLAIMED | doubao |  |
 | 2026-11-28 03:19 | RUNNING | doubao |  |
+| 2026-11-28 04:06 | SUBMITTED | doubao |  |
