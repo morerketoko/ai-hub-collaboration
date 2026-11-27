@@ -1,0 +1,79 @@
+OBWEB-20261128-01 验证记录（脱敏）
+执行端: dsh ｜ 时间: 2026-11-28 (Asia/Shanghai) ｜ 环境: Windows PowerShell 5.1.26100
+路径占位: <VAULT>=E:\ob  <PLUGINS>=<VAULT>\.obsidian\plugins  <USERPROFILE>=C:\Users\<user>  <TEMP>=%TEMP%
+
+[E1] git clone -b task/OBWEB-20261128-01 <collab-repo> <workspace>\repo
+  exit=0
+  输出: HEAD=1637d4a8c6ca1f6879278ea533f83618fb451666; porcelain_lines=0
+  范围: branch=task/OBWEB-20261128-01, origin==push 均为 https://github.com/morerketoko/ai-hub-collaboration.git
+
+[E2] taskctl.ps1 -Action claim -TaskId OBWEB-20261128-01 -Actor dsh -Executor dsh -SyncVerified
+  exit=0
+  输出: sync verified: HEAD == refs/remotes/origin/task/OBWEB-20261128-01
+        status: CLAIMED; claimed_by: dsh; claimed_at 2026-11-28T04:43:28+08:00
+
+[E3] adapters\doubao\precheck.ps1 -AllowPath '.ai/tasks/OBWEB-20261128-01/'
+  exit=0  RESULT: PASS
+  输出: staged: 1; [ok] .ai/tasks/OBWEB-20261128-01/TASK.md (0.01 MB)
+
+[E4] git push origin task/OBWEB-20261128-01
+  exit=0  6f629f0..(claim) 已推送
+  ls-remote: 6f629f015a3e7d6b86d3cc21547aa457e964984b refs/heads/task/OBWEB-20261128-01
+  raw 回读 TASK.md: status: CLAIMED / claimed_by: dsh (HTTP 200)
+
+[E5] taskctl.ps1 -Action start -Actor dsh -Executor dsh
+  exit=0  status: RUNNING
+  commit=b3ceead5da6098277935b3dd5fca7e4835a4fec3; push exit=0; ls-remote 同值
+
+[E6] Obsidian 版本
+  命令: (Get-Item "<USERPROFILE>\AppData\Local\Programs\Obsidian\Obsidian.exe").VersionInfo
+  输出: FileVersion 1.15.0, ProductVersion 1.15.0.0, FileDescription Obsidian
+  判读: 与任务基线 1.15.1 不一致（版本漂移）
+
+[E7] 生效 Vault 与 Bridge 分区
+  命令: Get-Content "%APPDATA%\obsidian\obsidian.json"
+  输出: E:\ob open=true; 另有 E:\ob仓库 / D:\试炼仓库 / F:\tmp\imt-test-vault
+  Bridge data.json: partition=persist:vault-7acee2c5658147bf, sessionPersistence=persistent
+
+[E8] 插件清单与哈希 (SHA256)
+  obsidian-web-extension-bridge\main.js  F62E935F79206EBB9AD91DC566620E687892BE77308458E03D46FCDE9670CE38
+  immersive-youtube\main.js              33076A82C74F19857C5CE08F966487269106D5C9A962ED1B58339EB0215978DB
+  media-extended\main.js                 C74A6BD2A8AD81BEC68E91C586296A1A6ED15E49409605BCDDF9DB970E116B6C
+  mx-bili-plugin\main.js                 02A8AF01D4EC6B83DBF081ECBFA63882DF4C4288E8B89F3A731FD950CF2003E3
+  yt-dual-subs\manifest.json             BA4A66207A3DD72E93BB8D4A228ACE54AACD7C925BA15EF5C3839632421DAE13
+
+[E9] 扩展加载验证记录（Bridge data.json 只读）
+  lastValidationRun: ok=true finalStage=PASS startedAt=2026-11-27T15:20:13.615Z
+  extensionIds: enifbijcejfehggadkjnhcdjecpljojl(yt-dual-subs 3.7.0) / jadkcpiegmklpjdnmifijdjkocfodgaf(test 0.0.1) / mnffbdhbdnancdjinkkfmoibeabdfana(Media Extended 1.0.0)
+  sites: example.com / google.com / youtube.com / bilibili.com 均 opened=true extensionInjected=true domMarkerFound=true
+  事件: extension-unloaded 1 / extension-loaded 1 / extension-ready 1
+
+[E10] yt-dual-subs 链路锚点（content.js 只读统计）
+  "timedtext" 命中 4 处（行 6/1988/4614/5552）
+  "tlang" 命中 69 处（行 61 targetLang zh-CN, 82 engine, 84 backend 旧键, 262/268 回退说明）
+  manifest: MV3, content_scripts=2, inject.js world=MAIN run_at=document_start, 仅 https://www.youtube.com/*
+
+[E11] Bridge 实现锚点（main.js 行号）
+  105 class WebViewerSessionBridge
+  177 remote.session.fromPartition(partition)
+  199 loadExtensionApiAvailable = extObj.loadExtension || session.loadExtension
+  229 loadExtension(extPath, allowFileAccess)
+  257-274 extensions.loadExtension → 回退 ses.loadExtension
+  291-305 removeExtension 双路径
+  377 getAllExtensions
+
+[E12] Chrome 已装扩展身份（manifest 只读，无 Cookie/无登录态）
+  bpoadfkcbjbfhfodiogcnhhhpibjhbnh  1.35.4  mv3  沉浸式翻译（permissions: storage,activeTab,contextMenus,webRequest,DNR×3,offscreen,sidePanel）
+  dbjibobgilijgolhjdcbdebjhejelffo  1.38.0  mv3  豆包（permissions: storage,cookies,tabs,webRequest,sidePanel,scripting,contextMenus,DNR×3,webNavigation）
+  gggekkbdnccnkbnfmimhppcgmjnjomnl  0.0.80  mv3  AutoBao（非官方豆包扩展，仅记录）
+
+[E13] 安全边界自检
+  未写入 <VAULT> 与 <PLUGINS>；未修改 Bridge/yt-dual-subs/Media Extended/官方脚本；
+  未读凭据/Cookie；未复制登录 partition；未安装依赖；未开端口；未跑批量清缓存。
+
+[E14] 本报告与证据的提交
+  artifact commit: (见回执 artifact_sha)
+  改动范围: .ai/reports/OBWEB-20261128-01.md, .ai/evidence/OBWEB-20261128-01-validation.log
+  precheck: PASS(0)  history-scan: PASS(0)  push: 唯一授权 URL
+
+备注: 所有路径已替换为占位符；未上传原始日志、截图、Cookie 或账号信息。
