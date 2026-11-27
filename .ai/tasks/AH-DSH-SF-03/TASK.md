@@ -9,8 +9,6 @@ context_refs:
   - .ai/reports/AH-DSH-SF-02.md
   - .ai/evidence/ah-dsh-sf-02-validation.log
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
-depends_on:
-  - AH-DSH-SF-02
 allowed_scope:
   - .ai/tasks/AH-DSH-SF-03/
   - .ai/reports/AH-DSH-SF-03.md
@@ -20,6 +18,8 @@ forbidden_scope:
   - main
   - "生产 profile、默认模型、已安装插件、凭据库、真实用户会话及笔记"
   - "自动部署、官方发布、系统级安装或升级、超预算请求、未经批准的第三方源码上传"
+depends_on:
+  - AH-DSH-SF-02
 deliverables:
   - .ai/reports/AH-DSH-SF-03.md
   - .ai/tasks/AH-DSH-SF-03/RECEIPT.md
@@ -37,18 +37,20 @@ acceptance:
   - "AC-09 自动断言回归、独立补丁及可回滚构建"
   - "AC-10 生产环境未变、脱敏交付、固定 SHA 回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/AH-DSH-SF-03
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
+supersedes: 
+claimed_by: dsh
+claimed_at: "2026-11-28T05:32:01+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T05:32:01+08:00"
 ---
+
 
 # AH-DSH-SF-03 · 隔离修复与实网对照
 
@@ -77,3 +79,4 @@ P1/P2 模型能力：逐模型核实窗口、输出上限、thinking 支持与�
 - AC-08：人民币1元累计硬预算及安全凭据引用。
 - AC-09：自动断言回归、独立补丁及可回滚构建。
 - AC-10：生产环境未变、脱敏交付、固定 SHA 回读。
+| 2026-11-28 05:32 | CLAIMED | dsh |  |
