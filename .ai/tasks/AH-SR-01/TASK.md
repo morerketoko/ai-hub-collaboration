@@ -32,7 +32,7 @@ acceptance:
   - "AC-6 按需查阅入口及增量更新机制，默认不启用定时任务"
   - "AC-7 独立分支回读、固定 SHA、无新增 Skill 或本地安装、main 不变"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result: 
 branch: task/AH-SR-01
 issue: none
@@ -43,8 +43,9 @@ artifact_sha:
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-28T04:28:44+08:00"
+updated_at: "2026-11-28T04:29:10+08:00"
 ---
+
 
 
 # AH-SR-01 · DSH 实际生效 Skills 只读盘点
@@ -66,3 +67,4 @@ updated_at: "2026-11-28T04:28:44+08:00"
 ## 交付
 脱敏清单、覆盖范围与未知项、复用/冲突矩阵、可重复盘点方法、固定 SHA、测试证据及标准回执。仅本任务分支经门禁推送并回读；不自动合并 main，不启用知识同步或其他生产自动化。完成置 SUBMITTED，等上游审查。
 | 2026-11-28 04:28 | CLAIMED | dsh |  |
+| 2026-11-28 04:29 | RUNNING | dsh |  |
