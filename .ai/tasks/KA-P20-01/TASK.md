@@ -34,7 +34,7 @@ acceptance:
   - "AC-11 隔离端到端测试、无真实 Vault 写入、无真实调度启用"
   - "AC-12 提供批准清单、回滚及后续试运行方案"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PASS
 branch: task/KA-P20-01
 issue: none
@@ -88,3 +88,4 @@ updated_at: "2026-11-28T04:23:42+08:00"
 | 2026-11-28 04:12 | CLAIMED | doubao |  |
 | 2026-11-28 04:12 | RUNNING | doubao |  |
 | 2026-11-28 04:23 | SUBMITTED | doubao |  |
+| 上游复审 | CHANGES_REQUESTED | chatgpt | R1: REVIEW.md |

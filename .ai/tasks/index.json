@@ -6,12 +6,12 @@
   "by_status": {
     "CLAIMED": 0,
     "ACCEPTED": 2,
-    "CHANGES_REQUESTED": 0,
+    "CHANGES_REQUESTED": 1,
     "PENDING": 0,
     "RUNNING": 0,
     "BLOCKED": 0,
     "REVIEWING": 0,
-    "SUBMITTED": 2
+    "SUBMITTED": 1
   },
   "tasks": [
     {
@@ -55,7 +55,7 @@
     },
     {
       "task_id": "KA-P20-01",
-      "status": "SUBMITTED",
+      "status": "CHANGES_REQUESTED",
       "result": "PASS",
       "issuer": "chatgpt",
       "executor": "doubao",
