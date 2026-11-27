@@ -7,8 +7,8 @@ base_commit: e63ff185dcf3d8022c97e4a370170a233431ac31
 context_refs:
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
   - .ai/tasks/KA-P20-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/tree/23bea61e84b028e9e1e8afa45f3e0bf3764a9535/.ai/tasks/KA-P20-01
-  - https://github.com/morerketoko/ai-hub-collaboration/tree/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02
+  - "https://github.com/morerketoko/ai-hub-collaboration/tree/23bea61e84b028e9e1e8afa45f3e0bf3764a9535/.ai/tasks/KA-P20-01"
+  - "https://github.com/morerketoko/ai-hub-collaboration/tree/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02"
 allowed_scope:
   - .ai/tasks/KA-DLV-01/
   - .ai/reports/KA-DLV-01.md
@@ -34,19 +34,22 @@ acceptance:
   - "AC-08 隔离端到端与远端固定 SHA 回读，保留现有索引及旧交付可读"
   - "AC-09 生产启用审批清单、回滚和可持续维护方案"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: SUBMITTED
+result: PASS
 branch: task/KA-DLV-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T05:58:31+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T06:00:53+08:00"
+artifact_sha: cd9d96361c373c72721ebf88e3a5a75763b509f0
+receipt_sha: 4928d3f5b4380d598942b7e70ae59f173b9ea4ad
+remote_head_sha: 4928d3f5b4380d598942b7e70ae59f173b9ea4ad
+head_sha: cd9d96361c373c72721ebf88e3a5a75763b509f0
+updated_at: "2026-11-28T06:06:17+08:00"
 ---
+
+
+
 
 # KA-DLV-01 · 单向知识覆盖与自动交付
 
@@ -80,3 +83,6 @@ updated_at: "2026-11-28T05:58:31+08:00"
 - AC-07：并发冲突、文件变化、删除/重命名、凭据与敏感路径负面测试。
 - AC-08：隔离端到端与远端固定 SHA 回读，保留现有索引及旧交付可读。
 - AC-09：生产启用审批清单、回滚和可持续维护方案。
+| 2026-11-28 06:00 | CLAIMED | doubao |  |
+| 2026-11-28 06:00 | RUNNING | doubao |  |
+| 2026-11-28 06:06 | SUBMITTED | doubao |  |
