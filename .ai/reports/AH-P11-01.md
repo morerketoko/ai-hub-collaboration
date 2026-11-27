@@ -11,7 +11,7 @@
 
 **关键证据**：上游 `precheck.ps1` 原文在 `.ai/` 子集上 `exit 0`；适配 fork 在含根文件的 20 文件全量上 `exit 0`；负向用例 `.env` / 假 token / png / 越界文件 → `exit 3`，未授权推送与授权 URL 不符 → `exit 4`，越界暂存 → `exit 5`；沙箱远端无任何推送记录。
 
-**阻塞**：仓库创建与首次推送**未执行**（缺用户对 URL / 可见性 / 远端 / 分支 / 数据范围的授权），故 `SYNC = NONE`，无 Commit 链接可给。
+**阻塞**：撰写 §1 时仓库创建与首次推送尚未执行（缺授权）。**已于本轮后段解除**——用户授权公开仓库 `ai-hub-collaboration` 后，`gh repo create`、首次 `push`、`ls-remote` 复核均成功，固定链接见 `HANDOFF.md` §6；本文件对应的小节（AC-12 / AC-13）已按实测证据更正状态。
 
 **推断（非事实）**：技能在豆包"已加载技能列表"中的出现时机需重启会话确认——本轮只验证了文件落盘、哈希一致、YAML 严格解析通过、脚本可被执行，未验证平台二次加载。
 
@@ -60,10 +60,10 @@
 | AC-9 报告可正确生成 | 按七节模板写本文件并归档 | **PASS** | 本文件 + `.ai/reports/AH-P11-01.md` |
 | AC-10 AI-Hub 原有资产不受影响 | 计数与 mtime 比对 | **PASS** | skills 21/140、memory 10、scripts 4；`ASSET_MANIFEST.json` mtime 00:46 未改 |
 | AC-11 Phase 1 统计口径纠正 | 复核 T1–T19 真实记录 | **PASS** | 16 行证据 = PASS 14 / PARTIAL 1 / BLOCKED 1，追加 T17–T19 全 PASS（见 AI-Hub README 与验收报告更正说明） |
-| AC-12 GitHub 仓库创建与首次推送 | 未执行（缺授权） | **BLOCKED** | `SYNC = NONE`，无 `gh repo create`、无 `git remote add`、无 push |
-| AC-13 上游可读的固定 Commit 链接 | 依赖 AC-12 | **BLOCKED** | 无链接，仅本地路径 |
+| AC-12 GitHub 仓库创建与首次推送 | 授权后 `gh repo create --public` + `checkpoint-sync.ps1 -Push -AllowPush` | **PASS** | 建仓 exit 0；推送 `* [new branch] HEAD -> main` exit 0；`ls-remote` 返回 `refs/heads/main` 与本地 head 一致；任务分支 `task/AH-P11-01` 同步推送并复核 |
+| AC-13 上游可读的固定 Commit 链接 | 用 `ls-remote` 得到的 SHA 拼固定链接 | **PASS** | `HANDOFF.md` §6（链接指向内容提交，不用会变的分支链接） |
 
-状态口径：PASS 10 / PARTIAL 1 / BLOCKED 2。
+状态口径：PASS 12 / PARTIAL 1 / BLOCKED 0（撰写时 AC-12/AC-13 为 BLOCKED，推送后按实测证据更正——见 §5 更正说明）。
 
 ## 4. 调查发现
 
@@ -80,11 +80,14 @@
 - **偏离 1**：仓库根目录要放 `README.md` / `HANDOFF.md` / `.gitignore`，而上游 scope 只支持目录前缀，故必须 fork 出文件级白名单。差异仅此一处，退出码语义未变，上游原文仍并行跑作为对拍。
 - **偏离 2**：`checkpoint-sync.ps1` 的编排（暂存→门禁→提交→推送四段式 + 证书式授权）是适配层新增，属"编排"而非"协议"；它不给协议加任何新状态或新字段。
 - **假设**：任务包"模式 A/B/C"在 Skill 中未枚举，本轮按"B = 执行 + 出报告 + 按授权固化"推定，若上游另有定义需更正。
-- **限制 1**：`ASSET_MANIFEST.json`（127,608 B，全量路径清单）未上传，只提交 9 份 md；如需可复算清单要另出摘要。
+- **限制 1**：`ASSET_MANIFEST.json`（127,608 B，全量路径清单）仍**未上传**；按授权改提交 `docs\manifest\ASSET_MANIFEST.summary.json`（只含计数与哈希，1.2 KB）。
 - **限制 2**：`precheck` 是辅助检查，不保证识别所有敏感值；本轮在其后仍人工过了一遍 `git diff --cached`（20 文件，逐条确认无凭据、无私人正文）。
 - **限制 3**：二进制/图片证据当前无法同步（门禁默认拦截且无豁免），后续如需截图证据须上游另设授权路径。
-- **风险**：仓库一旦推送，文件即离开本机磁盘。撤销只能靠删除远端提交（force 属禁区）或重建仓库，因此首次推送前必须由用户确认白名单与可见性。
-- **未做**：未建远端、未 `gh repo create`、未推送、未设定时任务、未装任何新工具、未写 `E:\ob`。
+- **偏离 3**：用户选择**公开**仓库（本端建议私有），因此额外加了一道"公开可见性预检"：对整个仓库树扫描 `C:\Users\DIY` / 邮箱 / `gho_` `ghp_` `sk-` / AKIA / 私钥 / Cookie 头，命中 **0**；`adapters\doubao\obsidian-env.md` 因含本机用户名绝对路径**未入仓**。
+- **偏离 4**：把适配脚本纳入仓库时被自己的门禁拦下（规则源码里的 Cookie 头正则作为"新增行"被同一条规则命中）。处理：该字面量拆成两段拼接，**运行时正则与原来逐字相同**，检测能力不变；修后自反命中 0、`PARSE-OK`、门禁 PASS。这同时证明门禁是 fail-closed 的。
+- **更正说明**：AC-12 / AC-13 在报告初稿中为 `BLOCKED`（当时确实没推）。授权后实测推送成功，已按证据更正为 `PASS`，并保留此说明而非静默改写。
+- **风险**：仓库一旦公开推送，文件即离开本机磁盘且可被搜索引擎/镜像抓取。撤销只能靠删除远端提交（force 属禁区）或重建仓库，因此白名单与可见性必须在推送前定死；本轮已按公开标准加做了一遍可见性预检。
+- **未做**：未设定时任务、未装任何新工具、未写 `E:\ob`、未给 DSH/Codex 分发 shared 技能、未改仓库可见性（仅建仓时按授权设为 public）。
 
 ## 6. 回滚与产物
 

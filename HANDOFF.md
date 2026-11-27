@@ -3,7 +3,7 @@
 - 任务：`AH-P11-01`（AI-Hub Phase 1.1：继承 GitHub 检查点协作机制）
 - 执行端：豆包工作（Windows 本机，完全访问模式）
 - 更新时间：2026-11-28T01:00+08:00
-- 总体状态：**PARTIAL**（`AC-1…AC-13`：PASS 10 / PARTIAL 1 / BLOCKED 2；推送未获授权，`SYNC = NONE`）
+- 总体状态：**PARTIAL**（`AC-1…AC-13`：PASS 12 / PARTIAL 1 / BLOCKED 0；已按授权推送，`SYNC = CHECKPOINT`）
 
 ## 1. 本轮做完了什么（上游可直接读）
 
@@ -20,15 +20,13 @@
 3. **阻塞项 BLOCKED 是否接受**：T6「把自定义 MCP 接进豆包」在平台层无注册入口，已用 `Search-Vault.ps1` + `New-CompassNote.ps1` 等价替代并实测通过。是否需要另设方案。
 4. **PARTIAL 项**：T13 客户端重启后技能持久化，需重开会话确认；本轮不重启（会中断执行）。
 
-## 3. 需要用户（仓库所有者）授权的事
+## 3. 授权与推送（已完成）
 
-创建 GitHub 私有仓库与首次推送**尚未执行**，缺以下明确授权：
+用户授权项（2026-11-28 01:45 确认）：仓库名 `ai-hub-collaboration`、**可见性 public**、远端 `origin`、分支 `main` + 每任务分支 `task/AH-P11-01`、上传范围 = 9 份材料 + `.ai/` 状态与证据 + 适配层脚本 + 资产清单摘要。
 
-- 仓库：名称（候选 `ai-hub-collaboration`）/ owner / 可见性（建议 private）
-- 远端名（建议 `origin`）/ 默认分支（建议 `main`）/ 任务分支策略
-- 上传数据范围：`docs/phase1/`（9 份）+ `.ai/`（状态、报告、证据）+ `README.md` + `HANDOFF.md` + `.gitignore`
+执行结果：`gh repo create --public` exit 0 → `checkpoint-sync.ps1 -Push -AllowPush ...` exit 0（`* [new branch] HEAD -> main`）→ `ls-remote` 复核一致；任务分支 `task/AH-P11-01` 同步推送。全程未用 `git add -A`、未强推、未改可见性。
 
-未获授权前：`SYNC = NONE`，不入库、不建远端、不推送。
+注意：仓库为 **public**，本端按公开标准做了一遍可见性预检（用户名绝对路径 / 邮箱 / 令牌 / 私钥 / Cookie 头 → 命中 0），含本机用户名路径的 `obsidian-env.md` 未入仓。
 
 ## 4. 数据边界（本轮实际执行）
 
@@ -47,15 +45,20 @@
 - `knap` / `defuddle` / `obsidian-headless` 是否补装——未定，相关技能标 `BLOCKED-DEP`。
 - 二进制类证据（截图）如何同步——上游 precheck 无豁免机制，需上游另设授权路径。
 
-## 6. 固定链接
+## 6. 固定链接（内容提交，不用会变的分支链接）
 
-尚未推送，暂无 Commit 链接。推送后本节替换为固定 SHA 链接：
+仓库：https://github.com/morerketoko/ai-hub-collaboration
 
 ```
-commit  <repo-url>/blob/<head-sha>/.ai/REPORT.md
-handoff <repo-url>/blob/<head-sha>/HANDOFF.md
-state   <repo-url>/blob/<head-sha>/.ai/STATE.md
+report   https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/REPORT.md
+state    https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/STATE.md
+decisions https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/.ai/DECISIONS.md
+phase1   https://github.com/morerketoko/ai-hub-collaboration/tree/1493dcffb3f040666a1b58dea46a1a8f794c06f2/docs/phase1
+adapters https://github.com/morerketoko/ai-hub-collaboration/tree/1493dcffb3f040666a1b58dea46a1a8f794c06f2/adapters/doubao
+summary  https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/docs/manifest/ASSET_MANIFEST.summary.json
+本文件   https://github.com/morerketoko/ai-hub-collaboration/blob/1493dcffb3f040666a1b58dea46a1a8f794c06f2/HANDOFF.md
 ```
 
-本地位置（上游网页读不到，仅本机索引）：
-`F:\AI-Hub\collab\ai-hub-collaboration\`
+说明：上表指向 `1493dcf`（内容提交）。`HANDOFF.md` 在该提交里 §3/§6 为推送前版本，**带链接的最新版在分支头** `task/AH-P11-01` / `main`——这是"报告不写自身提交 SHA"规则的必然结果，不是漏填。
+
+本地位置：`F:\AI-Hub\collab\ai-hub-collaboration\`（白名单与门禁脚本 `F:\AI-Hub\adapters\doubao\checkpoint-sync.ps1`）。
