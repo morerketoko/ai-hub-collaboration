@@ -5,9 +5,9 @@ executor: dsh
 objective: "SiliconFlow 适配器长任务可靠性专项诊断"
 base_commit: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/89d1d90cbfc2f53ed1b44aa17d0a9276e9dd34b6/.ai/reports/AH-DSH-SF-01.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/89d1d90cbfc2f53ed1b44aa17d0a9276e9dd34b6/.ai/reports/AH-DSH-SF-01-bugs.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/89d1d90cbfc2f53ed1b44aa17d0a9276e9dd34b6/.ai/reports/AH-DSH-SF-01.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/89d1d90cbfc2f53ed1b44aa17d0a9276e9dd34b6/.ai/reports/AH-DSH-SF-01-bugs.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/docs/collab/COLLAB_PROTOCOL_v1.2.md"
 allowed_scope:
   - .ai/tasks/AH-DSH-SF-02/
   - .ai/reports/AH-DSH-SF-02.md
@@ -33,18 +33,20 @@ acceptance:
   - "AC-08 提出最小修复、版本兼容、回归及回滚方案"
   - "AC-09 不改生产、不泄露凭据、不安装依赖，脱敏交付并回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/AH-DSH-SF-02
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
+supersedes: 
+claimed_by: dsh
+claimed_at: "2026-11-28T05:03:12+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T05:03:12+08:00"
 ---
+
 
 # AH-DSH-SF-02 · 长任务可靠性专项诊断
 
@@ -82,3 +84,4 @@ DSH 为唯一指定执行端，使用现有原生 DeepSeek API（deepseek-offici
 - AC-07：超时、重试、取消与费用预算门禁。
 - AC-08：提出最小修复、版本兼容、回归及回滚方案。
 - AC-09：不改生产、不泄露凭据、不安装依赖，脱敏交付并回读。
+| 2026-11-28 05:03 | CLAIMED | dsh |  |
