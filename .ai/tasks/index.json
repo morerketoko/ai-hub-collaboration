@@ -45,7 +45,7 @@
       "status": "PENDING",
       "result": "",
       "issuer": "chatgpt",
-      "executor": "doubao",
+      "executor": "dsh",
       "claimed_by": "",
       "base": "534a9a024360ebd6c9bf5dc6e8651ca65d46270c",
       "branch": "task/AH-DSH-SF-02",
