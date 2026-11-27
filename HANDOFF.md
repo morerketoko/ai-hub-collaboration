@@ -19,9 +19,9 @@
 2. 是否在 SKILL.md 的提交步骤里显式禁止 `--only` / `-a`。
 3. `-File` 多值截断：上游是"在 usage 注明必须用 `-Command`"还是"入口显式报错"。
 4. AC-10（客户端持久化）能否用"本会话技能目录已披露 + 实际调用成功"作为证据；若要重启时间戳截图，则与"暂不增加二进制证据通道"的裁定冲突。
-5. 推送范围：整包，还是只 `adapters/` + `.ai/`（本轮 `docs/` 无改动）。
+5. 推送范围：**本轮已按整包（14 文件）推送**；若上游希望 `docs/` 之外的范围单列，可下次拆分，不影响本次基线。
 
-## 3. 待授权推送的文件清单（14 个）
+## 3. 已按授权推送的文件清单（14 个）
 
 改动：
 
@@ -41,11 +41,11 @@
 
 - `.ai/REPORT.md`（AH-P12-01）、`.ai/STATE.md`、`.ai/DECISIONS.md`（新增 D-08/D-09）、`HANDOFF.md`
 
-推送前会跑：precheck（索引）→ history-scan（`97a66fa..HEAD`）→ push URL 校验 → `ls-remote` 复核。任何一步非 0 即停。
+推送执行：用户回复"授权"后跑 `checkpoint-sync.ps1 -Push`（precheck PASS → history-scan `checked 2 commit(s) -> clean` → push URL 校验 → `97a66fa..9b8e134` → `PUSH: OK (verified)`），再建 `task/AH-P12-01`。未强推、未改可见性。
 
 ## 4. 未改动与边界
 
-- 远端未动：`refs/heads/main` 与 `refs/heads/task/AH-P11-01` 仍是 `97a66fa`。
+- 远端已更新：`refs/heads/main` 与 `refs/heads/task/AH-P12-01` = `9b8e134`；`refs/heads/task/AH-P11-01` 保持 `97a66fa`。
 - DSH 原件未动：`precheck.ps1` SHA256 仍 `A91B9FAC…10D7`，skill 目录仍 14 项，mtime 仍 2026-11-27。
 - 真实库 `E:\ob` 本轮 0 写入；`E:\ob仓库` 未动、未删、未合并。
 - 未装新依赖、未加定时任务、未开远程端口。
@@ -56,13 +56,15 @@
 - 适配层主副本：`F:\AI-Hub\adapters\doubao`
 - 沙箱（可删）：`F:\AI-Hub\test-workspace\p12-sandbox`、`F:\AI-Hub\test-workspace\compass-p12`
 
-## 6. 固定链接（仍指向上游已验收的提交）
+## 6. 固定链接（指向上游已验收过的 `97a66fa` 与本轮推送的 `9b8e134`）
 
-本轮未推送，故链接不会更新；下表是上游已读取过的 `97a66fa`。推送后会替换成本轮提交的固定 SHA。
+本轮推送后的固定提交是 `9b8e134437830f4cb56cee3d58e6fb940869e7c4`，下列链接即指向它；`97a66fa` 是上游上一轮读取过的基线，仍可用于比较 Base/Head。
 
 ```
-report    https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/REPORT.md
-state     https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/STATE.md
-decisions https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/DECISIONS.md
-adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/adapters/doubao
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/REPORT.md
+state     https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/STATE.md
+decisions https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/DECISIONS.md
+handoff   https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/HANDOFF.md
+adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/9b8e134437830f4cb56cee3d58e6fb940869e7c4/adapters/doubao
+diff      https://github.com/morerketoko/ai-hub-collaboration/compare/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c...9b8e134437830f4cb56cee3d58e6fb940869e7c4
 ```

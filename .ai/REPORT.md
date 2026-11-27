@@ -16,7 +16,9 @@
 
 P1 五项全部加固：push URL 改用 `get-url --push --all` 且必须唯一；白名单单行含逗号/绝对路径/`..` 直接 exit 2；`-WhatIfOnly` 改用**临时索引副本**预演，真实索引与 HEAD 前后逐字节不变；`AllowPath` 多值在 `-File` 形态下被静默截断的问题已量化复现并写成上游维护建议（未动 DSH 原件）；`New-CompassNote.ps1` 的 `-Tags` 同类问题已复现并修复（并且发现它更严重的问题：UTF-8 无 BOM 导致 PS 5.1 直接解析失败）。
 
-回归测试 **16 个用例全 PASS**（`adapters/tests/regression-p12.ps1`），知识罗盘测试 Vault 闭环（检索→创建→回读→重复入库→再检索）通过且严格 YAML 解析 OK，真实库 `E:\ob` 本轮 0 次写入。本轮无远端改动：`refs/heads/main` 仍为上游已验收的 `97a66faa9e87b3f21a5d75abdf71262e88f0ce6c`。
+回归测试 **16 个用例全 PASS**（`adapters/tests/regression-p12.ps1`），知识罗盘测试 Vault 闭环（检索→创建→回读→重复入库→再检索）通过且严格 YAML 解析 OK，真实库 `E:\ob` 本轮 0 次写入。
+
+本轮以 `SYNC = NONE` 起步，先完成全部本地验收并列出待推送清单；随后用户回复"授权"，据此执行**一次**受控推送：`main` 与新建的 `task/AH-P12-01` 均指向 `9b8e134437830f4cb56cee3d58e6fb940869e7c4`（Base `97a66fa`）。推送路径为 `precheck`（索引）→ `history-scan`（`97a66fa..HEAD`，2 提交 clean）→ push URL 校验 → `ls-remote` 复核，未强推、未改可见性。
 
 ## 2. 授权、基线与停止条件
 
@@ -27,7 +29,7 @@ P1 五项全部加固：push URL 改用 `get-url --push --all` 且必须唯一�
 | 基线（本地） | `97a66fa`（= 远端 `main` 与 `task/AH-P11-01`） |
 | 目标 | P0/P1 修复 + 回归证据 + P2 报告收尾 + 客户端复验 |
 | 停止条件 | precheck/history-scan 非 0、git 调用失败、基线不明、参数歧义 → 立即停并报告 |
-| SYNC | **NONE**（本地提交，推送待用户另行授权） |
+| SYNC | **NONE** 起步（本地提交完成后待用户单独授权）；用户授权后执行一次推送 → 终态 `CHECKPOINT` |
 
 ## 3. 实际执行（命令与退出码）
 
@@ -45,6 +47,10 @@ P1 五项全部加固：push URL 改用 `get-url --push --all` 且必须唯一�
 | 10 | `precheck.ps1`（手工暂存 `.env`） | 3 | BLOCKED（三处命中：越界/文件名/内容） |
 | 11 | `checkpoint-sync.ps1 -Push`（缺 `-AllowPush`） | 4 | `UNAUTHORIZED ... (SYNC=NONE)` |
 | 12 | `Search-Vault / New-CompassNote`（测试 Vault 闭环） | 0 | NO_MATCH → CREATE → 回读一致 → SKIP（重复）→ MATCH |
+| 13 | `checkpoint-sync.ps1 -Stage -Commit`（两次本地提交） | 0 | `commit verified: 14 file(s)` / `2 file(s)`，blob hash 全部等于被检查索引 |
+| 14 | `checkpoint-sync.ps1 -Push -AllowPush -Branch main -AuthorizedRepoUrl https://github.com/morerketoko/ai-hub-collaboration` | 0 | precheck PASS（0 staged）→ history-scan `checked 2 commit(s) -> clean` → push `97a66fa..9b8e134` → `PUSH: OK (verified)` |
+| 15 | `git push origin HEAD:task/AH-P12-01` | 0 | `* [new branch] HEAD -> task/AH-P12-01`（同一提交 `9b8e134`） |
+| 16 | `git ls-remote --heads origin` | 0 | `main` = `task/AH-P12-01` = `9b8e134`；`task/AH-P11-01` 保持 `97a66fa` |
 
 全部命令、输出与退出码见 `.ai/evidence/p12-regression.log` 与 `.ai/evidence/p12-compass-roundtrip.log`。沙箱只在本机，测试用的"远端"是本地裸仓，**未对真实远端做过任何含模拟敏感信息的测试**。
 
