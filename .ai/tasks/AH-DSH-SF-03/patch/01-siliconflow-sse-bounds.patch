@@ -1,0 +1,143 @@
+diff --git a/lib/types-IqSaZRz4.js b/lib/types-IqSaZRz4.js
+index 57e899a..ce10620 100644
+--- a/lib/types-IqSaZRz4.js
++++ b/lib/types-IqSaZRz4.js
+@@ -446,11 +446,46 @@ async function serializeRequest(options, resolveImage = noopResolveImage) {
+ * @param onComment - optional transport-activity callback; comments never enter the yielded payload stream.
+ * @returns each event's data payload in arrival order, the `[DONE]` sentinel last.
+ */
+-async function* parseSse(stream, onComment) {
++function boundedNext(promise, timeoutMs, label) {
++	let timer;
++	return Promise.race([
++		promise,
++		new Promise((_resolve, reject) => {
++			timer = setTimeout(() => reject(new LlmError(`${label} exceeded ${timeoutMs}ms`, "TIMEOUT")), timeoutMs);
++			if (typeof timer.unref === "function") timer.unref();
++		})
++	]).finally(() => clearTimeout(timer));
++}
++function boundedReturn(iterator, timeoutMs) {
++	if (iterator.return === void 0) return Promise.resolve();
++	return Promise.race([
++		Promise.resolve().then(() => iterator.return()),
++		new Promise((resolve) => { const t = setTimeout(resolve, timeoutMs); if (typeof t.unref === "function") t.unref(); })
++	]).catch(() => {});
++}
++function assertToolArguments(block) {
++	const label = block.name ?? "anonymous";
++	let value;
++	try {
++		value = JSON.parse(block.text);
++	} catch {
++		throw new LlmError(`tool call ${label} has invalid JSON arguments`, "INVALID_TOOL_ARGUMENTS");
++	}
++	if (value === null || typeof value !== "object" || Array.isArray(value)) throw new LlmError(`tool call ${label} arguments must be a JSON object`, "INVALID_TOOL_ARGUMENTS");
++}
++async function* parseSse(stream, onComment, eofState) {
+ 	const events = stream.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream({ onComment }));
+ 	for await (const { data } of events) {
+ 		yield data;
+-		if (data === "[DONE]") return;
++		if (data === "[DONE]") {
++			if (eofState !== void 0) eofState.sawDone = true;
++			return;
++		}
++	}
++	if (eofState !== void 0 && eofState.allowEof) {
++		eofState.eof = true;
++		yield "[DONE]";
++		return;
+ 	}
+ 	throw new LlmError("SSE stream ended without [DONE]", "STREAM_CLOSED");
+ }
+@@ -530,7 +565,7 @@ function closeBlock(block) {
+ *   A `stop` (or absent) finish with no opened blocks is a degenerate provider completion and maps to an
+ *   `EMPTY_RESPONSE` error finish instead of a successful empty message.
+ */
+-async function* translate(payloads) {
++async function* translate(payloads, eofState) {
+ 	let nextIndex = 0;
+ 	let textBlock;
+ 	let reasoningBlock;
+@@ -549,6 +584,12 @@ async function* translate(payloads) {
+ 	}
+ 	for await (const payload of payloads) {
+ 		if (payload === "[DONE]") {
++			if (eofState !== void 0 && eofState.eof) {
++				const eofKind = (pendingFinish ?? { kind: "stop" }).kind;
++				if (eofKind !== "stop") throw new LlmError(`SSE stream ended without [DONE] and finish=${eofKind}`, "STREAM_CLOSED");
++				if (toolBlocks.size > 0) throw new LlmError("SSE stream ended without [DONE] with pending tool calls", "STREAM_CLOSED");
++			}
++			for (const block of order) if (block.kind === "tool-call") assertToolArguments(block);
+ 			for (const block of order) yield {
+ 				type: "block-end",
+ 				index: block.index,
+@@ -640,6 +681,11 @@ async function* translate(payloads) {
+ 		}
+ 		if (chunk.usage) pendingUsage = mapUsage(chunk.usage);
+ 	}
++	if (eofState !== void 0 && eofState.eof) {
++		const eofKind = (pendingFinish ?? { kind: "stop" }).kind;
++		if (eofKind !== "stop") throw new LlmError(`SSE stream ended without [DONE] and finish=${eofKind}`, "STREAM_CLOSED");
++		if (toolBlocks.size > 0) throw new LlmError("SSE stream ended without [DONE] with pending tool calls", "STREAM_CLOSED");
++	}
+ 	throw new LlmError("SSE payload stream ended without [DONE]", "STREAM_CLOSED");
+ }
+ //#endregion
+@@ -916,7 +962,7 @@ var SiliconFlowAdapter = class extends LlmAdapter {
+ 			let exhausted = false;
+ 			try {
+ 				while (true) {
+-					const result = await watchdog.next(iterator);
++					const result = await boundedNext(watchdog.next(iterator), connection.streamIdleTimeoutMs + 1000, "SiliconFlow stream idle wait");
+ 					if (result.done) {
+ 						exhausted = true;
+ 						return;
+@@ -930,9 +976,7 @@ var SiliconFlowAdapter = class extends LlmAdapter {
+ 				throw new LlmError(`SiliconFlow API stream from ${connection.baseURL} failed`, "TRANSPORT", { cause: error });
+ 			} finally {
+ 				consumer.abort("SiliconFlow stream consumer stopped");
+-				if (!exhausted && iterator.return !== void 0) try {
+-					await iterator.return();
+-				} catch (_abortedTransportTeardown) {}
++				if (!exhausted) await boundedReturn(iterator, 500);
+ 			}
+ 		} catch (e_1) {
+ 			env_1.error = e_1;
+@@ -955,14 +999,15 @@ var SiliconFlowAdapter = class extends LlmAdapter {
+ 		};
+ 		let response;
+ 		try {
+-			response = await fetch(`${connection.baseURL}/chat/completions`, {
++			response = await boundedNext(fetch(`${connection.baseURL}/chat/completions`, {
+ 				method: "POST",
+ 				headers,
+ 				body: payload,
+ 				signal
+-			});
++			}), connection.streamIdleTimeoutMs, "SiliconFlow request first byte");
+ 		} catch (error) {
+ 			if (signal.aborted) throw error;
++			if (error instanceof LlmError) throw error;
+ 			throw new LlmError(`SiliconFlow API request to ${connection.baseURL} failed`, "TRANSPORT", { cause: error });
+ 		}
+ 		if (!response.ok) {
+@@ -981,7 +1026,8 @@ var SiliconFlowAdapter = class extends LlmAdapter {
+ 			});
+ 		}
+ 		if (!response.body) throw new LlmError("SiliconFlow API returned no response body", "EMPTY_RESPONSE");
+-		yield* translate(parseSse(response.body, onComment));
++		const eofState = connection.tolerateMissingDone === true ? { allowEof: true, sawDone: false, eof: false } : void 0;
++		yield* translate(parseSse(response.body, onComment, eofState), eofState);
+ 	}
+ };
+ //#endregion
+@@ -1149,6 +1195,7 @@ function resolveAdapterOptions(config, environment) {
+ 		defaultContextWindow: config.defaultContextWindow ?? 32768,
+ 		models: resolveModels(config.models),
+ 		streamIdleTimeoutMs,
++		tolerateMissingDone: config.tolerateMissingDone === true,
+ 		retryPolicy: resolveRetryPolicy(config.retryPolicy, "llm-siliconflow: retryPolicy")
+ 	};
+ }

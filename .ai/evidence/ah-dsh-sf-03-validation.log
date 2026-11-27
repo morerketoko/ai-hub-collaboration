@@ -1,0 +1,103 @@
+AH-DSH-SF-03 validation evidence
+generated: 2026-11-28T05:45:21.9273298+08:00
+
+== E1 identity ==
+dsh version: 0.1.5-rc.1 (host)
+node: v24.20.0  powershell: 5.1.26100.8875
+package: @siliconflow-official/dsh-llm-siliconflow 0.2.0-rc.3 (MIT)
+baseline lib\index.js bytes=788 sha256=DEAD4AE0C69E0C0AED2881D71C65E7599EA07D1E721A559792EF9F123895E3C6
+baseline lib\types-IqSaZRz4.js bytes=50868 sha256=71C5380EB3DD9F1580986440DAD0AB222E8A5F20C80997F0DAFB7E8C19E056A7
+baseline package.json bytes=2827 sha256=A3DF04A4DC358AEA0D7E8F52A5BE98465B1C56A64803D9B0F59D6EEE1CBFB1B6
+baseline LICENSE bytes=1096 sha256=03AD8D0C238EC0E4B58FD4CC44C90E46BB82B3D2D0AF3526E87B2468BC13FB05
+patched  lib\index.js bytes=788 sha256=DEAD4AE0C69E0C0AED2881D71C65E7599EA07D1E721A559792EF9F123895E3C6
+patched  lib\types-IqSaZRz4.js bytes=53277 sha256=BE2BB27416D1D9E5611D543F246DBB8EF0D3969DE1D5652029871CC7BCA98777
+patched  package.json bytes=2827 sha256=A3DF04A4DC358AEA0D7E8F52A5BE98465B1C56A64803D9B0F59D6EEE1CBFB1B6
+patched  LICENSE bytes=1096 sha256=03AD8D0C238EC0E4B58FD4CC44C90E46BB82B3D2D0AF3526E87B2468BC13FB05
+
+== E2 offline assertions, patched adapter (14/14) ==
+cmd: node tests/sse.mjs <patched>
+[PASS] A1 strict EOF -> STREAM_CLOSED
+[PASS] A2 DONE stop -> finish stop
+[PASS] A3 opt-in EOF stop tolerated
+[PASS] A4 opt-in EOF length -> STREAM_CLOSED
+[PASS] A5 opt-in EOF tool-call -> STREAM_CLOSED
+[PASS] A6 invalid tool JSON -> INVALID_TOOL_ARGUMENTS
+[PASS] A7 valid tool JSON -> tool-call block
+[PASS] A8 hanging transport -> bounded TIMEOUT
+[PASS] A9 caller abort -> ABORTED
+[PASS] A10 empty response -> EMPTY_RESPONSE
+[PASS] A11 trailing usage recorded
+[PASS] A12 multi tool index
+[PASS] A13 utf8 split
+[PASS] A14 429 -> RATE_LIMIT
+SUMMARY target=patched pass=14 fail=0 total=14
+exit=0
+
+== E3 offline assertions, baseline adapter (--expect-baseline) ==
+cmd: node tests/sse.mjs <baseline> --expect-baseline
+[PASS] A1 strict EOF -> STREAM_CLOSED
+[PASS] A2 DONE stop -> finish stop
+[PASS] A3 opt-in EOF stop tolerated :: expected tolerated EOF, got STREAM_CLOSED (baseline-expected)
+[PASS] A4 opt-in EOF length -> STREAM_CLOSED
+[PASS] A5 opt-in EOF tool-call -> STREAM_CLOSED
+[PASS] A6 invalid tool JSON -> INVALID_TOOL_ARGUMENTS :: expected INVALID_TOOL_ARGUMENTS, got undefined (baseline-expected)
+[PASS] A7 valid tool JSON -> tool-call block
+[PASS] A8 hanging transport -> bounded TIMEOUT :: HANG: no bounded exit within 8s (baseline-expected)
+[PASS] A9 caller abort -> ABORTED
+[PASS] A10 empty response -> EMPTY_RESPONSE
+[PASS] A11 trailing usage recorded
+[PASS] A12 multi tool index
+[PASS] A13 utf8 split
+[PASS] A14 429 -> RATE_LIMIT
+SUMMARY target=baseline pass=14 fail=0 total=14
+exit=0
+
+== E4 real network comparison (SF DeepSeek-V4.1-Flash vs native DeepSeek) ==
+cmd: node tests/real-api.mjs <patched> <baseline>   budget cap CNY 1.00 (ceiling prices 10/30 per M)
+credentials resolved: siliconflow=51ch deepseek=35ch (values not printed)
+siliconflow listing: status=200 models=93 v4.1-candidates=["deepseek-ai/DeepSeek-V4.1-Flash","deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4-Pro"]
+{"label":"sf.patched.plain","model":"deepseek-ai/DeepSeek-V4.1-Flash","prompt":"Reply with exactly: OK","elapsedMs":482,"firstDeltaMs":309,"finish":"stop","error":null,"usage":{"in":35,"out":17,"cacheRead":0},"costCny":0.00086,"spentCny":0.00086,"text":"OK","toolCalls":0,"worstCny":0.002}
+{"label":"sf.baseline.plain","model":"deepseek-ai/DeepSeek-V4.1-Flash","prompt":"Reply with exactly: OK","elapsedMs":417,"firstDeltaMs":300,"finish":"stop","error":null,"usage":{"in":35,"out":9,"cacheRead":0},"costCny":0.00062,"spentCny":0.00148,"text":"OK","toolCalls":0,"worstCny":0.002}
+{"label":"sf.patched.tool","model":"deepseek-ai/DeepSeek-V4.1-Flash","prompt":"Call echo_number with n=7. No prose.","elapsedMs":399,"firstDeltaMs":null,"finish":"tool-calls","error":null,"usage":{"in":302,"out":38,"cacheRead":0},"costCny":0.00416,"spentCny":0.00564,"text":"","toolCalls":1,"worstCny":0.0035}
+{"label":"sf.baseline.tool","model":"deepseek-ai/DeepSeek-V4.1-Flash","prompt":"Call echo_number with n=7. No prose.","elapsedMs":510,"firstDeltaMs":182,"finish":"tool-calls","error":null,"usage":{"in":302,"out":54,"cacheRead":0},"costCny":0.00464,"spentCny":0.01028,"text":"","toolCalls":1,"worstCny":0.0035}
+{"label":"ds.native.plain","model":"deepseek-chat","prompt":"Reply with exactly: OK","elapsedMs":330,"firstDeltaMs":258,"finish":"stop","error":null,"usage":{"in":9,"out":1,"cacheRead":0},"costCny":0.00012,"spentCny":0.0104,"text":"OK","toolCalls":0,"worstCny":0.002}
+{"label":"ds.native.tool","model":"deepseek-chat","prompt":"Call echo_number with n=7. No prose.","elapsedMs":431,"firstDeltaMs":null,"finish":"tool-calls","error":null,"usage":{"in":145,"out":37,"cacheRead":128},"costCny":0.00256,"spentCny":0.01296,"text":"","toolCalls":1,"worstCny":0.0035}
+BUDGET total=CNY 0.012960 cap=1.00 calls=6
+MODEL_UNDER_TEST deepseek-ai/DeepSeek-V4.1-Flash
+exit=0
+
+== E5 hard budget gate (cap set below one call's worst case) ==
+cmd: SF03_BUDGET_CNY=0.0001 node tests/real-api.mjs <patched> <baseline>
+credentials resolved: siliconflow=51ch deepseek=35ch (values not printed)
+siliconflow listing: status=200 models=93 v4.1-candidates=["deepseek-ai/DeepSeek-V4.1-Flash","deepseek-ai/DeepSeek-V4-Flash","deepseek-ai/DeepSeek-V4-Pro"]
+<WORKSPACE-URI>
+    throw new Error(`BUDGET_EXCEEDED: ${label} worst-case ${worst.toFixed(4)} would exceed cap ${BUDGET.toFixed(2)} (spent ${spent.toFixed(4)})`);
+          ^
+
+Error: BUDGET_EXCEEDED: sf.patched.plain worst-case 0.0020 would exceed cap 0.00 (spent 0.0000)
+    at guard (<WORKSPACE-URI>)
+exit=1 (non-zero = request refused before any HTTP call; no usage recorded)
+
+== E6 provider model metadata ==
+total_chat_models=60
+models_with_context_window=0
+v41_flash_keys=id,object,created,owned_by
+v41_candidates=deepseek-ai/DeepSeek-V4.1-Flash,deepseek-ai/DeepSeek-V4-Flash,deepseek-ai/DeepSeek-V4-Pro
+
+== E7 reasoning channel probe (V4.1-Flash, single call) ==
+{"elapsedMs":707,"reasoningChars":71,"textChars":45,"finish":"stop","usage":{"inputTokens":43,"outputTokens":39,"cacheReadTokens":0,"reasoningTokens":23}}
+
+== E8 patch reproducibility ==
+patch: .ai/tasks/AH-DSH-SF-03/patch/01-siliconflow-sse-bounds.patch (LF, 9 hunks)
+git apply --check exit=0
+git apply exit=0
+applied sha256=BE2BB27416D1D9E5611D543F246DBB8EF0D3969DE1D5652029871CC7BCA98777
+built   sha256=BE2BB27416D1D9E5611D543F246DBB8EF0D3969DE1D5652029871CC7BCA98777
+
+== E9 production baseline untouched ==
+host adapter sha256=71C5380EB3DD9F1580986440DAD0AB222E8A5F20C80997F0DAFB7E8C19E056A7
+cordis.patch.yml bytes=5103 mtime=2026-11-28T04:48:19.3153220+08:00
+AGENTS.md sha256=2542122AD8DBA7D2F2D132BCA1970E4A1E9D0398EADDAAE1DFC7817CD78A42FF
+skills: user=14 platform=35
+origin main=0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+
