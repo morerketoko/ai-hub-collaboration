@@ -25,7 +25,7 @@ acceptance:
   - "AC-3 沙箱 14 项断言验证全 PASS"
   - "AC-4 门禁通过且只推任务分支"
 sync_mode: NONE
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PASS
 branch: task/AH-P12-A
 issue: none
@@ -33,7 +33,7 @@ supersedes:
 claimed_by: doubao
 claimed_at: "2026-11-28T02:25:37+08:00"
 head_sha: 84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6
-updated_at: "2026-11-28T02:27:15+08:00"
+updated_at: "2026-11-28T02:33:03+08:00"
 ---
 
 
@@ -67,3 +67,4 @@ updated_at: "2026-11-28T02:27:15+08:00"
 | 2026-11-28 02:25 | CLAIMED | doubao |  |
 | 2026-11-28 02:25 | RUNNING | doubao |  |
 | 2026-11-28 02:27 | SUBMITTED | doubao |  |
+| 2026-11-28 02:33 | CHANGES_REQUESTED | chatgpt | AH-P12-A-R1: see REVIEW.md |

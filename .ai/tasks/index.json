@@ -1,29 +1,29 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-11-28T02:27:16+08:00",
-  "root": "F:\\AI-Hub\\collab\\ai-hub-collaboration\\.ai\\tasks",
+  "generated_at": "2026-11-28T02:33:03+08:00",
+  "root": ".ai/tasks",
   "count": 1,
   "by_status": {
     "REVIEWING": 0,
-    "CHANGES_REQUESTED": 0,
+    "CHANGES_REQUESTED": 1,
     "PENDING": 0,
     "BLOCKED": 0,
     "CLAIMED": 0,
     "ACCEPTED": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "RUNNING": 0
   },
   "tasks": [
     {
       "task_id": "AH-P12-A",
-      "status": "SUBMITTED",
+      "status": "CHANGES_REQUESTED",
       "result": "PASS",
       "issuer": "chatgpt",
       "executor": "doubao",
       "claimed_by": "doubao",
       "base": "0c803610e3194ab359fa7877750206950064fba0",
       "branch": "task/AH-P12-A",
-      "updated": "2026-11-28T02:27:15+08:00"
+      "updated": "2026-11-28T02:33:03+08:00"
     }
   ]
 }
