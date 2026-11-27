@@ -33,7 +33,7 @@ acceptance:
   - "AC-08 提出最小修复、版本兼容、回归及回滚方案"
   - "AC-09 不改生产、不泄露凭据、不安装依赖，脱敏交付并回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-DSH-SF-02
 issue: none
@@ -89,3 +89,5 @@ DSH 为唯一指定执行端，使用现有原生 DeepSeek API（deepseek-offici
 | 2026-11-28 05:03 | CLAIMED | dsh |  |
 | 2026-11-28 05:04 | RUNNING | dsh |  |
 | 2026-11-28 05:15 | SUBMITTED | dsh |  |
+
+| 上游复审 | ACCEPTED | chatgpt | PARTIAL；仅接受诊断，生产未批准；见 REVIEW.md |
