@@ -1,27 +1,30 @@
 # STATE
 
-- 最后更新（ISO 8601，含时区）：2026-11-28T03:05:00+08:00
+- 最后更新（ISO 8601，含时区）：2026-11-28T04:05:00+08:00
 - 项目：AI-Hub 多 Harness 共享资产中心
-- 当前阶段：**Phase 1.2A / R1 修订完成，`task/AH-P12-A` 已按审查意见返工并重新提交，等上游复审**
-- 任务 ID / 轮次：`AH-P12-A` / 第 2 轮（R1 修订轮，任务 ID 不变）
-- 授权等级 / SYNC 模式：`SCOPED_WRITE` / **CHECKPOINT（仅 task/AH-P12-A）**——沿用任务书授权，main 不动、不合并不强推
-- 结论：协议升至 v1.2（§9 字段数 19→24 校正 + 三 SHA 规则、§10 角色/领取人校验与 dry-run、§12 回执与 submit 顺序、§13 fetch≠push 硬拦截 + CHECKPOINT 领取门禁、§14 并发与非快进即停）；`taskctl.ps1` 升 v1.2（12 动作）；回归扩到 **31 项，PASS 31 / FAIL 0**
-- 最近有效操作：`validate-p12a.ps1` exit 0（31/31 PASS，日志 `.ai/evidence/p12a-validation.log`）；`taskctl` claim→start→submit 走完 R1 轮；`checkpoint-sync` 门禁通过后仅推 `task/AH-P12-A`
-- 最新验收状态：审查四条必须修复 **R12-01..R12-04 全部落地**，逐条证据见 `.ai/reports/AH-P12-A-R1.md` §2–§5、§7
-- 当前阻塞：无技术阻塞。未覆盖项（worktree 双开、身份认证、NONE 跨端并发、HTML/ZIP 归属上游）已写入报告 §8
-- 下一步（只写一项）：等上游复审 `task/AH-P12-A`；如再 CHANGES_REQUESTED，按新 `REVIEW.md` 逐条返工，不新开建设阶段、不启动 AH-P12-B
-- 恢复任务所需材料：本文件 + `.ai/reports/AH-P12-A-R1.md` + `docs/collab/COLLAB_PROTOCOL_v1.2.md`（+ v1.1 历史）+ `adapters/shared/taskctl.ps1` 与 `adapters/shared/tests/validate-p12a.ps1`
+- 当前阶段：**Phase 1.2D 收尾完成，`task/AH-P12-D` 已交付（SUBMITTED），等上游审查；A/B 已 ACCEPTED/PARTIAL，进入冻结建议阶段**
+- 任务 ID / 轮次：`AH-P12-D`（独立任务，非返工轮）
+- 授权等级 / SYNC 模式：`SCOPED_WRITE` / **CHECKPOINT（仅 `task/AH-P12-D`）**——任务书授权，main 不动、不合并不强推
+- 结论：常驻规则写入（5 条偏好记忆，含备份/回滚）；`taskctl.ps1` 补 BOM + `claim` 实时远端核验；新增 `validate-p12d.ps1`（11 项）；旧套件 31 项保持；**双宿主（5.1 / 7）全 PASS：31+11**
+- 最近有效操作：`validate-p12d.ps1` exit 0（11/11）、`validate-p12a.ps1` exit 0（31/31），日志 `.ai/evidence/p12d-validation.log` / `.ai/evidence/p12a-validation.log`；`taskctl` claim→start→submit 走完；`checkpoint-sync` 门禁后仅推 `task/AH-P12-D`
+- 最新验收状态：**PASS 10 / PARTIAL 2 / FAIL 0 / BLOCKED 0**；PARTIAL = AC-02（需独立新会话）、AC-10（DSH 不能代测）
+- 当前阻塞：无技术阻塞。未覆盖项（worktree 双开、身份认证、Issue 镜像、HTML/ZIP 归属上游）见报告 §8
+- 下一步（只写一项）：等上游审查 `task/AH-P12-D`；不再扩建功能，只按真实任务暴露的问题做维护性修复
+- 恢复任务所需材料：本文件 + `.ai/reports/AH-P12-D.md` + `docs/collab/DOUBAO_STANDING_RULES.md` + `docs/collab/COLLAB_PROTOCOL_v1.2.md` + `adapters/shared/taskctl.ps1` 与两套 `adapters/shared/tests/validate-p12*.ps1`
 - 已验证基线：
   - git 2.47.1.windows.2；gh 2.94.0（`morerketoko`）；pwsh 7 + Windows PowerShell 5.1 双宿主
-  - Base：`0c80361`（远端 `main` 未动）；审查提交 `5a1962d`（上游 REVIEW）；R1 起点 `42228be`
-  - 协议：`F:\AI-Hub\protocols\EXECUTION_PROTOCOL.md` = v1.2；镜像 `docs/collab/COLLAB_PROTOCOL_v1.2.md`（v1.1 保留为历史文件）；v1.0 归档 `docs/phase1/EXECUTION_PROTOCOL.md`
-  - 适配层哈希：`precheck.ps1` `1E11E028…`；`checkpoint-sync.ps1` 本轮改（URL 硬拦截）；`patterns.ps1` `E453DBF8…`；`history-scan.ps1` `1EA52BA2…`（两侧一致，未改）；`sanitize-for-upload.ps1` `31569BA3…`
-  - 门禁语义：0 OK / 2 ERROR / 3 BLOCKED / 4 UNAUTHORIZED / 5 SCOPE；`taskctl.ps1` 另用 0/2/3/4（语义独立，不混用）
-  - 真实库 `E:\ob`：本轮 0 次写入
-  - 共享原件核查：`skills\shared\github-checkpoint-sync` **无** `scripts/history-scan.ps1`，故"回流共享原件"无目标（未创建、未覆盖）
+  - Base：`534a9a0`；`task/AH-P12-D` 领取提交 `7a0fa4d`（推送后 `ls-remote` 回读一致）；远端 `main` 仍 `0c80361`、`task/AH-P11-01` 仍 `97a66fa`
+  - 脚本哈希：`taskctl.ps1` `D01E014A…`（BOM，40,498 B）；`validate-p12a.ps1` `D1EC6C48…`（31,158 B）；`validate-p12d.ps1` `A6C97043…`（BOM，22,281 B）；`checkpoint-sync.ps1` `A2FC86C3…`（未改，16,168 B）
+  - 5.1 兼容：`taskctl.ps1` 修前解析 35 错、修后 0 错；`validate-p12a.ps1` 修前 13 错、修后 0 错
+  - 常驻规则通道：会话注入的偏好记忆（5 条，ID 见 `docs/collab/DOUBAO_STANDING_RULES.md` §2），备份 `F:\AI-Hub\backups\doubao-standing-instructions-20261128-032638.json`
+  - 门禁语义：0 OK / 2 ERROR / 3 BLOCKED / 4 UNAUTHORIZED / 5 SCOPE；`taskctl.ps1` 另用 0/2/3/4
+  - 真实库 `E:\ob`：本轮 0 次写入；DSH 已安装副本未改
 
 ## 更正记录
 
+- 2026-11-28 04:05（AH-P12-D）：此前"5.1 可用"只验证过脚本能跑，**没验证解析**；实测无 BOM 的 `taskctl.ps1` 在 5.1 有 **35 个解析错误**（`validate-p12a.ps1` 13 个）。补 BOM 后双宿主实跑通过，旧结论作废。
+- 2026-11-28 04:05（AH-P12-D）：`claim -SyncVerified` 原只比对 `HEAD == 本地跟踪引用`，**跟踪引用不是实时远端**（cloneB 在远端已前进时仍通过）。本轮加 `ls-remote` 实时核验 + `E_SYNC_UNVERIFIED`。
+- 2026-11-28 04:05（AH-P12-D）：常驻指令结论修订——豆包 agent_mode 无 `AGENTS.md` 类机制，"自定义指令"在服务端不可写；实际生效层为**会话注入的偏好记忆**（每条 ≤50 字），故规则拆 5 条。
 - 2026-11-28 03:05（AH-P12-A-R1）：v1.1 协议 §9 写"19 字段"是笔误，实际实现为 21；v1.2 校正为 **24 字段**（新增 `artifact_sha`/`receipt_sha`/`remote_head_sha`，`head_sha` 降为别名）。旧表述作废，见协议 §9 与 CHANGELOG v1.2。
 - 2026-11-28 03:05（AH-P12-A-R1）：`SYNC` 表述统一为"**默认 NONE；本任务因任务书显式授权置 CHECKPOINT 并已实推任务分支**"。此前"SYNC=NONE 却记录 CHECKPOINT 推送"的并列表述属表述矛盾，不是事实矛盾。
 - 2026-11-28 03:05（AH-P12-A-R1）：上轮"并发隔离已 EXTEND"实际只验证了分支隔离与不碰他端文件；本轮用裸仓 + 双 clone 补了 CHECKPOINT 领取门禁与非快进拒推，**worktree 双开仍未实测**。

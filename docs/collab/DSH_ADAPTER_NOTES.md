@@ -20,8 +20,9 @@
 | 坑 | 表现 | 规避 |
 |---|---|---|
 | PowerShell 5.1 `-File` 多值截断（R5） | `-AllowPath '.ai/','docs/'` 被拼成一个值，全部判越界（exit 3） | 用 `-Command` + `@('.ai/','docs/')`；参数名不要加引号，否则 `-Action` 会被当成值 |
-| 脚本内 `exit N` 经 `-Command` 调用的退出码会退化成 1 | 拿不到 3/4 的真实码 | 用 `try { & script } catch {}` + `$global:LASTEXITCODE` 回传；见 `validate-p12a.ps1` 的 `Invoke-Taskctl` |
-| `core.quotepath` 默认开启 | 中文路径在 `diff-tree` 输出里变成八进制，白名单匹配失败 | `git -c core.quotepath=false`（已修进 `history-scan.ps1`） |
+| **中文脚本无 BOM（AH-P12-D 已修）** | `taskctl.ps1` / `validate-p12a.ps1` 无 BOM 时，5.1 按 ANSI 解码中文字节 → 解析错误 35 / 13 条（`Unexpected token '}'`），脚本根本跑不起来 | 已在本仓副本补 UTF-8 BOM，5.1 解析 0 错误、功能实跑通过；**DSH 已安装副本未改**，如 DSH 侧要跑这两支脚本，请用本仓版本或自行补 BOM |
+| 脚本内 `exit N` 经 `-Command` 退化 | 用 `-Command` 调脚本时，脚本内 `exit N` 只让 `$?` 变 False，`-Command` 自身退出码仍为 1，非 0/1 语义丢失 | 用 `-File` 调用；或由调用方读 `$global:LASTEXITCODE` 并显式 `exit` |
+| 5.1 把原生命令 stderr 当异常 | `git push` / `git clone` 的正常进度写到 stderr，在 `$ErrorActionPreference='Stop'` 下抛 `NativeCommandError` 并中断 | 调原生工具处局部降级为 `Continue`，只按退出码判断（见两套测试脚本的 `Invoke-Git`） |
 
 ## 4. 状态回写
 

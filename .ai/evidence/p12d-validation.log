@@ -1,0 +1,39 @@
+# AH-P12-D 回归证据（AC-04/05/06/07/08/09/11/12）
+
+# AH-P12-D 回归  2026-11-28T04:03:56+08:00
+sandbox: F:\AI-Hub\test-workspace\p12d-sandbox
+taskctl: F:\AI-Hub\collab\ai-hub-collaboration\adapters\shared\taskctl.ps1
+
+baseline: 54ae6752bfc1e000a2a36c26c555b14b8a60cd17  bare main: 54ae6752bfc1e000a2a36c26c555b14b8a60cd17
+  cmd: taskctl -Action new -TaskId MOCK-D1 -Objective 模拟 CHECKPOINT 领取 -BaseCommit 54ae6752bfc1e000a2a36c26c555b14b8a60cd17 -Issuer chatgpt -Executor any -SyncMode CHECKPOINT -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-D1 -Executor doubao -SyncVerified -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+[D1-claim-live-verified] PASS  exit=0 status=CLAIMED; live check message=True
+  cmd: taskctl -Action new -TaskId MOCK-D2 -Objective 模拟远端领先 -BaseCommit 54ae6752bfc1e000a2a36c26c555b14b8a60cd17 -Issuer chatgpt -Executor any -SyncMode CHECKPOINT -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-D2 -Executor doubao -SyncVerified -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB -> exit=3
+[D2-live-vs-tracking] PASS  tracking==HEAD=True tracking!=live=True exit=3
+  cmd: taskctl -Action new -TaskId MOCK-D3 -Objective 模拟远端分支缺失 -BaseCommit 54ae6752bfc1e000a2a36c26c555b14b8a60cd17 -Issuer chatgpt -Executor any -SyncMode CHECKPOINT -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-D3 -Executor doubao -SyncVerified -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB -> exit=3
+[D3-live-missing] PASS  live branch deleted -> exit=3
+  cmd: taskctl -Action new -TaskId MOCK-D4 -Objective 模拟 SYNC=NONE 普通协作 -BaseCommit 54ae6752bfc1e000a2a36c26c555b14b8a60cd17 -Issuer chatgpt -Executor any -SyncMode NONE -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-D4 -Executor doubao -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-D4 -Executor doubao -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action submit -TaskId MOCK-D4 -Result PASS -ArtifactSha 826c792a190fc227ab6a9adb15d82c69451a8469 -ReceiptSha a9e10cccec07da5e474a1ac362064d9b613e5379 -Executor doubao -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+[D4-none-no-remote-write] PASS  new/claim/start/submit=0/0/0/0 status=SUBMITTED; bare refs unchanged=True
+[D5-plain-task-local-only] PASS  plain task has .ai/tasks=False; bare refs unchanged=True
+  cmd: checkpoint-sync -Stage -Commit (sensitive sample) -> exit=3
+[D6-sensitive-blocked] PASS  exit=3; HEAD unchanged=True
+  cmd: checkpoint-sync -Push (fetch != push) -> exit=4
+[D7-url-mismatch] PASS  exit=4; origin refs unchanged=True; no write to the push-only URL=True
+  cmd: taskctl -Action new -TaskId MOCK-R1 -Objective 模拟竞争领取 -BaseCommit 54ae6752bfc1e000a2a36c26c555b14b8a60cd17 -Issuer chatgpt -Executor any -SyncMode CHECKPOINT -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-R1 -Executor doubao -SyncVerified -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-R1 -Executor dsh -SyncVerified -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneB -> exit=0
+  cmd: checkpoint-sync -Push (A) -> exit=0; (B) -> exit=3
+[D8-race-loser-zero-exec] PASS  same base=True; both local claims ok=0/0; winner A=True remote==A=True; loser B exit=3; markers A=True B=False
+  cmd: powershell.exe 5.1 -File taskctl.ps1 -Action validate -> exit=0
+[D9-winps51] PASS  parse errors taskctl/validate-p12a/validate-p12d = 0/0/0; 5.1 validate exit=0
+  cmd: taskctl -Action index -Root F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12d-sandbox\conc\cloneA -> exit=0
+[D10-index] PASS  index exit=0 root='.ai/tasks' no-abs=True consistent=True
+[D11-no-main-touch] PASS  bare main unchanged=True; real repo HEAD readable=7a0fa4d1e4195dd76055dca691a49a9b0141903f
+
+checked 11 item(s) -> PASS 11 / FAIL 0
+RESULT: PASS

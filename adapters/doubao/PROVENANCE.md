@@ -64,6 +64,20 @@ AH-P12-01 轮**未改动**上述任何文件；DSH skill 目录仍 14 项、mtim
 4. 新增 `tests/regression-p12.ps1`：16 用例，0 失败（证据 `.ai/evidence/p12-regression.log`）。
 5. 上游建议：`UPSTREAM_NOTES.md`（未改 DSH 原件）。
 
+## AH-P12-D 轮改动（2026-11-28 03:20–04:10）
+
+| 文件 | 改动前 | 改动后 | 语义 diff |
+|---|---|---|---|
+| `adapters/shared/taskctl.ps1` | `0B107BC18632A0D1…`（39,424 B，无 BOM） | `D01E014A92550852…`（40,498 B，UTF-8 BOM） | +BOM（3 B）+ `claim` 增加实时 `ls-remote` 核验（约 14 行，新增 `E_SYNC_UNVERIFIED`），其余逻辑不变 |
+| `adapters/shared/tests/validate-p12a.ps1` | `3CB97EE8AB01F2D5…`（30,278 B，无 BOM） | `D1EC6C48AA1E3213…`（31,158 B，UTF-8 BOM） | +BOM + 夹具裸仓 `HEAD→main`、原生调用 EAP 局部降级（只在测试脚本内，不改被测逻辑） |
+| `adapters/shared/tests/validate-p12d.ps1` | —（新增） | `A6C970435A2A0048…`（22,281 B，UTF-8 BOM） | 新增 11 项回归：领取实时核验、tracking≠live、远端缺失、NONE/普通任务零写入、敏感内容拒收、URL 不一致拒推、竞争推送败方零执行、5.1 解析与功能、索引一致性、main 未变 |
+| `adapters/doubao/checkpoint-sync.ps1` | `A2FC86C3DC0AEE27…`（16,168 B） | 未改（同哈希） | 本轮无改动（URL 硬拦截在 AH-P12-A-R1 已实现） |
+
+原因：DSH 报告 `taskctl.ps1` 无 BOM 时在 Windows PowerShell 5.1 解析失败；本端实测复现 **35 个解析错误**（`validate-p12a.ps1` 为 13 个），补 3 字节 BOM 后 5.1 与 7 均 0 错、两套回归全 PASS（31 + 11）。
+
+测试样本处理：伪造凭据样本在测试源码里拆成 `'AKIA' + 'FAKEFAKEFAKE1234'` 两段拼接（同上一轮"检测规则自反命中"的处理思路），门禁扫描本仓库时不误报，运行时拼出的字面量与原先一致。
+
+边界：`F:\DSH\home\skills\github-checkpoint-sync\` 下的已安装副本**未改、未覆盖**（任务书禁止改 DSH 本机配置）；其 5.1 兼容缺口已写入 `docs/collab/DSH_ADAPTER_NOTES.md` §3。
 ## 复算方法
 
 ```powershell

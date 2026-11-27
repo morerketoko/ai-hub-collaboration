@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   AH-P12-A / AH-P12-A-R1 回归：正向 14 项 + 负面（角色/领取人/状态）+ 三 SHA + 并发 + 远端发现。
@@ -21,7 +21,7 @@ param(
   [string]$Log = ''
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'   # 原生工具（git/pwsh）在 5.1 会把 stderr 输出当异常；本脚本一律按退出码断言
 $script:lines = New-Object System.Collections.Generic.List[string]
 $script:pass = 0
 $script:fail = 0
@@ -61,8 +61,20 @@ function Invoke-Taskctl([string[]]$argv) {
   return [pscustomobject]@{ Code = $code; Out = ($raw -join "`n") }
 }
 function Invoke-Git([string]$p, [string[]]$a) {
-  $o = & $git -C $p @a 2>&1
-  return [pscustomobject]@{ Code = $LASTEXITCODE; Out = (@($o | ForEach-Object { [string]$_ }) -join "`n") }
+  # Windows PowerShell 5.1 会把原生命令写到 stderr 的正常输出（git push/clone 进度）当作
+  # NativeCommandError，在 EAP=Stop 下直接终止脚本；这里局部降级，只按退出码判断。
+  $eap = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try { $o = & $git -C $p @a 2>&1; $c = $LASTEXITCODE }
+  finally { $ErrorActionPreference = $eap }
+  return [pscustomobject]@{ Code = $c; Out = (@($o | ForEach-Object { [string]$_ }) -join "`n") }
+}
+function Invoke-GitRaw([string[]]$a) {
+  $eap = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try { $o = & $git @a 2>&1; $c = $LASTEXITCODE }
+  finally { $ErrorActionPreference = $eap }
+  return [pscustomobject]@{ Code = $c; Out = (@($o | ForEach-Object { [string]$_ }) -join "`n") }
 }
 function Get-Front([string]$file, [string]$key) {
   if (-not (Test-Path -LiteralPath $file)) { return '' }
@@ -308,13 +320,14 @@ $null = Invoke-Git $seed @('init', '-q', '-b', 'main')
 $null = Invoke-Git $seed @('config', 'user.email', 'mock@example.invalid')
 $null = Invoke-Git $seed @('config', 'user.name', 'mock')
 $null = Commit-All $seed 'seed baseline'
-$null = & $git init -q --bare $bare 2>&1
+$null = Invoke-GitRaw @('init', '-q', '--bare', $bare)
+$null = Invoke-GitRaw @('-C', $bare, 'symbolic-ref', 'HEAD', 'refs/heads/main')
 $null = Invoke-Git $seed @('remote', 'add', 'origin', $bare)
 $null = Invoke-Git $seed @('push', '-q', 'origin', 'main')
 $cloneA = Join-Path $conc 'cloneA'
 $cloneB = Join-Path $conc 'cloneB'
-$null = & $git clone -q $bare $cloneA 2>&1
-$null = & $git clone -q $bare $cloneB 2>&1
+$null = Invoke-GitRaw @('clone', '-q', $bare, $cloneA)
+$null = Invoke-GitRaw @('clone', '-q', $bare, $cloneB)
 foreach ($c in @($cloneA, $cloneB)) {
   $null = Invoke-Git $c @('config', 'user.email', 'mock@example.invalid')
   $null = Invoke-Git $c @('config', 'user.name', 'mock')

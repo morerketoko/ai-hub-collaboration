@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
   AI-Hub 任务状态机工具（EXECUTION_PROTOCOL v1.2 §9–§12、§14）。
@@ -447,6 +447,19 @@ switch ($Action) {
       if (-not $refSha) { Die ("E_SYNC_STALE: no remote-tracking ref '{0}' -> fetch first, then claim" -f $refName) 3 }
       if ($refSha -ne $headSha) { Die ("E_SYNC_STALE: HEAD {0} != {1} {2} -> pull/readback first" -f $headSha, $refName, $refSha) 3 }
       Say ("sync verified: HEAD == {0}" -f $refName)
+      # 本地跟踪引用 != 实时远端：领取前必须 ls-remote 核对真实 SHA（v1.2 补充，R12-03/AC-06）
+      $brRef = if ($br -like 'refs/heads/*') { $br } else { 'refs/heads/' + $br }
+      $lsr = Invoke-GitOut @('ls-remote', '--heads', $script:Remote, $brRef)
+      if ($lsr.Code -ne 0) {
+        Die ("E_SYNC_UNVERIFIED: ls-remote {0} {1} failed (exit {2}) -> cannot confirm the live remote head, refuse to claim" -f $script:Remote, $brRef, $lsr.Code) 4
+      }
+      $liveSha = @($lsr.Out) | Where-Object { $_ -match ('\s' + [regex]::Escape($brRef) + '$') } |
+        ForEach-Object { ($_ -split '\s+')[0].ToLower() } | Select-Object -First 1
+      if (-not $liveSha) { Die ("E_SYNC_UNVERIFIED: live remote has no {0} -> push the task branch before claiming" -f $brRef) 3 }
+      if ($liveSha -ne $refSha.ToLower()) {
+        Die ("E_SYNC_STALE: live {0}={1} != local tracking {2} -> fetch again (tracking refs are not live)" -f $brRef, $liveSha, $refSha) 3
+      }
+      Say ("live remote verified: {0} = {1} (== tracking ref)" -f $brRef, $liveSha)
     }
     $task.Front['claimed_by'] = @($script:actor)
     $task.Front['claimed_at'] = @((Get-Date).ToString('yyyy-MM-ddTHH:mm:ssK'))

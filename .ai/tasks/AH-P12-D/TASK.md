@@ -49,7 +49,7 @@ acceptance:
   - "AC-11 不影响既有 Skills、知识库、他端工作区和 main"
   - "AC-12 脱敏交付、回滚说明、剩余缺口与冻结建议"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result: 
 branch: task/AH-P12-D
 issue: none
@@ -60,8 +60,9 @@ artifact_sha:
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-28T03:19:21+08:00"
+updated_at: "2026-11-28T03:19:46+08:00"
 ---
+
 
 
 # AH-P12-D · 豆包常驻指令升级及兼容性收尾
@@ -116,3 +117,4 @@ DSH AC-02 必须在真正新 DSH 会话验证其实际加载与触发（用户�
 |---|---|---|---|
 | 发布 | PENDING | chatgpt | 用户授权 |
 | 2026-11-28 03:19 | CLAIMED | doubao |  |
+| 2026-11-28 03:19 | RUNNING | doubao |  |
