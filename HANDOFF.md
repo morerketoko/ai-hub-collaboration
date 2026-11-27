@@ -44,13 +44,17 @@
 
 ## 6. 固定链接
 
-具体 SHA 只写在 `.ai/tasks/AH-P12-A/RECEIPT.md` 与本文件推送后的一行补记中，避免报告自指。取链接时按回执里的 `head_sha` 拼：
+- 成果提交（20 文件）：`84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6`
+- 回执提交（3 文件）：`b9793bb710d0f53ee7e4d580058f302e2f32a90d` ← `task/AH-P12-A` 当前头
+- Base：`0c803610e3194ab359fa7877750206950064fba0`
 
 ```
-report    https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/.ai/reports/AH-P12-A.md
-protocol  https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/docs/collab/COLLAB_PROTOCOL_v1.1.md
-matrix    https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/docs/collab/CAPABILITY_MATRIX.md
-taskctl   https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/adapters/shared/taskctl.ps1
-evidence  https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/.ai/evidence/p12a-validation.log
-compare   https://github.com/morerketoko/ai-hub-collaboration/compare/0c803610e3194ab359fa7877750206950064fba0...<head_sha>
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/.ai/reports/AH-P12-A.md
+protocol  https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/docs/collab/COLLAB_PROTOCOL_v1.1.md
+matrix    https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/docs/collab/CAPABILITY_MATRIX.md
+dsh       https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/docs/collab/DSH_ADAPTER_NOTES.md
+taskctl   https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/adapters/shared/taskctl.ps1
+receipt   https://github.com/morerketoko/ai-hub-collaboration/blob/b9793bb710d0f53ee7e4d580058f302e2f32a90d/.ai/tasks/AH-P12-A/RECEIPT.md
+evidence  https://github.com/morerketoko/ai-hub-collaboration/blob/84cdcff95ff4adc62a6de472a6c1f9ba7b8d35e6/.ai/evidence/p12a-validation.log
+compare   https://github.com/morerketoko/ai-hub-collaboration/compare/0c803610e3194ab359fa7877750206950064fba0...b9793bb710d0f53ee7e4d580058f302e2f32a90d
 ```
