@@ -39,6 +39,7 @@ profile 目录不是 Git 仓库，回滚依赖文件备份而非版本回退。
 6. `<DSH_HOME>/profiles/desktop/cordis.patch.yml`：新增 `- id: llm-siliconflow` 条目，`config.defaultContextWindow: 131072`、`config.maxTokens: 8192`
    - 原因：适配器对不在静态目录内的模型一律用默认 32768 当上下文窗口。用户在桌面 GUI 选中 `deepseek-ai/DeepSeek-V4.1-Flash` 后发消息，出站体约 38,350 tokens 被本地窗口守卫直接拦下、请求未发出（报错原文：「outbound body measures ~38,350 TEXT tokens … vs the model window 32,768」）。把默认窗口提到 128K 后该对话可正常发出
    - 该字段只影响客户端窗口判断，不改变服务端真实上限；若模型实际窗口更小，会由服务端返回 `CONTEXT_WINDOW_EXCEEDED`
+   - 重启后验证：桌面 GUI 选中 `deepseek-ai/DeepSeek-V4.1-Flash` 正常对话，超窗报错消失
 
 备份：`backup/20261128-032527/`（`package.json`、`cordis.patch.yml`、`pnpm-lock.yaml`、`.credentials.yaml`），安装前后哈希见证据日志。
 
@@ -49,7 +50,7 @@ profile 目录不是 Git 仓库，回滚依赖文件备份而非版本回退。
 | AC-01 DSH 正常启动 | PASS | 应用于 03:30:51 重启；`dsh --version` 仍 0.1.5-rc.1；插件 `fiberPhase: active` |
 | AC-02 原 DeepSeek 模型可用 | PASS | 默认模型未改；本会话全程跑在 `deepseek-flash` 上产出本报告 |
 | AC-03 SiliconFlow 模型列表加载 | PASS | `GET /v1/models?sub_type=chat` 返回 60 个模型；静态目录仅 13 个，用只存在于发现结果里的 `Qwen/Qwen3.5-4B` 成功推理 → 走的是动态发现而非回退目录。桌面 GUI 选择器已确认出现 SiliconFlow 分组与模型 |
-| AC-04 普通对话 | PASS | 隔离 profile 内 `Qwen/Qwen2.5-7B-Instruct` 回答「成功」，7.7 s，exit 0；桌面 GUI 侧首次尝试暴露默认窗口过小问题（见 §2 第 6 条），调整 `defaultContextWindow` 后可发出 |
+| AC-04 普通对话 | PASS | 隔离 profile 内 `Qwen/Qwen2.5-7B-Instruct` 回答「成功」，7.7 s，exit 0；桌面 GUI 首次尝试暴露默认窗口过小问题（见 §2 第 6 条），调整 `defaultContextWindow` 并重启后，已在桌面 GUI 用 `deepseek-ai/DeepSeek-V4.1-Flash` 完成一次真实对话（用户确认成功） |
 | AC-05 流式输出 | PASS | 适配器实现为「永远 `stream: true`」，SSE 解析要求 `[DONE]` 收尾（无非流式退路）；实测首 chunk 612 ms、4 个 chunk 结束 |
 | AC-06 推理模型 | PASS | `deepseek-ai/DeepSeek-R1` 正常出结论；`reasoning_content` 283 字符被单独承载，未污染最终答案 |
 | AC-07 Shell 工具调用 | PASS | `pwsh` 执行 `echo hello-tool` 并原样回传，14.2 s，exit 0 |
@@ -117,7 +118,7 @@ profile 目录不是 Git 仓库，回滚依赖文件备份而非版本回退。
 
 ## 9. 未完成 / 风险
 
-- 桌面 GUI 模型选择器是否列出 SiliconFlow 分组，需要人工在界面确认（CLI 无法读取 desktop profile 的组合配置，`--dump-config` 被 Electron 独占拒绝）
+- 桌面 GUI 模型选择器已验证：SiliconFlow 分组可见，选中后可正常对话（AC-03/04 界面侧已完成）
 - 账户级用量/余额查询无法通过 API 完成（410/404）
 - 用户曾在聊天中粘贴 Key，建议轮换后由我更新凭据
 - 插件 peer 依赖声明为 `0.1.5-rc.2`，在本机 `0.1.5-rc.1` 上运行正常，但属于跨补丁版本，官方长期支持范围以插件 README 为准
