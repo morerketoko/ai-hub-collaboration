@@ -1,0 +1,68 @@
+# AH-DSH-SF-03 / ADDENDUM-01 validation log
+
+Date: 2026-11-28 (Asia/Shanghai)
+Executor: dsh (diagnostic channel: native DeepSeek API)
+Host: DSH 0.1.5-rc.1, Node v24.20.0, Windows PowerShell 5.1.26100.8875, git 2.47.1
+Redaction: `<WS>`=F:\dsh试验工作区\dsh-sf-03, `<DSH_HOME>`=F:\DSH\home, `<DSH_APP>`=F:\DSH\Desktop\resources\app.asar, `<NODE>`=node install dir. No key material recorded at any point.
+
+## E1 Custom-provider package identity (read-only)
+
+Command: parse `<DSH_APP>` header (BinaryReader; JSON at offset 16, length 5,669,961; 21,717 entries).
+Observed bundled LLM packages: `@deepseek-ai/dsh-llm`, `dsh-llm-deepseek`, `dsh-llm-deepseek-account`, `dsh-llm-deepseek-api-key`, `dsh-llm-pi-ai`, `dsh-llm-retry`.
+`<DSH_APP>\dsh\node_modules\@deepseek-ai\dsh-llm-pi-ai\package.json`: version `0.2.2-rc.3`, license MIT, deps include `@earendil-works/pi-ai@^1.3.0`; package description: "pi-ai-backed DeepSeek adapter ... design-verification twin of dsh-llm-deepseek".
+Conclusion: the built-in "custom provider" is this bundled plugin; it is present in every profile and dormant until a `providers` route exists.
+
+## E2 Production profile state (read-only, no writes)
+
+`<DSH_HOME>\profiles\desktop\cordis.patch.yml` (170 lines): no `llm-pi-ai` entry; the only LLM layer is `llm-siliconflow` at lines 166-170 (`defaultContextWindow: 131072`, `maxTokens: 8192`). `agent-default-model` remains `provider: deepseek-account`, `model: deepseek-flash`. GUI visibility of "custom provider" therefore depends on GUI state, not on this profile file — no route configured here.
+
+## E3 Isolated profile (created for this addendum, not production)
+
+Command: `dsh --profile sf03-pi --from-default-profile headless --dump-config`
+Result: exit 0; profile `<DSH_HOME>\profiles\sf03-pi` created with `cordis.yml`, `cordis.patch.yml` (`[]`), `package.json` (bundles `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless`).
+`dsh --profile sf03-pi --dump-config` contains `- id: llm-pi-ai` → the plugin is loaded even with zero routes.
+
+## E4 Route C wiring accepted (no production file touched)
+
+Overlay `<WS>\addendum\overlay-pi-ai.yml` (runtime `--patch` layer only):
+provider `sf`, `apiKeyEnv: SILICONFLOW_API_KEY`, `api: openai-completions`, `baseURL: https://api.siliconflow.cn/v1`, `defaultContextWindow: 131072`, `defaultMaxTokens: 8192`, model `deepseek-ai/DeepSeek-V4.1-Flash` with `contextWindow: 131072`.
+`dsh --profile sf03-pi --patch <overlay> --dump-config`: the composed `llm-pi-ai` entry shows the provider block verbatim → schema accepted. Credential was resolved from the existing `<DSH_HOME>\.credentials.yaml` ref; no key was written to any config.
+
+## E5 Route C real call (plain)
+
+Command: `dsh --profile sf03-pi --patch <overlay> "Reply with exactly PI_AI_OK and nothing else."`
+Result: exit 0, elapsed 3697 ms, stdout `PI_AI_OK`; host printed a reasoning channel (`dsh: reasoning: ...`) → V4.1-Flash thinking is surfaced by pi-ai.
+
+## E6 Route C real call (tool round-trip)
+
+Probe file `<WS>\addendum\probe.txt` = `TOKEN-42-C-ROUTE`.
+Command: `dsh --profile sf03-pi --patch <overlay> "Read the file ...\probe.txt using your file tools, then reply with only its exact contents."`
+Result: exit 0, elapsed 4105 ms, stdout `TOKEN-42-C-ROUTE` → tool call dispatched and result fed back correctly.
+
+## E7 Route A real call (native DeepSeek, same profile/fixture)
+
+Overlay `overlay-native.yml` sets `agent-default-model` to `provider: deepseek-official`, `model: deepseek-flash`.
+Same tool prompt: exit 0, elapsed 3745 ms, stdout `TOKEN-42-C-ROUTE`.
+
+## E8 Route B (SiliconFlow adapter) reference results from the original deliverable
+
+`tests/sse.mjs <dir> --expect-baseline`: baseline 14/14 with A3/A6/A8 marked baseline-expected failures; patched 14/14 pass, exit 0.
+Real API (6 calls, E4 of the original evidence): SF V4.1-Flash patched 482 ms / baseline 417 ms; tool calls 399 ms / 510 ms; native `deepseek-chat` 330 ms / 431 ms; usage input 35, output 9-17; cost ¥0.01296 at ceiling prices.
+Budget gate: `SF03_BUDGET_CNY=0.0001` → `BUDGET_EXCEEDED` before any HTTP.
+
+## E9 Context plug-in inventory (read-only)
+
+`<DSH_HOME>\profiles\desktop\package.json`: bundle list includes `billion-context`; dependency `billion-context@0.1.216`. `<DSH_HOME>\profiles\desktop\node_modules\billion-context\dsh.bundle.patch.yml`:
+- `insert`: `bili-native` (name `billion-context`), `bili-compaction-gate` (name `billion-context/dsh-compaction-gate`);
+- `compaction-basic: auto: false` (stock compaction disabled);
+- `preset-standard|preset-ptc|preset-minimal|preset-cordis: inject: [biliBasicCompactionPolicy]`;
+- `llm-deepseek` / `llm-deepseek-account` retryPolicy rewritten to include `MALFORMED_RESPONSE`.
+No `billion-context` entry in `<DSH_HOME>\profiles\sf03-pi` (headless profile) → routes A/C above ran without compression; window was therefore declared explicitly in the overlay.
+
+## E10 TASK.md encoding defect (reported, not rewritten)
+
+`git show HEAD:.ai/tasks/AH-DSH-SF-03/TASK.md`: 5,830 chars, 2,899 CJK chars, 44 mojibake characters; lines 19, 20, 60-65 show UTF-8 bytes decoded as GBK (e.g. line 19 `"鐢熶骇 profile銆侀粯璁ゆā鍨嬨€佸凡瀹夎鎻掍欢..."`). These are requirement lines (forbidden scope, P0/P1 priorities). Left untouched per ADDENDUM-01 §boundary.
+
+## E11 Budget accounting (cumulative, ceiling prices)
+
+Original 6 real calls: ¥0.01296. Addendum host calls: 2 × route C (~60 in / ~40 out tokens each), 1 × route A (~60 in / ~60 out) → < ¥0.0005. Cumulative ≈ ¥0.0135 of the ¥1.00 cap (1.4%). No paid request was made after this accounting.
