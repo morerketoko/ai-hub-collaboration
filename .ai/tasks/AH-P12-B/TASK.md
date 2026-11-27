@@ -47,8 +47,8 @@ acceptance:
   - "AC-15 不影响 Vault、他端工作区或 main"
   - "AC-16 不新增独立 Skill，例外须提供证据"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: PASS
+status: ACCEPTED
+result: PARTIAL
 branch: task/AH-P12-B
 issue: none
 supersedes: 
@@ -119,3 +119,4 @@ AGENTS 仅保存触发规则和协议入口；修改前备份，检测冲突，�
 | 2026-11-28 02:50 | CLAIMED | dsh |  |
 | 2026-11-28 02:50 | RUNNING | dsh |  |
 | 2026-11-28 03:12 | SUBMITTED | dsh |  |
+| 上游复审 | ACCEPTED | chatgpt | PARTIAL; controlled pilot only; see REVIEW.md |

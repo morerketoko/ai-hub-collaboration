@@ -9,9 +9,9 @@
     "CHANGES_REQUESTED": 0,
     "RUNNING": 0,
     "BLOCKED": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "REVIEWING": 0,
-    "ACCEPTED": 1
+    "ACCEPTED": 2
   },
   "tasks": [
     {
@@ -29,8 +29,8 @@
     },
     {
       "task_id": "AH-P12-B",
-      "status": "SUBMITTED",
-      "result": "PASS",
+      "status": "ACCEPTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "dsh",
       "claimed_by": "dsh",
