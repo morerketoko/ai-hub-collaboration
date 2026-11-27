@@ -1,0 +1,85 @@
+KA-P20-01 validation log (sanitized)
+at: 2026-11-28
+env: Python 3.12.0 (PyYAML 6.0.3, jsonschema 4.26.0) / git 2.47.1.windows.1 / PowerShell 7
+scope: synthetic vault + local bare remotes (remote.git / alt.git) + sandbox atlas clone on task/KA-P20-01
+constraints honored: no write to real vault, no scheduled task registered/enabled, no merge to main, no private notes copied
+verdict: 60 checks, PASS 60 / FAIL 0, exit 0
+
+--- selftest output ---
+python  : <PYTHON312>
+sandbox : <SANDBOX>
+[PASS] T01-1 首次导出 exit 0 — privacy    : secret_hits=0 personal_flags=0
+[PASS] T01-2 verify_export PASS — exit=0
+[PASS] T02-1 create 被应用 exit 0 — exit=0 result=OK
+[PASS] T02-2 落盘字节 == 包内容
+[PASS] T02-3 账本记录 applied + 前后哈希
+[PASS] T02-4 同包重放为 noop，文件不变
+[PASS] T02-5 导出器把新增笔记纳入（counts/索引/verify） — videos=3 verify=0
+[PASS] T03-1 append 被应用 exit 0 — exit=0
+[PASS] T03-2 原字节完整保留（严格前缀）
+[PASS] T03-3 账本 before/after 哈希正确
+[PASS] T03-4 写前备份存在 — changes/backups/txn-d3b3089beba9/01 盒子/视频笔记/视频甲.md
+[PASS] T04 无授权包（authorization 为空） → E_APPROVAL_ID exit 4 — exit=4 codes=['E_APPROVAL_ID']
+[PASS] T05 批准记录未入库 → E_APPROVAL_UNTRACKED exit 4 — exit=4 codes=['E_APPROVAL_UNTRACKED']
+[PASS] T06 不可信批准人 → E_APPROVAL_UNTRUSTED exit 4 — exit=4 codes=['E_APPROVAL_UNTRUSTED']
+[PASS] T07 批准已过期 → E_APPROVAL_EXPIRED exit 4 — exit=4 codes=['E_APPROVAL_EXPIRED']
+[PASS] T08 包内自称授权 → E_SELF_AUTH exit 4 — exit=4 codes=['E_SELF_AUTH']
+[PASS] T09 新增目标已存在 → E_TARGET_EXISTS exit 3 — exit=3 codes=['E_TARGET_EXISTS']
+[PASS] T10 大小写近似同名 → E_CASE_COLLISION exit 3 — exit=3 codes=['E_CASE_COLLISION']
+[PASS] T11 同目录同标题查重 → E_DUP_TITLE exit 3 — exit=3 codes=['E_DUP_TITLE']
+[PASS] T11b 判为隔离而非直接落盘
+[PASS] T12 create 携带 base_sha256 → E_SCHEMA exit 3 — exit=3 codes=['E_SCHEMA']
+[PASS] T13 追加基线不一致 → E_BASE_MISMATCH exit 3 — exit=3 codes=['E_BASE_MISMATCH']
+[PASS] T13b 基线不一致时文件未变
+[PASS] T14 追加内容不以换行开头 → E_APPEND_SHAPE exit 3 — exit=3 codes=['E_APPEND_SHAPE']
+[PASS] T15 追加目标不存在 → E_TARGET_MISSING exit 3 — exit=3 codes=['E_TARGET_MISSING']
+[PASS] T16 包内容被篡改 → E_CONTENT_HASH exit 3 — exit=3 codes=['E_CONTENT_HASH']
+[PASS] T17 删除请求 → E_OP exit 3 — exit=3 codes=['E_OP']
+[PASS] T18 移动/重命名请求 → E_OP exit 3 — exit=3 codes=['E_OP']
+[PASS] T19 路径穿越 .. → E_PATH_TRAVERSAL exit 3 — exit=3 codes=['E_PATH_TRAVERSAL']
+[PASS] T20 绝对路径（盘符） → E_ABS_PATH exit 3 — exit=3 codes=['E_ABS_PATH']
+[PASS] T21 UNC 路径 → E_ABS_PATH exit 3 — exit=3 codes=['E_ABS_PATH']
+[PASS] T22 ADS 冒号 → E_ADS exit 3 — exit=3 codes=['E_ADS']
+[PASS] T23 保留设备名 → E_RESERVED exit 3 — exit=3 codes=['E_RESERVED']
+[PASS] T24 以点结尾（Windows 歧义） → E_TARGET exit 3 — exit=3 codes=['E_TARGET']
+[PASS] T25 越界根目录 → E_ROOT exit 3 — exit=3 codes=['E_ROOT']
+[PASS] T26 凭据类内容 → E_SECRET exit 3 — exit=3 codes=['E_SECRET']
+[PASS] T26b 凭据内容未落盘
+[PASS] T27 疑似个人信息 → E_PERSONAL exit 3 — exit=3 codes=['E_PERSONAL']
+[PASS] T27b 个人信息未落盘、包被隔离
+[PASS] T28 同 change_id 不同内容被拒 — exit1=0 codes=['E_DUP_ID_CONFLICT']
+[PASS] T29 junction/重解析点拒绝 → E_LINK exit 3 — exit=3 codes=['E_LINK']
+[PASS] T29b 链接外目录未被写入
+[PASS] T30 单实例锁：持锁时拒绝 — exit=3
+[PASS] T31 超时锁可显式打破并继续 — exit=0 result=OK
+[PASS] T32 push URL 与 fetch 不一致被拒 — exit=4
+[PASS] T33 main 分支禁止导入 — checkout=0 exit=4 error=E_BRANCH
+[PASS] T34 沙箱策略 preflight 通过 — exit=0
+[PASS] T35 中断后恢复：识别已落盘并记账 — recovered=1
+[PASS] T35b 恢复后未重复追加
+[PASS] T36 中断（未落盘）后重试成功 — exit=0 retryable=1 bytes_ok=True
+[PASS] T37 无变化：不写文件、不产生空提交
+[PASS] T38 导出器不改动 changes/（变更包不被覆盖）
+[PASS] T39 导出校验失败 → 非 0 且报告 FAIL — exit=2
+[PASS] T39b 还原后恢复 PASS
+[PASS] T40 JSON Schema：合规包通过、缺字段被拒 — good=True bad_rejected=True
+[PASS] T41 调度预演只输出命令、不注册 — exit=0
+[PASS] T42 确认系统中没有该计划任务 — query_exit=1
+[PASS] T43 真实 Vault 指纹未变 — files=452
+[PASS] T44 真实 Atlas 仓库未被测试写入（HEAD 未变） — 7d601bbd vs 7d601bbd
+[PASS] T45 真实变更区未被测试污染（无遗留包） — []
+
+checked 60 item(s) -> PASS 60 / FAIL 0
+RESULT: PASS
+
+
+--- production preflight (private repo, read-only) ---
+action: preflight (no round, no write)
+exit: 0
+checks: remote-url ok (single origin, fetch==push) / branch ok (task/*) / private-visibility ok (PRIVATE)
+remote: https://github.com/morerketoko/knowledge-atlas.git
+
+--- isolation proof ---
+real vault: 0 files modified after task start (mtime scan); plugin data.json sha256 unchanged
+private repo: main untouched (baseline c32194a5), work only on task/KA-P20-01
+public repo: main untouched, this branch holds only sanitized metadata
