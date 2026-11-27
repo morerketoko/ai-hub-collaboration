@@ -37,7 +37,7 @@ acceptance:
   - "AC-7 至少两条后续路线及相对成本"
   - "AC-8 正式环境及既有插件无修改；脱敏交付与固定 SHA 回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/OBWEB-20261128-01
 issue: none
@@ -48,7 +48,7 @@ artifact_sha: 985e2d9b8d1067a1a8045164740889e964e768cd
 receipt_sha: 1312f7f71f54271eb0d7c9c2709f5aa48b277777
 remote_head_sha: 24efe299482e9af26fc3d5bc949e18bcf25e09be
 head_sha: 985e2d9b8d1067a1a8045164740889e964e768cd
-updated_at: "2026-11-28T04:53:10+08:00"
+updated_at: "2026-11-28T04:54:46+08:00"
 ---
 
 
@@ -86,3 +86,4 @@ G 汇总：逐项给出 PASS/PARTIAL/FAIL/BLOCKED/UNKNOWN、可重复证据及�
 | 2026-11-28 04:46 | RUNNING | dsh |  |
 | 2026-11-28 04:52 | SUBMITTED | dsh |  |
 | 2026-11-28 04:53 | SUBMITTED | dsh |  |
+| 上游 r1 审查 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md，定向补验 |
