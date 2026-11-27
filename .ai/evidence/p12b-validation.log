@@ -1,0 +1,19 @@
+﻿[PASS] AC-03 | task id locates remote task branch without main | exit=0
+[PASS] AC-04 | remote task enumeration independent of main | exit=0 tasks=4
+[PASS] AC-05 | executor/depends/base/scope verified from packet | fields present
+[PASS] SETUP | issuer creates mock task via taskctl new | exit=0 created=True
+[PASS] AC-06a | start rejected before claim | exit=3 status: PENDING
+[PASS] AC-06b | claim only effective after remote readback | exit=0 remote=8c7f3b809acfb146a6cc37b82afc798bde189c74
+[PASS] AC-06c | RUNNING after confirmed claim | exit=0 status: RUNNING
+[PASS] AC-07a | second endpoint cannot take over claimed task | exit=3
+[PASS] AC-07b | losing clone cannot overwrite remote ref | stale_claim_exit=3 push_exit=1 remote_unchanged=True
+[PASS] AC-13 | sensitive content rejected by gate | exit=3
+[PASS] AC-11 | SYNC=NONE task writes nothing to remote | refs_unchanged=True start_exit=0
+[PASS] AC-14a | artifact submitted with artifact_sha | exit=0 status: SUBMITTED
+[PASS] AC-14b | CHANGES_REQUESTED recorded by issuer | exit=0 status: CHANGES_REQUESTED
+[PASS] AC-14c | executor resumes after CHANGES_REQUESTED | exit=0 status: RUNNING
+[PASS] AC-15 | no impact on main, shared clone or Obsidian vault | main_unchanged=True collab_unchanged=True
+[PASS] AC-16 | no new Skill directory created | skills=14
+[PASS] AC-01 | backup exists and original sections retained | backup=True missing=
+[PASS] AC-02 | new rules present in effective AGENTS.md | markers present
+
