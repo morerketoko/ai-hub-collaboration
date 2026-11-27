@@ -1,0 +1,177 @@
+sandbox: F:\AI-Hub\test-workspace\p12-sandbox
+adapter: F:\AI-Hub\adapters\doubao
+git:     git version 2.47.1.windows.2
+T1: PASS - patterns.ps1 与 precheck.ps1 规则逐项一致（name=8/binary=2/secret=10）
+T2a: PASS - 旧写法 git commit --only 复现：提交内容来自工作区，未检查的伪造凭据进入 Commit = True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t2-p01-new
+    head:   fe6466bee3487eaabe3c02a42030280bdc60138f
+    branch: main
+    allow:  .ai/, ok.md
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t2-p01-new
+    branch:  main
+    head:    fe6466bee3487eaabe3c02a42030280bdc60138f
+    remotes: 
+    staged:  1
+      [ok] ok.md (0 MB)
+    RESULT: PASS
+    precheck exit: 0
+    [main 590909c] checkpoint(T2): index-only
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    head:   590909c3c31ddbf8253ef379060615466ea389bd
+    commit verified: 1 file(s), all blob hashes == checked index
+    SYNC = NONE (no push performed)
+T2b: PASS - 新写法 exit=0；提交内容含伪造凭据=False；工作区改动保留=True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t3-first-push
+    head:   244279cc7de96ac7066222c9c1dffd3e58048d51
+    target: origin/refs/heads/main
+    base:   (none - remote branch absent -> first push: scan full history)
+    range:  244279cc7de96ac7066222c9c1dffd3e58048d51 -> 2 commit(s) to push
+    BLOCK: c363abb: docs/leak.md -> secret-like content added in this commit (pattern: gh[pousr]_[A-Za-z0-9]{20,})
+    checked 2 commit(s) -> 1 issue(s)
+    RESULT: BLOCKED
+T3: PASS - 首次推送全历史：exit=3（期望 3），命中 leak.md=True，按凭据内容判定=True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t4-with-base
+    head:   6b431321410858b00ed03459741b471e814ac8fa
+    target: origin/refs/heads/main
+    base:   6287e925569676bdb054da31d6dcab63b78c07f7 (remote)
+    range:  6287e925569676bdb054da31d6dcab63b78c07f7..6b431321410858b00ed03459741b471e814ac8fa -> 2 commit(s) to push
+    BLOCK: 208f4e5: docs/leak.md -> secret-like content added in this commit (pattern: sk-[A-Za-z0-9]{20,})
+    checked 2 commit(s) -> 1 issue(s)
+    RESULT: BLOCKED
+T4: PASS - 有基线 base..HEAD：exit=3（期望 3），命中 leak.md=True，按凭据内容判定=True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t5-bad-base
+    head:   1e1bf4fb02a6267b954c88bb9032a189fbcc80f7
+    target: origin/refs/heads/main
+    ERROR: cannot resolve remote base: git ls-remote failed (exit 128)
+    RESULT: ERROR
+T5: PASS - 基线不可解析：exit=2（期望 2，不得当作空结果 PASS）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    head:   b81f9cf9ee944ce54d62eeb1115e0a218a20c476
+    branch: main
+    allow:  .ai/, docs/
+    index: empty (nothing to commit)
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    branch:  main
+    head:    b81f9cf9ee944ce54d62eeb1115e0a218a20c476
+    remotes: origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git (fetch) | origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git (push)
+    staged:  0
+    RESULT: PASS (nothing staged)
+    precheck exit: 0
+    push-url verified: F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git
+    --- history scan ---
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    head:   b81f9cf9ee944ce54d62eeb1115e0a218a20c476
+    target: origin/refs/heads/main
+    base:   (none - remote branch absent -> first push: scan full history)
+    range:  b81f9cf9ee944ce54d62eeb1115e0a218a20c476 -> 1 commit(s) to push
+    checked 1 commit(s) -> clean
+    RESULT: PASS
+    history-scan exit: 0
+    push: origin HEAD:main
+    To F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git
+     * [new branch]      HEAD -> main
+    ls-remote: b81f9cf9ee944ce54d62eeb1115e0a218a20c476	refs/heads/main
+    PUSH: OK (verified)
+T6a: PASS - 唯一且匹配的 push URL：exit=0（期望 0），裸仓已收到提交=True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    head:   215fa5d7f83af4899ba51028a59b19bfeae5a925
+    branch: main
+    allow:  .ai/, docs/
+    index: empty (nothing to commit)
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    branch:  main
+    head:    215fa5d7f83af4899ba51028a59b19bfeae5a925
+    remotes: origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git (fetch) | origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote-b.git (push)
+    staged:  0
+    RESULT: PASS (nothing staged)
+    precheck exit: 0
+    ERROR: UNAUTHORIZED: push url 'F:\AI-Hub\test-workspace\p12-sandbox\t6-remote-b.git' != authorized 'F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git'
+T6b: PASS - 两个 push URL：exit=4（期望 4，歧义拒绝）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    head:   215fa5d7f83af4899ba51028a59b19bfeae5a925
+    branch: main
+    allow:  .ai/, docs/
+    index: empty (nothing to commit)
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t6-push-url
+    branch:  main
+    head:    215fa5d7f83af4899ba51028a59b19bfeae5a925
+    remotes: origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote.git (fetch) | origin	F:\AI-Hub\test-workspace\p12-sandbox\t6-remote-b.git (push)
+    staged:  0
+    RESULT: PASS (nothing staged)
+    precheck exit: 0
+    ERROR: UNAUTHORIZED: push url 'F:\AI-Hub\test-workspace\p12-sandbox\t6-remote-b.git' != authorized 'https://github.com/someone/else'
+T6c: PASS - 授权 URL 不符：exit=4（期望 4）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t7-whatif
+    head:   11cac5cdb032017c7867036437bc0a37ea648486
+    branch: main
+    allow:  .ai/, docs/
+    whatif: temp index C:\Users\DIY\AppData\Local\Temp\aihub-whatif-6d657c3a3f6c407dac6457239dba580d.index (real index untouched)
+    staged: 1 file(s)
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t7-whatif
+    branch:  main
+    head:    11cac5cdb032017c7867036437bc0a37ea648486
+    remotes: 
+    staged:  1
+      [ok] docs/new.md (0 MB)
+    RESULT: PASS
+    precheck exit: 0
+    whatif: real index 6403DC5D36CB5E4EF4A3387D70D43FED07832B3CF61D811FBCC872FDE960C4EA -> 6403DC5D36CB5E4EF4A3387D70D43FED07832B3CF61D811FBCC872FDE960C4EA
+    whatif: head      11cac5cdb032017c7867036437bc0a37ea648486 -> 11cac5cdb032017c7867036437bc0a37ea648486
+    WHATIF: finished (index/worktree/HEAD unchanged, no commit, no push)
+T7a: PASS - 预演：exit=0，索引 不变，HEAD 不变，暂存区 0 个文件（期望 0/不变/不变/0）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t7-whatif
+    head:   11cac5cdb032017c7867036437bc0a37ea648486
+    branch: main
+    allow:  .ai/, docs/
+    whatif: temp index C:\Users\DIY\AppData\Local\Temp\aihub-whatif-16f4122c935d4099b4f271a6a7663694.index (real index untouched)
+    BLOCK: .env -> staged but outside whitelist
+    ERROR: index contains out-of-scope files (refuse to commit)
+T7b: PASS - 预演时手工暂存的越界 .env：exit=5（期望 5），索引未变=True
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t8-allowpath
+    head:   (no commit yet)
+    branch: main
+    ERROR: whitelist line 1 contains ',' -> ambiguous array entry, put one entry per line: '.ai/,docs/'
+T8: PASS - 单行含逗号的白名单：exit=2（期望 2，显式报错）
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t9-legacy
+    branch:  main
+    head:    3214de4597b07fdcf00ec7792d0aa99d2e7858b6
+    remotes: 
+    staged:  1
+      [BLOCK] .env (0 MB)
+    BLOCK: .env -> outside allowed scope (.ai/, docs/)
+    BLOCK: .env -> sensitive filename pattern '(^|/)\.env(\.|$)'
+    BLOCK: .env -> secret-like content (pattern: \b(api[_-]?key|access[_-]?token|secret|password|passwd)\b\s*[:=]\s*["']?[A-Za-z0-9_\-\.]{12,})
+    RESULT: BLOCKED
+T9a: PASS - precheck 直接拦 .env：exit=3（期望 3）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t9-legacy
+    head:   3214de4597b07fdcf00ec7792d0aa99d2e7858b6
+    branch: main
+    allow:  .ai/, docs/
+    BLOCK: .env -> staged but outside whitelist
+    ERROR: index contains out-of-scope files (refuse to commit)
+T9b: PASS - 编排层拦越界暂存：exit=5（期望 5）
+    repo:   F:/AI-Hub/test-workspace/p12-sandbox/t9-legacy
+    head:   3214de4597b07fdcf00ec7792d0aa99d2e7858b6
+    branch: main
+    allow:  .ai/, docs/
+    index: empty (nothing to commit)
+    --- precheck ---
+    repo:    F:/AI-Hub/test-workspace/p12-sandbox/t9-legacy
+    branch:  main
+    head:    3214de4597b07fdcf00ec7792d0aa99d2e7858b6
+    remotes: 
+    staged:  0
+    RESULT: PASS (nothing staged)
+    precheck exit: 0
+    ERROR: UNAUTHORIZED: -Push given without -AllowPush (SYNC=NONE)
+T9c: PASS - 无 -AllowPush 的推送：exit=4（期望 4）
+    -File     exit=0 tags=2 yaml=True -> tags-file-form.md
+    -Command  exit=0 tags=2 yaml=True -> tags-cmd-form.md
+T10: PASS - Tags 归一 + 严格 YAML：-File=2 项 / -Command=2 项（期望均为 2，且两侧 YAML_OK）
+
+SUMMARY: 0 case(s) failed

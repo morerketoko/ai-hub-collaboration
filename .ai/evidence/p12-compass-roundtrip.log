@@ -1,0 +1,76 @@
+# Compass 测试 Vault 闭环（AH-P12-01 · 2026-11-28 01:15 +08:00）
+
+测试 Vault：`F:\AI-Hub\test-workspace\compass-p12`（**非真实库**；真实库 `E:\ob` 全程未被写入）
+执行宿主：`powershell.exe` 5.1（严格模拟 PS 5.1 环境；pwsh 7 另测通过）
+
+## 1) 检索（空库）
+
+```
+NO_MATCH  vault=F:\AI-Hub\test-workspace\compass-p12  query=间隔重复
+```
+
+## 2) 创建（New-CompassNote.ps1）
+
+```
+{
+    "action": "CREATE",
+    "title": "间隔重复的记忆机制",
+    "path": "F:\\AI-Hub\\test-workspace\\compass-p12\\08 参考资料\\间隔重复的记忆机制.md",
+    "reasons": [],
+    "duplicates": [],
+    "overlaps": [],
+    "yamlVerify": "YAML_OK(strict)",
+    "contentHash": "D1B59561D9EE7A1B8F4066DED43379B719CCDA23587A9EADF2838DD092D764AA",
+    "dryRun": false
+}
+```
+
+## 3) 回读（文件实际内容）
+
+```
+---
+title: "间隔重复的记忆机制"
+created: 2026-11-28 01:15
+updated: 2026-11-28 01:15
+type: knowledge
+category: "08 参考资料"
+tags: ["学习方法", "记忆"]
+source: "https://example.invalid/src"
+status: seed
+content_hash: D1B59561D9EE7A1B8F4066DED43379B719CCDA23587A9EADF2838DD092D764AA
+compass: "knowledge-compass"
+---
+
+间隔重复的核心：在遗忘临界点复习。
+
+- 要点一
+- 要点二
+```
+
+要点：`tags` 为 **2 项**（`-Tags` 数组在 `-Command` 形态下正常；`-File` 形态本轮修复前会被合并成 `["a','b"]`，见回归 T10）；`yamlVerify = YAML_OK(strict)`（PyYAML `safe_load` 断言为 mapping）。
+
+## 4) 重复入库（同标题 + 同正文）
+
+```
+"action": "SKIP"
+"reasons": [ "EXACT_DUPLICATE" ]
+files = 1        # 未生成第二份，查重生效
+```
+
+## 5) 再检索（有内容）
+
+```
+MATCH 1 files  vault=F:\AI-Hub\test-workspace\compass-p12  query=间隔重复
+file                                                                   rel                               titleHit hits
+----                                                                   ---                               -------- ----
+F:\AI-Hub\test-workspace\compass-p12\08 参考资料\间隔重复的记忆机制.md 08 参考资料\间隔重复的记忆机制.md     True     2
+```
+
+## 6) 真实库写入检查
+
+```
+最新 md: E:\ob\docs\knowledge-radar-freshness-report.md  2026-11-28 00:20:29
+今日被改 md 数: 1        # 即上述文件，早于本轮开始（01:00 之后 0 次写入）
+```
+
+结论：检索 / 创建 / 回读 / 查重 / 严格 YAML 五项全部按预期工作；测试写入全部落在 `test-workspace`，`E:\ob` 与 `E:\ob仓库` 均未被触碰。

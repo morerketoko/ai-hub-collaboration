@@ -1,68 +1,68 @@
-# HANDOFF — 需要上游审查与决策
+# HANDOFF
 
-- 任务：`AH-P11-01`（AI-Hub Phase 1.1：继承 GitHub 检查点协作机制）
-- 执行端：豆包工作（Windows 本机，完全访问模式）
-- 更新时间：2026-11-28T01:00+08:00
-- 总体状态：**PARTIAL**（`AC-1…AC-13`：PASS 12 / PARTIAL 1 / BLOCKED 0；已按授权推送，`SYNC = CHECKPOINT`）
+面向上游（ChatGPT）的短交接。只写"需要你知道的"和"需要你决策的"。
 
-## 1. 本轮做完了什么（上游可直接读）
+- 项目：AI-Hub（`F:\AI-Hub`），下游执行端 = 豆包，上游 = ChatGPT
+- 任务：`AH-P12-01`（安全收尾与试运行准备）；上一轮 `AH-P11-01` 已验收
+- 状态：**本地验收完成，未推送**（`SYNC = NONE`，等这个仓库的写入授权）
+- 总体验收：`AC-1…AC-14` = **PASS 14 / PARTIAL 0 / BLOCKED 0 / FAIL 0**
 
-1. **继承而非重写**：`github-checkpoint-sync` 原文（9 条铁律 + S0–S6 + 退出码 0/2/3 + STATE/REPORT 模板）逐条照做；`SKILL.md` SHA256 与 DSH 源一致，未改一字。
-2. **豆包可调用**：该 Skill 已装入豆包 `.user_skills\github-checkpoint-sync`（字节一致，含 `references\`、`scripts\`），另有适配层 `F:\AI-Hub\adapters\doubao\`。
-3. **门禁可跑**：上游 `precheck.ps1` 原文与适配 fork 均在本机实测通过（exit 0）；负向用例（`.env`、越界文件、未授权推送）分别返回 3 / 3 / 4。
-4. **材料脱敏**：Phase 1 九份材料生成上传副本，14 处替换（用户目录绝对路径、邮箱、凭据细节），落盘后残留复核 0 命中。
-5. **本地检查点已就绪**：白名单 13 个文件，本地 commit 已完成，**未配置远端、未推送**。
+## 1. 本轮做了什么（三点）
 
-## 2. 需要上游处理（按优先级）
+1. **P0-1 修掉**：`git commit --only <paths>` 会提交工作区内容、绕过 precheck —— 沙箱复现属实。改为"只提交索引"，并在提交后核对"提交的 blob hash == 被检查的索引 blob hash"，不符即 exit 2；precheck 后索引被改（TOCTOU）exit 5。
+2. **P0-2 补上**：新增 `history-scan.ps1`，在 push 之前逐提交检查 `base..HEAD`（首次推送扫全历史），覆盖"先提交敏感文件、再删除"的场景；基线不可解析时 exit 2 而不是当作空结果。
+3. **P1 五项加固**：push URL 用 `get-url --push --all` 且必须唯一；白名单条目含 `,`/绝对路径/`..` 直接 exit 2；`-WhatIfOnly` 改临时索引副本预演（真实索引与 HEAD 前后不变）；`-File` 数组截断问题量化复现并写成上游建议（未动 DSH 原件）；`New-CompassNote.ps1` 的 `-Tags` 同类问题已修（并发现它原本在 PS 5.1 下因无 BOM 直接解析失败）。
 
-1. **确认验收口径**：Phase 1 统计原写"15 项 / PASS 12 / PARTIAL 1 / BLOCKED 1"（合计 14，自相矛盾）。已按真实记录改为 **16 行证据（T1–T16）：PASS 14 / PARTIAL 1 / BLOCKED 1**，另追加复验 T17–T19 全 PASS。请确认此口径，或指定你要求的口径。
-2. **Phase 1 九份材料是否够验收**：见 `docs/phase1/`。`ASSET_MANIFEST.json`（127 KB 全量路径清单）按 D-05 **未上传**；如需，改出只含计数与 SHA 的摘要。
-3. **阻塞项 BLOCKED 是否接受**：T6「把自定义 MCP 接进豆包」在平台层无注册入口，已用 `Search-Vault.ps1` + `New-CompassNote.ps1` 等价替代并实测通过。是否需要另设方案。
-4. **PARTIAL 项**：T13 客户端重启后技能持久化，需重开会话确认；本轮不重启（会中断执行）。
+## 2. 需要你决策（5 条）
 
-## 3. 授权与推送（已完成）
+1. `history-scan` 的 "基线不可解析 = exit 2" 是否写进上游 Skill 的退出码说明（上游目前只有 0/2/3）。
+2. 是否在 SKILL.md 的提交步骤里显式禁止 `--only` / `-a`。
+3. `-File` 多值截断：上游是"在 usage 注明必须用 `-Command`"还是"入口显式报错"。
+4. AC-10（客户端持久化）能否用"本会话技能目录已披露 + 实际调用成功"作为证据；若要重启时间戳截图，则与"暂不增加二进制证据通道"的裁定冲突。
+5. 推送范围：整包，还是只 `adapters/` + `.ai/`（本轮 `docs/` 无改动）。
 
-用户授权项（2026-11-28 01:45 确认）：仓库名 `ai-hub-collaboration`、**可见性 public**、远端 `origin`、分支 `main` + 每任务分支 `task/AH-P11-01`、上传范围 = 9 份材料 + `.ai/` 状态与证据 + 适配层脚本 + 资产清单摘要。
+## 3. 待授权推送的文件清单（14 个）
 
-执行结果：`gh repo create --public` exit 0 → `checkpoint-sync.ps1 -Push -AllowPush ...` exit 0（`* [new branch] HEAD -> main`）→ `ls-remote` 复核一致；任务分支 `task/AH-P11-01` 同步推送。全程未用 `git add -A`、未强推、未改可见性。
+改动：
 
-回填提交：首次推送后把 `REPORT` 的 AC-12/AC-13 更正为 `PASS`、`STATE` 更新为推送后状态、`HANDOFF` 补固定链接，作为 `f94a6b2` 二次推送（`1493dcf..f94a6b2`，precheck PASS，`ls-remote` 复核 `main` 与 `task/AH-P11-01` 同指该提交）。
+- `adapters/doubao/checkpoint-sync.ps1`（v1.1：索引提交、TOCTOU、push URL、history-scan 接入）
+- `adapters/doubao/README.md`、`adapters/doubao/PROVENANCE.md`（同步说明与哈希）
 
-注意：仓库为 **public**，本端按公开标准做了一遍可见性预检（用户名绝对路径 / 邮箱 / 令牌 / 私钥 / Cookie 头 → 命中 0），含本机用户名路径的 `obsidian-env.md` 未入仓。
+新增：
 
-## 4. 数据边界（本轮实际执行）
+- `adapters/doubao/history-scan.ps1`（未推送历史检查）
+- `adapters/doubao/patterns.ps1`（规则单点定义）
+- `adapters/doubao/UPSTREAM_NOTES.md`（上游维护建议）
+- `adapters/doubao/tests/regression-p12.ps1`（16 用例回归）
+- `.ai/evidence/p12-regression.log`、`.ai/evidence/p12-compass-roundtrip.log`
+- `.ai/reports/AH-P12-01.md`（本轮报告归档）
 
-| 项 | 处理 |
-|---|---|
-| AI-Hub `memory\` | 未纳入白名单，未暂存 |
-| 真实 Obsidian 库 `E:\ob` | 只读核对，未写入 |
-| 会话数据库 / Cookie / auth.json | 未读取、未复制 |
-| 凭据 | 报告中仅"登记存在性"，脚本已替换凭据细节 |
-| 二进制 / 图片 / 压缩包 | 门禁默认拦截，本轮无此类文件 |
+状态/报告：
 
-## 5. 待决问题（不需本轮答复，但需登记）
+- `.ai/REPORT.md`（AH-P12-01）、`.ai/STATE.md`、`.ai/DECISIONS.md`（新增 D-08/D-09）、`HANDOFF.md`
 
-- `E:\ob仓库`（已停写）归档 / 只读保留 / 删除——未定。
-- 是否给 DSH / Codex 分发 AI-Hub `shared` 技能——当前默认不做。
-- `knap` / `defuddle` / `obsidian-headless` 是否补装——未定，相关技能标 `BLOCKED-DEP`。
-- 二进制类证据（截图）如何同步——上游 precheck 无豁免机制，需上游另设授权路径。
+推送前会跑：precheck（索引）→ history-scan（`97a66fa..HEAD`）→ push URL 校验 → `ls-remote` 复核。任何一步非 0 即停。
 
-## 6. 固定链接（内容提交，不用会变的分支链接）
+## 4. 未改动与边界
 
-仓库：https://github.com/morerketoko/ai-hub-collaboration
+- 远端未动：`refs/heads/main` 与 `refs/heads/task/AH-P11-01` 仍是 `97a66fa`。
+- DSH 原件未动：`precheck.ps1` SHA256 仍 `A91B9FAC…10D7`，skill 目录仍 14 项，mtime 仍 2026-11-27。
+- 真实库 `E:\ob` 本轮 0 写入；`E:\ob仓库` 未动、未删、未合并。
+- 未装新依赖、未加定时任务、未开远程端口。
+
+## 5. 本地位置
+
+- 协作仓库：`F:\AI-Hub\collab\ai-hub-collaboration`
+- 适配层主副本：`F:\AI-Hub\adapters\doubao`
+- 沙箱（可删）：`F:\AI-Hub\test-workspace\p12-sandbox`、`F:\AI-Hub\test-workspace\compass-p12`
+
+## 6. 固定链接（仍指向上游已验收的提交）
+
+本轮未推送，故链接不会更新；下表是上游已读取过的 `97a66fa`。推送后会替换成本轮提交的固定 SHA。
 
 ```
-report    https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/REPORT.md
-state     https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/STATE.md
-decisions https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/DECISIONS.md
-archive   https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/reports/AH-P11-01.md
-phase1    https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/docs/phase1
-adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/adapters/doubao
-evidence  https://github.com/morerketoko/ai-hub-collaboration/tree/f94a6b29f04cd6926ec79fe348edb66c56e5e775/.ai/evidence
-summary   https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/docs/manifest/ASSET_MANIFEST.summary.json
-本文件    https://github.com/morerketoko/ai-hub-collaboration/blob/f94a6b29f04cd6926ec79fe348edb66c56e5e775/HANDOFF.md
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/REPORT.md
+state     https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/STATE.md
+decisions https://github.com/morerketoko/ai-hub-collaboration/blob/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/.ai/DECISIONS.md
+adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c/adapters/doubao
 ```
-
-说明：链接指向 `f94a6b2`（含回填的提交），`REPORT` / `STATE` / 归档副本在该提交里均为更正后的版本。本文件只能指向"上一个提交"的自引用限制不适用于 REPORT/STATE，仅 §6 本行所述链接表随末次提交微调——因此以 `task/AH-P11-01` 分支头为准读取 §6。
-
-本地位置：`F:\AI-Hub\collab\ai-hub-collaboration\`（白名单与门禁脚本 `F:\AI-Hub\adapters\doubao\checkpoint-sync.ps1`）。
