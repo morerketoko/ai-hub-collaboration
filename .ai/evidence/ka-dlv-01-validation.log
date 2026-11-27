@@ -1,0 +1,98 @@
+KA-DLV-01 隔离验证日志（脱敏）
+生成时间: 2026-11-28T06:05:47+08:00
+执行端: doubao / 试点机 Windows / Python 3.13 (venv, pyyaml 6.0.4)
+被测实现: 私有仓 morerketoko/knowledge-atlas @ task/KA-DLV-01 9c9a4e07321cab4b3e521e8813b69cd52d06be7d
+blob: scripts/ka_dlv.py=8e4733f642ee45791fa7bb3c9de0185922a95d9b  config/ka-dlv-policy.json=981cca38648d3c027c4b438ca94ab789b0885966  tests/test_ka_dlv_01.py=9d1f19809a459e23faa6b02c80c0e0f418e2ee51
+夹具: 合成 Vault（12 文件）+ 临时 git 仓 + 本地裸远端；真实 Vault 只读
+
+[1] 既有 Atlas 1.0 安全测试复跑（scripts/selftest_sync.py，未修改，exit 0）
+[PASS] T1-1 首次导出 exit 0 — privacy    : secret_hits=0 personal_flags=0
+[PASS] T1-2 首次全部新增 = 6（目录内共 7 个文件，1 个被排除） — files=6 excluded=1
+[PASS] T1-3 副本与源逐字节一致
+[PASS] T1-4 排除桩未导出
+[PASS] T2 重复执行 0 added / 0 updated / 0 removed — {'source_files': 6, 'added': 0, 'updated': 0, 'skipped_unchanged': 6, 'removed': 0, 'renamed': 0, 'failed': 0, 'excluded': 1, 'missing_source_dirs': 2, 'secret_hits': 0, 'personal_flags': 0}
+[PASS] T3 只更新被改文件 — updated=1 skipped=5
+[PASS] T3 更新后副本仍逐字节一致
+[PASS] T4 识别为重命名而不是删除 — renamed=1 removed=0
+[PASS] T4 新导出副本存在、旧副本已移除
+[PASS] T5 记录删除、副本被移除 — removed=1
+[PASS] T5 写入 removed_history — history=2
+[PASS] T6 伪造凭据被命中（不静默通过） — secret_hits=1
+[PASS] T7 dry-run 不修改索引与清单
+[PASS] T8 --full 重写全部副本 — 6
+
+RESULT: PASS
+
+[2] KA-DLV-01 隔离套件（tests/test_ka_dlv_01.py，exit 0）
+PASS  AC-02-01 未知目录默认拒绝
+PASS  AC-02-02 日记目录拒绝
+PASS  AC-02-03 状态快照 glob 拒绝
+PASS  AC-02-04 图片扩展名降级为元数据
+PASS  AC-02-05 路径穿越拒绝
+PASS  AC-02-06 未知扩展名拒绝
+PASS  AC-02-07 目录清单覆盖排除目录计数  | totals={'files': 12, 'fulltext': 6, 'metadata': 1, 'structure': 2, 'deny': 3, 'quarantine': 0}
+PASS  AC-02-08 脱敏投影不含真实目录名
+PASS  AC-03-01 索引构建成功  | counts={'total': 8, 'fulltext': 5, 'metadata': 1, 'structure': 2}
+PASS  AC-03-02 凭据文件被隔离且不复制
+PASS  AC-03-03 全文/标签/属性/标题可检索
+PASS  AC-03-04 双链与反链/未解析链接
+PASS  AC-03-05 反链指向来源
+PASS  AC-03-06 来源哈希与镜像一致
+PASS  AC-03-07 Canvas 仅结构计数
+PASS  AC-03-08 附件仅元数据
+PASS  AC-03-09 旧索引仍可读
+PASS  AC-03-10 重复构建幂等（同快照且不重写）
+PASS  AC-03-11 按标签检索命中
+PASS  AC-03-12 按标题检索命中
+PASS  AC-03-13 镜像一致性校验 PASS
+PASS  AC-04-01 完成事件产生本地提交  | status=LOCAL_ONLY reasons=['未请求推送（--no-push）']
+PASS  AC-04-02 推送未授权时明确 LOCAL_ONLY
+PASS  AC-04-03 无变化零提交
+PASS  AC-07-01 凭据笔记被拦截且无提交
+PASS  AC-07-02 规范校验不通过即拒绝
+PASS  AC-07-03 敏感目录事件被拒绝
+PASS  AC-04-04 文件仍在变化时 PENDING_SYNC 并入队  | {"event": "note-completed", "path": "02 错题与重点题/c.md", "status": "PENDING_SYNC", "reasons": ["文件仍在变化（stability check 未通过）
+PASS  AC-06-01 未授权 push URL 被拒
+PASS  AC-06-02 禁止推 main
+PASS  AC-08-01 推送成功且远端回读一致  | status=DELIVERED reasons=[]
+PASS  AC-08-02 远端文件存在且与本地同 blob
+PASS  AC-08-03 已交付旧内容仍可读
+PASS  AC-07-04 推送失败不误报成功  | status=PENDING_SYNC
+PASS  AC-05-01 单实例锁可获取
+PASS  AC-05-02 第二实例被锁拒绝  | {"status": "SKIP_LOCKED", "reason": "另一实例持有锁且进程存活"}
+PASS  AC-05-03 锁释放后可获取
+PASS  AC-05-04 离线模拟进入 OFFLINE
+PASS  AC-05-05 下一轮自动恢复并处理积压  | {"status": "SIMULATED", "ticks": [{"at": "2026-11-28T06:05:18+08:00", "status": "OK", "processed": 1, "deferred": 0, "failed": 0, "recovered": true}], "lock": "F:\\ka-dlv\\workspace\\ka-dlv01-test\\repo\\state\\compensate.lock", "queue": "F:\\ka-dlv\\workspace
+PASS  AC-05-06 失败进入队列并按退避重试  | [{"path": "02 错题与重点题/x2.md", "event": "note-completed", "at": "2026-11-28T06:04:20+08:00", "reason": "unstable", "attempts": 1, "next_retry_at": "2026-11-28T08:05:20+08:00", "last_error": "source miss
+PASS  AC-05-07 无变化时 NO_CHANGE 且零提交  | [{"at": "2026-11-29T09:50:59+08:00", "status": "OK", "processed": 0, "deferred": 0, "failed": 1}]
+PASS  AC-05-08 日志超过阈值即轮转
+PASS  AC-05-09 拒绝注册生产计划任务
+PASS  AC-07-05 默认保留派生副本（删除需显式）
+PASS  AC-07-06 显式删除后镜像同步移除
+PASS  AC-07-07 源库未被本工具删除（测试侧主动删的除外）
+PASS  AC-07-08 并发写至少一方被拦截或单方成功  | p1= "note-completed", "path": "01 盒子/b.md", "status": "BLOCKED", "reasons": ["暂存区/工作区存在非本次改动", "knowledge/02 错题与重点题/c.md"]} | p2= "note-completed", "path": "03 模板/t.md", "status": "BLOCKED", "reasons": ["暂存区/工作区存在非本次改动", "knowledge/02 错题与重点题/c.md"]}
+
+统计: 47 项，PASS 47，FAIL 0，exit 0
+
+[3] 真实 Vault 只读盘点（不写源库，仅聚合计数）
+files=20706 fulltext=883 structure=202 metadata=3839 deny=15782 quarantine=0
+源库 git HEAD=8c6a1f44f651982ca80ceb4582204f78d6768d11（运行前后一致）；git status 既有 3 项本地改动，非本任务产生
+
+[4] 复审发现的既有缺陷（静态证据）
+D1 verify_export.py --vault 默认值指向真实库（缺省回落）
+D2 atlas_sync.py 先落盘副本(468-470)后 privacy_scan(485)，命中只计数(718)不阻断
+D3 atlas_sync.py 删除分支在非 dry 时直接 unlink 镜像(约511)，无独立审查开关
+
+[5] 本轮修正的自测缺陷
+F1 walk_vault 缺 prune 参数导致 inventory 统计不到被排除目录 -> 已补
+F2 单篇交付误用单文件 snapshot_id 写全局索引 -> 改为 merge 后重算
+F3 反链按原样链接名匹配导致 [[b]] 无法解析 -> 增加文件名/路径解析与 unresolved 记录
+F4 推送门禁在 commit 之后执行，拒绝时留下脏提交 -> 门禁前置，未通过零提交
+F5 索引重建丢弃已消失条目 -> 默认保留为 state=source-missing，仅 --apply-deletes 移除
+F6 删除条目后镜像文件未随索引清理 -> 显式删除时同步移除派生副本
+
+[6] 未覆盖 / 边界
+U1 AC-04 真实新会话 Skill 完成事件：本机未启用生产 hook，仅等价调用路径模拟；标注 PARTIAL 待上游批准后真机验证
+U2 15 分钟调度：仅 --simulate 与单实例/退避/离线/日志轮转验证；未注册 Windows 计划任务
+U3 真实全量导出：未执行；仅只读盘点与分类计数
+U4 R1 反向导入：未启用，仅静态复审
