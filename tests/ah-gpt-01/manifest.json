@@ -1,0 +1,19 @@
+{
+  "task": "AH-GPT-01",
+  "files": [
+    {
+      "path": "demo.html",
+      "bytes": 225,
+      "sha256": "63acadbc1357ee5da3d712283193b16b0351a08cc53c6a447340e9468924fb38"
+    },
+    {
+      "path": "sample.zip",
+      "bytes": 441,
+      "sha256": "37168710fbe9f7ef2db306eca3fd556683f2d756b772f985000a5a54f2314dd0",
+      "entries": [
+        "README.txt",
+        "demo.html"
+      ]
+    }
+  ]
+}
