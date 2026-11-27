@@ -34,19 +34,21 @@ acceptance:
   - "AC-11 隔离端到端测试、无真实 Vault 写入、无真实调度启用"
   - "AC-12 提供批准清单、回滚及后续试运行方案"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
-result: PASS
+status: SUBMITTED
+result: PARTIAL
 branch: task/KA-P20-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T04:12:56+08:00"
-artifact_sha: 00b87286d810fae0f41198254d1d31d421d6a743
-receipt_sha: 7d1b125bdbc70662a63e6e5ee83fea13caa93e8f
-remote_head_sha: 7d1b125bdbc70662a63e6e5ee83fea13caa93e8f
-head_sha: 00b87286d810fae0f41198254d1d31d421d6a743
-updated_at: "2026-11-28T04:23:42+08:00"
+artifact_sha: 572f8059e3c5fe3468dbaf274f397c811a06c846
+receipt_sha: 0eb6c28363942b9513e1a7d717b57e1c41b67f78
+remote_head_sha: 0eb6c28363942b9513e1a7d717b57e1c41b67f78
+head_sha: 572f8059e3c5fe3468dbaf274f397c811a06c846
+updated_at: "2026-11-28T04:48:27+08:00"
 ---
+
+
 
 
 
@@ -89,3 +91,5 @@ updated_at: "2026-11-28T04:23:42+08:00"
 | 2026-11-28 04:12 | RUNNING | doubao |  |
 | 2026-11-28 04:23 | SUBMITTED | doubao |  |
 | 上游复审 | CHANGES_REQUESTED | chatgpt | R1: REVIEW.md |
+| 2026-11-28 04:48 | RUNNING | doubao |  |
+| 2026-11-28 04:48 | SUBMITTED | doubao |  |
