@@ -5,14 +5,14 @@ executor: dsh
 objective: "DSH 双向协作受控接入与 AGENTS 常驻交付规则升级"
 base_commit: fc0378f6a4bc710e9341f08b84e9a370831096f5
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/DSH_ADAPTER_NOTES.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/templates/TASK.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/templates/RECEIPT.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/adapters/shared/taskctl.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/adapters/doubao/history-scan.ps1
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/tasks/AH-P12-A/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/evidence/p12a-validation.log
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/COLLAB_PROTOCOL_v1.2.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/DSH_ADAPTER_NOTES.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/templates/TASK.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/docs/collab/templates/RECEIPT.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/adapters/shared/taskctl.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/adapters/doubao/history-scan.ps1"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/tasks/AH-P12-A/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/evidence/p12a-validation.log"
 allowed_scope:
   - .ai/tasks/AH-P12-B/
   - .ai/reports/AH-P12-B.md
@@ -47,19 +47,20 @@ acceptance:
   - "AC-15 不影响 Vault、他端工作区或 main"
   - "AC-16 不新增独立 Skill，例外须提供证据"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/AH-P12-B
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T02:46:27+08:00"
+supersedes: 
+claimed_by: dsh
+claimed_at: "2026-11-28T02:50:04+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T02:50:04+08:00"
 ---
+
 
 # AH-P12-B · DSH 双向协作接入
 
@@ -113,3 +114,4 @@ AGENTS 仅保存触发规则和协议入口；修改前备份，检测冲突，�
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-11-28 02:46 | PENDING | chatgpt | 用户授权发布 |
+| 2026-11-28 02:50 | CLAIMED | dsh |  |
