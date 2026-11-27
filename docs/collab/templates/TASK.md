@@ -21,6 +21,12 @@ result:
 branch: task/AH-P00-X
 issue: none
 supersedes:
+claimed_by:
+claimed_at:
+artifact_sha:
+receipt_sha:
+remote_head_sha:
+head_sha:
 ---
 
 # <task_id> · <标题>
@@ -51,6 +57,13 @@ supersedes:
 | 形态 | 落点 |
 |---|---|
 | | |
+
+## SHA 约定（v1.2）
+
+- `artifact_sha`：成果提交（交付物所在 commit），必须是 `task/<task_id>` 的祖先。
+- `receipt_sha`：回执所在 commit，**只写在 TASK.md**，不得写进 RECEIPT.md（自引用）。
+- `remote_head_sha`：推送后 `ls-remote` 观测值，仅留证，不作验收判据。
+- `head_sha`：兼容别名，等于 `artifact_sha`；两者同现必须相等。
 
 ## 回流条件
 

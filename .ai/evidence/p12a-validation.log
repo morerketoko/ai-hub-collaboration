@@ -1,23 +1,105 @@
-# AH-P12-A 最小验证证据（EXECUTION_PROTOCOL v1.1 §7）
+# AH-P12-A / R1 回归证据（EXECUTION_PROTOCOL v1.2 §7、REVIEW.md R12-01..R12-04）
 
-# AH-P12-A 最小验证  2026-11-28T02:24:53+08:00
+# AH-P12-A-R1 回归  2026-11-28T02:40:25+08:00
 sandbox: F:\AI-Hub\test-workspace\p12a-sandbox
 taskctl: F:\AI-Hub\collab\ai-hub-collaboration\adapters\shared\taskctl.ps1
 
-[T1] PASS  create exit=0 status=PENDING
-[T2] PASS  show exit=0 fields: id/base/scope/acceptance
-[T3] PASS  claim exit=0 status=CLAIMED claimed_by=doubao
-[T4] PASS  second executor refused exit=3, file untouched=True
-[T5a] PASS  start before dep accepted -> exit=3
-[T6] PASS  start exit=0 status=RUNNING
-[T7] PASS  receipt-missing exit=2=True; submit exit=0 status=SUBMITTED result=PASS
-[T8] PASS  validate clean exit=0; tampered receipt exit=4 (mismatch detected)
-[T9] PASS  changes exit=0, review.md=True, rework exit=0, status=RUNNING
-[T10] PASS  push without authorization exit=4; remotes empty
-[T11] PASS  HEAD unchanged=True; worktree delta only under .ai/tasks=True; other file untouched=True
-[T12] PASS  v1.0 task read with defaults, validate exit=0
-[T13] PASS  checkpoint-sync -WhatIfOnly exit=0; index/HEAD untouched
-[T14] PASS  index exit=0, count/status consistent
+baseline: 68f2a60e7510ef34edfcb69a35e6150b8a6aa937
+  cmd: taskctl -Action new -TaskId MOCK-001 -Objective 模拟任务：验证任务包落盘 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Issuer chatgpt -Executor doubao -AllowedScope .ai/ -ForbiddenScope E:\ob -Acceptance @(AC-1 任务可按 ID 找到,AC-2 回执可关联 SHA) -Deliverables .ai/reports/MOCK-001.md -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T1-create] PASS  exit=0 status=PENDING
+  cmd: taskctl -Action show -TaskId MOCK-001 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T2-lookup] PASS  show exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-001 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T3-claim] PASS  exit=0 status=CLAIMED claimed_by=doubao
+  cmd: taskctl -Action claim -TaskId MOCK-001 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T4-double-claim] PASS  second executor exit=3, file untouched=True
+  cmd: taskctl -Action new -TaskId MOCK-002 -Objective 模拟任务：依赖 MOCK-001 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Executor dsh -AllowedScope .ai/ -DependsOn MOCK-001 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-002 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-002 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T5-dep-not-accepted] PASS  start before dep accepted exit=3
+  cmd: taskctl -Action start -TaskId MOCK-001 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T6-start] PASS  exit=0 status=RUNNING
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=2
+[T7-receipt-required] PASS  submit w/o RECEIPT exit=2, status still RUNNING
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+[T8-forged-sha] PASS  forged sha exit=4, status=RUNNING
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha 15d1d172d9b1a9d5e64e1c8d5309688cb0de12f1 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+[T9-non-ancestor] PASS  non-ancestor exit=4
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+[T10-receipt-field] PASS  receipt artifact mismatch exit=4
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+[T11-self-ref] PASS  receipt_sha inside RECEIPT.md exit=4
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -ReceiptSha eeac85f6aa7da34891b1b99d44cd5870cd5c1403 -RemoteHeadSha eeac85f6aa7da34891b1b99d44cd5870cd5c1403 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T12-submit-3sha] PASS  exit=0 status=SUBMITTED artifact=3f15f5ac receipt=eeac85f6 head_sha-alias=3f15f5ac
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T13-validate-clean] PASS  validate exit=0
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+[T14-tampered-task-sha] PASS  tampered artifact_sha exit=4
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=4
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T15-receipt-tip] PASS  stale receipt_sha exit=4; tip receipt_sha exit=0
+  cmd: taskctl -Action review -TaskId MOCK-001 -Verdict CHANGES_REQUESTED -Issuer dsh -Note 越权审查 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T16-role-issuer] PASS  wrong issuer exit=3, REVIEW.md absent=True
+  cmd: taskctl -Action changes -TaskId MOCK-001 -Issuer chatgpt -Note 补齐并发证据 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T17-changes] PASS  exit=0 status=CHANGES_REQUESTED
+  cmd: taskctl -Action start -TaskId MOCK-001 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T18-role-claimer] PASS  non-assigned executor start exit=3
+  cmd: taskctl -Action claim -TaskId MOCK-001 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-001 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action submit -TaskId MOCK-001 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -ReceiptSha 2f6ed233ee19c2669826d765ca1e0627def45185 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action accept -TaskId MOCK-001 -Issuer chatgpt -Note 通过 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T19-rework-accept] PASS  resubmit=0 accept=0 status=ACCEPTED validate=0
+  cmd: taskctl -Action accept -TaskId MOCK-002 -Issuer dsh -Note 执行端自批 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T20-accept-role] PASS  executor trying accept exit=3
+  cmd: taskctl -Action start -TaskId MOCK-002 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action accept -TaskId MOCK-002 -Issuer chatgpt -Note 状态不对 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+[T21-illegal-state] PASS  start=0 accept-on-RUNNING exit=3
+  cmd: taskctl -Action new -TaskId MOCK-006 -Objective 模拟任务：依赖批准版本 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Executor dsh -AllowedScope .ai/ -DependsOn MOCK-001 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-006 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-006 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=3
+  cmd: taskctl -Action start -TaskId MOCK-006 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T22-dep-dirty] PASS  dirty dep exit=3 (E_DEP_DIRTY); clean dep start exit=0
+  cmd: taskctl -Action new -TaskId MOCK-004 -Objective 模拟任务：dry-run 与审查 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-004 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-004 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action submit -TaskId MOCK-004 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action new -TaskId MOCK-007 -Objective 模拟任务：dry-run 提交 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-007 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-007 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action new -TaskId MOCK-005 -Objective 模拟任务：dry-run 领取 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-005 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+  cmd: taskctl -Action new -TaskId MOCK-DRY -Objective dry -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-005 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action start -TaskId MOCK-005 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action submit -TaskId MOCK-007 -Result PASS -ArtifactSha 3f15f5ac0cfad9a9dfe3c087e1898b0ea483583c -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action review -TaskId MOCK-004 -Verdict ACCEPTED -Issuer chatgpt -Note dry -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action accept -TaskId MOCK-004 -Issuer chatgpt -Note dry -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action changes -TaskId MOCK-004 -Issuer chatgpt -Note dry -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action block -TaskId MOCK-005 -Executor doubao -Note dry -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+  cmd: taskctl -Action index -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -DryRun -> exit=0
+[T23-dry-run] PASS  codes=[0,0,0,0,0,0,0,0,0] all-zero=True; tree unchanged=True; HEAD unchanged=True
+  cmd: taskctl -Action new -TaskId MOCK-C1 -Objective 模拟并发任务 -BaseCommit 68f2a60e7510ef34edfcb69a35e6150b8a6aa937 -Issuer chatgpt -Executor any -SyncMode CHECKPOINT -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA -> exit=0
+  cmd: taskctl -Action claim -TaskId MOCK-C1 -Executor doubao -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA -> exit=3
+  cmd: taskctl -Action claim -TaskId MOCK-C1 -Executor doubao -SyncVerified -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneA -> exit=0
+[T24-checkpoint-claim] PASS  new=0 claim-no-sync=3 claim-synced=0
+  cmd: taskctl -Action claim -TaskId MOCK-C1 -Executor dsh -SyncVerified -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=3
+  cmd: taskctl -Action claim -TaskId MOCK-C1 -Executor dsh -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=3
+  cmd: taskctl -Action claim -TaskId MOCK-C1 -Executor dsh -SyncVerified -Root F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=3
+[T25-concurrent-claim] PASS  stale-HEAD claim=3 (E_SYNC_STALE); no-flag claim=3 (E_SYNC_REQUIRED); synced claim=3 (already claimed)
+  cmd: checkpoint-sync -Push (cloneB, non-ff) -> exit=2
+[T26-non-ff] PASS  push exit=2; remote head unchanged=True (no force)
+  cmd: taskctl -Action remote -Remote origin -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=0
+  cmd: taskctl -Action remote -Remote origin -TaskId MOCK-C1 -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=0
+  cmd: taskctl -Action remote -Remote origin -TaskId MOCK-ZZZ -Repo F:\AI-Hub\test-workspace\p12a-sandbox\conc\cloneB -> exit=2
+[T27-remote-discover] PASS  list exit=0 found=True; by-id FOUND exit=0; unknown exit=2
+  cmd: taskctl -Action index -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T28-index] PASS  index exit=0 root='.ai/tasks' no-abs=True status-consistent=True
+  cmd: taskctl -Action validate -Root F:\AI-Hub\test-workspace\p12a-sandbox\repo\.ai\tasks -Repo F:\AI-Hub\test-workspace\p12a-sandbox\repo -> exit=0
+[T29-legacy] PASS  v1.0 task validate exit=0
+  cmd: checkpoint-sync -Stage -WhatIfOnly -> exit=0
+[T30-whatif] PASS  exit=0; index untouched=True; HEAD untouched=True
+[T31-no-main-touch] PASS  HEAD unchanged=True; worktree delta only under .ai/tasks=True
 
-checked 14 item(s) -> PASS 14 / FAIL 0
+checked 31 item(s) -> PASS 31 / FAIL 0
 RESULT: PASS

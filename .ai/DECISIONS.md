@@ -49,6 +49,22 @@
 新增 `adapters/shared/taskctl.ps1` 承担建单/领取/流转/校验/索引；`github-checkpoint-sync` 的 precheck、history-scan、提交与推送语义一律不动。R2/R3 继续在编排层解决（复用 `history-scan.ps1` 与 push URL 校验），不改 `precheck.ps1` 的通过条件；R5 用“必须 `-Command` + 数组字面量”的调用规范规避，而不是改参数绑定。
 影响：两端 Skill 保持同源；任务态迁移不牵动门禁；协议 v1.1 可被 DSH/Codex 直接沿用。
 
+**D-12｜2026-11-28（AH-P12-A-R1）｜三个 SHA 各有职责，回执不得自引用**
+`artifact_sha` = 成果提交（交付物所在 commit，必须是交付分支祖先）；`receipt_sha` = 回执所在提交，**只能由外部（`TASK.md`）记录**；`remote_head_sha` = 推送后的观测值，仅留证。`head_sha` 降为 `artifact_sha` 的兼容别名，两者同现必须相等。`submit` 先校验后改状态：伪造、非祖先、回执字段不符、回执 blob 过期（指向旧版回执）一律 exit 4 且保持 RUNNING。
+影响：解决"回执里的 SHA 只能指向自己之前的提交、却没人记录回执提交本身"的断链；`artifacts[]` 与审查基线都锚在 `artifact_sha` 上，不再随 HEAD 漂移。
+
+**D-13｜2026-11-28（AH-P12-A-R1）｜fetch 与 push URL 不一致一律阻塞，不留例外开关**
+原实现只打印 WARN。R1 改为 `E_URL_MISMATCH` exit 4（fetch URL 缺失同样阻塞），且**不提供** `-AllowFetchPushMismatch` 之类的免责参数。
+影响：杜绝"以为推 A、实际推 B"；代价是 fetch/push 分开配置的仓库不能直接推，必须先把 remote 配好。取舍理由：安全约束宁紧不松，例外只在人工审查层面讨论。
+
+**D-14｜2026-11-28（AH-P12-A-R1）｜CHECKPOINT 领取先同步、NONE 只保证本地**
+`sync_mode=CHECKPOINT` 的任务，`claim` 必须带 `-SyncVerified` 且 `HEAD == <remote>/task/<id>`；`NONE` 任务不做门禁。不引入锁服务、不加文件锁，并发冲突靠分支、领取人与同步回读发现；推送被拒（non-fast-forward）即停，记录远端 SHA，不 force。
+影响：双 clone 并发测试可稳定复现 `E_SYNC_REQUIRED` / `E_SYNC_STALE` / `E_STATE` 三种拒绝；`NONE` 的跨端并发保护缺口被显式写入协议，而不是假装有锁。
+
+**D-15｜2026-11-28（AH-P12-A-R1）｜`history-scan.ps1` 无共享原件，不新建、不覆盖**
+裁定 2 允许"版本对比与回归后回流共享原件"。实测 `F:\AI-Hub\skills\shared\github-checkpoint-sync`（含 `scripts/` 与 SKILL.md 引用）与 `F:\DSH\home\skills\github-checkpoint-sync` 均**不存在** `history-scan.ps1`，回流无目标。决定：在共享技能里**不创建**该脚本（避免顺手扩容共享层），保持 `adapters/doubao/history-scan.ps1`（`1EA52BA2…`）为唯一实现，并在 `DSH_ADAPTER_NOTES.md` §5 写明 DSH 直接调用、不复制。
+影响：共享层职责不变；若上游要把它升为共享脚本，需要单独任务与注册表变更，不在本轮擅自做。
+
 ## 待决
 
 **P-01｜仓库身份**：~~名称/可见性/owner/远端/分支/范围待授权~~ → 已由用户 2026-11-28 授权：`ai-hub-collaboration`、**public**、`origin`、`main` + 任务分支。剩余待决：是否转为 private（改可见性属协议禁区，需用户单独明确）。

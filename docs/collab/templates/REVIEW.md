@@ -4,10 +4,13 @@ reviewer: chatgpt
 verdict: ACCEPTED
 result_confirmed: PASS
 reviewed_at: 2026-01-01T00:00:00+08:00
-head_sha: 0000000000000000000000000000000000000000
+artifact_sha: 0000000000000000000000000000000000000000
+head_sha: 0000000000000000000000000000000000000000   # 仅旧版兼容，等于 artifact_sha
 ---
 
 # <task_id> 审查
+
+审查基线固定为 `artifact_sha`（被审成果提交），不写"最新 HEAD"：正式意见引用 `https://github.com/.../blob/<artifact_sha>/<path>`。
 
 ## 1. 结论
 

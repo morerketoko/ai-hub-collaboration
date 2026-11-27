@@ -1,6 +1,6 @@
 # 执行报告 AH-P12-01
 
-> **当前任务已推进到 `AH-P12-A`（EXECUTION_PROTOCOL v1.1 双向协作）**：本轮全文见 `.ai/reports/AH-P12-A.md`，状态见 `.ai/STATE.md`，交接见 `HANDOFF.md`。本文件下方仍为 `AH-P12-01` 报告正文，作历史归档保留，不再更新。
+> **当前任务已推进到 `AH-P12-A` 第 2 轮（R1 修订，协议 v1.2）**：本轮回执见 `.ai/reports/AH-P12-A-R1.md`，首轮全文见 `.ai/reports/AH-P12-A.md`，状态见 `.ai/STATE.md`，交接见 `HANDOFF.md`。本文件下方仍为 `AH-P12-01` 报告正文，作历史归档保留，不再更新。
 
 
 - 任务 ID：`AH-P12-01`

@@ -3,7 +3,7 @@ task_id: AH-P00-X
 status: SUBMITTED
 result: PASS
 base_sha: 0000000000000000000000000000000000000000
-head_sha: 0000000000000000000000000000000000000000
+artifact_sha: 0000000000000000000000000000000000000000
 branch: task/AH-P00-X
 executor: doubao
 submitted_at: 2026-01-01T00:00:00+08:00
@@ -12,6 +12,8 @@ sync:
   remote_push: false
 workspace_state: clean
 ---
+<!-- 注意：本文件不得写 receipt_sha（回执无法包含自己所在提交）；receipt_sha 由 TASK.md 外部记录。
+     head_sha 仅旧版兼容别名，可保留但必须等于 artifact_sha。 -->
 
 # <task_id> 执行回执
 
@@ -43,9 +45,10 @@ workspace_state: clean
 
 ## 5. 成果与 SHA
 
+- 成果提交 `artifact_sha`：`<sha>`（交付物所在 commit，分支祖先）
+- 回执提交 `receipt_sha`：见 `TASK.md`（不在本文件内记录）
 - 分支：`task/<task_id>`
-- Head：`<sha>`
-- 固定链接：`https://github.com/.../blob/<sha>/<path>`
+- 固定链接：`https://github.com/.../blob/<artifact_sha>/<path>`
 
 ## 6. 未完成
 

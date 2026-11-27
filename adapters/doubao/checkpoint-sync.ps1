@@ -268,8 +268,10 @@ if ($Push) {
     Fail ("UNAUTHORIZED: push url '{0}' != authorized '{1}'" -f $pushUrls[0], $AuthorizedRepoUrl) 4
   }
   if ($fetchUrl -and ((& $norm $fetchUrl) -ne (& $norm $pushUrls[0]))) {
-    Say ("WARN: fetch url differs from push url (fetch={0})" -f $fetchUrl)
+    # P1-R12：fetch 与 push 不一致会让"我以为推到这里、实际推到那里"成立，未经明确授权一律阻塞
+    Fail ("E_URL_MISMATCH: fetch url '{0}' != push url '{1}' -> stop (fix remote config or get explicit authorization; no push)" -f $fetchUrl, $pushUrls[0]) 4
   }
+  if (-not $fetchUrl) { Fail ("E_URL_MISMATCH: remote '{0}' has no fetch url while push url is '{1}' -> stop" -f $Remote, $pushUrls[0]) 4 }
   Say ("push-url verified: {0}" -f $pushUrls[0])
 
   # 8.2 未推送历史检查（含首次推送的完整历史）
