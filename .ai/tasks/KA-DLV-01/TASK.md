@@ -43,7 +43,7 @@ claimed_by: doubao
 claimed_at: "2026-11-28T06:00:53+08:00"
 artifact_sha: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
 receipt_sha: 9dde0f0bd571bea4973f2ca68b24471d797135c7
-remote_head_sha: 4928d3f5b4380d598942b7e70ae59f173b9ea4ad
+remote_head_sha: 9dde0f0bd571bea4973f2ca68b24471d797135c7
 head_sha: e2a6ddc45783cdea108b3988d06ecf8cb8d8dcaa
 updated_at: "2026-11-28T06:28:23+08:00"
 ---
