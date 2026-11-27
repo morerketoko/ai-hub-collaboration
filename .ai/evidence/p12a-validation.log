@@ -1,0 +1,23 @@
+# AH-P12-A 最小验证证据（EXECUTION_PROTOCOL v1.1 §7）
+
+# AH-P12-A 最小验证  2026-11-28T02:24:53+08:00
+sandbox: F:\AI-Hub\test-workspace\p12a-sandbox
+taskctl: F:\AI-Hub\collab\ai-hub-collaboration\adapters\shared\taskctl.ps1
+
+[T1] PASS  create exit=0 status=PENDING
+[T2] PASS  show exit=0 fields: id/base/scope/acceptance
+[T3] PASS  claim exit=0 status=CLAIMED claimed_by=doubao
+[T4] PASS  second executor refused exit=3, file untouched=True
+[T5a] PASS  start before dep accepted -> exit=3
+[T6] PASS  start exit=0 status=RUNNING
+[T7] PASS  receipt-missing exit=2=True; submit exit=0 status=SUBMITTED result=PASS
+[T8] PASS  validate clean exit=0; tampered receipt exit=4 (mismatch detected)
+[T9] PASS  changes exit=0, review.md=True, rework exit=0, status=RUNNING
+[T10] PASS  push without authorization exit=4; remotes empty
+[T11] PASS  HEAD unchanged=True; worktree delta only under .ai/tasks=True; other file untouched=True
+[T12] PASS  v1.0 task read with defaults, validate exit=0
+[T13] PASS  checkpoint-sync -WhatIfOnly exit=0; index/HEAD untouched
+[T14] PASS  index exit=0, count/status consistent
+
+checked 14 item(s) -> PASS 14 / FAIL 0
+RESULT: PASS

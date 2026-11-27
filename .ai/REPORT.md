@@ -1,5 +1,8 @@
 # 执行报告 AH-P12-01
 
+> **当前任务已推进到 `AH-P12-A`（EXECUTION_PROTOCOL v1.1 双向协作）**：本轮全文见 `.ai/reports/AH-P12-A.md`，状态见 `.ai/STATE.md`，交接见 `HANDOFF.md`。本文件下方仍为 `AH-P12-01` 报告正文，作历史归档保留，不再更新。
+
+
 - 任务 ID：`AH-P12-01`
 - 执行端：豆包（Windows 本机，pwsh 7 + Windows PowerShell 5.1 交叉验证）
 - 任务模式：**B**（执行 + 出报告 + 按授权固化；本轮以 `SYNC = NONE` 起步，用户授权后推送一次 → `CHECKPOINT`）

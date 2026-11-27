@@ -41,6 +41,14 @@
 `checkpoint-sync.ps1 -Push` 在 push 前强制调用 `history-scan.ps1` 检查 `base..HEAD`（首次推送=全历史），基线由 `ls-remote` 解析；基线不明/解析失败 → exit 2 停止推送。
 影响：`git add` 干净但历史里留过敏感文件的情形不再能推出去；退出码语义定为 `2 = 无法判定`、`3 = 有命中`。
 
+**D-10｜2026-11-28（AH-P12-A）｜任务生命周期与验收结果分成两个字段**
+`status`（PENDING/CLAIMED/RUNNING/SUBMITTED/REVIEWING/ACCEPTED/CHANGES_REQUESTED/BLOCKED）只表示流程位置；`result`（PASS/PARTIAL/FAIL/BLOCKED）只表示质量结论。二者正交，`ACCEPTED + PARTIAL` 合法。`ACCEPTED` / `CHANGES_REQUESTED` 只能由 issuer 写，执行端不得自判。
+影响：任务状态不再被验收结果冒名；历史任务（AH-P11-01、AH-P12-01）按映射表视为 `ACCEPTED`，不回填状态机。
+
+**D-11｜2026-11-28（AH-P12-A）｜任务层用脚本约束，检查点层不改**
+新增 `adapters/shared/taskctl.ps1` 承担建单/领取/流转/校验/索引；`github-checkpoint-sync` 的 precheck、history-scan、提交与推送语义一律不动。R2/R3 继续在编排层解决（复用 `history-scan.ps1` 与 push URL 校验），不改 `precheck.ps1` 的通过条件；R5 用“必须 `-Command` + 数组字面量”的调用规范规避，而不是改参数绑定。
+影响：两端 Skill 保持同源；任务态迁移不牵动门禁；协议 v1.1 可被 DSH/Codex 直接沿用。
+
 ## 待决
 
 **P-01｜仓库身份**：~~名称/可见性/owner/远端/分支/范围待授权~~ → 已由用户 2026-11-28 授权：`ai-hub-collaboration`、**public**、`origin`、`main` + 任务分支。剩余待决：是否转为 private（改可见性属协议禁区，需用户单独明确）。

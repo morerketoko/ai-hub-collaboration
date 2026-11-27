@@ -55,7 +55,7 @@ function Git([string[]]$a) {
   $prev = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'
   try {
-    $o = & $git -C $target @a 2>&1
+    $o = & $git -c core.quotepath=false -C $target @a 2>&1
     $c = $LASTEXITCODE
   } catch {
     $o = @($_.Exception.Message); $c = -1

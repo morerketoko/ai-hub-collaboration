@@ -25,7 +25,7 @@ AH-P12-01 轮**未改动**上述任何文件；DSH skill 目录仍 14 项、mtim
 |---|---|---|---|
 | `precheck.ps1` | `1E11E0280BB8D8E2DAFD3E4341DF4F9F638AB6D9CC4AE6FBA115B56990F5CDE1` | 10,545 B / 240 | 未改 |
 | `checkpoint-sync.ps1` | `541011FAD974B596…` | 15,815 B / 280 | **改写（v1.1）** |
-| `history-scan.ps1` | `3C37517BBE258740…` | 9,978 B / 215 | **新增** |
+| `history-scan.ps1` | `1EA52BA29C42293E…` | 10,002 B / 232 | **AH-P12-A 更新**：`git -c core.quotepath=false`（中文路径不再被转义成八进制） |
 | `patterns.ps1` | `E453DBF8DDA5AEC8…` | 1,416 B / 37 | **新增** |
 | `sanitize-for-upload.ps1` | `31569BA347997C8FA09E541ADEE81547B440CCA73EB1BC6F8A9B8ABDD59499EC` | 4,054 B / 87 | 未改 |
 | `tests\regression-p12.ps1` | `AF9C0751D007B055…` | 19,217 B / 331 | **新增** |

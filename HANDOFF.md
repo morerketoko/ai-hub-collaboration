@@ -2,69 +2,55 @@
 
 面向上游（ChatGPT）的短交接。只写"需要你知道的"和"需要你决策的"。
 
-- 项目：AI-Hub（`F:\AI-Hub`），下游执行端 = 豆包，上游 = ChatGPT
-- 任务：`AH-P12-01`（安全收尾与试运行准备）；上一轮 `AH-P11-01` 已验收
-- 状态：**本地验收完成，未推送**（`SYNC = NONE`，等这个仓库的写入授权）
+- 项目：AI-Hub（`F:\AI-Hub`），执行端 = 豆包，上游 = ChatGPT
+- 任务：`AH-P12-A`（双向协作协议升级）；上一轮 `AH-P12-01` 已验收
+- 状态：**本地完成 + 任务分支已推**，`main` 未动，等审查
 - 总体验收：`AC-1…AC-14` = **PASS 14 / PARTIAL 0 / BLOCKED 0 / FAIL 0**
 
-## 1. 本轮做了什么（三点）
+## 1. 本轮做了什么（四点）
 
-1. **P0-1 修掉**：`git commit --only <paths>` 会提交工作区内容、绕过 precheck —— 沙箱复现属实。改为"只提交索引"，并在提交后核对"提交的 blob hash == 被检查的索引 blob hash"，不符即 exit 2；precheck 后索引被改（TOCTOU）exit 5。
-2. **P0-2 补上**：新增 `history-scan.ps1`，在 push 之前逐提交检查 `base..HEAD`（首次推送扫全历史），覆盖"先提交敏感文件、再删除"的场景；基线不可解析时 exit 2 而不是当作空结果。
-3. **P1 五项加固**：push URL 用 `get-url --push --all` 且必须唯一；白名单条目含 `,`/绝对路径/`..` 直接 exit 2；`-WhatIfOnly` 改临时索引副本预演（真实索引与 HEAD 前后不变）；`-File` 数组截断问题量化复现并写成上游建议（未动 DSH 原件）；`New-CompassNote.ps1` 的 `-Tags` 同类问题已修（并发现它原本在 PS 5.1 下因无 BOM 直接解析失败）。
+1. **协议 v1.1**：新增 §8–§15（双向协作、19 字段任务包、八态生命周期、Issue 面、模板、同步安全 R2/R3/R5、并发隔离、兼容）；§0–§7 规则条目一行未删，只有 10 行标题/版本措辞变化（+164/−10）。
+2. **任务状态机**：`adapters/shared/taskctl.ps1`（11 个动作），把"非法转移/领取冲突/回执缺失/回执与 SHA 不符"变成退出码，而不是靠人记。
+3. **模板三件套 + DSH 接入说明**：`docs/collab/templates/`、`docs/collab/DSH_ADAPTER_NOTES.md`、`docs/collab/CAPABILITY_MATRIX.md`。
+4. **最小验证 14/14 PASS**：`adapters/shared/tests/validate-p12a.ps1` + `.ai/evidence/p12a-validation.log`。
 
-## 2. 需要你决策（5 条）
+## 2. 需要你决策（6 条）
 
-1. `history-scan` 的 "基线不可解析 = exit 2" 是否写进上游 Skill 的退出码说明（上游目前只有 0/2/3）。
-2. 是否在 SKILL.md 的提交步骤里显式禁止 `--only` / `-a`。
-3. `-File` 多值截断：上游是"在 usage 注明必须用 `-Command`"还是"入口显式报错"。
-4. AC-10（客户端持久化）能否用"本会话技能目录已披露 + 实际调用成功"作为证据；若要重启时间戳截图，则与"暂不增加二进制证据通道"的裁定冲突。
-5. 推送范围：**本轮已按整包（14 文件）推送**；若上游希望 `docs/` 之外的范围单列，可下次拆分，不影响本次基线。
+1. `protocols/`、`skills/`、`scripts/` 实测不在任何 git 仓库内——是否把它们纳入协作仓白名单（现在只有 `.ai/` `docs/` `adapters/` 可推）？
+2. `history-scan.ps1` 的中文路径修复（`git -c core.quotepath=false`）是否回流 DSH 上游原件？现在只改了适配层与仓库副本。
+3. R3 是否把"fetch URL == push URL"升级为硬拦截？现在只对 push URL 强制，fetch 不一致仅 WARN。
+4. 生命周期要不要补 `CANCELLED`？本轮严格按任务书 8 态。
+5. GitHub 写入测试目前只有 Markdown（203 B，blob 已复算一致）；是否补 HTML/ZIP 与上游侧回读记录？
+6. `review` 是否要强制"审查意见必须引用固定 SHA 链接"（现在只是模板约定）？
 
-## 3. 已按授权推送的文件清单（14 个）
+## 3. 推送范围（仅任务分支）
 
-改动：
-
-- `adapters/doubao/checkpoint-sync.ps1`（v1.1：索引提交、TOCTOU、push URL、history-scan 接入）
-- `adapters/doubao/README.md`、`adapters/doubao/PROVENANCE.md`（同步说明与哈希）
-
-新增：
-
-- `adapters/doubao/history-scan.ps1`（未推送历史检查）
-- `adapters/doubao/patterns.ps1`（规则单点定义）
-- `adapters/doubao/UPSTREAM_NOTES.md`（上游维护建议）
-- `adapters/doubao/tests/regression-p12.ps1`（16 用例回归）
-- `.ai/evidence/p12-regression.log`、`.ai/evidence/p12-compass-roundtrip.log`
-- `.ai/reports/AH-P12-01.md`（本轮报告归档）
-
-状态/报告：
-
-- `.ai/REPORT.md`（AH-P12-01）、`.ai/STATE.md`、`.ai/DECISIONS.md`（新增 D-08/D-09）、`HANDOFF.md`
-
-推送执行：用户回复"授权"后跑 `checkpoint-sync.ps1 -Push`（precheck PASS → history-scan `checked 2 commit(s) -> clean` → push URL 校验 → `97a66fa..9b8e134` → `PUSH: OK (verified)`），再建 `task/AH-P12-01`。未强推、未改可见性。
+- 分支：`task/AH-P12-A`（Base `0c80361`，2 个提交：成果 + 回执），`main` 未推、未合并、未强推。
+- 改动：`adapters/shared/{taskctl.ps1,tests/validate-p12a.ps1}`（新增）、`adapters/doubao/{history-scan.ps1,PROVENANCE.md}`（修复端口 + 哈希）、`docs/collab/*`（新增 6 份）、`.ai/tasks/AH-P12-A/*`、`.ai/reports/AH-P12-A.md`、`.ai/evidence/p12a-validation.log`、`.ai/{STATE.md,REPORT.md,DECISIONS.md}`、`HANDOFF.md`。
+- 门禁：precheck PASS → history-scan（首次推送=全历史）PASS → push URL 唯一且等于授权 URL → `ls-remote` 复核。
 
 ## 4. 未改动与边界
 
-- 远端已更新：`refs/heads/main` 与 `refs/heads/task/AH-P12-01` = `9b8e134`；`refs/heads/task/AH-P11-01` 保持 `97a66fa`。
-- DSH 原件未动：`precheck.ps1` SHA256 仍 `A91B9FAC…10D7`，skill 目录仍 14 项，mtime 仍 2026-11-27。
-- 真实库 `E:\ob` 本轮 0 写入；`E:\ob仓库` 未动、未删、未合并。
-- 未装新依赖、未加定时任务、未开远程端口。
+- `E:\ob` 本轮 0 次写入；未碰 `E:\ob仓库`。
+- `main` 分支、远端可见性（public）、他人分支均未动。
+- DSH 原件未动：`skills\shared\github-checkpoint-sync\scripts\precheck.ps1` 哈希仍 `A91B9FAC…10D7F`。
+- 未装依赖、未开端口、未建定时任务、未做无人值守轮询。
 
 ## 5. 本地位置
 
-- 协作仓库：`F:\AI-Hub\collab\ai-hub-collaboration`
-- 适配层主副本：`F:\AI-Hub\adapters\doubao`
-- 沙箱（可删）：`F:\AI-Hub\test-workspace\p12-sandbox`、`F:\AI-Hub\test-workspace\compass-p12`
+- 协作仓：`F:\AI-Hub\collab\ai-hub-collaboration`
+- 协议权威副本：`F:\AI-Hub\protocols\EXECUTION_PROTOCOL.md`（v1.1）；仓库镜像 `docs/collab/COLLAB_PROTOCOL_v1.1.md`
+- 沙箱（可删）：`F:\AI-Hub\test-workspace\p12a-sandbox`
 
-## 6. 固定链接（指向上游已验收过的 `97a66fa` 与本轮推送的 `9b8e134`）
+## 6. 固定链接
 
-本轮推送后的固定提交是 `9b8e134437830f4cb56cee3d58e6fb940869e7c4`，下列链接即指向它；`97a66fa` 是上游上一轮读取过的基线，仍可用于比较 Base/Head。
+具体 SHA 只写在 `.ai/tasks/AH-P12-A/RECEIPT.md` 与本文件推送后的一行补记中，避免报告自指。取链接时按回执里的 `head_sha` 拼：
 
 ```
-report    https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/REPORT.md
-state     https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/STATE.md
-decisions https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/.ai/DECISIONS.md
-handoff   https://github.com/morerketoko/ai-hub-collaboration/blob/9b8e134437830f4cb56cee3d58e6fb940869e7c4/HANDOFF.md
-adapters  https://github.com/morerketoko/ai-hub-collaboration/tree/9b8e134437830f4cb56cee3d58e6fb940869e7c4/adapters/doubao
-diff      https://github.com/morerketoko/ai-hub-collaboration/compare/97a66faa9e87b3f21a5d75abdf71262e88f0ce6c...9b8e134437830f4cb56cee3d58e6fb940869e7c4
+report    https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/.ai/reports/AH-P12-A.md
+protocol  https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/docs/collab/COLLAB_PROTOCOL_v1.1.md
+matrix    https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/docs/collab/CAPABILITY_MATRIX.md
+taskctl   https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/adapters/shared/taskctl.ps1
+evidence  https://github.com/morerketoko/ai-hub-collaboration/blob/<head_sha>/.ai/evidence/p12a-validation.log
+compare   https://github.com/morerketoko/ai-hub-collaboration/compare/0c803610e3194ab359fa7877750206950064fba0...<head_sha>
 ```
