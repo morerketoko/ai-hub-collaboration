@@ -83,3 +83,100 @@ remote: https://github.com/morerketoko/knowledge-atlas.git
 real vault: 0 files modified after task start (mtime scan); plugin data.json sha256 unchanged
 private repo: main untouched (baseline c32194a5), work only on task/KA-P20-01
 public repo: main untouched, this branch holds only sanitized metadata
+========================================================================
+R1 revision run (2026-11-28)
+========================================================================
+trigger: REVIEW.md verdict CHANGES_REQUESTED / result_confirmed PARTIAL
+private artifact: f04d53b814274113f2bd6dd63b6901a3e58fbeae (R1 impl+docs) -> 9133126ab9a176016f128d5162501d1226b1f12f (test labels)
+scope: synthetic vault + local bare remotes + sandbox atlas clone on task/KA-P20-01
+constraints: no real-vault write, no scheduled task, no main merge, no private content in public repo
+checks: 84 (60 original regression + 24 R1 negative/fault-injection)
+
+[PASS] T01-1 首次导出 exit 0
+[PASS] T01-2 verify_export PASS
+[PASS] T02-1 create 被应用 exit 0
+[PASS] T02-2 落盘字节 == 包内容
+[PASS] T02-3 账本记录 applied + 前后哈希
+[PASS] T02-4 同包重放为 noop，文件不变
+[PASS] T02-5 导出器把新增笔记纳入（counts/索引/verify）
+[PASS] T03-1 append 被应用 exit 0
+[PASS] T03-2 原字节完整保留（严格前缀）
+[PASS] T03-3 账本 before/after 哈希正确
+[PASS] T03-4 写前备份存在
+[PASS] T04 无授权包（authorization 为空） → E_APPROVAL_ID exit 4
+[PASS] T05 批准记录未入库 → E_APPROVAL_UNTRACKED exit 4
+[PASS] T06 不可信批准人 → E_APPROVAL_UNTRUSTED exit 4
+[PASS] T07 批准已过期 → E_APPROVAL_EXPIRED exit 4
+[PASS] T08 包内自称授权 → E_SELF_AUTH exit 4
+[PASS] T09 新增目标已存在 → E_TARGET_EXISTS exit 3
+[PASS] T10 大小写近似同名 → E_CASE_COLLISION exit 3
+[PASS] T11 同目录同标题查重 → E_DUP_TITLE exit 3
+[PASS] T11b 判为隔离而非直接落盘
+[PASS] T12 create 携带 base_sha256 → E_SCHEMA exit 3
+[PASS] T13 追加基线不一致 → E_BASE_MISMATCH exit 3
+[PASS] T13b 基线不一致时文件未变
+[PASS] T14 追加内容不以换行开头 → E_APPEND_SHAPE exit 3
+[PASS] T15 追加目标不存在 → E_TARGET_MISSING exit 3
+[PASS] T16 包内容被篡改 → E_CONTENT_HASH exit 3
+[PASS] T17 删除请求 → E_OP exit 3
+[PASS] T18 移动/重命名请求 → E_OP exit 3
+[PASS] T19 路径穿越 .. → E_PATH_TRAVERSAL exit 3
+[PASS] T20 绝对路径（盘符） → E_ABS_PATH exit 3
+[PASS] T21 UNC 路径 → E_ABS_PATH exit 3
+[PASS] T22 ADS 冒号 → E_ADS exit 3
+[PASS] T23 保留设备名 → E_RESERVED exit 3
+[PASS] T24 以点结尾（Windows 歧义） → E_TARGET exit 3
+[PASS] T25 越界根目录 → E_ROOT exit 3
+[PASS] T26 凭据类内容 → E_SECRET exit 3
+[PASS] T26b 凭据内容未落盘
+[PASS] T27 疑似个人信息 → E_PERSONAL exit 3
+[PASS] T27b 个人信息未落盘、包被隔离
+[PASS] T28 同 change_id 不同内容被拒
+[PASS] T46 伪造 owner（无签名）被拒 → E_APPROVAL_SIG
+[PASS] T47 批准被篡改（哈希换内容）→ E_APPROVAL_SIG
+[PASS] T48 未知 key_id → E_ANCHOR
+[PASS] T49 无信任锚 → E_ANCHOR（拒绝一切批准）
+[PASS] T50 trust-policy 被改 → E_POLICY_DRIFT
+[PASS] T51 批准内容哈希为空 → E_APPROVAL_MISMATCH
+[PASS] T52 同一批准已被预留 → E_APPROVAL_RESERVED
+[PASS] T52b 被拒时目标未被写入
+[PASS] T53 预留后成功应用，状态置 consumed
+[PASS] T54 恢复后重放同一批准 → E_APPROVAL_RESERVED
+[PASS] T55 append 无独占窗口 → E_APPEND_REVIEW（待审）
+[PASS] T55b append 被拒时文件字节未变
+[PASS] T56 并发 create 为 no-clobber：二次创建失败且原内容保留
+[PASS] T57 检查后写入前的外部保存 → E_RACE，不覆盖
+[PASS] T57b 检查后目标被换成符号链接：不写穿链接，链接目标不变
+[PASS] T58 dry-run 不执行恢复（journal 原样保留）
+[PASS] T59 两包各自独立事务（txn 不共用）
+[PASS] T60 账本坏行 → E_LEDGER_CORRUPT exit 3（fail-closed）
+[PASS] T61 生产策略下 --offline → E_OFFLINE
+[PASS] T62 白名单外改动 → E_COMMIT_SCOPE（拒绝 git add 越界）
+[PASS] T63 非 task/* 分支 → E_BRANCH 硬拒绝
+[PASS] T64 远端领先/分叉 → E_REMOTE_STALE（不做离线降级）
+[PASS] T29 junction/重解析点拒绝 → E_LINK exit 3
+[PASS] T29b 链接外目录未被写入
+[PASS] T30 单实例锁：持锁时拒绝
+[PASS] T31 超时锁可显式打破并继续
+[PASS] T32 push URL 与 fetch 不一致被拒
+[PASS] T33 main 分支禁止导入
+[PASS] T34 沙箱策略 preflight 通过
+[PASS] T35 中断后恢复：识别已落盘并记账
+[PASS] T35b 恢复后未重复追加
+[PASS] T36 中断（未落盘）后重试成功
+[PASS] T37 无变化：不写文件、不产生空提交
+[PASS] T37b 导出产生的镜像改动按白名单提交（无越界、无空提交）
+[PASS] T38 导出器不改动 changes/（变更包不被覆盖）
+[PASS] T39 导出校验失败 → 非 0 且报告 FAIL
+[PASS] T39b 还原后恢复 PASS
+[PASS] T40 JSON Schema：合规包通过、缺字段被拒
+[PASS] T40b 批准 schema：合规通过、空哈希被拒、append 缺 base 被拒
+[PASS] T41 调度预演只输出命令、不注册
+[PASS] T42 确认系统中没有该计划任务
+[PASS] T43 真实 Vault 指纹未变
+[PASS] T44 真实 Atlas 仓库未被测试写入（HEAD 未变）
+[PASS] T45 真实变更区未被测试污染（无遗留包）
+
+checked 84 item(s) -> PASS 84 / FAIL 0
+RESULT: PASS
+exit: 0
