@@ -34,19 +34,20 @@ acceptance:
   - "AC-11 隔离端到端测试、无真实 Vault 写入、无真实调度启用"
   - "AC-12 提供批准清单、回滚及后续试运行方案"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/KA-P20-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T04:12:56+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T04:12:57+08:00"
+artifact_sha: 00b87286d810fae0f41198254d1d31d421d6a743
+receipt_sha: 7d1b125bdbc70662a63e6e5ee83fea13caa93e8f
+remote_head_sha: 7d1b125bdbc70662a63e6e5ee83fea13caa93e8f
+head_sha: 00b87286d810fae0f41198254d1d31d421d6a743
+updated_at: "2026-11-28T04:23:42+08:00"
 ---
+
 
 
 
@@ -86,3 +87,4 @@ updated_at: "2026-11-28T04:12:57+08:00"
 私有 task/KA-P20-01：实现、测试、schema、配置示例、AGENTS 修订提案、调度预演、恢复/回滚说明及固定 SHA。公开 task/KA-P20-01：脱敏报告、回执、日志、私有成果提交 SHA（不含私人笔记或访问令牌）。按已批准 CHECKPOINT 门禁分别验证仓库及分支，领取成功回读后开工，成果/回执/状态三 SHA 分离，提交后回读。不得擅自扩权或启用；结束置 SUBMITTED，等待上游独立验收及用户批准。 
 | 2026-11-28 04:12 | CLAIMED | doubao |  |
 | 2026-11-28 04:12 | RUNNING | doubao |  |
+| 2026-11-28 04:23 | SUBMITTED | doubao |  |
