@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T19:53:07+08:00",
+  "generated_at": "2026-11-28T19:54:31+08:00",
   "root": ".ai/tasks",
   "count": 6,
   "by_status": {
     "REVIEWING": 0,
-    "SUBMITTED": 2,
-    "ACCEPTED": 3,
+    "SUBMITTED": 1,
+    "ACCEPTED": 4,
     "PENDING": 0,
     "CLAIMED": 0,
     "CHANGES_REQUESTED": 1,
@@ -81,7 +81,7 @@
     },
     {
       "task_id": "KH-PILOT-01",
-      "status": "SUBMITTED",
+      "status": "ACCEPTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
@@ -90,7 +90,7 @@
       "branch": "task/KH-PILOT-01",
       "artifact_sha": "3ec58626fd45060f975c2262a8e5d17affb94e62",
       "receipt_sha": "9a7f9bc328f5df150384cf9058081644c4bd8549",
-      "updated": "2026-11-28T19:53:06+08:00"
+      "updated": "2026-11-28T19:54:31+08:00"
     }
   ]
 }
