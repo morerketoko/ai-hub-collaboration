@@ -23,19 +23,20 @@ acceptance:
   - "独立私有规则候选固定提交，解决真实上游新产出与干净基线冲突；只读核对已有正常本地笔记新增入口"
   - "简短回执记录固定 SHA、实际结果和唯一阻塞，不再开发或重跑其他测试"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/KH-READY-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T20:48:40+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: 424284290cdc204770c40809e45a5e123d001979
+receipt_sha: b65976de5770a007d4b75b5b6f99521e138921d4
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T20:51:11+08:00"
+head_sha: 424284290cdc204770c40809e45a5e123d001979
+updated_at: "2026-11-28T20:52:23+08:00"
 ---
+
 
 
 
@@ -59,3 +60,4 @@ pwsh .ai/tasks/KH-PILOT-01/tools/kh-read.ps1 -TaskId KH-PILOT-02 -Record .ai/tas
 4. 简短回执包含实际新会话事实、合成包核验结果、私有规则候选 commit、现有笔记入口是否可用、阻塞。按现行协议检查并同步本任务分支。无其他工作，完成即停止。上游回读验收后在获准私有规则基线上发布首个真实知识包，后续正常本地入库仅在独立授权和实际规则允许时执行；本次不触真实资产。
 | 2026-11-28 20:48 | CLAIMED | doubao |  |
 | 2026-11-28 20:51 | RUNNING | doubao |  |
+| 2026-11-28 20:52 | SUBMITTED | doubao |  |
