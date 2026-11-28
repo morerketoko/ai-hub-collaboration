@@ -135,3 +135,48 @@
 
 **E20 结果口径**
 - AC-4 未获授权 → `BLOCKED`，不计入 PASS；AC-1/2/3/5 有可复核证据；总结果 `PARTIAL`。
+
+## G R2 复核（真机尝试 / 设计缺口修复 / 哈希复算）
+
+**E21 R2 状态流转**
+- `checkout -B task/OBWEB-20261129-01 origin/task/OBWEB-20261129-01` → HEAD `299de96`（上游审查头）。
+- `taskctl start` → `status: RUNNING`；commit `68ca67a`（`chore(OBWEB-20261129-01): start r2 by doubao`）推送后 `ls-remote` 回读一致。
+
+**E22 真机链路尝试（逐条观察，全部无窗口、无扩展加载证据）**
+1. 自建空白测试 Vault（Bridge 三文件 + `data.json` 指向原版目录 + `community-plugins.json` + 核心插件含 `webviewer`）：`obsidian://open?vault=<自建名>` → 弹窗 `Vault not found`；`Start-Process Obsidian.exe "<自建路径>"` → 仅起进程，无窗口，注册表未新增。
+2. 运行中改写 Vault 注册表追加条目 → 运行中实例不重读；再次 URI 打开仍 `Vault not found`。
+3. `--user-data-dir=<自建 profile>` 第二实例 → PID 存活、GPU/Network 子进程齐全、日志出现 `Loaded updated app … obsidian-1.15.1.asar`（两次），**无 Vault 窗口**。
+4. 已注册隔离测试 Vault 内追加 Bridge + 扩展（`allowFileAccess=true`）→ URI 打开无新窗口。
+5. 枚举顶层窗口（Win32 `EnumWindows`）发现两个此前由同一 URI 启动的无窗口实例，强制结束后重试 URI → 仍无新窗口。
+6. 最终窗口枚举：`VISIBLE` 顶层窗口仅 1 个，标题属正式 Vault；其余 Obsidian 进程 `MainWindowTitle` 为空。
+- 判据：无 `lastLoadedId` 更新、无扩展加载报错、无任何 extension context 可观测 → **真机验证 0 证据，记 BLOCKED**。
+- 停手理由：唯一可行路径（应用内切库）会在正式 Vault 写入工作区状态，违反零写入约束。
+
+**E23 R1 设计缺口（R2 新发现，已修）**
+- `content.js:451`、`popup.js:1155`、`options.js:3014`、`options.js:3284` 均为 `area !== "sync"` 直接 return。
+- R1 只归一了后台 `onChanged` → local 前缀写入不会刷新这三端（真机表现为「设置已保存但界面/字幕不更新」）。
+- 修复仅落在 `settings-shim.js`：包装 `storage.onChanged.addListener`，`local` 且键带前缀 → 去前缀后以 `area="sync"` 派发；非前缀事件原样透传；`WeakMap` 记录 proxy 供 `removeListener` 映射。
+- 三端源码零改动：`content.js` 原版/候选 SHA-256 完全相同 `1DD4FBEE…AD2ACC`。
+
+**E24 回归与新增用例**
+- `node run.js` → `14/14 passed`（S13 占 90.99 s，属设计内的 45 s×2）。
+- `node run2.js` → `6/6 passed`：S14 `{"seen":["byo"]}`；S15 `{"hits":1}`；S16 `{"syncKeys":"byoProvider,engine","prefixed":[]}`；S17 `{"keys":["byoModel","engine"]}`；S18 `{"threw":null,"globals":[]}`；S19 `{"error":{"code":"limited"},"backoffMs":3000}`。
+- harness 桩补齐 `onChanged.removeListener`（此前只有 `addListener`/`__fire`，导致 S15 报 `is not a function`）。
+
+**E25 哈希复算（完整 SHA-256）**
+- `background.js` `A8F35E13…7CAC0D` → `54FD061D…6FF23B`
+- `manifest.json` `BA4A6620…1DAE13` → `581D2600…647831`
+- `popup.html` `E677315E…4EDB2B` → `3EA3C022…D00914`
+- `options.html` `FE3D527F…C92156` → `EB0B2F9A…04E329`
+- `settings-shim.js` — → `32DAB085…B85F43`（138 行；R1 的 `FFAEB6EC…` 已因 onChanged 包装失效）
+- 差异统计 `5 files changed, 159 insertions(+), 5 deletions(-)`
+
+**E26 零写入与临时改动边界**
+- 正式 Vault、原版扩展、既有凭据：无写入（真机尝试未进入任何 Vault）。
+- 临时改动：一份既有隔离测试 Vault 内新增 Bridge 目录并改 `community-plugins.json`（`.bak-obweb` 备份）；Vault 注册表追加过一条自建条目（`.bak-obweb` 备份）；自建 profile 目录留在本地临时区。
+- 候选包、harness、`results*.json`、截图：全部仅本地。
+
+**E27 门禁**
+- `precheck.ps1 -AllowPath '.ai/tasks/','.ai/reports/','.ai/evidence/'` → `RESULT: PASS`
+- `history-scan.ps1 -Branch task/OBWEB-20261129-01 -AllowPath …` → `RESULT: PASS`
+- 脱敏复核：日志与报告无真实绝对路径、分区 id、Vault 名、扩展 id、账号、key、Cookie、字幕原文、截图。
