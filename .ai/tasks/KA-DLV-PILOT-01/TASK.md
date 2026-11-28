@@ -33,7 +33,7 @@ acceptance:
   - "AC-06 隔离新会话事件验证及单篇真实笔记试运行申请"
   - "AC-07 原87+14回归保留、针对性负面测试及固定SHA回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KA-DLV-PILOT-01
 issue: none
@@ -44,7 +44,7 @@ artifact_sha: 6455657d1391adce7ec63b6c6785eacf8bc6c68c
 receipt_sha: 82966da3fbf202256172a5c3a5e2f649f35e7760
 remote_head_sha: 82966da3fbf202256172a5c3a5e2f649f35e7760
 head_sha: 6455657d1391adce7ec63b6c6785eacf8bc6c68c
-updated_at: "2026-11-28T15:34:42+08:00"
+updated_at: "2026-11-29T00:27:01+08:00"
 ---
 
 
@@ -69,3 +69,6 @@ updated_at: "2026-11-28T15:34:42+08:00"
 | 2026-11-28 15:01 | CLAIMED | doubao |  |
 | 2026-11-28 15:34 | RUNNING | doubao | 执行 R2 剩余安全修正与真实私有仓合成端到端 |
 | 2026-11-28 15:34 | SUBMITTED | doubao | R2 剩余修正 + 真实私有仓合成端到端通过；隔离新会话验证未做 |
+
+## R1 上游独立审查
+ACCEPTED / PARTIAL，详见 REVIEW.md。保留原回执。
