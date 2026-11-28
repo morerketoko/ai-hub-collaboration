@@ -33,19 +33,20 @@ acceptance:
   - "AC-06 隔离新会话事件验证及单篇真实笔记试运行申请"
   - "AC-07 原87+14回归保留、针对性负面测试及固定SHA回读"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/KA-DLV-PILOT-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T15:01:12+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T15:34:02+08:00"
+artifact_sha: 6455657d1391adce7ec63b6c6785eacf8bc6c68c
+receipt_sha: 82966da3fbf202256172a5c3a5e2f649f35e7760
+remote_head_sha: 82966da3fbf202256172a5c3a5e2f649f35e7760
+head_sha: 6455657d1391adce7ec63b6c6785eacf8bc6c68c
+updated_at: "2026-11-28T15:34:42+08:00"
 ---
+
 
 
 
@@ -67,3 +68,4 @@ updated_at: "2026-11-28T15:34:02+08:00"
 提交 PILOT-REQUEST.md（公开仅脱敏参数、候选待用户指定；真实候选如需展示由用户本地确认），包含单篇范围、计划目标私有分支、固定基线、手动触发/隔离新会话、每次只一篇、预检、远端回读、异常立即停止、回滚、时窗及批准项。现有 R2 方案建议先单篇、后续最多3篇；本任务只申请第一篇，不实际上传，不自动扩大。15分钟生产调度/批量覆盖/生产 hook/长期 delivery 分支例外均需独立审批；不得改 main、强推、补推原始库、反向写入、启用生产、安装依赖。保留已有测试语义，输出真实身份校验及真实远端固定 SHA、合成正文哈希、索引哈希、负面测试证据、两仓 main 和原任务分支未变证明，真实源不动的本地证据。公开只脱敏工程数据，私有成果固定 SHA。按 CHECKPOINT 领取、回读、执行、交付回执与索引、远端回读后置 SUBMITTED；未完成如实 PARTIAL/BLOCKED。等待上游独立复审和用户单独批准真实单篇试运行。
 | 2026-11-28 15:01 | CLAIMED | doubao |  |
 | 2026-11-28 15:34 | RUNNING | doubao | 执行 R2 剩余安全修正与真实私有仓合成端到端 |
+| 2026-11-28 15:34 | SUBMITTED | doubao | R2 剩余修正 + 真实私有仓合成端到端通过；隔离新会话验证未做 |
