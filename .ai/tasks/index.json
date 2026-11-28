@@ -2,10 +2,10 @@
   "schema_version": "1.2",
   "generated_at": "2026-11-28T20:54:29+08:00",
   "root": ".ai/tasks",
-  "count": 9,
+  "count": 10,
   "by_status": {
     "CLAIMED": 0,
-    "PENDING": 0,
+    "PENDING": 1,
     "CHANGES_REQUESTED": 1,
     "SUBMITTED": 1,
     "RUNNING": 0,
@@ -130,6 +130,19 @@
       "artifact_sha": "fe5d0b63305d4495fb7883ae416aa6a0de491b51",
       "receipt_sha": "e209bb3368fe7c13a23bb1936e2f10ed01a15857",
       "updated": "2026-11-28T20:13:00+08:00"
+    },
+    {
+      "task_id": "KH-LIVE-01",
+      "status": "PENDING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "",
+      "base": "44b1db4daafdfd828faf3e084f6daec3cb34e9a1",
+      "branch": "task/KH-LIVE-01",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2026-11-28T20:54:29+08:00"
     }
   ]
 }
