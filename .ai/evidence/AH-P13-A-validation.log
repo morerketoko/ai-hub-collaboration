@@ -1,0 +1,24 @@
+# AH-P13-A validation summary
+timestamp=2026-11-28T15:12:00+08:00
+
+[remote-preflight] exit=0 observed=local_head_equals_remote_head aa6dd16e0c2a75d32bbb14e234390f64fd7e798b
+[claim] exit=0 observed=status=CLAIMED claimed_by=codex commit=55e62c30943654a8046c7a9837d8f67b227ccced
+[claim-push-readback] exit=0 observed=remote_head=55e62c30943654a8046c7a9837d8f67b227ccced
+[start] exit=0 observed=status=RUNNING commit=feaf33eb22f80d55e685e9cb1f8716fbc73513d5
+[start-push-readback] exit=0 observed=remote_head=feaf33eb22f80d55e685e9cb1f8716fbc73513d5
+[skills-check] exit=0 observed=drift_count=1 skill=video-note-exporter
+[skills-dry-run] exit=0 observed=target=codex mode=DRY-RUN add=13 skip=7 apply=no
+[role-negative] exit=3 observed=E_ROLE executor=codex caller=doubao head_unchanged=true
+[url-negative] exit=4 observed=E_UNAUTHORIZED remote_head_unchanged=true
+[taskctl-regression] exit=0 observed=checked=31 pass=31 fail=0
+[taskctl-validate] exit=0 observed=tasks=3 issues=0 result=VALID
+[takeover-exercise] BLOCKED observed=isolated-helper-script-failed no-product-code-claim
+[migration-copy] BLOCKED observed=robocopy_exit=9 twice no-sqlite-snapshot-started
+[agents-change] exit=0 observed=not_modified sha256=F4CC2E3DA9418B95BBDA7317EBC22F84129DC949ABCFF13C45B369E89FDB1BF3
+[remote-main] exit=0 observed=0c803610e3194ab359fa7877750206950064fba0
+
+credentials_read=false
+skills_apply=false
+main_write=false
+force_push=false
+sensitive_content_uploaded=false
