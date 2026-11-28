@@ -32,19 +32,20 @@ acceptance:
   - "AC-5 不干扰播放及 Media Extended，无双字幕接管冲突"
   - "AC-6 正式环境零写入，脱敏交付，三 SHA 与远端回读"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/OBWEB-20261128-02
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T17:14:00+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T17:14:28+08:00"
+artifact_sha: d335b0a9c9fbc3fd9bc4edc60428844895a2e428
+receipt_sha: 3d00c9c1ab89d6c474e81c65a962b92c951871b9
+remote_head_sha: 3d00c9c1ab89d6c474e81c65a962b92c951871b9
+head_sha: d335b0a9c9fbc3fd9bc4edc60428844895a2e428
+updated_at: "2026-11-28T17:25:31+08:00"
 ---
+
 
 
 
@@ -70,3 +71,4 @@ updated_at: "2026-11-28T17:14:28+08:00"
 已授权远程任务必须先真实发布或写回并回读验证，再提供一条可复制的接单指令。更换执行端时独立任务、保留前序归属；不要求用户搬运完整报告。无法发布则明确报错及未完成项。不将该约定视为修改其他任务或全局配置的授权。
 | 2026-11-28 17:14 | CLAIMED | doubao |  |
 | 2026-11-28 17:14 | RUNNING | doubao |  |
+| 2026-11-28 17:25 | SUBMITTED | doubao |  |
