@@ -3,12 +3,12 @@ task_id: AH-P13-C
 status: SUBMITTED
 result: PARTIAL
 base_sha: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
-artifact_sha: 0fd7fe40ce38eecf6939595e190cc797b5d96004
+artifact_sha: 9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba
 branch: task/AH-P13-C
 executor: dsh
-submitted_at: "2026-11-28T15:26:00+08:00"
+submitted_at: "2026-11-28T15:43:00+08:00"
 sync:
-  local_commit: 0fd7fe40ce38eecf6939595e190cc797b5d96004
+  local_commit: 9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba
   remote_push: PENDING
 workspace_state: clean
 ---
@@ -41,7 +41,7 @@ R0（保留不改写）：
 - 新增 `.ai/tasks/AH-P13-C/incremental-proposal.md`
 - 新增 `.ai/evidence/AH-P13-C-validation.log`
 
-R1（本提交 `0fd7fe4`）：
+R1（`0fd7fe4` 主体 + `9b7c6b4` 计数对齐）：
 
 - 重写 `.ai/reports/AH-P13-C.md`：占位符化路径，修正 AC-2/AC-4/AC-5，E01–E12 补 SHA/等级/版本/失效条件
 - 重写 `.ai/evidence/AH-P13-C-validation.log`：脱敏，E9 计数口径拆分，新增 E13 隐私扫描与 E14 变更清单
