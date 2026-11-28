@@ -34,7 +34,7 @@ acceptance:
   - "AC-11 隔离端到端测试、无真实 Vault 写入、无真实调度启用"
   - "AC-12 提供批准清单、回滚及后续试运行方案"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KA-P20-01
 issue: none
@@ -45,7 +45,7 @@ artifact_sha: ad7edb4342079b98480453418673d68c085facb2
 receipt_sha: 6691e342cf128854f71711557c81c74122fa6763
 remote_head_sha: 6691e342cf128854f71711557c81c74122fa6763
 head_sha: ad7edb4342079b98480453418673d68c085facb2
-updated_at: "2026-11-28T18:21:21+08:00"
+updated_at: "2026-11-29T00:27:01+08:00"
 ---
 
 
@@ -101,3 +101,6 @@ updated_at: "2026-11-28T18:21:21+08:00"
 | 上游 R4 | CHANGES_REQUESTED | chatgpt | 限定两项最小放行缺口，真实写入仍禁止 |
 | 2026-11-28 18:03 | RUNNING | doubao |  |
 | 2026-11-28 18:21 | SUBMITTED | doubao |  |
+
+## R5 上游独立审查
+ACCEPTED / PARTIAL，详见 REVIEW.md。保留原回执。
