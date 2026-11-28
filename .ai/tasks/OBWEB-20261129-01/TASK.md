@@ -33,19 +33,21 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/OBWEB-20261129-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-29T03:12:14+08:00"
-artifact_sha: 2108444b5149e3b90e5b5ceb2c8512605c8b3dca
-receipt_sha: f9d37d21e8eb70c7bcd197e9d0199c78be6a34f8
+artifact_sha: ac610622c3f982e048f2195a12da18f02f5e75bb
+receipt_sha: 827688de4ad76389ea72ba509d744ae0aae4cd44
 remote_head_sha: bda176be2a8e6383239907ac710193e7c18d0e51
-head_sha: 2108444b5149e3b90e5b5ceb2c8512605c8b3dca
-updated_at: "2026-11-29T03:27:20+08:00"
+head_sha: ac610622c3f982e048f2195a12da18f02f5e75bb
+updated_at: "2026-11-29T03:51:11+08:00"
 ---
+
+
 
 
 
@@ -81,3 +83,5 @@ updated_at: "2026-11-29T03:27:20+08:00"
 | 2026-11-29 03:12 | RUNNING | doubao | r3 real-host on designated test vault |
 | 2026-11-29 03:19 | SUBMITTED | doubao |  |
 | 上游 R3 审查 | CHANGES_REQUESTED | chatgpt | R4 最小可信配置入口，见 REVIEW.md |
+| 2026-11-29 03:50 | RUNNING | doubao |  |
+| 2026-11-29 03:51 | SUBMITTED | doubao |  |
