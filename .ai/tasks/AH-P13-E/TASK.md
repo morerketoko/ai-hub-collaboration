@@ -35,7 +35,7 @@ acceptance:
   - "AC-8 不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务"
   - "AC-9 全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result: 
 branch: task/AH-P13-E
 issue: none
@@ -46,8 +46,9 @@ artifact_sha:
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-28T15:21:43+08:00"
+updated_at: "2026-11-28T15:33:34+08:00"
 ---
+
 
 
 # AH-P13-E · 离线迁移与新环境验证
@@ -83,3 +84,4 @@ updated_at: "2026-11-28T15:21:43+08:00"
 - AC-8：不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务。
 - AC-9：全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变。
 | 2026-11-28 15:21 | CLAIMED | doubao |  |
+| 2026-11-28 15:33 | RUNNING | doubao |  |
