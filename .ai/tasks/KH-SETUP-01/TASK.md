@@ -6,8 +6,8 @@ objective: "初始化独立私有知识交付仓，准备最小跨端传输验�
 base_commit: 67ce6a5811000f18b0db05395295675c735ded86
 context_refs:
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/67ce6a5811000f18b0db05395295675c735ded86/.ai/tasks/KH-PILOT-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/3ec58626fd45060f975c2262a8e5d17affb94e62/.ai/tasks/KH-PILOT-01/candidates/SYNTHETIC-ch-02.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/67ce6a5811000f18b0db05395295675c735ded86/.ai/tasks/KH-PILOT-01/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/3ec58626fd45060f975c2262a8e5d17affb94e62/.ai/tasks/KH-PILOT-01/candidates/SYNTHETIC-ch-02.md"
 allowed_scope:
   - .ai/tasks/KH-SETUP-01/
   - .ai/tasks/index.json
@@ -26,19 +26,20 @@ acceptance:
   - "仅初始化新仓必要说明与最小交付规则，不复制任何真实资产或原库历史"
   - "回报固定仓库标识、初始 commit SHA、可见性和可用发布门禁；无需新开发"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/KH-SETUP-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T20:01:41+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T20:05:45+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T20:05:45+08:00"
 ---
+
 
 # KH-SETUP-01 · 独立私有知识交付仓初始化
 
@@ -53,3 +54,4 @@ updated_at: "2026-11-28T20:01:41+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-11-28T20:01:41+08:00 | PENDING | chatgpt | 发布最小初始化任务 |
+| 2026-11-28 20:05 | CLAIMED | doubao |  |
