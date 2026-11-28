@@ -23,7 +23,7 @@ acceptance:
   - "保留来源、用户原话、AI 整理与掌握状态边界；复习建议可作普通笔记，不伪造 KG 成绩或状态"
   - "脱敏回执列新增/跳过数量与原因、Skill、关联数量、读回结果、是否新会话及必要未完成项；完成即停止"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KH-LIVE-01
 issue: none
@@ -32,9 +32,9 @@ claimed_by: doubao
 claimed_at: "2026-11-28T21:00:00+08:00"
 artifact_sha: 7e2f20ff21182c03ebb27d81de5081430560ff9e
 receipt_sha: d236bdd90984b671a4ef1cb2a7896a2596678d1e
-remote_head_sha: 
+remote_head_sha: 4953b0a5b27431887f0873fd0458d44370c04abf
 head_sha: 7e2f20ff21182c03ebb27d81de5081430560ff9e
-updated_at: "2026-11-28T21:05:23+08:00"
+updated_at: "2026-11-28T21:17:50+08:00"
 ---
 
 
@@ -57,3 +57,7 @@ updated_at: "2026-11-28T21:05:23+08:00"
 | 2026-11-28 21:00 | CLAIMED | doubao |  |
 | 2026-11-28 21:02 | RUNNING | doubao |  |
 | 2026-11-28 21:05 | SUBMITTED | doubao |  |
+
+## R1 上游验收
+ACCEPTED / PARTIAL，核心真实交付闭环通过，结束建设转入正常使用。详见 REVIEW.md。
+| 2026-11-28T21:17:50+08:00 | ACCEPTED | chatgpt | 首包验收通过 |
