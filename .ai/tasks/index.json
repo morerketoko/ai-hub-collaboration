@@ -4,9 +4,9 @@
   "root": ".ai/tasks",
   "count": 3,
   "by_status": {
-    "PENDING": 1,
+    "PENDING": 0,
     "CLAIMED": 0,
-    "CHANGES_REQUESTED": 0,
+    "CHANGES_REQUESTED": 1,
     "RUNNING": 0,
     "BLOCKED": 0,
     "SUBMITTED": 0,
@@ -42,15 +42,15 @@
     },
     {
       "task_id": "AH-P13-C",
-      "status": "PENDING",
-      "result": "",
+      "status": "CHANGES_REQUESTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "dsh",
-      "claimed_by": "",
+      "claimed_by": "dsh",
       "base": "534a9a024360ebd6c9bf5dc6e8651ca65d46270c",
       "branch": "task/AH-P13-C",
-      "artifact_sha": "",
-      "receipt_sha": "",
+      "artifact_sha": "de68aed94a77cbf4ff94c44c06f649c8990f36bd",
+      "receipt_sha": "2d2cd2b545a4a6b40359b3c1f67d4145eabc7fe8",
       "updated": "2026-11-28T14:43:32+08:00"
     }
   ]
