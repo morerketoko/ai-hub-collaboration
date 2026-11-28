@@ -1,0 +1,29 @@
+KH-AUTO-01 validation log (sanitized; no knowledge content, source filenames or content hashes)
+timezone=Asia/Shanghai (UTC+8)  host timezone id=China Standard Time
+
+[2026-11-28T23:40] claim: taskctl claim -SyncVerified -> exit 0 (HEAD == origin/task/KH-AUTO-01)
+[2026-11-28T23:40] public claim commit pushed; ls-remote readback consistent
+[2026-11-28T23:41] atlas repo meta: private=true default_branch=main; base main c32194a unchanged
+[2026-11-28T23:41] atlas existing branches checked: delivery/notes-20261128 is a single-note delivery (not a daily snapshot entry) -> not reusable
+[2026-11-28T23:42] exported branch created: task/KH-AUTO-01 from approved main
+[2026-11-28T23:41] python runtime: 3.12 present with yaml 6.0.3 (default 3.13 lacks yaml) -> use explicit 3.12
+[2026-11-28T23:41] atlas_sync --dry-run: exit 0 counts videos=88 exams=29 cards=311 reviews=27 changes added=4
+[2026-11-28T23:42] atlas_sync incremental: exit 0 added=4; verify_export result=PASS (failures=0)
+[2026-11-28T23:42] precheck (atlas scope notes/indexes/manifests/analytics): PASS exit 0
+[2026-11-28T23:42] history-scan (atlas): PASS exit 0, 0 commits in range
+[2026-11-28T23:42] snapshot commit pushed; ls-remote readback = local head (fixed entry)
+[2026-11-28T23:43] candidate branch (permanent-notes scope) created from approved main; main untouched
+[2026-11-28T23:43] candidate default-mode dry-run: identical baseline counts (added=4 skipped=451); candidate-mode dry-run: added=6
+[2026-11-28T23:43] candidate temp-root write test: 2 permanent notes exported, index count=2, verify_export=PASS; selftest_sync=PASS
+[2026-11-28T23:43] candidate commit pushed to candidate/KH-AUTO-01-permanent-notes; NOT merged, default off
+[2026-11-28T23:44] daily wrapper first run (no source change): dry-run added=0 -> exit 0, no commit (no meaningless timestamp commit)
+[2026-11-28T23:45] hourly wrapper live run: scanned 28 branches -> 0 candidates, exit 0, model_calls=0, note_writes=0
+[2026-11-28T23:45] hourly wrapper fixture (isolated synthetic, not real queue): positive auto_ingest task queued; auto_ingest=false skipped; dep not ACCEPTED skipped; duplicate trigger deduped
+[2026-11-28T23:46] daily wrapper real incremental (source update detected): sync exit 0, verify PASS, commit+push, ls-remote readback consistent
+[2026-11-28T23:47] scheduled tasks registered: KnowledgeAtlas-Daily (daily 00:00) and KnowledgeHandoff-Hourly (PT1H)
+[2026-11-28T23:47] readback: state=Ready, principal=current user, LogonType=Interactive, RunLevel=Limited, StartWhenAvailable=true, MultipleInstances=IgnoreNew
+[2026-11-28T23:47] manual trigger both tasks: LastTaskResult=0 / 0
+[2026-11-28T23:47] daily triggered run: real source change -> commit+push, ls-remote readback consistent; index generated 23:47:49
+[2026-11-28T23:48] hourly triggered run: 0 candidates -> exit without model call
+[2026-11-28T23:48] non-interactive agent entry: NOT AVAILABLE (no CLI/background runner; cron-style model scheduler would call model hourly) -> auto ingest disabled, manual pickup preserved
+[2026-11-28T23:48] auto-ingest synthetic end-to-end (discover->claim->notes->receipt) NOT executed: no non-interactive entry; not faked
