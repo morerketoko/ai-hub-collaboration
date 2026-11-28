@@ -32,7 +32,7 @@ acceptance:
   - "AC-5 不干扰播放及 Media Extended，无双字幕接管冲突"
   - "AC-6 正式环境零写入，脱敏交付，三 SHA 与远端回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/OBWEB-20261128-02
 issue: none
@@ -43,7 +43,7 @@ artifact_sha: d3951a67778e169d049881b39e79df3c0aead426
 receipt_sha: 3483983d926020076ba582f353e8444d39b6f54f
 remote_head_sha: cee87474e6e5637a0475d4b23dcbaca1d2aeb1bd
 head_sha: d3951a67778e169d049881b39e79df3c0aead426
-updated_at: "2026-11-28T21:26:00+08:00"
+updated_at: "2026-11-28T18:02:03+08:00"
 ---
 
 
@@ -77,3 +77,4 @@ updated_at: "2026-11-28T21:26:00+08:00"
 | 上游 R1 审查 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md，最小运行补验 |
 | 2026-11-28 17:44 | RUNNING | doubao |  |
 | 2026-11-28 18:00 | SUBMITTED | doubao |  |
+| 上游 R2 终审 | ACCEPTED | chatgpt | PARTIAL；诊断阶段收口，功能未恢复，见 REVIEW.md |
