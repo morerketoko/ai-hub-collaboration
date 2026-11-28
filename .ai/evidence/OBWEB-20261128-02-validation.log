@@ -79,7 +79,8 @@
 | 2 | HTTP 429 | 814 ms |
 | 3（间隔 8 s） | HTTP 429 | 1472 ms |
 
-- 解读：端点**可达**（有 HTTP 响应、延迟正常），但当前出口 IP 处于限流状态。观察次数已达关键组合上限（两次以上一致），不再重复。
+- 解读：端点**可达**（有 HTTP 响应、延迟正常），但当前出口处于限流状态。
+- **自我更正（R2）**：该组合共探测 3 次，**超出任务「每组合最多两次」的规定**；R2 起停止对任何外部端点复测，也不以该结果代表扩展 worker 的实际响应。
 
 ---
 
@@ -124,5 +125,59 @@
 - 仓库侧：仅本任务白名单路径（`.ai/tasks/OBWEB-20261128-02/`、`.ai/reports/OBWEB-20261128-02.md`、`.ai/evidence/OBWEB-20261128-02-validation.log`、`.ai/tasks/index.json`）。
 
 **E16 脱敏核对**
-- 报告中不含真实本地绝对路径、分区 id、扩展 id、账号、Cookie、凭据。
+- 报告中不含真实本地绝对路径、分区 id、扩展 id、账号、Cookie、凭据、代理端点。
 - 本日志中路径以 `<正式 Vault>` / `<宿主分区>` / `<扩展 id>` / `<Obsidian 用户数据目录>` 代指；远端 URL 中以 `<owner>` 代指账号段。
+
+---
+
+## G R2 运行补验（主桌面已授权，全部只读）
+
+时间段：2026-11-28 18:40 – 21:00（UTC+8）。口径：仅读取 DOM、计算样式、`video` 状态与既有控制台输出；不发外部请求、不改设置、不驱动长时间播放、不开调试端口。
+
+**E17 主桌面授权（与 R1 不同）**
+- 动作：`switch_desktop("main")`
+- 结果：返回 OK；此前 R1 两次 `Main desktop authorization failed ... timed out` 未复现。
+- 备注：`interaction_request_action(type="pipControl")` 首次返回「豆包虚拟桌面接管窗口打开失败」，改用 `switch_desktop("main")` 成功；未重复争取权限。
+
+**E18 真实窗口与播放器**
+- 观察：`Obsidian 1.15.1` 窗口，左侧视频笔记页，右侧 Web Viewer 页签 `www.youtube.com/watch?v=A2VEnUUEB8c`（35:44）。
+- 播放器：页面内唯一 `<video>`，读取 `{"currentTime":25,"paused":true,"readyState":4}`。
+
+**E19 注入与覆盖层（决定性）**
+- `window.__ytdsInjected` → `true`
+- `document.querySelectorAll('[class*=ytds]').length` → `7`
+- 元素清单（class / 文本截断 / 计算色）：
+  - `ytds-active`（`body` class，含 `lang="zh-Hans"`、`dark`）
+  - `ytds-btn ytds-toggle ytds-on` → 开关 ON
+  - `ytds-toolbar-menu`、`ytds-pos-bottom`
+  - **`ytds-line ytds-trans` → 文本 `…`，`rgb(255, 233, 138)`**
+  - `ytds-line ytds-orig` → 英文原句，`rgb(255, 255, 255)`
+  - `ytds-handle`
+- 解读：运行级证实「三个黄色圆点」= 译文行 `…` 占位符（S1/S2），目标语言 zh-Hans，总开关开启。
+
+**E20 cue 生命周期**
+- 停在一处 cue 间隙读取：`{trans:"", orig:""}`。→ 行随 cue 清空，非静态残留。
+
+**E21 页面级网络（新关键观察）**
+- guest 调试器控制台：`Failed to load resource: the server responded with a status of 429`，资源 `/api/timedtext?...&lang=zh-Hans&...`
+- 同屏栈：`window.fetch @ inject.js:1246` → `jna @ base.js` → `AP @ base.js`
+- 另有多条 `ERR_CONNECTION_CLOSED` / `ERR_BLOCKED_BY_CLIENT`（`/api/stats`、`googlesyndication` 等，与本任务无关）。
+- 解读：① inject.js 在 MAIN world 拦截播放器请求（运行级证实 S4）；② **tlang 路线当前返回 429**，不能假定切引擎即可恢复。
+
+**E22 扩展世界存在性与探测失败**
+- guest 调试器执行上下文下拉列出 `Dual Subtitles for YouTube™ / Extension`、`Obsidian WebView Extension Test / Extension`。→ 内容脚本世界已注入该页。
+- 尝试在该 world 内探测 `chrome.storage`：因上下文下拉未能稳定选中，探测落在 MAIN world 并返回 `{"r":false,...}`，**判定无效、不引用为证据**；按「同类探测最多两次」停止。
+- 结论：worker / `translate` 消息错误类别 → **UNKNOWN**；不使用终端探测替代。
+
+**E23 Media Extended 并存**
+- 应用渲染器控制台：`[webview: …] mx/media-extended … Player element found / media session activated / state transition / mx/youtube/quality-lock: Skipping YouTube quality lock: qualityLockTarget is disabled`
+- 解读：同页 Media Extended 会话已激活；功能级核对未做。
+
+**E24 多 webview 一致性与探测纪律**
+- 同一 Obsidian 会话 4 个 webview（两个 example 变体、一个 bilibili 视频页、该 YouTube 页），`src` 与 `partition` 一致。→ 扩展对所有 viewer 注入，非特例。
+- 本轮外部端点请求 0 次、出口轮换 0 次、调试端口 0 个；页面访问 1 次。R1 的 E12 三次观测已确认超出「每组合最多两次」，本轮不复测。
+
+**E25 R2 零写入核对**
+- 未修改扩展设置、未点击引擎/语言选项、未清缓存、未改代理/DNS、未改宿主安全设置。
+- 仓库侧仅改动白名单四类路径。
+- 说明：用户窗口内的 DevTools 面板为观察所必需，观测结束后未改动其配置。
