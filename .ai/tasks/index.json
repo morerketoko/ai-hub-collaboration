@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T20:13:00+08:00",
+  "generated_at": "2026-11-28T20:30:44+08:00",
   "root": ".ai/tasks",
   "count": 8,
   "by_status": {
-    "REVIEWING": 0,
-    "SUBMITTED": 1,
+    "ACCEPTED": 5,
     "CLAIMED": 0,
+    "REVIEWING": 0,
+    "PENDING": 0,
+    "RUNNING": 1,
     "CHANGES_REQUESTED": 1,
-    "RUNNING": 0,
-    "BLOCKED": 0,
-    "PENDING": 1,
-    "ACCEPTED": 5
+    "SUBMITTED": 1,
+    "BLOCKED": 0
   },
   "tasks": [
     {
@@ -93,6 +93,19 @@
       "updated": "2026-11-28T19:54:31+08:00"
     },
     {
+      "task_id": "KH-PILOT-02",
+      "status": "RUNNING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "doubao",
+      "base": "cdd3a1c0df5bb35bf1c709b4cbc77cf6071a73ff",
+      "branch": "task/KH-PILOT-02",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2026-11-28T20:30:44+08:00"
+    },
+    {
       "task_id": "KH-SETUP-01",
       "status": "ACCEPTED",
       "result": "PARTIAL",
@@ -103,19 +116,6 @@
       "branch": "task/KH-SETUP-01",
       "artifact_sha": "fe5d0b63305d4495fb7883ae416aa6a0de491b51",
       "receipt_sha": "e209bb3368fe7c13a23bb1936e2f10ed01a15857",
-      "updated": "2026-11-28T20:13:00+08:00"
-    },
-    {
-      "task_id": "KH-PILOT-02",
-      "status": "PENDING",
-      "result": "",
-      "issuer": "chatgpt",
-      "executor": "doubao",
-      "claimed_by": "",
-      "base": "cdd3a1c0df5bb35bf1c709b4cbc77cf6071a73ff",
-      "branch": "task/KH-PILOT-02",
-      "artifact_sha": "",
-      "receipt_sha": "",
       "updated": "2026-11-28T20:13:00+08:00"
     }
   ]

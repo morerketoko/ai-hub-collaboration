@@ -24,7 +24,7 @@ acceptance:
   - "实际私有仓分支头与固定 commit 一致，正文1183字节及信封1269字节的完整SHA256核对一致"
   - "只读领取成功退出0，不写入任何知识库；简短脱敏回执可回读"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result: 
 branch: task/KH-PILOT-02
 issue: none
@@ -35,8 +35,9 @@ artifact_sha:
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-28T20:29:30+08:00"
+updated_at: "2026-11-28T20:30:44+08:00"
 ---
+
 
 
 # KH-PILOT-02 · 最后一轮合成传输测试
@@ -51,3 +52,4 @@ pwsh .ai/tasks/KH-PILOT-01/tools/kh-read.ps1 -TaskId KH-PILOT-02 -Record .ai/tas
 
 提交一份简短回执，包括是否确为新会话、实际命令、退出码、固定合成包 SHA、字节核验结果、是否写入 Vault、未完成项；按协议同步并回读。仅本任务公开分支允许脱敏回执，不写私有仓。完成后停止，不追加测试。上游独立查收后结束合成传输建设，再按实际批准的私有通道处理真实学习包。
 | 2026-11-28 20:29 | CLAIMED | doubao |  |
+| 2026-11-28 20:30 | RUNNING | doubao |  |
