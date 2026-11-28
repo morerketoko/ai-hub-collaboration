@@ -23,7 +23,7 @@ acceptance:
   - "独立私有规则候选固定提交，解决真实上游新产出与干净基线冲突；只读核对已有正常本地笔记新增入口"
   - "简短回执记录固定 SHA、实际结果和唯一阻塞，不再开发或重跑其他测试"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KH-READY-01
 issue: none
@@ -32,9 +32,9 @@ claimed_by: doubao
 claimed_at: "2026-11-28T20:48:40+08:00"
 artifact_sha: 424284290cdc204770c40809e45a5e123d001979
 receipt_sha: b65976de5770a007d4b75b5b6f99521e138921d4
-remote_head_sha: 
+remote_head_sha: b67e30d822c755f18bd457884ca5f43072f9b874
 head_sha: 424284290cdc204770c40809e45a5e123d001979
-updated_at: "2026-11-28T20:52:23+08:00"
+updated_at: "2026-11-28T20:54:29+08:00"
 ---
 
 
@@ -61,3 +61,7 @@ pwsh .ai/tasks/KH-PILOT-01/tools/kh-read.ps1 -TaskId KH-PILOT-02 -Record .ai/tas
 | 2026-11-28 20:48 | CLAIMED | doubao |  |
 | 2026-11-28 20:51 | RUNNING | doubao |  |
 | 2026-11-28 20:52 | SUBMITTED | doubao |  |
+
+## R1 上游验收
+ACCEPTED / PARTIAL；私有规则基线获准，现有会话传输可用，新会话留作已知局限，正式转入使用。详见 REVIEW.md。
+| 2026-11-28T20:54:29+08:00 | ACCEPTED | chatgpt | 结束使用准备 |
