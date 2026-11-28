@@ -1,90 +1,140 @@
-# KH-AUTO-01 执行报告 · 定时知识循环部署
+# KH-AUTO-01 执行报告 · 定时知识循环部署（R1 + R1-A 修订版）
 
-- 任务 `KH-AUTO-01`，issuer `chatgpt`，executor `doubao`，分支 `task/KH-AUTO-01`，base `14fb004e`
-- 自报结果：**PARTIAL**（每日导出 + 每小时低成本发现已实跑并投入运行；自动入库因无非交互 Agent 入口未启用）
-- SYNC：CHECKPOINT（两份脚本 + 校验日志 + 报告 + 回执）；时区 Asia/Shanghai（本机 `China Standard Time`，UTC+8，与墙钟一致，未做换算）
+- 任务 `KH-AUTO-01`，issuer `chatgpt`，executor `doubao`，分支 `task/KH-AUTO-01`，base `14fb004e`；REVIEW 审查头 `306a5e2`
+- 自报结果：**PARTIAL**（R1 三项修订全部落地并实跑通过；R1-A 内置定时器已真实触发；真实知识包端到端尚未发生，因为当前无合格真实包）
+- SYNC：CHECKPOINT；时区 Asia/Shanghai（UTC+8，本机 `China Standard Time`，与墙钟一致）
 
-## 1. 复用与能力实测
+## 1. 本轮范围
 
-| 能力 | 实际结论 |
-|---|---|
-| `doubao-cron-scheduler` | 可用，但触发即唤起模型；用于每小时检查会每小时空转一次模型，不符合"空队列不调用模型"，故未采用 |
-| `github-checkpoint-sync` | 复用其门禁顺序与精确暂存口径（precheck / history-scan / 提交后回读） |
-| `obsidian-markdown` | 本轮不写笔记（自动入库未启用），故未实际调用 |
-| 非交互豆包执行入口 | **不存在**：无 CLI、无后台 runner、无已安装的非模型 Agent 启动器。Windows 计划任务只能跑脚本，不能唤醒 Agent |
-| 调度入口 | 采用 Windows 任务计划程序（当前用户、最小权限、不存明文凭据） |
-| 导出脚本 | 复用 Atlas 既有 `scripts/atlas_sync.py`（先 `--dry-run` 再增量）与 `scripts/verify_export.py`，未改其逻辑 |
+只做 REVIEW 的两类最小修订，不新增任务、不改其他包、不改权限、不重造框架：
 
-## 2. A · 每日 00:00 → Knowledge Atlas
+1. R1：每日导出补协议门禁（工作区先于快进、远端唯一且 fetch/push 一致、private、`secret_hits` 阻断、关键退出码、失败即停、七类派生输出全覆盖、公共文件去真实本地路径）。
+2. R1-A：用豆包内置每 60 分钟定时器替代 `KnowledgeHandoff-Hourly`，按 KH-LIVE-01 流程自动领取；每日导出仍用 Windows 调度。
 
-- 私有仓核对：`private=true`、`default_branch=main`，批准起点 main 未变
-- 已有增量分支核查：`delivery/notes-20261128` 是单篇笔记交付分支，不是日常快照入口，**不可复用**；故新建独立 `task/KH-AUTO-01` 快照分支（从批准 main 派生，非 orphan，未推 main、未合并）
-- 首次快照：真实增量（新增 4 篇视频笔记副本），`verify_export` **PASS**，推送后 `ls-remote` 回读一致
-- 后续两次自动运行：检测到源端真实更新（一篇笔记内容扩写）后提交推送，回读一致；索引 `generated_at` 为当日 23:47
-- **无变化不提交**：单独验证 dry-run `added=0` 时脚本直接退出，不因 `generated_at`/日志时间戳制造提交
-- 范围：维持既有 7 类白名单，未扩大；TXT/日记/书库/附件/插件状态零读取
-- 普通学习笔记覆盖：**不在**现有范围（白名单只到 `01 盒子\视频笔记` 与 KG 目录）。已提出最小候选（见 §4），未启用
+## 2. R1-① 每日导出补门禁
 
-## 3. B · 每 60 分钟 → Knowledge Handoff
+脚本改为从**本机私有配置**读取（Asset 工作副本、Python、日志目录、门禁脚本路径、固定远端与分支），脚本本身与公开仓不含任何本机路径、账户目录片段或凭据。门禁顺序即执行顺序，任一失败即停：
 
-脚本仅用 `gh` + 本地文本解析，**不调用模型**：
-
-- 扫描**实际远端任务分支**（不是 main、不是历史索引），只处理 `KH-` 命名空间
-- 硬筛选：`issuer=chatgpt` + `executor=doubao` + `status=PENDING` + `auto_ingest: true` + `automation_mode: KH_NOTE_ADD_ONLY`
-- 依赖逐个回读已提交版本，必须全部 `ACCEPTED`
-- 私有侧前置：私有交付仓存在同名分支 + 本包发布记录，否则跳过（不信任正文自报）
-- 命中后只入本地待处理队列并写通知文件（"领取并执行 <任务ID>"），**不自行领取、不写笔记**
-- 单实例锁、同任务去重（pending/done 标记）、每次最多处理一项、失败不重试
-- 实跑：28 个分支 → 0 候选 → 正常退出，`model_calls=0`、`note_writes=0`
-- 隔离合成验证（本地 fixture，未向真实队列投放任何任务）：正例命中入队；`auto_ingest: false` 跳过；依赖未 ACCEPTED 跳过；重复触发去重
-- 已结束任务（如首包）不会被重领：状态非 PENDING 即跳过
-
-## 4. 普通永久笔记白名单候选（未启用）
-
-- 分支 `candidate/KH-AUTO-01-permanent-notes`（独立分支，与运行快照隔离，未并入 main、未推快照分支）
-- 改动最小：新增候选组（`01 盒子` → `notes/permanent`，仅 `tags` 含 `permanent-note`）+ 标签过滤 + 记录构建 + `notes/permanent.jsonl` + `indexes/permanent.json` + `verify_export` 兼容
-- **默认关闭**，仅 `--include-candidate-permanent` 生效；默认运行计数与基线完全一致（`added=4/skipped=451`）
-- 候选模式实测：新增 2 篇永久笔记、索引 count=2、`verify_export` PASS、`selftest_sync` PASS（临时根目录，未污染快照分支）
-- 状态：待上游按"扩大白名单单独评审"流程验收；**本轮不启用**
-
-## 5. C · 实际部署与调度证据
-
-| 项 | KnowledgeAtlas-Daily | KnowledgeHandoff-Hourly |
+| # | 门禁 | 行为 |
 |---|---|---|
-| 计划 | 每天 00:00（本地墙钟） | 每 60 分钟（`PT1H`，持续 3650 天） |
-| 状态 | Ready | Ready |
-| 主体 | 当前用户、`LogonType=Interactive`、`RunLevel=Limited` | 同左 |
-| 条件 | 错过则补跑、实例忽略新建、超时 1 小时、电池上仍运行 | 同左 |
-| 下次执行 | 2026-11-29 00:00 | 当日 23:52（每小时顺延） |
-| 手动触发结果 | `LastTaskResult=0`，真实增量提交 + 回读一致 | `LastTaskResult=0`，0 候选、无模型调用 |
+| 1 | 工作区干净 | `git status --porcelain` 非空即 BLOCK（**在任何快进之前**） |
+| 2 | 分支固定 | HEAD 必须等于批准的日常分支名，不接受任意分支 |
+| 3 | 远端唯一且一致 | `origin` 为唯一远端，且 fetch / push URL 均等于批准的私有 Atlas 地址 |
+| 4 | private 身份 | `gh api repos/<slug> --jq .private` 必须为 `true`，否则 BLOCK |
+| 5 | 只快进 | fetch 后本地必须为远端祖先，否则 BLOCK；`--ff-only`，不 merge、不 rebase、不 force |
+| 6 | 增量 + 密钥扫描 | `atlas_sync.py --dry-run` 解析 `changes` 与 `privacy`；`secret_hits>0` 即 BLOCK，不 sync |
+| 7 | 真实同步后复核 | 再读一次 `privacy`，`secret_hits>0` 即 BLOCK，不提交 |
+| 8 | 导出校验 | `verify_export.py` 必须 PASS |
+| 9 | 精确暂存 | `git add -- notes indexes manifests analytics garden reports` |
+| 10 | 残留检查 | 只检查"未暂存/未跟踪"（`??` 或第 2 位非空格），有残留即 BLOCK，杜绝半截提交 |
+| 11 | 协议门禁 | `precheck` + `history-scan`，作用域限定 `notes/ indexes/ manifests/ analytics/ garden/ reports/ scripts/ schemas/ AGENTS.md README.md .gitignore` |
+| 12 | 提交 / 推送 / 回读 | commit → `git push`（从不 force）→ `ls-remote` 回读必须等于本地 head；再读 `indexes/index.json` 打计数 |
 
-- 启动前提：用户已登录该 Windows 账户、机器不休眠/关机、`gh` 保持已登录（keyring）、Python 3.12 路径可用、Obsidian 库在本机
-- 休眠/关机不承诺执行；已开启"错过则补跑"，恢复后补跑一次
-- 停用/删除（只需一条命令）：`Unregister-ScheduledTask -TaskName KnowledgeAtlas-Daily -Confirm:$false`；小时任务同名替换；或运行 `register-scheduled-tasks.ps1 -Unregister`
-- 未新增付费服务、未写凭据、未提权、未建通用同步平台
+失败路径带回滚：`git reset` + `git checkout --` + `git clean -fd` 仅作用于六类派生目录，恢复到 HEAD，避免下次被自身半成品挡住。
 
-## 6. 验收矩阵
+**实跑结果**（本机 00:11 一次真实运行，脱敏）：
+
+- `dry-run`：`added=3 updated=0 skipped=456 removed=0 renamed=0 failed=0`；`privacy: secret_hits=0`
+- `verify_export`：`result=PASS`；`staged=18 files`
+- `precheck`：`RESULT: PASS`；`history-scan`：`RESULT: PASS`
+- commit `b005f0fd3b3ea6deebb3db0ee0e94ad0647b6121` → push → `ls-remote` 回读一致
+- 索引：`generated_at=2026-11-29T00:11:23+08:00`，`counts` = `videos=89, exams=29, cards=311, reviews=28, permanent=2`
+- 紧随其后第二次运行：`added=0` → `no-change: nothing to commit`（无时间戳噪声提交）
+
+**失败门禁实测**（隔离环境，不碰真实源库）：
+
+- dirty 门禁：在临时克隆里造 1 个未提交路径 → `BLOCK: dirty work copy (1 path(s)); refuse to continue`，exit 3
+- secret 门禁：在合成 Vault 里放一行伪造密钥 → `secret_hits=2` → 按 `>0` 阻断（与包装脚本同一判据）
+- 修订过程中另修掉两个真实缺陷：脚本无 BOM 被 GBK 误读导致变量为空；`$ErrorActionPreference='Stop'` 把 git 的 stderr 升级为终止错误。现已改为 UTF-8 with BOM + 统一看 `$LASTEXITCODE`
+
+## 3. R1-② 七类派生输出覆盖
+
+- 暂存范围由 `notes/indexes/manifests/analytics` 扩为 `notes indexes manifests analytics garden reports`，对应考试/卡片/复盘派生副本与报告目录
+- 提交前校验完整 staged diff 数量，并确认无"未暂存/未跟踪"应提交内容；新增、修改、移除三类变更同等适用
+- **非视频增量 fixture**（合成 Vault：1 篇带 `permanent-note`、1 篇无标签、1 份考试、1 份日复盘）：`added=3`、`tag_filter: skipped_by_tag=1`、导出落 `garden/exams`、`notes/permanent`、`reports/daily`；`selftest_sync` RESULT PASS；仓库内无未标注文件名引用
+- fixture 也覆盖了"排除项只计数、不写源路径"：输出形如 `skipped_by_tag=N (paths not recorded)`
+
+## 4. R1-③ 公共文件去真实路径
+
+- 三个公开脚本：全部改为 `-ConfigPath`（默认 `%LOCALAPPDATA%\KH-AUTO\config.json`）读取；脚本内无绝对路径、无账户名
+- 注册脚本：`-TaskRoot` 默认取 `$PSScriptRoot`；新增 `-Action register|enable|disable|unregister|status`
+- 本机配置、运行时日志、队列、私有清单全部留在仓外，不入库、不上传
+- 本报告、回执、校验日志均已去路径化（无盘符、无账户目录、无真实文件名/正文/内容哈希）
+
+## 5. R1 · 普通永久笔记候选收口
+
+- 候选仍为独立分支 `candidate/KH-AUTO-01-permanent-notes`，只取单层 `01 盒子` 下 frontmatter `tags` 含 `permanent-note` 的 Markdown；不含子目录、日记、书库、附件
+- 两处修订：① 未命中标签的文件**只计数**，不再写源路径到任何清单/索引；② 新增日期正规化 `iso_any()`，兼容 YAML 里 `created` 为 date / datetime / int 的情况
+- 两处修订以正常提交（`298a1ff`）推入候选分支；随后把候选的前两个提交 cherry-pick 到日常快照分支（`d017b84`、`8d737b9`），门禁 PASS 后推送，回读 `8d737b9f688ac8646112ebfbd50ca8625e1a0e92`
+- 首批实际导出：小写普通笔记目录 `notes/permanent/` 2 篇、`notes/permanent.jsonl` 2 条、索引 `permanent=2`、`entrypoints` 含 `permanent: indexes/permanent.json`；原文副本逐篇读回，索引计数一致，无未授权文件名进入快照
+- 运行参数保持同一（`--include-candidate-permanent` 由本机配置 `enablePermanentNotes` 控制），默认关闭状态在候选分支内仍可复现；main 未合并、未改动
+
+## 6. R1-A · 内置定时器替代每小时 Windows 检查
+
+| 项 | 实测 |
+|---|---|
+| 调度入口 | 豆包内置定时任务（rrule，`DTSTART:20261129T002000 / RRULE:FREQ=HOURLY`） |
+| 时区 | Asia/Shanghai（UTC+8），与用户墙钟一致 |
+| 频率 | 每 60 分钟，整点第 20 分 |
+| 运行环境 | 本地设备（本机），非云端 |
+| 创建 / 回读 | 创建于 2026-11-29 00:12:43，状态 Active，下次执行 00:20 |
+| 一次真实触发 | 00:20:39 起跑 → `MODE=live scanned_branches=29` → 00:21:02 `empty queue: 0 candidate -> exit without model work, no knowledge write`，exit 0，pending 队列为空 |
+| 空队列退出 | 不写笔记、不调其他工具，一句话结束 |
+| 与 Windows 小时任务去重 | `KnowledgeHandoff-Hourly` 已 Disabled（仅停用，未删除），内置定时器接管 |
+
+**有任务路径的最小隔离验证**（合成 fixture + 临时 Vault，未向真实队列投放任务、未写真实库）：一次演练全部 PASS——
+
+1. 固定包校验：正文 SHA256 与字节长度一致；三层血缘 `task → body → publish-record → 分支头` 全部为祖先关系；授权信封 `task_id + auto_ingest: true + automation_mode: KH_NOTE_ADD_ONLY` 成立
+2. 去重：写入前按标题在临时 Vault 检索，命中 0 → 允许新增
+3. 新增 + 读回：按已批准模板写入（frontmatter 含 tags/created/source_task/未验证状态），读回逐字节一致，字节数 324
+4. 不覆盖：既有笔记写入前后哈希不变
+5. 幂等：二次运行检索命中 1 → 跳过，Vault 总数仍为 2（1 既有 + 1 新增）
+6. 私有清单：本地记录任务 ID、笔记名、笔记 SHA256、包正文 SHA256（仅本机）
+7. 脱敏回执自检：回执不含标题、正文、内容哈希、文件名、本地路径
+
+**模型与收费口径（如实说明）**：内置定时任务在触发时由当前会话模型执行，工具层只返回调度表达式、时区、运行环境，**不暴露模型档位与计费口径**，因此无法核实"是否为免费/自动模型"，也不声称免费或零额度。本轮未新增订阅、未调用付费 API。
+
+## 7. 调度现状与启停
+
+| 任务 | 调度 | 状态 | 最近结果 / 下次 |
+|---|---|---|---|
+| `KnowledgeAtlas-Daily` | 每天 00:00（Windows 调度） | Enabled / Ready | `LastTaskResult=0`；下次 2026-11-30 00:00 |
+| `KnowledgeHandoff-Hourly` | 每 60 分钟（Windows 调度） | **Disabled**（被内置定时器替代） | `LastTaskResult=0`；不再触发 |
+| 内置每 60 分钟定时任务 | 每小时第 20 分（Asia/Shanghai） | Active | 已真实触发 1 次，空队列正常退出 |
+
+启停方式（本机，不写凭据、不提权）：
+
+- 停 Windows 每日：`Unregister-ScheduledTask -TaskName KnowledgeAtlas-Daily -Confirm:$false`
+- 单独启停某个 Windows 任务：`Disable-ScheduledTask -TaskName <名称>` / `Enable-ScheduledTask -TaskName <名称>`；批量则 `register-scheduled-tasks.ps1 -Action enable|disable|unregister`
+- 停内置定时器：在豆包定时任务入口停用/删除该任务即可（不涉及仓库状态）
+
+## 8. 验收矩阵
 
 | AC | 结果 | 依据 |
 |---|---|---|
-| 两项定时任务按 00:00 与每 60 分钟配置，实际注册、查询并触发验证 | **PASS** | §5：注册回读 + 手动触发 `LastTaskResult=0` + 实际执行日志 |
-| Atlas 白名单增量导出与 `verify_export` PASS，真实推送及回读，无变化不重复提交 | **PASS** | §2：三次真实运行，PASS，回读一致；`added=0` 时零提交 |
-| 每小时先低成本检查真实远端，仅符合明确自动授权的 PENDING 知识任务才领取；空队列无模型调用；不重领已完成 | **PASS（发现与筛选）/ PARTIAL（领取动作未自动执行）** | §3：live 0 候选零模型；fixture 正反例与去重；已结束任务跳过。领取未由脚本执行（无非交互入口） |
-| 隔离合成任务验证自动发现、非交互启动、正常新增与回执 | **PARTIAL** | 自动发现+筛选已用隔离 fixture 验证；非交互启动**不可用**；因此"自动新增+回执"未执行，如实标注，不冒充 |
-| 复用现有脚本、最小修改；公开回执脱敏；仅已验证部分启用 | **PASS** | 仅 2 个包装脚本 + 1 个注册脚本；候选分支隔离且默认关闭；公开面无正文/文件名/内容哈希 |
+| 两项定时任务按 00:00 与每 60 分钟配置，实际注册、查询、触发 | **PASS** | §7 回读 + 每日 `LastTaskResult=0` + 内置定时器真实触发日志 |
+| 白名单增量导出 + `verify_export` PASS + 真实私有推送回读 + 无变化不重复提交 | **PASS** | §2：18 文件提交 `b005f0fd`、回读一致、`added=0` 零提交 |
+| 提交/推送前补齐协议门禁（precheck、history-scan、远端唯一、private、secret_hits、退出码、工作区先于快进） | **PASS** | §2 门禁表 + 实跑 PASS 行 + 隔离失败门禁（dirty exit 3、`secret_hits=2` 阻断） |
+| 七类派生输出全覆盖、完整 staged diff、非视频增量 fixture | **PASS** | §3：`git add` 六类目录共 18 文件、fixture `added=3`、`selftest_sync` PASS |
+| 公共脚本/报告去真实本地路径，配置留本机 | **PASS** | §4：三脚本配置化；报告/回执/日志已脱敏，仓库内无盘符与账户路径 |
+| 普通笔记候选：仅计数不记路径、日期正规化、首批实际导出、入口/数量/原文/无未授权文件名 | **PASS** | §5：`298a1ff` → `d017b84`/`8d737b9`，`permanent=2`，`indexes/permanent.json` 入口可读 |
+| R1-A：内置定时器替代成功、注册/时区/频率/一次真实触发/空队列退出 | **PASS** | §6：00:20 触发、29 分支、0 候选、exit 0 |
+| 有任务路径最小隔离验证（临时 Vault + 合成 fixture） | **PASS（隔离）** | §6 七项演练全 PASS；真实包端到端未发生 |
+| 真实合格知识包自动领取→新增→回执端到端 | **PARTIAL（未发生）** | 当前无符合条件的真实 PENDING 包；不伪报、不合成冒充 |
+| 不覆盖/删除/迁移笔记、不触 KG 调度与历史、不启用反向导入、不上传私人内容 | **PASS** | 本轮真实库 0 写入（除候选首批 2 篇为授权新增）；KG 数据未动；Atlas main 未动 |
 
-## 7. 未完成项与已知局限
+## 9. 未完成项与已知局限
 
-1. **自动入库未启用**（唯一实质缺口）：本机无合法可调用的非交互豆包入口；不新造 Harness、不绕过交互权限。当前闭环为"每小时脚本发现 → 本地队列 + 一条可复制领取指令 → 用户/会话手动领取"。
-2. 自动路径的端到端（领取→私有核验→新增笔记→回执）未在本轮实际跑通，未用合成结果替代。
-3. 计划任务依赖用户登录态；关机/休眠期间不执行（仅补跑一次）。
-4. 普通笔记白名单候选待上游评审，未启用；因此普通学习笔记目前仍不可在 Atlas 查询。
-5. 快照分支为持续追加历史，未做历史压缩；如需瘦身由上游另行决策。
+1. **真实知识包端到端尚未发生**：内置定时器已能自动进入筛选并有模型参与，但至今 0 候选；领取→新增→回执只在隔离 fixture 上演过。待上游发布首条 `auto_ingest: true` 的真实包后自然验证。
+2. **模型档位与计费不可核实**：调度工具不暴露模型选择与收费信息，不声称免费或零额度；未产生新增付费。
+3. 内置定时器依赖用户会话/本机可用；本地运行时被长任务占用时，触发会排队（本轮已观察到过一次延迟派发），不承诺秒级准时。
+4. Windows 每日任务依赖用户登录态；关机/休眠不执行，恢复后补跑一次。
+5. 候选首批仅 2 篇；普通笔记索引需按 `indexes/permanent.json` 入口读取，仍未扩展子目录。
 
-## 8. 回滚方法
+## 10. 回滚方法
 
-- 撤调度：上述 `Unregister-ScheduledTask` 两条命令
+- 撤调度：`register-scheduled-tasks.ps1 -Action unregister`（删两个 Windows 任务）；内置定时器在定时任务入口停用
 - 撤脚本：删除 `.ai/tasks/KH-AUTO-01/tools/` 下三个 `.ps1` 并提交
-- 撤快照入口：私有仓删除分支 `task/KH-AUTO-01`（不影响 main 与源库）
-- 撤候选：私有仓删除分支 `candidate/KH-AUTO-01-permanent-notes`
-- 源库 `E:\ob` 全程只读，无回滚需求
+- 撤快照入口：私有 Atlas 仓删除分支 `task/KH-AUTO-01`（不影响 main 与源库）
+- 撤候选：私有 Atlas 仓删除分支 `candidate/KH-AUTO-01-permanent-notes`
+- 源库全程只读；本轮唯一写入为候选首批 2 篇新笔记副本（只增不删，可单独 revert 对应提交）

@@ -1,29 +1,37 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  Knowledge Atlas 每日 00:00 增量快照（KH-AUTO-01）。
+  Knowledge Atlas 每日 00:00 增量快照（KH-AUTO-01，R1 修订版）。
 .DESCRIPTION
-  在固定的 Atlas 导出工作副本内运行 atlas_sync.py（先 --dry-run）+ verify_export.py，
-  仅在源端确有增量时提交并推送到 task/KH-AUTO-01 分支，推送后 ls-remote 回读。
-  无变化时不写提交（避免 generated_at 造成无意义提交）。
-  只读源库 E:\ob；不改 main；不强推；失败即停并写日志。
-.PARAMETER ExportRoot
-  Atlas 导出工作副本（必须是 morerketoko/knowledge-atlas 的克隆，默认 E:\knowledge-atlas-kh）。
-.PARAMETER LogDir
-  本地日志目录（默认 E:\kh-work\auto\logs，不在任何仓库内）。
+  从本机私有配置（%LOCALAPPDATA%\KH-AUTO\config.json，不入库）读取 Atlas 工作副本、Python、
+  日志目录与门禁脚本路径；不接受任意仓库/远端/分支扩展。
+  流程：工作区检查 → 分支/远端唯一性 → 私有身份 → 快进 → dry-run 增量与密钥扫描 →
+  真实同步 → verify_export → 精确暂存七类派生输出 → precheck → history-scan → 提交 → 推送 → 回读。
+  任一失败即停（不提交、不推送）；无变化不提交。
 .OUTPUTS
-  exit 0 = 成功或有变化为空；2 = 错误；3 = 阻塞（门禁/非快进/校验失败）
+  exit 0 成功或有变化为空；2 配置/环境错误；3 门禁或状态阻塞
 #>
 param(
-  [string]$ExportRoot = 'E:\knowledge-atlas-kh',
-  [string]$Branch = 'task/KH-AUTO-01',
-  [string]$Python = 'C:\Users\DIY\AppData\Local\Programs\Python\Python312\python.exe',
-  [string]$LogDir = 'E:\kh-work\auto\logs'
+  [string]$ConfigPath = (Join-Path $env:LOCALAPPDATA 'KH-AUTO\config.json')
 )
 
-# 5.1：原生 git 的 stderr 会变成 ErrorRecord，EAP 用 Continue，一律看 $LASTEXITCODE。
+# Windows PowerShell 5.1：原生命令 stderr 会成为 ErrorRecord，统一看 $LASTEXITCODE。
 $ErrorActionPreference = 'Continue'
-$stamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+
+if (-not (Test-Path -LiteralPath $ConfigPath)) { Write-Output "ERROR: missing local config: $ConfigPath"; exit 2 }
+$cfg = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+
+$Root = $cfg.atlasRoot
+$Branch = $cfg.dailyBranch
+$Python = $cfg.python
+$LogDir = $cfg.logDir
+$Adapters = $cfg.adaptersRoot
+$ExpectUrl = $cfg.atlasUrl
+$Slug = $cfg.atlasSlug
+$IncludeCandidate = [bool]$cfg.enablePermanentNotes
+$DerivedPaths = @('notes', 'indexes', 'manifests', 'analytics', 'garden', 'reports')
+$AllowScope = @('notes/', 'indexes/', 'manifests/', 'analytics/', 'garden/', 'reports/', 'scripts/', 'schemas/', 'AGENTS.md', 'README.md', '.gitignore')
+
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $log = Join-Path $LogDir ('atlas-daily-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
 function Write-Log([string]$m) {
@@ -31,80 +39,120 @@ function Write-Log([string]$m) {
   Add-Content -LiteralPath $log -Value $line -Encoding UTF8
   Write-Output $line
 }
+function Fail([string]$m, [int]$code = 3) {
+  if ($script:canRollback) {
+    # 只回滚本次生成的派生输出（导出的副本可重建），回到 HEAD 干净状态，避免下次被 dirty 挡住
+    git reset --quiet 2>&1 | Out-Null
+    git checkout -- @DerivedPaths 2>&1 | Out-Null
+    git clean -qfd -- @DerivedPaths 2>&1 | Out-Null
+    Write-Log 'rollback: derived outputs restored to HEAD'
+    $script:canRollback = $false
+  }
+  Write-Log ("BLOCK: " + $m)
+  exit $code
+}
 
-if (-not (Test-Path (Join-Path $ExportRoot '.git'))) { Write-Log "ERROR: not a git work copy: $ExportRoot"; exit 2 }
-if (-not (Test-Path $Python)) { Write-Log "ERROR: python not found: $Python"; exit 2 }
+if (-not (Test-Path (Join-Path $Root '.git'))) { Write-Log "ERROR: atlas work copy not found (see local config)"; exit 2 }
+if (-not (Test-Path -LiteralPath $Python)) { Write-Log 'ERROR: python runtime not found (see local config)'; exit 2 }
+$precheck = Join-Path $Adapters 'precheck.ps1'
+$scan = Join-Path $Adapters 'history-scan.ps1'
+if (-not (Test-Path $precheck) -or -not (Test-Path $scan)) { Write-Log 'ERROR: gate scripts not found (see local config)'; exit 2 }
 
+Push-Location $Root
 try {
-  Push-Location $ExportRoot
+  # 1) 工作区必须干净（在任何快进之前）
+  $dirty = @(git status --porcelain=v1)
+  if ($LASTEXITCODE -ne 0) { Fail 'git status failed' 2 }
+  if ($dirty.Count -gt 0) { Fail "dirty work copy ($($dirty.Count) path(s)); refuse to continue" }
 
-  # 1) 分支与远端一致性（远端领先则仅允许快进）
-  $cur = (git rev-parse --abbrev-ref HEAD).Trim()
-  if ($cur -ne $Branch) { Write-Log "ERROR: on branch '$cur', expected '$Branch'"; exit 3 }
+  # 2) 分支固定 + 远端唯一且 fetch/push 一致
+  $cur = (git rev-parse --abbrev-ref HEAD | Out-String).Trim()
+  if ($cur -ne $Branch) { Fail "branch '$cur' != fixed '$Branch'" }
+  $urlF = (git remote get-url origin | Out-String).Trim()
+  $urlP = (git remote get-url --push origin | Out-String).Trim()
+  if ($urlF -ne $ExpectUrl -or $urlP -ne $ExpectUrl) { Fail 'origin fetch/push url mismatch' }
+  $remotes = @(git remote)
+  if ($remotes.Count -ne 1 -or $remotes[0] -ne 'origin') { Fail "unexpected remote set: $($remotes -join ',')" }
+
+  # 3) 私有身份确认
+  $isPrivate = (gh api "repos/$Slug" --jq '.private' 2>$null | Out-String).Trim()
+  if ($LASTEXITCODE -ne 0) { Fail 'gh api repo check failed' 2 }
+  if ($isPrivate -ne 'true') { Fail 'atlas repo is not private' }
+
+  # 4) 快进（仅快进，不做合并）
   git fetch --quiet origin $Branch 2>&1 | Out-Null
-  $local = (git rev-parse HEAD).Trim()
-  $remote = (git rev-parse "origin/$Branch").Trim()
+  if ($LASTEXITCODE -ne 0) { Fail 'git fetch failed' 2 }
+  $local = (git rev-parse HEAD | Out-String).Trim()
+  $remote = (git rev-parse "origin/$Branch" | Out-String).Trim()
   if ($local -ne $remote) {
-    $ff = git merge-base --is-ancestor $local $remote 2>&1
-    if ($LASTEXITCODE -ne 0) { Write-Log "BLOCK: non-fast-forward (local $local, remote $remote)"; exit 3 }
+    git merge-base --is-ancestor $local $remote 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) { Fail "non-fast-forward local=$local remote=$remote" }
     git merge --ff-only --quiet "origin/$Branch" 2>&1 | Out-Null
-    Write-Log "ff-forwarded to $((git rev-parse HEAD).Trim())"
+    if ($LASTEXITCODE -ne 0) { Fail 'fast-forward failed' }
+    Write-Log "fast-forwarded to $((git rev-parse HEAD | Out-String).Trim())"
   }
 
-  # 2) 工作区必须干净（不覆盖本机未提交成果）
-  $dirty = @(git status --porcelain=v1)
-  if ($dirty.Count -gt 0) { Write-Log "BLOCK: dirty work copy, $($dirty.Count) path(s) pending"; exit 3 }
-
-  # 3) dry-run 判定增量
-  $dry = & $Python (Join-Path $ExportRoot 'scripts\atlas_sync.py') --dry-run --root $ExportRoot 2>&1
-  $dryExit = $LASTEXITCODE
+  # 5) dry-run：增量判定 + 隐私扫描
+  $syncArgs = @((Join-Path $Root 'scripts\atlas_sync.py'), '--root', $Root)
+  $candArg = @()
+  if ($IncludeCandidate) { $candArg = @('--include-candidate-permanent') }
+  $dry = & $Python @($syncArgs + @('--dry-run') + $candArg) 2>&1
+  if ($LASTEXITCODE -ne 0) { Fail 'dry-run failed' 2 }
   $changesLine = ($dry | Where-Object { $_ -match '^changes' } | Select-Object -First 1)
-  Write-Log "dry-run exit=$dryExit :: $changesLine"
-  if ($dryExit -ne 0) { Write-Log 'ERROR: dry-run failed'; exit 3 }
+  $privacyLine = ($dry | Where-Object { $_ -match '^privacy' } | Select-Object -First 1)
+  Write-Log "dry-run :: $changesLine :: $privacyLine"
+  if ($privacyLine -match 'secret_hits=(\d+)' -and [int]$Matches[1] -gt 0) { Fail "secret_hits=$($Matches[1]) in scanned sources; do not sync/push" }
+  if ($changesLine -notmatch 'added=(\d+) updated=(\d+) skipped=(\d+) removed=(\d+) renamed=(\d+) failed=(\d+)') { Fail 'cannot parse dry-run counts' 2 }
+  $added = [int]$Matches[1]; $updated = [int]$Matches[2]; $removed = [int]$Matches[4]; $renamed = [int]$Matches[5]; $failed = [int]$Matches[6]
+  if ($failed -gt 0) { Fail "$failed file(s) failed in dry-run" }
+  if (($added + $updated + $removed + $renamed) -eq 0) { Write-Log 'no-change: nothing to commit'; exit 0 }
 
-  $counts = @{}
-  if ($changesLine -match 'added=(\d+) updated=(\d+) skipped=(\d+) removed=(\d+) renamed=(\d+) failed=(\d+)') {
-    $counts = @{ added = [int]$Matches[1]; updated = [int]$Matches[2]; skipped = [int]$Matches[3]
-                 removed = [int]$Matches[4]; renamed = [int]$Matches[5]; failed = [int]$Matches[6] }
-  } else { Write-Log 'ERROR: cannot parse dry-run counts'; exit 3 }
+  # 6) 真实同步 + 校验
+  $sync = & $Python @($syncArgs + $candArg) 2>&1
+  if ($LASTEXITCODE -ne 0) { Fail 'sync failed' 2 }
+  $syncPrivacy = ($sync | Where-Object { $_ -match '^privacy' } | Select-Object -First 1)
+  Write-Log ("sync :: " + (($sync | Where-Object { $_ -match '^changes' }) -join ' ') + " :: " + $syncPrivacy)
+  if ($syncPrivacy -match 'secret_hits=(\d+)' -and [int]$Matches[1] -gt 0) { Fail "secret_hits=$($Matches[1]) after sync; refuse to commit" }
 
-  $effective = $counts.added + $counts.updated + $counts.removed + $counts.renamed
-  if ($counts.failed -gt 0) { Write-Log "ERROR: $($counts.failed) file(s) failed in dry-run"; exit 3 }
-  if ($effective -eq 0) { Write-Log 'no-change: 0 added/updated/removed/renamed -> no commit'; exit 0 }
+  $verify = & $Python (Join-Path $Root 'scripts\verify_export.py') --root $Root 2>&1
+  if ($LASTEXITCODE -ne 0) { Fail 'verify_export not PASS' }
+  Write-Log ("verify :: " + (($verify | Where-Object { $_ -match '"result"' }) -join ' '))
 
-  # 4) 真实增量 + 校验
-  $sync = & $Python (Join-Path $ExportRoot 'scripts\atlas_sync.py') --root $ExportRoot 2>&1
-  Write-Log "sync exit=$LASTEXITCODE :: " + (($sync | Where-Object { $_ -match '^changes' }) -join ' ')
-  if ($LASTEXITCODE -ne 0) { Write-Log 'ERROR: sync failed'; exit 3 }
-
-  $verify = & $Python (Join-Path $ExportRoot 'scripts\verify_export.py') --root $ExportRoot 2>&1
-  $vExit = $LASTEXITCODE
-  $vResult = ($verify | Where-Object { $_ -match '"result"' } | Select-Object -First 1)
-  Write-Log "verify exit=$vExit :: $vResult"
-  if ($vExit -ne 0) { Write-Log 'BLOCK: verify_export not PASS, refuse to commit'; exit 3 }
-
-  # 5) 精确暂存 + 提交 + 推送 + 回读
-  git add -- notes indexes manifests analytics 2>&1 | Out-Null
+  # 7) 精确暂存七类派生输出
+  git add -- @DerivedPaths 2>&1 | Out-Null
+  if ($LASTEXITCODE -ne 0) { Fail 'git add failed' 2 }
+  $script:canRollback = $true
   $staged = @(git diff --cached --name-only)
-  if ($staged.Count -eq 0) { Write-Log 'no-change after sync -> no commit'; exit 0 }
+  if ($staged.Count -eq 0) { Write-Log 'no-change after sync: nothing staged'; $script:canRollback = $false; exit 0 }
+  # 只检查“未暂存/未跟踪”，暂存项本身不算残留
+  $rawStatus = @(git status --porcelain=v1)
+  $left = @($rawStatus | Where-Object { $_.Length -ge 2 -and ($_.Substring(0, 1) -eq '?' -or $_.Substring(1, 1) -ne ' ') })
+  if ($left.Count -gt 0) { Fail "unstaged/untracked changes remain ($($left.Count)); refuse partial commit" }
   Write-Log "staged=$($staged.Count) files"
 
-  $msg = 'atlas(KH-AUTO-01): daily snapshot ' + (Get-Date -Format 'yyyy-MM-dd')
-  git commit -m $msg 2>&1 | Out-Null
-  if ($LASTEXITCODE -ne 0) { Write-Log 'ERROR: commit failed'; exit 3 }
-  $head = (git rev-parse HEAD).Trim()
+  # 8) 门禁：precheck + 待推历史扫描
+  & $precheck -Repo $Root -AllowPath $AllowScope 2>&1 | Select-Object -Last 1 | ForEach-Object { Write-Log ("precheck: " + $_) }
+  if ($LASTEXITCODE -ne 0) { Fail 'precheck not PASS' }
+  & $scan -Repo $Root -AllowPath $AllowScope 2>&1 | Select-Object -Last 1 | ForEach-Object { Write-Log ("history-scan: " + $_) }
+  if ($LASTEXITCODE -ne 0) { Fail 'history-scan not PASS' }
+
+  # 9) 提交 + 推送 + 回读
+  git commit --quiet -m ('atlas(KH-AUTO-01): daily snapshot ' + (Get-Date -Format 'yyyy-MM-dd')) 2>&1 | Out-Null
+  if ($LASTEXITCODE -ne 0) { Fail 'commit failed' }
+  $head = (git rev-parse HEAD | Out-String).Trim()
   Write-Log "committed $head"
 
   git push --quiet origin ("HEAD:" + $Branch) 2>&1 | Out-Null
-  if ($LASTEXITCODE -ne 0) { Write-Log 'ERROR: push failed (no force)'; exit 3 }
+  if ($LASTEXITCODE -ne 0) { Fail 'push failed (never force)' }
 
-  $ls = (git ls-remote --heads origin $Branch)
-  $remoteHead = ($ls -split "`t")[0]
-  if ($remoteHead -ne $head) { Write-Log "BLOCK: readback mismatch local=$head remote=$remoteHead"; exit 3 }
+  $ls = (git ls-remote --heads origin $Branch | Out-String)
+  $remoteHead = ($ls -split "`t")[0].Trim()
+  if ($remoteHead -ne $head) { Fail "readback mismatch local=$head remote=$remoteHead" }
   Write-Log "pushed+verified head=$head branch=$Branch"
 
-  $idx = Get-Content (Join-Path $ExportRoot 'indexes\index.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-  Write-Log ("index generated_at={0} counts={1}" -f $idx.generated_at, (($idx.counts.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ','))
+  $idx = Get-Content (Join-Path $Root 'indexes\index.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+  $counts = ($idx.counts.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ','
+  Write-Log "index generated_at=$($idx.generated_at) counts=$counts"
   exit 0
 }
 catch {

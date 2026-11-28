@@ -27,3 +27,26 @@ timezone=Asia/Shanghai (UTC+8)  host timezone id=China Standard Time
 [2026-11-28T23:48] hourly triggered run: 0 candidates -> exit without model call
 [2026-11-28T23:48] non-interactive agent entry: NOT AVAILABLE (no CLI/background runner; cron-style model scheduler would call model hourly) -> auto ingest disabled, manual pickup preserved
 [2026-11-28T23:48] auto-ingest synthetic end-to-end (discover->claim->notes->receipt) NOT executed: no non-interactive entry; not faked
+# ============================================================
+# R1 + R1-A revision round (2026-11-29, Asia/Shanghai)
+# ============================================================
+[2026-11-29T00:02] R1 received: CHANGES_REQUESTED -> gates on daily export, 7 derived output paths, public path sanitization, candidate counting
+[2026-11-29T00:03] R1-A user authorization: adopt built-in hourly scheduler, free/light model preferred, no new paid service
+[2026-11-29T00:05] both Windows tasks disabled before repair; published atlas snapshot preserved
+[2026-11-29T00:06] public tools rewritten: -ConfigPath driven (private config outside repo), zero absolute paths / account fragments
+[2026-11-29T00:07] gate order in daily wrapper: clean-worktree -> fixed branch -> single remote w/ fetch==push url -> private=true -> ff-only -> dry-run(secret_hits) -> sync -> secret recheck -> verify_export -> add 6 derived dirs -> residual check -> precheck -> history-scan -> commit -> push(no force) -> ls-remote readback
+[2026-11-29T00:08] encoding fix: script saved UTF-8 with BOM (GBK misread had eaten line breaks); $ErrorActionPreference=Continue + $LASTEXITCODE for native git
+[2026-11-29T00:09] dirty gate isolated test: BLOCK: dirty work copy (1 path(s)) -> exit 3
+[2026-11-29T00:10] secret gate isolated test (synthetic vault with fake key line): secret_hits=2 -> blocked per >0 rule
+[2026-11-29T00:11] daily wrapper real run: dry-run added=3 updated=0 skipped=456 failed=0, secret_hits=0 -> sync -> verify_export PASS -> staged=18 files -> precheck PASS -> history-scan PASS -> commit b005f0fd3b3ea6deebb3db0ee0e94ad0647b6121 -> push -> ls-remote readback consistent
+[2026-11-29T00:11] index readback: generated_at=2026-11-29T00:11:23+08:00 counts=videos=89,exams=29,cards=311,reviews=28,permanent=2
+[2026-11-29T00:12] daily wrapper second run: added=0 -> no-change: nothing to commit (no timestamp noise)
+[2026-11-29T00:12] built-in scheduler registered: rrule DTSTART:20261129T002000 / FREQ=HOURLY, Asia/Shanghai, runtime=local device, state=Active
+[2026-11-29T00:13] candidate fixes committed 298a1ff (tag mismatch counts only, no source paths; iso_any date normalization); cherry-picked d017b84 + 8d737b9 into daily snapshot branch -> gates PASS -> readback 8d737b9f688ac8646112ebfbd50ca8625e1a0e92
+[2026-11-29T00:14] first-batch permanent notes exported: notes/permanent 2 files, notes/permanent.jsonl 2 entries, index permanent=2, entrypoints permanent=indexes/permanent.json
+[2026-11-29T00:14] non-video incremental fixture: added=3, tag_filter skipped_by_tag=1 (paths not recorded), garden/exams + notes/permanent + reports/daily produced, selftest_sync RESULT PASS
+[2026-11-29T00:15] KnowledgeAtlas-Daily re-enabled after repair: state=Ready lastResult=0 next=2026-11-30 00:00; no-change run produced zero commit
+[2026-11-29T00:20] built-in scheduler REAL trigger: 00:20:39 MODE=live scanned_branches=29 -> 00:21:02 empty queue: 0 candidate -> exit 0, no knowledge write, pending queue empty
+[2026-11-29T00:22] task-path minimal isolated rehearsal (synthetic package + temp vault, no real queue, no real vault): hash/length PASS, lineage task->body->record->head PASS, authorization envelope PASS, dedupe 0 hit, write+readback PASS (324 bytes), no-overwrite PASS, idempotence PASS (second run 1 hit -> skip), private manifest PASS, sanitized receipt self-check PASS -> RESULT PASS failures=0
+[2026-11-29T00:22] KnowledgeHandoff-Hourly remains Disabled (dedup with built-in scheduler; not deleted)
+[2026-11-29T00:23] model tier / billing: scheduler API exposes schedule, timezone, runtime only -> cannot verify free-of-charge; not claimed, no paid service added

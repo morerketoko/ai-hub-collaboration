@@ -1,34 +1,48 @@
 ﻿#requires -Version 5.1
 <#
 .SYNOPSIS
-  注册 KH-AUTO-01 的两个唯一命名计划任务（当前用户、最小权限、不保存明文凭据）。
+  注册 / 启停 KH-AUTO-01 的两个最近计划任务（当前用户、最小权限、不保存明文凭据）。
 .DESCRIPTION
   - KnowledgeAtlas-Daily：每天 00:00 运行 kh-atlas-daily.ps1
-  - KnowledgeHandoff-Hourly：每 60 分钟运行 kh-hourly-check.ps1（无候选即退出，不调用模型）
-  LogonType=Interactive：仅在该用户登录时运行，不存储密码、不提权。
-  使用系统 Windows PowerShell 5.1，避免依赖豆包运行时内的 pwsh。
+  - KnowledgeHandoff-Hourly：每 60 分钟运行 kh-hourly-check.ps1（内置定时器接管后可停用）
+  脚本目录默认取 $PSScriptRoot，不写死本机路径；使用系统 Windows PowerShell 5.1。
 .EXAMPLE
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File register-scheduled-tasks.ps1
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File register-scheduled-tasks.ps1 -Unregister
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File register-scheduled-tasks.ps1 -Action register
+  ... -Action disable | enable | unregister | status
 #>
 param(
+  [ValidateSet('register', 'enable', 'disable', 'unregister', 'status')]
+  [string]$Action = 'register',
   [string]$DailyName = 'KnowledgeAtlas-Daily',
   [string]$HourlyName = 'KnowledgeHandoff-Hourly',
-  [string]$TaskRoot = 'E:\ai-hub-auto\.ai\tasks\KH-AUTO-01\tools',
-  [switch]$Unregister
+  [string]$TaskRoot = $PSScriptRoot
 )
 
 $ErrorActionPreference = 'Stop'
-$ps = 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+$ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$names = @($DailyName, $HourlyName)
 
-if ($Unregister) {
-  foreach ($n in @($DailyName, $HourlyName)) {
-    if (Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue) {
-      Unregister-ScheduledTask -TaskName $n -Confirm:$false
-      Write-Output "unregistered: $n"
-    } else { Write-Output "absent: $n" }
+switch ($Action) {
+  'unregister' {
+    foreach ($n in $names) {
+      if (Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue) {
+        Unregister-ScheduledTask -TaskName $n -Confirm:$false
+        Write-Output "unregistered: $n"
+      } else { Write-Output "absent: $n" }
+    }
+    exit 0
   }
-  exit 0
+  'disable' { foreach ($n in $names) { Disable-ScheduledTask -TaskName $n | Out-Null; Write-Output "disabled: $n" }; exit 0 }
+  'enable' { foreach ($n in $names) { Enable-ScheduledTask -TaskName $n | Out-Null; Write-Output "enabled: $n" }; exit 0 }
+  'status' {
+    foreach ($n in $names) {
+      $t = Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue
+      if (-not $t) { Write-Output "absent: $n"; continue }
+      $i = Get-ScheduledTaskInfo -TaskName $n
+      Write-Output ("{0}: state={1} next={2} lastResult={3}" -f $n, $t.State, $i.NextRunTime, $i.LastTaskResult)
+    }
+    exit 0
+  }
 }
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
@@ -48,12 +62,12 @@ $hourlyTrigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(5)) `
   -RepetitionInterval (New-TimeSpan -Minutes 60) -RepetitionDuration (New-TimeSpan -Days 3650)
 
 Register-ScheduledTask -TaskName $DailyName -Action $dailyAction -Trigger $dailyTrigger `
-  -Principal $principal -Settings $settings -Description 'KH-AUTO-01: Knowledge Atlas daily 00:00 incremental snapshot (task/KH-AUTO-01 branch)' -Force | Out-Null
+  -Principal $principal -Settings $settings -Description 'KH-AUTO-01: knowledge atlas daily incremental snapshot' -Force | Out-Null
 Register-ScheduledTask -TaskName $HourlyName -Action $hourlyAction -Trigger $hourlyTrigger `
-  -Principal $principal -Settings $settings -Description 'KH-AUTO-01: hourly knowledge handoff discovery (no model call when queue empty)' -Force | Out-Null
+  -Principal $principal -Settings $settings -Description 'KH-AUTO-01: hourly handoff discovery (fallback to built-in scheduler)' -Force | Out-Null
 
-foreach ($n in @($DailyName, $HourlyName)) {
+foreach ($n in $names) {
   $t = Get-ScheduledTask -TaskName $n
   $i = Get-ScheduledTaskInfo -TaskName $n
-  Write-Output ("registered: {0} state={1} user={2} next={3}" -f $n, $t.State, $t.Principal.UserId, $i.NextRunTime)
+  Write-Output ("registered: {0} state={1} next={2}" -f $n, $t.State, $i.NextRunTime)
 }
