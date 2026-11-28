@@ -28,19 +28,20 @@ acceptance:
   - "AC-04 真实入库门禁检查、单篇 owner 审批申请，未批准则 BLOCKED"
   - "AC-05 固定 SHA、脱敏报告、回执与远端回读"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/KA-VL-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T16:07:19+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T16:07:26+08:00"
+artifact_sha: 707869e7abb9dc66fe4d098883bb58a17ebf005c
+receipt_sha: dcf0a8307d27d7b91611f701c9313b0b77742bbe
+remote_head_sha: dcf0a8307d27d7b91611f701c9313b0b77742bbe
+head_sha: 707869e7abb9dc66fe4d098883bb58a17ebf005c
+updated_at: "2026-11-28T16:14:10+08:00"
 ---
+
 
 
 # 单篇研究交付 · 受控试运行准备
@@ -55,3 +56,4 @@ updated_at: "2026-11-28T16:07:26+08:00"
 5. 回执区分只读/合成/实际写入三类，列命令（脱敏）、退出码、哈希与门禁状态，报告新增/更新/跳过（真实库均应为零），固定提交与回读。提交公共任务独立分支，不碰 main，不强推，不覆盖其他任务。结束 SUBMITTED，结果 PARTIAL/BLOCKED（真实链路未通过不能 PASS），等待上游复审。只允许本任务 public CHECKPOINT；私有草案已由上游发布，不再推送真实内容。
 | 2026-11-28 16:07 | CLAIMED | doubao |  |
 | 2026-11-28 16:07 | RUNNING | doubao |  |
+| 2026-11-28 16:14 | SUBMITTED | doubao |  |
