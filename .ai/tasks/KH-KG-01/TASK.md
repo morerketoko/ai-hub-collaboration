@@ -27,8 +27,8 @@ acceptance:
   - "若现有原生接口支持且有现成隔离环境，以合成例做一次最小验证；如无安全入口则保留普通 Markdown 候选，不开发新导入器"
   - "脱敏回执说明可用方式、真实限制、所需后续授权；不写真实 KG 或私人内容，不改变正常笔记交付与自动模式"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: PASS
+status: ACCEPTED
+result: PARTIAL
 branch: task/KH-KG-01
 issue: none
 claimed_by: doubao
@@ -37,7 +37,7 @@ artifact_sha: 568c49dc2a37a53f7d7439604f20a4f8414f3d1e
 receipt_sha: baa33f6bba92afa779514450f9de830a18175898
 remote_head_sha: 7a5fe599175397d487193a0a38d41692775de9e2
 head_sha: 568c49dc2a37a53f7d7439604f20a4f8414f3d1e
-updated_at: "2026-11-29T00:39:49+08:00"
+updated_at: "2026-11-29T00:58:02+08:00"
 ---
 
 
@@ -58,3 +58,6 @@ updated_at: "2026-11-29T00:39:49+08:00"
 | 2026-11-29 00:38 | CLAIMED | doubao |  |
 | 2026-11-29 00:39 | RUNNING | doubao |  |
 | 2026-11-29 00:39 | SUBMITTED | doubao |  |
+
+## R1 上游独立审查
+ACCEPTED / PARTIAL，详见 REVIEW.md。保留原回执。
