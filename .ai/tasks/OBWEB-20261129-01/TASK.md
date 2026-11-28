@@ -33,19 +33,20 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/OBWEB-20261129-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-29T00:37:12+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: cbbbbd1e0fa05f6973781f76b6526b3747e35ca8
+receipt_sha: dc5ce44ce22d6f683c0b0069bd44e1343a94bb18
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-29T00:37:29+08:00"
+head_sha: cbbbbd1e0fa05f6973781f76b6526b3747e35ca8
+updated_at: "2026-11-29T00:46:16+08:00"
 ---
+
 
 
 
@@ -65,3 +66,4 @@ updated_at: "2026-11-29T00:37:29+08:00"
 公开仓只放脱敏工程摘要与模拟测试证据，不上传第三方扩展源码、原字幕、凭据、个人路径或截图。前序历史已含不必要环境标识，禁止擅自改历史；新提交人工脱敏复核并通过既有 precheck/history-scan/URL/visibility/branch 门禁，发现阻塞停止，不绕过。按 v1.2 三 SHA 交成果、标准回执（changed/evidence/artifacts/not_done/open_questions 等）、状态索引及远端回读。仅本任务分支，main 不动；返回 ID、结果、SHA、链接、阻塞。暂缓 Bilibili、沉浸式翻译及豆包扩展移植。
 | 2026-11-29 00:37 | CLAIMED | doubao |  |
 | 2026-11-29 00:37 | RUNNING | doubao |  |
+| 2026-11-29 00:46 | SUBMITTED | doubao |  |
