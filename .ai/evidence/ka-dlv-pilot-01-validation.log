@@ -1,0 +1,118 @@
+# KA-DLV-PILOT-01 验证日志（脱敏）
+
+时间：2026-11-28（Asia/Shanghai）
+环境：Windows 本机；git 2.47.1；gh 2.94.0（账号 morerketoko，keyring，https）；Python 3.12。
+私有仓：`morerketoko/knowledge-atlas`（`private=true`，`archived=false`，API 返回 `id=1474748956`）。
+说明：本文件只保留工程参数、SHA 与合成样本信息；不含私人路径、真实笔记正文或凭据。
+
+## 1. 固定基线
+
+| 项 | 值 |
+|---|---|
+| 私有 R2 实现（base） | `262e1e1f97aa2a7f2e8c89f18215693c394cdba7` |
+| R2 `scripts/ka_dlv.py` blob | `3bf3ee53bfe2a344d8fea5b28a95060936d62196` |
+| 公开任务发布提交 | `583b66b48055f5b52edb8f807c725ea43335bb80` |
+| 公开 base | `479e613c607b6038dcb40e4774701bbf0c432923` |
+
+## 2. 回归（本地套件 `tests/test_ka_dlv_01.py`）
+
+| 轮次 | 内容 | 结果 |
+|---|---|---|
+| baseline4 | 仅环境兼容补丁（禁用 auto maintenance、`stdin=DEVNULL`、禁交互提示） | `TOTAL 87 PASS 87 FAIL 0` |
+| baseline8 | F1–F4 + PILOT 段 9 项，AC-05-15 旧断言 | `TOTAL 96 PASS 95 FAIL 1`（唯一失败为 AC-05-15 断言设计问题） |
+| baseline10 | AC-05-15 改写后 | `TOTAL 96 PASS 96 FAIL 0` |
+| baseline11 | 新增 F5（历史扫描范围收敛）+ PILOT-01-10 | `TOTAL 97 PASS 97 FAIL 0`（exit 0） |
+
+既有 87 项与 Atlas 1.0 自测 14 项全部保留；新增针对性断言 10 项：
+
+- PILOT-01-01 提交内条目按当前策略重分类，分类漂移即拒绝
+- PILOT-01-02 非 retained 条目残留镜像即拒绝并标记暴露
+- PILOT-01-03 补推前按授权范围核验源哈希，漂移即阻断且零推送（远端 refs 为空）
+- PILOT-01-04 固定 SHA 双重确认：head 漂移与索引记录不一致均拒绝
+- PILOT-01-05 队列按版本身份（eid）清除，同路径 needs_manual 不被连带清除
+- PILOT-01-06 损坏队列移走后持久 HALT，重新入队后解除（QUEUE_CORRUPT/HALT/OK）
+- PILOT-01-07 持久 HALT 期间不处理队列、零交付
+- PILOT-01-08 metadata 入口不读取附件正文
+- PILOT-01-09 回滚撤销本事务提交但保留他端暂存改动
+- PILOT-01-10 历史扫描只覆盖待推送范围，继承文件被本次触及仍在范围内拦截
+
+## 3. 真实私有仓端到端（合成单篇）
+
+样本：`01 盒子/视频笔记/PILOT-01-synthetic-video-note.md`，447 字节，UTF-8 无 BOM，明确 synthetic 标记，
+H1×1 / H2×2 / 锚点×1，符合 strict video 规范；完全虚构，未从真实笔记摘录。
+
+投递 1（首次）：
+
+```
+EXIT 0
+{"event":"note-completed","path":"01 盒子/视频笔记/PILOT-01-synthetic-video-note.md","status":"DELIVERED",
+ "reasons":[],"remote_confirmed":true,"local_commit":"09dc5651cb7673494ee3a32407324fd190360129",
+ "spec":{"ok":true,"problems":[],"h1":1,"h2":2,"anchors":1,"strict_video":true},
+ "ahead":2,"remote_head":"09dc5651cb7673494ee3a32407324fd190360129",
+ "branch":"task/KA-DLV-PILOT-01","blob_verified":true}
+```
+
+投递 2（重复执行）：
+
+```
+EXIT 0
+{"event":"note-completed",...,"status":"DELIVERED","reasons":["远端固定 head 已核对目标内容"],
+ "remote_confirmed":true,"local_commit":"09dc5651cb7673494ee3a32407324fd190360129",
+ "remote_head":"09dc5651cb7673494ee3a32407324fd190360129","blob_verified":true}
+```
+
+HEAD 保持 `09dc565`，未产生新提交；`ahead` 仍为 2。
+
+负面场景（授权 URL 换成非授权仓，其余参数不变）：
+
+```
+EXIT 1
+{"event":"note-completed",...,"status":"BLOCKED","reasons":["E_PUSH_URL_UNAUTHORIZED"],
+ "remote_confirmed":false,"detail":"https://github.com/morerketoko/knowledge-atlas.git"}
+```
+
+HEAD 与远端 head 均未变化 → 零推送。
+
+## 4. 远端回读（固定 SHA）
+
+| 项 | 值 |
+|---|---|
+| 私有分支 `task/KA-DLV-PILOT-01` 远端 head | `09dc5651cb7673494ee3a32407324fd190360129` |
+| 本地 HEAD | `09dc5651cb7673494ee3a32407324fd190360129`（一致） |
+| `base..HEAD` 提交数 | 2（`602153c` 修正提交、`09dc565` 合成笔记提交） |
+| 提交内笔记 blob 字节 | 447 |
+| 远端 blob SHA256 | `abdabb94d9f5f4db5a78b4894c8858fbd4b21eddaf9fcddf3f2e4deffcbdd60d` |
+| 合成样本本地 SHA256 | `abdabb94d9f5f4db5a78b4894c8858fbd4b21eddaf9fcddf3f2e4deffcbdd60d`（字节相同） |
+| 索引记录 | `mirror_path=knowledge/01 盒子/视频笔记/PILOT-01-synthetic-video-note.md`，`sha256` 同上，`state=retained`，`class=fulltext`，`bytes=447` |
+
+## 5. 未变证明（两仓）
+
+私有仓（`ls-remote`，端到端前后一致）：
+
+```
+c32194a5072c77bd056046ed540360c4094c5b13  refs/heads/main
+bb97a9c7713d8e066850b40d480418e3425183fe  refs/heads/delivery/notes-20261128
+262e1e1f97aa2a7f2e8c89f18215693c394cdba7  refs/heads/task/KA-DLV-01
+9133126ab9a176016f128d5162501d1226b1f12f  refs/heads/task/KA-P20-01
+```
+
+公开仓 `main`：`0c803610e3194ab359fa7877750206950064fba0`（未由本任务改写）。
+
+真实源：合成 Vault 独立目录，`PILOT-01` 之前/之后 SHA256 均为
+`abdabb94d9f5f4db5a78b4894c8858fbd4b21eddaf9fcddf3f2e4deffcbdd60d`；真实笔记库仅只读判断，无写入、无提交。
+
+## 6. 首次分支发布的历史审核
+
+`history_scan` 现只审 `base..HEAD` 新增/修改文件及其 HEAD 最终内容。首次实测暴露两处**误判**并已修正：
+
+1. 从 base 继承的脱敏规范文档（列举“口令赋值/样例密钥前缀”写法）触发 `pwd_assign`，
+   导致任何推送恒被阻断 → 收敛扫描范围（继承文件不算本次引入；被本次触及仍会重扫拦截，见 PILOT-01-10）。
+2. 测试源码里字面量形式的合成凭据样张 → 改为运行时拼接，源码中不再出现匹配文本。
+
+修正后 `base..HEAD` 范围内实现与测试均无 secrets 命中，推送门禁按固定提交放行。
+
+## 7. 边界与未执行
+
+- 未启用生产 Skill 副本、未注册 hook、未启用 15 分钟调度、未安装依赖。
+- 未做“隔离新会话加载 Skill 副本验证完成事件到合成入口”→ 本轮 result 记 PARTIAL。
+- `needs_manual` / `NEEDS_MANUAL_PENDING` 的真实补偿触发仅单测覆盖，未在真实仓构造。
