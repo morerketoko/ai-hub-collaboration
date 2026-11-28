@@ -1,52 +1,59 @@
 # AH-P13-C validation evidence
 schema: ai-hub/evidence/1.0
-generated_at: 2026-11-28T14:58:23+08:00
+generated_at: 2026-11-28T15:20:00+08:00
 task_id: AH-P13-C
 executor: dsh
 branch: task/AH-P13-C
 base_commit: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
-root: F:\dsh试验工作区\ah-p13-c\repo
+root: <WORKSPACE>/ah-p13-c/repo
+revision: R1 (privacy remediation; R0 commits de68aed/2d2cd2b/a28c39d retained, not rewritten)
+raw_copy: 原始证据（含本机绝对路径）仅留本机，不入库；本文件为脱敏版
 
 ## E1 repo / branch / head
 branch=task/AH-P13-C
-head=dab98fff1478a16820e43304872e209644828cb3
+head_r0=dab98fff1478a16820e43304872e209644828cb3
+head_review=f71627f9450b29aea337ee688ed707a4c9a1ea88
 commits:
+  f71627f checkpoint(AH-P13-C): review evidence and require privacy remediation
+  a28c39d chore(ah-p13-c): record remote head after push
+  2d2cd2b chore(ah-p13-c): add delivery receipt
+  de68aed feat(ah-p13-c): audit skills, memory and handoff knowledge
   dab98ff chore(ah-p13-c): start task by dsh
   85aae67 chore(ah-p13-c): claim task by dsh
   3410819 checkpoint(AH-P13-C): publish Codex integration and shared context task
 
-## E2 worktree (untracked deliverables before commit)
+## E2 worktree (untracked deliverables before commit, R0 record)
 ?? .ai/reports/AH-P13-C.md
 ?? .ai/tasks/AH-P13-C/incremental-proposal.md
 
-## E3 deliverable SHA256
+## E3 deliverable SHA256 (R0 record; R1 values re-measured before submit)
 B3AC50384C39C0B286D81625F9D8F74CCB12AF1E9B2BA1F65CAD42061EDFDDB6  .ai/reports/AH-P13-C.md
 F1B59EBE38E9C210B8C19873CC6D3DF0473CF7EFA45B722A9FBBE72F276923F9  .ai/tasks/AH-P13-C/incremental-proposal.md
 
-## E4 sizes (bytes)
+## E4 sizes (bytes, R0 record)
 13155  .ai/reports/AH-P13-C.md
 4729   .ai/tasks/AH-P13-C/incremental-proposal.md
 
 ## E5 remotes (ls-remote, read-only)
 0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
-dab98fff1478a16820e43304872e209644828cb3	refs/heads/task/AH-P13-C
+f71627f9450b29aea337ee688ed707a4c9a1ea88	refs/heads/task/AH-P13-C
 
 ## E6 production assets unchanged (read-only hash before/after)
-B0FFF30D7FB76D40F317ABAAABDB987DA2D017BDF23B7EFF7B881D3FDA4BEAA3  5115   F:\DSH\home\profiles\desktop\cordis.patch.yml
-2542122AD8DBA7D2F2D132BCA1970E4A1E9D0398EADDAAE1DFC7817CD78A42FF  16971  F:\DSH\home\AGENTS.md
-245AB829352C92840A597A65D1AA84050A4E2B8BADD1920B488957CE989A194A  11737  F:\AI-Hub\skills\_registry.json
-961DA27BDD80B9DD6F9643D2344D15258E3A76B4286359587F56B79252B31DAF  1838   F:\AI-Hub\memory\INDEX.md
+B0FFF30D7FB76D40F317ABAAABDB987DA2D017BDF23B7EFF7B881D3FDA4BEAA3  5115   <DSH_HOME>/profiles/desktop/cordis.patch.yml
+2542122AD8DBA7D2F2D132BCA1970E4A1E9D0398EADDAAE1DFC7817CD78A42FF  16971  <DSH_HOME>/AGENTS.md
+245AB829352C92840A597A65D1AA84050A4E2B8BADD1920B488957CE989A194A  11737  <AI_HUB>/skills/_registry.json
+961DA27BDD80B9DD6F9643D2344D15258E3A76B4286359587F56B79252B31DAF  1838   <AI_HUB>/memory/INDEX.md
 
 ## E7 audit reads (all read-only; no writes outside allowed_scope)
-16971   F:\DSH\home\AGENTS.md (201 lines, collab section 153-201)
-3556    C:\Users\DIY\.codex\AGENTS.md
-25939   F:\AI-Hub\memory\*.md (8 volumes)
-11737   F:\AI-Hub\skills\_registry.json (21 entries, A-E)
+16971   <DSH_HOME>/AGENTS.md (201 lines, collab section 153-201)
+3556    <CODEX_HOME>/AGENTS.md
+25939   <AI_HUB>/memory/*.md (8 volumes)
+11737   <AI_HUB>/skills/_registry.json (21 entries, A-E)
 5813    docs/phase1/SKILLS_COMPATIBILITY.md
 3211    docs/phase1/MEMORY_INTEGRATION.md
 19763   docs/collab/COLLAB_PROTOCOL_v1.2.md
 reports via fixed SHA: 40910e83 (AH-P12-D), a0ea15a9 (AH-SR-01), 5fccfba0 (AH-SR-02)
-C:\Users\DIY\.codex\thread_history_1.sqlite 122 MB — entry/size only, body NOT read
+<CODEX_HOME> session db 122 MB — entry/size only, body NOT read
 
 ## E8 history archive accessibility
 codex_session_db_present=true size_mb=122 body_read=false reason=no per-record authorization in TASK
@@ -54,13 +61,15 @@ dsh_session_dir_present=true body_read=false
 verdict=PARTIAL (entry-level audit only)
 
 ## E9 skills counts (different definitions, not comparable)
-registry_entries=21 (hub _registry.json)
+registry_entries=21 (hub _registry.json, measured this task)
+registry_entries_in_sr02=23 (AH-SR-02 wording; delta 2 = non-registry items, upstream to unify)
 dsh_inventory=61 (AH-SR-01, five sources)
-doubao_inventory=118 (AH-SR-02, 99+13+6)
+doubao_installed=118 (AH-SR-02, 99+13+6) — installed count only
+doubao_disclosed_detail=69 (AH-SR-02 body names with capability) — only these are auditable
 codex_local=10 (incl .system)
 dsh_local=14
 
-## E10 desensitization scan
+## E10 desensitization scan (R0 record)
 patterns: sk- , Bearer , Cookie , Set-Cookie , private absolute user dirs
 hits_in_report=7 (only the §7 statements that say these categories are absent)
 hits_in_proposal=2 (same category)
@@ -77,8 +86,38 @@ main_branch_modified=false
 writes_outside_allowed_scope=0
 force_push=false
 
-## E12 gate results (filled at submit time)
-precheck=PASS (adapters/doubao/precheck.ps1, exit 0)
-history_scan=PASS (base 34108191..dab98ff, 2 commits clean, exit 0)
+## E12 gate results
+precheck_r0=PASS (adapters/doubao/precheck.ps1, exit 0)
+history_scan_r0=PASS (range 3410819..dab98ff, 2 commits, clean, exit 0) — R0 covered start commits only
+precheck_r1=PENDING
+history_scan_r1=PENDING (must cover 3410819..R1 artifact/receipt commits)
 push=PENDING
 readback=PENDING
+
+## E13 R1 privacy scan (all pending commits)
+range=34108191bbec9b8d1032c60365d117ded6c57360..f71627f9450b29aea337ee688ed707a4c9a1ea88
+commits_scanned=6
+path_hits_task_files:
+  .ai/reports/AH-P13-C.md: 8 hit lines (R0 version) -> remediated in R1
+  .ai/evidence/AH-P13-C-validation.log: 10 hit lines (R0 version) -> remediated in R1
+  .ai/tasks/AH-P13-C/incremental-proposal.md: 2 hit lines -> remediated in R1
+path_hits_preexisting (not created by this task; owner decision, no rewrite):
+  .ai/DECISIONS.md, .ai/PROJECT.md, .ai/REPORT.md, .ai/STATE.md,
+  .ai/evidence/p12a-validation.log, p12-regression.log, p12-compass-roundtrip.log,
+  .ai/evidence/precheck-*.log, .ai/reports/AH-P11-01.md, AH-P12-01.md,
+  AH-P12-A.md, AH-P12-A-R1.md, .ai/tasks/AH-P12-A/{TASK,RECEIPT}.md
+credential_pattern_hits=0 (sk-, Bearer, Cookie, Set-Cookie)
+credentials_read=0
+history_rewrite=false
+force_push=false
+branch_visibility_change=false
+manual_review=done on the 3 files this task added; preexisting files sampled only (out of allowed_scope)
+
+## E14 R1 changes
+files_changed:
+  .ai/reports/AH-P13-C.md (R1 rewrite: placeholders, AC-2/AC-4/AC-5 corrections, E01-E12 grades+versions+invalidation)
+  .ai/tasks/AH-P13-C/incremental-proposal.md (paths -> placeholders, counts clarified)
+  .ai/evidence/AH-P13-C-validation.log (this file: desensitized, E13/E14 added)
+  .ai/tasks/AH-P13-C/privacy-remediation.md (new: scope, commits/blobs, owner decision)
+  .ai/tasks/AH-P13-C/RECEIPT.md (result PARTIAL, R1 section, real sync fields)
+result=PASS (AC-1..AC-5 PARTIAL, AC-6 PASS, AC-7 PASS after remediation; overall PARTIAL)
