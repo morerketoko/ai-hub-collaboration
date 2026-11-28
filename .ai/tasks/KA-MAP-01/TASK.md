@@ -28,7 +28,7 @@ acceptance:
   - "AC-4 公开回执仅脱敏工程结论；私有候选通过既有 precheck/history-scan/唯一远端/private/分支门禁，固定 SHA 与实际回读；不改运行快照或 main"
   - "AC-5 提供评审后接入原每日导出流程的方法，不新建第二套系统、无需额外定时器；技术支持可按需读取精简索引"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/KA-MAP-01
 issue: none
@@ -37,9 +37,9 @@ claimed_by: doubao
 claimed_at: "2026-11-29T03:14:41+08:00"
 artifact_sha: 94ee904db866743f33314942423dadda1bccbbf8
 receipt_sha: 7500474fd2d5844975919519f89b6d48eb6dfd64
-remote_head_sha: 87c08fbf0c7b4a255531b5078f17fc6f0f330e83
+remote_head_sha: 4b33e97423bd9b03af349cce22a2e3af1768846f
 head_sha: 94ee904db866743f33314942423dadda1bccbbf8
-updated_at: "2026-11-29T03:19:26+08:00"
+updated_at: "2026-11-29T03:25:46+08:00"
 ---
 
 
@@ -81,3 +81,5 @@ updated_at: "2026-11-29T03:19:26+08:00"
 | 2026-11-29T00:57:19+08:00 | CHANGES_REQUESTED | chatgpt | 批准真实索引接入 |
 | 2026-11-29 03:14 | RUNNING | doubao |  |
 | 2026-11-29 03:19 | SUBMITTED | doubao |  |
+
+| 2026-11-29T03:25:46+08:00 | ACCEPTED | chatgpt | PASS / 正常使用 |
