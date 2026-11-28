@@ -107,3 +107,43 @@ python scripts/verify_map.py     # 新增（非 0 即中止提交）
 1. 是否批准把 `vault-overview` / `knowledge-links` 的真实版本（含类别计数）上收私有仓，以及上收的字段粒度（是否保留 `title`/`tags`）。
 2. 是否修订 `permanent` 候选口径为递归 glob（属扩大范围，本轮未做）。
 3. 是否把 `orphan` / 未解析链接计数纳入日常巡检阈值（本轮只提供指标，不设告警）。
+
+## 10. R1 接入（专项批准执行，2026-11-29）
+
+### 10.1 私有候选分支发布真实维护视图
+
+- 从既有候选分支并入当前批准运行快照（无冲突；不合并 main，不改快照语义），生成三项真实索引 `indexes/vault-overview.json`、`indexes/knowledge-links.json`、`indexes/obsidian-environment.json`，并在全局入口 `indexes/index.json` 登记三项入口。
+- 固定提交：候选分支 `0f57d1f596dedd2f07357f26e959823b06c93f07`（4 提交，含合并提交与夹具修正）；索引生成时间 2026-11-29T03:17+08:00。
+- 验收：`verify_map` PASS（failures=[]、warnings=[]）、`verify_export` PASS；`precheck` PASS、`history-scan` PASS（4 提交）、push 后 `ls-remote` 回读一致；仓 private=true，fetch 与 push 各恰好 1 条 URL 且等于批准地址。
+- 索引规模（数量口径，明细只在 private）：库结构 4667 Markdown / 2577 图片 / 121 文档 / 17 音频 / 2 视频，体积档 under-10GB，顶层条目 55；关联索引 460 对象（视频 89、考试 29、卡 311、复盘 28、永久 3），wiki 链接 631（已解析 457、未解析 174，比例 0.2758），孤立 74；环境清单 51 个社区插件（启用 51、缺 manifest 0、启用缺目录 0）、32 个核心插件、5 个主题、异常 0，宿主与 Electron/Chromium 实读成功（具体数值只入 private 索引）。
+
+### 10.2 接入运行快照分支
+
+- 在 `task/KH-AUTO-01` 快照分支应用最小代码：`scripts/atlas_map.py`、`scripts/verify_map.py`、`scripts/atlas_sync.py`（入口登记）与三个 schema；不动 `notes/`/`manifests/` 数据面，不改 main。
+- 固定提交 `323858f3d12e36921c3b3a341cc35c4f6eb1bf06`；生成同一批真实索引；`verify_export` PASS、`verify_map` PASS、`precheck` PASS、`history-scan` PASS（1 提交）、回读一致。
+
+### 10.3 必需修复（每日流程）
+
+1. 正文无变化不再提前退出：先 dry-run/密钥扫描，正文确有变化才 `atlas_sync`；**无论正文是否变化都执行 `atlas_map`**，因此仅插件/环境变化也能被识别并提交。
+2. 显式校验三份索引存在、`indexes/index.json` 已登记 `vault_overview`/`knowledge_links`/`obsidian_environment` 三项入口，并核对全局计数与 `vault-overview.source_baseline.index_counts` 一致、`knowledge-links.count` 与全局计数之和一致。
+3. `verify_map` 的基线 `indexes/index.json` 固定从 `root/indexes/` 读取：`--indexes` 指向其它输出目录时不再静默跳过一致性检查，缺基线直接 FAIL。
+4. 提交前置 `verify_export` 与 `verify_map` 同时 PASS；`precheck`（暂存）→ commit → `history-scan`（待推提交）→ push → 回读；失败保留现场，不做 reset/checkout/clean；全部无变化不提交。
+
+### 10.4 调度与部署
+
+- 先暂停每日任务推送窗口，接入完成后恢复：状态 Enabled/Ready，LastTaskResult=0，下次触发次日 00:00；未新增定时器、未新建第二套系统。
+- 包装脚本工程副本在本任务 `tools/`；部署副本位于本机私有配置目录（不入库），两处 SHA256 完全一致，部署副本实跑一次 exit 0。
+- 每小时内置领取任务未受影响。
+
+### 10.5 验证
+
+- 无变化路径实跑：dry-run added=0/updated=0/skipped=460、secret_hits=0 → 跳过 sync → `verify_export` PASS → 三索引 unchanged(kept) → 入口与计数校验通过 → `verify_map` PASS → nothing staged → exit 0。
+- 合成插件变动（fixture，不动真实插件）：仅 `obsidian-environment.json` 重写且 content_hash 变化，`vault-overview` 未重写，`verify_map` PASS。
+- 合成测试 47/47 通过（附件夹具由二进制改为文本，仍只用于隐私负例，语义不变）。
+
+### 10.6 局限
+
+1. `permanent` 候选组源端计数与导出数差异较大（非递归 glob 口径），视图只如实记为缺口，未扩大范围。
+2. 真实插件版本变动未在真实库上端到端制造（不改真实插件），以合成 fixture 覆盖。
+3. 未构造多 push URL、history-scan 拦截等失败分支（代码级 fail-closed，未做样例）。
+4. 上游连接器未执行本机门禁，不冒充通过。

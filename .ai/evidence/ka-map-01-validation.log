@@ -76,3 +76,52 @@
 ## [4] 未构造的失败样例（如实标注）
 ##   远端非快进、precheck 命中凭据、history-scan 拦截等分支未构造真实失败样例；
 ##   这些属既有适配脚本的代码级硬失败路径，本轮未验证。
+
+================================================================
+[KA-MAP-01 R1 接入验证] 2026-11-29（脱敏；真实明细只在 private 索引与本机）
+================================================================
+
+[A] 私有候选分支（private 仓，非本仓）
+  merge approved running snapshot (no conflict; main untouched) -> generate 3 real indexes
+  verify_map: result=PASS failures=[] warnings=[]
+  verify_export: result=PASS failures=[]
+  precheck: RESULT=PASS ; history-scan: checked 4 commit(s) -> clean RESULT=PASS
+  push -> ls-remote readback == local HEAD ; fetch urls=1 push urls=1 == approved url ; private=true
+  candidate head = 0f57d1f596dedd2f07357f26e959823b06c93f07
+  index scale: 4667 md / 2577 img / 121 doc / 17 audio / 2 video ; links objects=460 resolved=457 unresolved=174 orphan=74 ;
+               community plugins=51 (enabled 51, manifest_missing 0, enabled_missing_dir 0), core=32, themes=5, anomalies=0
+
+[B] 运行快照分支最小代码接入
+  applied: scripts/atlas_map.py, scripts/verify_map.py, scripts/atlas_sync.py(entrypoints), 3 schemas
+  generated same 3 real indexes ; verify_export PASS ; verify_map PASS
+  precheck PASS ; history-scan checked 1 commit -> clean PASS ; push -> readback equal
+  snapshot head = 323858f3d12e36921c3b3a341cc35c4f6eb1bf06 (previous approved = a51124fc3a6a254e81a6856bd72f29a3a091714a)
+
+[C] verify_map 基线修复验证
+  --indexes <separate dir> with root baseline present -> exit 0 (PASS, baseline read from root/indexes/index.json)
+  --root <dir without indexes/index.json> -> exit 3 (explicit failure; no silent skip)
+
+[D] 每日包装无变化路径（实跑，部署副本）
+  identity ok: gh=<owner> repo=<private atlas> private=true (url checked against approved constant)
+  dry-run: added=0 updated=0 skipped=460 removed=0 renamed=0 failed=0 ; secret_hits=0
+  body no-change: skip atlas_sync (maintenance views still checked)
+  verify_export: result=PASS
+  atlas_map: vault-overview/knowledge-links/obsidian-environment -> unchanged(kept)
+  entrypoints ok: 3 registered ; counts match: cards=311,exams=29,permanent=3,reviews=28,videos=89 ; links=460
+  verify_map: result=PASS
+  no-change: nothing staged -> exit 0
+
+[E] 合成插件独立变动（fixture，未改真实插件）
+  plugin manifest version bump -> only obsidian-environment.json rewritten, content_hash changed, vault-overview not rewritten
+  verify_map in synthetic root -> exit 0 (PASS)
+  synthetic tests: 47/47 passed (attachment fixture switched binary->text; used only as privacy negative needle)
+
+[F] 部署与调度
+  engineering copy / deployed copy SHA256 identical (same content)
+  KnowledgeAtlas-Daily: Enabled, Ready, LastTaskResult=0, next 2026-11-30 00:00 ; no new timer
+  deployed wrapper run: exit 0
+
+[G] 未验证 / 局限
+  real plugin version change end-to-end on the real vault (real plugins untouched) -> covered by fixture only
+  multi push URL / history-scan interception failure branches -> code-level fail-closed, no samples
+  permanent candidate group non-recursive glob gap -> reported as metric, scope not expanded

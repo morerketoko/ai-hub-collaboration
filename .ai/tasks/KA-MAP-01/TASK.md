@@ -28,19 +28,21 @@ acceptance:
   - "AC-4 公开回执仅脱敏工程结论；私有候选通过既有 precheck/history-scan/唯一远端/private/分支门禁，固定 SHA 与实际回读；不改运行快照或 main"
   - "AC-5 提供评审后接入原每日导出流程的方法，不新建第二套系统、无需额外定时器；技术支持可按需读取精简索引"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PARTIAL
 branch: task/KA-MAP-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-29T00:47:47+08:00"
+claimed_at: "2026-11-29T03:14:41+08:00"
 artifact_sha: 9d624c48f5e02c0c4b37fa9b18130ef7b0de351b
 receipt_sha: 8c2920e9c49424f8f0ddb66f4489b87bb18915e9
 remote_head_sha: 87c08fbf0c7b4a255531b5078f17fc6f0f330e83
 head_sha: 9d624c48f5e02c0c4b37fa9b18130ef7b0de351b
-updated_at: "2026-11-29T00:57:19+08:00"
+updated_at: "2026-11-29T03:14:41+08:00"
 ---
+
+
 
 
 
@@ -76,3 +78,4 @@ updated_at: "2026-11-29T00:57:19+08:00"
 ## R1 真实视图专项批准
 候选主干通过。按最新 REVIEW 的限定字段发布真实私有索引并接入已验收的每日任务，解决插件独立变化触发，完成即可停。不得扩正文范围。
 | 2026-11-29T00:57:19+08:00 | CHANGES_REQUESTED | chatgpt | 批准真实索引接入 |
+| 2026-11-29 03:14 | RUNNING | doubao |  |
