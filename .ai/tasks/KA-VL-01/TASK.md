@@ -28,19 +28,21 @@ acceptance:
   - "AC-04 真实入库门禁检查、单篇 owner 审批申请，未批准则 BLOCKED"
   - "AC-05 固定 SHA、脱敏报告、回执与远端回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: RUNNING
+result: 
 branch: task/KA-VL-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T15:53:38+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T16:07:19+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T16:07:26+08:00"
 ---
+
+
 # 单篇研究交付 · 受控试运行准备
 用户明确授权推进知识研究入库试运行、复用现有 Skills、远端任务交付；不得绕过安全门禁或擅自启用生产调度。公共任务只包含脱敏工程信息。
 ## 固定输入
@@ -51,3 +53,5 @@ updated_at: "2026-11-28T15:53:38+08:00"
 3. 若具备明确隔离条件，在独立合成 Vault/临时仓使用现有导入器测试副本和合成授权（不得用真实库、生产信任锚或真实审批；不得把真实研究草案自动导入真实库），验证单篇 create、字节一致、重复零写、目标已存在/拒绝无写、父目录置换拒绝；仅测试能够安全验证的项，R2 未修的路径不得宣称通过。可使用非敏感完全合成同结构数据，真实草案只读预览。真实写入零，原库/插件/现行规则/生产配置不改；禁止 auto append、真实全量导出或镜像推送，禁止 break-stale-lock。真实私有远端仅 fetch/回读，无私有分支新写权限。
 4. 提交下一阶段单篇申请：拟定目标、内容 SHA256、change_id、固定实现与草案 SHA、现有规则的受控例外、owner 仓外信任锚与签名、独占人工窗口、写前/后验证、失败停止、无覆盖、无自动追加/调度、无自动导出/推送、回滚由 owner 确认。私人申请留本地，公共报告只写脱敏摘要；后续必须由用户确认确切目标及哈希并自行控制签名，且 R2 修订通过后另行授权。若无批准则 BLOCKED，不生成假授权。不能以合成证据替代真实验收。
 5. 回执区分只读/合成/实际写入三类，列命令（脱敏）、退出码、哈希与门禁状态，报告新增/更新/跳过（真实库均应为零），固定提交与回读。提交公共任务独立分支，不碰 main，不强推，不覆盖其他任务。结束 SUBMITTED，结果 PARTIAL/BLOCKED（真实链路未通过不能 PASS），等待上游复审。只允许本任务 public CHECKPOINT；私有草案已由上游发布，不再推送真实内容。
+| 2026-11-28 16:07 | CLAIMED | doubao |  |
+| 2026-11-28 16:07 | RUNNING | doubao |  |
