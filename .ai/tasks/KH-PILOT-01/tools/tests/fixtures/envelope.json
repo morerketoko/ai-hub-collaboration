@@ -1,0 +1,29 @@
+{
+  "envelope_version": "kh-1",
+  "package_id": "SYN-KH-01",
+  "task_id": "KH-PILOT-01",
+  "issuer": "chatgpt",
+  "executor": "doubao",
+  "classification": "SYNTHETIC",
+  "source": {
+    "repository": "morerketoko/knowledge-atlas",
+    "visibility_required": "private",
+    "branch": "task/KH-PILOT-01",
+    "path": "pilot/kh-pilot-01/SYNTHETIC-note-a.md",
+    "bytes": 1248,
+    "sha256": "c42207aafbcd4aa50dc53b84592e9e22f4f669960a39587761356cc2c0bb163d",
+    "encoding": "utf-8",
+    "media_type": "text/markdown",
+    "commit_binding": "external"
+  },
+  "scope": {
+    "allowed_actions": ["READ_ONLY_FETCH", "BYTE_HASH_VERIFY"],
+    "forbidden_actions": ["WRITE_REAL_VAULT", "REVERSE_IMPORT", "EXECUTE_PACKAGE_CODE"]
+  },
+  "validity": {
+    "issued_at": "2026-11-28T19:10:00+08:00",
+    "expires_at": "2026-12-05T23:59:59+08:00"
+  },
+  "idempotency_key": "KH-PILOT-01/SYN-KH-01/c42207aa",
+  "notes": "回归测试夹具：合成信封副本，仅用于门禁判定回归，不含真实知识。"
+}

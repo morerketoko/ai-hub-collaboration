@@ -1,0 +1,66 @@
+{
+  "schema": "kh-handoff-candidate/v1",
+  "task_id": "KH-PILOT-01",
+  "purpose": "第二合成挑战候选：字节已由本地执行端固定，上游按同一字节发布后哈希必然一致，避免'先发布再对账'",
+  "candidate": {
+    "file": "candidates/SYNTHETIC-ch-02.md",
+    "bytes": 1183,
+    "sha256": "2b5392422594e9fdd59cd2d0821feef0cc35caeb729e7aa754cb52d6ea071211",
+    "classification": "SYNTHETIC",
+    "personal_data": "none",
+    "package_id": "SYN-CH-02",
+    "intended_task_id": "KH-PILOT-02"
+  },
+  "proposed_private_location": {
+    "repo": "knowledge-atlas",
+    "visibility": "private",
+    "branch": "task/KH-PILOT-02",
+    "branch_rule": "orphan 根：父提交为空，不含原库历史；不使用 pilot/* 命名",
+    "path": "packages/kh-pilot-02/SYNTHETIC-ch-02.md",
+    "envelope_path": "packages/kh-pilot-02/envelope.json",
+    "note": "与本次已验收的 task/KH-PILOT-01 分支同构；main 与既有导出白名单不动"
+  },
+  "publish_path_for_uploader": {
+    "constraint": "ChatGPT 连接器无法运行 Windows 原生门禁（precheck/history-scan）",
+    "agreed_substitute": "本地执行端先固定候选字节与哈希（本文件），上游只做'搬运同一字节'并出固定证据；原生门禁不适用于上游，但不得自报通过，改为字节哈希等价性证明",
+    "steps": [
+      "1. 在公开协作仓读本文件与 candidates/SYNTHETIC-ch-02.md，校验本地下载字节数=1183、SHA256=2b539242…1211（不一致即停）",
+      "2. 用 GitHub Git Data API 建立无父提交：POST /repos/<owner>/knowledge-atlas/git/blobs（内容为同一字节，encoding=base64）→ 得 blob sha",
+      "3. POST /git/trees {tree:[{path:'packages/kh-pilot-02/SYNTHETIC-ch-02.md',mode:'100644',type:'blob',sha:<blob>},{path:'packages/kh-pilot-02/envelope.json',...}]}（无 base_tree）→ 得 tree sha",
+      "4. POST /git/commits {message:'synthetic challenge 02',tree:<tree>,parents:[]} → 得 commit sha（父提交为空，满足'无原库历史'）",
+      "5. POST /git/refs {ref:'refs/heads/task/KH-PILOT-02',sha:<commit>}",
+      "6. 回读：GET /contents/packages/kh-pilot-02/SYNTHETIC-ch-02.md?ref=<commit>，解码后重算 SHA256 必须等于 2b539242…1211，字节 1183",
+      "7. 在协作仓 KH-PILOT-02 任务目录写 PUBLISH-RECORD.json（用下方模板填真实 commit/哈希），并回读"
+    ]
+  },
+  "record_template": {
+    "record_role": "external-binding",
+    "task_id": "KH-PILOT-02",
+    "package": {
+      "package_id": "SYN-CH-02",
+      "classification": "SYNTHETIC",
+      "repo": "knowledge-atlas",
+      "branch": "task/KH-PILOT-02",
+      "branch_kind": "orphan-root",
+      "commit": "<40-hex commit sha>",
+      "root_path": "packages/kh-pilot-02/",
+      "files": [
+        {"path": "packages/kh-pilot-02/SYNTHETIC-ch-02.md", "bytes": 1183, "sha256": "2b5392422594e9fdd59cd2d0821feef0cc35caeb729e7aa754cb52d6ea071211", "role": "payload"},
+        {"path": "packages/kh-pilot-02/envelope.json", "bytes": "<n>", "sha256": "<64-hex>", "role": "envelope"}
+      ],
+      "expires_at": "<ISO8601>",
+      "idempotency_key": "KH-PILOT-02/SYN-CH-02/2b539242",
+      "allowed_actions": ["READ_ONLY_FETCH", "BYTE_HASH_VERIFY"],
+      "enabled_in_this_version": ["READ_ONLY_FETCH", "BYTE_HASH_VERIFY"]
+    }
+  },
+  "verification_on_new_session": {
+    "one_line": "只读领取 KH-PILOT-02 合成包",
+    "command": "pwsh .ai/tasks/KH-PILOT-02/tools/kh-read.ps1 -TaskId KH-PILOT-02",
+    "expected": "ALLOW|OK + payload bytes=1183 + sha256=2b539242…1211；不写任何 Vault"
+  },
+  "not_done": [
+    "上游尚未发布（本候选未推送任何私有内容）",
+    "真实新会话未触发"
+  ]
+}

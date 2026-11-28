@@ -90,3 +90,24 @@ SUMMARY|20|20|0
 [61] 首轮测试: 17/20 PASS; A-P0 缺 ExpiresAt、A-N13 参数重复绑定、C-P1 幂等键误用目标文件哈希
      -> 修正后 20/20 PASS
      -> 结论: 幂等必须比包哈希 (pkg_sha256), 不能比目标文件哈希
+
+## R1 修订轮（易用优先，2026-11-28 晚）
+
+[70] 入口收敛: 交付入口 = tools/kh-read.ps1; kh-handoff.ps1 降级为参数级回归夹具(不触网/不写盘);
+     tools/_disabled/kh-ingest.ps1 标注"非交付入口", 不计入运行路径; 入库本轮不启用
+[71] 只读领取 (真实远端, 记录驱动): pwsh kh-read.ps1 -TaskId KH-PILOT-01
+     record|task=KH-PILOT-01|pkg=SYN-KH-01|class=SYNTHETIC
+     repo|private=true|pull=true|push=true
+     payload|pilot/kh-pilot-01/SYNTHETIC-note-a.md|bytes=1248|sha256=c42207aa...(一致)
+     envelope|SYN-KH-01|expires=2026-12-05T23:59:59+08:00
+     ALLOW|OK|read-only fetch verified                                    exit=0  PASS
+     (只要求 pull, 不以 push 为必要条件; 信封自身字节/哈希同样对记录核对)
+[72] 全新工作副本仅凭任务 ID: 复制仓库到全新目录后 `kh-read.ps1` 无参数 -> ALLOW, 输出临时目录, exit=0   PASS
+[73] 负向: 记录指向不存在分支 -> REJECT|E_REVOKED|branch missing (treated as withdrawn)  exit=10  PASS
+[74] 负向: 记录 task_id 与请求不符 -> REJECT|E_TASK  exit=10                            PASS
+[75] 门禁回归 16 例: 判定改为"决定+原因码+退出码"三者同时比对; SUMMARY|16|16|0, 驱动 exit=0; 任一 FAIL 则 exit=1  PASS
+     说明: 首轮 20 例中的 4 个入库用例已随入库入口一并归档到 tools/_disabled/run-ingest-tests.ps1, 不再计入交付入口
+[76] 第二挑战候选: candidates/SYNTHETIC-ch-02.md bytes=1183 sha256=2b5392422594e9fdd59cd2d0821feef0cc35caeb729e7aa754cb52d6ea071211
+     发布步骤与记录模板: candidates/CH-02-CANDIDATE.json (Git Data API 无父提交); 上游未发布 => 未验证
+[77] 撤回语义修正: 删分支≠内容消失(固定 commit 可能仍被其它引用/缓存/clone 取到); 本轮不实际删除任何分支
+[78] 隔离复核: 真实 Vault .md 计数 4723 -> 4723; 两仓 main 未变; 本任务未接触 KG 调度/成绩/卡片

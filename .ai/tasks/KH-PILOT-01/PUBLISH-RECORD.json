@@ -30,7 +30,9 @@
     "authorized_scope": "pilot/kh-pilot-01/",
     "expires_at": "2026-12-05T23:59:59+08:00",
     "idempotency_key": "KH-PILOT-01/SYN-KH-01/c42207aa",
-    "allowed_actions": ["read", "ingest-sandbox"]
+    "allowed_actions": ["READ_ONLY_FETCH", "BYTE_HASH_VERIFY", "SYNTHETIC_NOTE_WORKFLOW_IN_ISOLATED_VAULT"],
+    "enabled_in_this_version": ["READ_ONLY_FETCH", "BYTE_HASH_VERIFY"],
+    "action_note": "第三项在信封批准范围内，但本版本入库入口已按 R1 审查禁用；运行期只启用前两项"
   },
   "publisher": {
     "role": "executor-local",
