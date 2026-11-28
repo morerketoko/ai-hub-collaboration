@@ -1,51 +1,56 @@
-# KH-AUTO-01 执行报告 · 定时知识循环部署（R1 + R1-A 修订版）
+# KH-AUTO-01 执行报告 · 定时知识循环部署（R1 + R1-A + R2 修订版）
 
-- 任务 `KH-AUTO-01`，issuer `chatgpt`，executor `doubao`，分支 `task/KH-AUTO-01`，base `14fb004e`；REVIEW 审查头 `306a5e2`
-- 自报结果：**PARTIAL**（R1 三项修订全部落地并实跑通过；R1-A 内置定时器已真实触发；真实知识包端到端尚未发生，因为当前无合格真实包）
+- 任务 `KH-AUTO-01`，issuer `chatgpt`，executor `doubao`，分支 `task/KH-AUTO-01`，base `14fb004e`；审查头 `475e1e2`（R2）
+- 自报结果：**PARTIAL**（R1 三项与 R2 门禁收紧全部落地并实跑通过；R1-A 内置定时器已真实触发；真实知识包端到端在另一任务 `KH-NOTE-02` 中首次走通，本任务自身仍无真实包）
 - SYNC：CHECKPOINT；时区 Asia/Shanghai（UTC+8，本机 `China Standard Time`，与墙钟一致）
 
 ## 1. 本轮范围
 
-只做 REVIEW 的两类最小修订，不新增任务、不改其他包、不改权限、不重造框架：
+只做 REVIEW 要求的边界内修订，不新增任务、不改其他包、不改权限、不重造框架：
 
 1. R1：每日导出补协议门禁（工作区先于快进、远端唯一且 fetch/push 一致、private、`secret_hits` 阻断、关键退出码、失败即停、七类派生输出全覆盖、公共文件去真实本地路径）。
 2. R1-A：用豆包内置每 60 分钟定时器替代 `KnowledgeHandoff-Hourly`，按 KH-LIVE-01 流程自动领取；每日导出仍用 Windows 调度。
+3. R2：把"仓身份与分支、全部 push URL、`secret_hits` 可解析性、提交后 push 前 history-scan、失败保留现场"收紧为硬门禁。
 
-## 2. R1-① 每日导出补门禁
+## 2. 每日导出补门禁（R1-① + R2 收紧）
 
-脚本改为从**本机私有配置**读取（Asset 工作副本、Python、日志目录、门禁脚本路径、固定远端与分支），脚本本身与公开仓不含任何本机路径、账户目录片段或凭据。门禁顺序即执行顺序，任一失败即停：
+脚本从**本机私有配置**读取工作副本、Python、日志目录与门禁脚本路径；**仓身份、日常分支、远端地址以脚本内批准常量绑定**，配置只能与之相等，不能改指向。门禁顺序即执行顺序，任一失败即停：
 
 | # | 门禁 | 行为 |
 |---|---|---|
 | 1 | 工作区干净 | `git status --porcelain` 非空即 BLOCK（**在任何快进之前**） |
-| 2 | 分支固定 | HEAD 必须等于批准的日常分支名，不接受任意分支 |
-| 3 | 远端唯一且一致 | `origin` 为唯一远端，且 fetch / push URL 均等于批准的私有 Atlas 地址 |
-| 4 | private 身份 | `gh api repos/<slug> --jq .private` 必须为 `true`，否则 BLOCK |
-| 5 | 只快进 | fetch 后本地必须为远端祖先，否则 BLOCK；`--ff-only`，不 merge、不 rebase、不 force |
-| 6 | 增量 + 密钥扫描 | `atlas_sync.py --dry-run` 解析 `changes` 与 `privacy`；`secret_hits>0` 即 BLOCK，不 sync |
-| 7 | 真实同步后复核 | 再读一次 `privacy`，`secret_hits>0` 即 BLOCK，不提交 |
-| 8 | 导出校验 | `verify_export.py` 必须 PASS |
-| 9 | 精确暂存 | `git add -- notes indexes manifests analytics garden reports` |
-| 10 | 残留检查 | 只检查"未暂存/未跟踪"（`??` 或第 2 位非空格），有残留即 BLOCK，杜绝半截提交 |
-| 11 | 协议门禁 | `precheck` + `history-scan`，作用域限定 `notes/ indexes/ manifests/ analytics/ garden/ reports/ scripts/ schemas/ AGENTS.md README.md .gitignore` |
-| 12 | 提交 / 推送 / 回读 | commit → `git push`（从不 force）→ `ls-remote` 回读必须等于本地 head；再读 `indexes/index.json` 打计数 |
+| 2 | 分支固定 | 显式拒绝 `main`；HEAD 与配置都必须等于批准分支 `task/KH-AUTO-01` |
+| 3 | 仓身份绑定 | 配置里的 slug / 分支 / 远端地址必须等于脚本内批准常量，否则拒跑 |
+| 4 | 远端唯一 + 全部 URL | 只允许 `origin`；`git remote get-url --all` 与 `--push --all` 各**恰好 1 条**且都等于批准地址（堵住隐藏的多 push URL） |
+| 5 | 身份与可见性同仓 | `gh api user` 登录名 == URL owner；`repos/<slug>.full_name` == URL 的 owner/repo；`.private` 必须 `true` |
+| 6 | 只快进 | fetch 后本地必须为远端祖先，否则 BLOCK；`--ff-only`，不 merge、不 rebase、不 force |
+| 7 | 增量 + 密钥扫描 | `atlas_sync.py --dry-run` 解析 `changes` 与 `privacy`；`secret_hits` **缺失或不可解析即拒绝**，`>0` 即 BLOCK |
+| 8 | 同步后复核 | 真实同步后再读 `privacy`，同一判据再判一次 |
+| 9 | 导出校验 | `verify_export.py` 必须 PASS |
+| 10 | 精确暂存 | `git add -- notes indexes manifests analytics garden reports` |
+| 11 | 残留检查 | 只查"未暂存/未跟踪"（`??` 或第 2 位非空格），有残留即 BLOCK，杜绝半截提交 |
+| 12 | precheck | 暂存内容跑 `precheck`，作用域限定 `notes/ indexes/ manifests/ analytics/ garden/ reports/ scripts/ schemas/ AGENTS.md README.md .gitignore` |
+| 13 | 提交 | `git commit` 后记录 head；失败即停 |
+| 14 | 待推历史扫描 | **提交之后、push 之前**按 `base..HEAD` 实际跑 `history-scan`（此前放在提交前会扫 0 提交，等于没跑） |
+| 15 | 推送 / 回读 | `git push`（从不 force）→ `ls-remote` 必须等于本地 head；再读 `indexes/index.json` 打计数 |
 
-失败路径带回滚：`git reset` + `git checkout --` + `git clean -fd` 仅作用于六类派生目录，恢复到 HEAD，避免下次被自身半成品挡住。
+失败处理（R2）：**保留现场**，不做 `reset` / `checkout` / `clean`，只记录阻塞原因与退出码，由人工确认后处置；避免清理他端改动。
 
-**实跑结果**（本机 00:11 一次真实运行，脱敏）：
+**实跑结果**：
 
-- `dry-run`：`added=3 updated=0 skipped=456 removed=0 renamed=0 failed=0`；`privacy: secret_hits=0`
-- `verify_export`：`result=PASS`；`staged=18 files`
-- `precheck`：`RESULT: PASS`；`history-scan`：`RESULT: PASS`
-- commit `b005f0fd3b3ea6deebb3db0ee0e94ad0647b6121` → push → `ls-remote` 回读一致
-- 索引：`generated_at=2026-11-29T00:11:23+08:00`，`counts` = `videos=89, exams=29, cards=311, reviews=28, permanent=2`
-- 紧随其后第二次运行：`added=0` → `no-change: nothing to commit`（无时间戳噪声提交）
+| 轮次 | 时间 | 结果 |
+|---|---|---|
+| R1 版首跑 | 00:11 | `added=3`、`staged=18`、`verify PASS`、`precheck PASS`、`history-scan PASS`、commit `b005f0fd`、回读一致；随后 `added=0` 零提交 |
+| R2 版验证跑 | 00:41 | 身份行 `gh=morerketoko repo=morerketoko/knowledge-atlas private=true`；`dry-run added=1`、`secret_hits=0`；`verify PASS`、`staged=14`、`precheck PASS`、commit `a51124f`、**提交后** `history-scan PASS`、push 后回读一致；`counts` = `videos=89, exams=29, cards=311, reviews=28, permanent=3` |
+
+R2 验证跑用的是源端真实增量（新入库笔记），未额外制造测试数据；只跑一轮。
 
 **失败门禁实测**（隔离环境，不碰真实源库）：
 
-- dirty 门禁：在临时克隆里造 1 个未提交路径 → `BLOCK: dirty work copy (1 path(s)); refuse to continue`，exit 3
-- secret 门禁：在合成 Vault 里放一行伪造密钥 → `secret_hits=2` → 按 `>0` 阻断（与包装脚本同一判据）
-- 修订过程中另修掉两个真实缺陷：脚本无 BOM 被 GBK 误读导致变量为空；`$ErrorActionPreference='Stop'` 把 git 的 stderr 升级为终止错误。现已改为 UTF-8 with BOM + 统一看 `$LASTEXITCODE`
+- dirty 门禁：临时克隆里造 1 个未提交路径 → `BLOCK: dirty work copy (1 path(s)); refuse to continue`，exit 3
+- secret 门禁：合成 Vault 放一行伪造密钥 → `secret_hits=2` → 阻断（与包装脚本同一判据）
+- 修订中另修掉两个真实缺陷：脚本无 BOM 被 GBK 误读导致变量为空；`$ErrorActionPreference='Stop'` 把 git 的 stderr 升级为终止错误。现为 UTF-8 with BOM + 统一看 `$LASTEXITCODE`
+- 多 push URL、`secret_hits` 缺失两条新分支按 R2"只做一轮最小验证"要求**未单独构造失败样例**，为代码级硬失败（`count -ne 1` / 正则不匹配即 `Fail`）
 
 ## 3. R1-② 七类派生输出覆盖
 
@@ -98,7 +103,7 @@
 
 | 任务 | 调度 | 状态 | 最近结果 / 下次 |
 |---|---|---|---|
-| `KnowledgeAtlas-Daily` | 每天 00:00（Windows 调度） | Enabled / Ready | `LastTaskResult=0`；下次 2026-11-30 00:00 |
+| `KnowledgeAtlas-Daily` | 每天 00:00（Windows 调度） | Enabled / Ready（R2 修复期间 Disabled，验证通过后恢复） | `LastTaskResult=0`；下次 2026-11-30 00:00 |
 | `KnowledgeHandoff-Hourly` | 每 60 分钟（Windows 调度） | **Disabled**（被内置定时器替代） | `LastTaskResult=0`；不再触发 |
 | 内置每 60 分钟定时任务 | 每小时第 20 分（Asia/Shanghai） | Active | 已真实触发 1 次，空队列正常退出 |
 
@@ -115,21 +120,23 @@
 | 两项定时任务按 00:00 与每 60 分钟配置，实际注册、查询、触发 | **PASS** | §7 回读 + 每日 `LastTaskResult=0` + 内置定时器真实触发日志 |
 | 白名单增量导出 + `verify_export` PASS + 真实私有推送回读 + 无变化不重复提交 | **PASS** | §2：18 文件提交 `b005f0fd`、回读一致、`added=0` 零提交 |
 | 提交/推送前补齐协议门禁（precheck、history-scan、远端唯一、private、secret_hits、退出码、工作区先于快进） | **PASS** | §2 门禁表 + 实跑 PASS 行 + 隔离失败门禁（dirty exit 3、`secret_hits=2` 阻断） |
+| R2：仓身份/分支硬绑定、拒绝 main、全部 fetch/push URL 唯一、gh 身份与仓同源、`secret_hits` 不可解析即拒、提交后 push 前 history-scan、失败保留现场 | **PASS** | §2 门禁 2–6、14、失败处理；R2 实跑 `a51124f` 走完新顺序（identity 行 + 提交后 scan PASS） |
 | 七类派生输出全覆盖、完整 staged diff、非视频增量 fixture | **PASS** | §3：`git add` 六类目录共 18 文件、fixture `added=3`、`selftest_sync` PASS |
 | 公共脚本/报告去真实本地路径，配置留本机 | **PASS** | §4：三脚本配置化；报告/回执/日志已脱敏，仓库内无盘符与账户路径 |
 | 普通笔记候选：仅计数不记路径、日期正规化、首批实际导出、入口/数量/原文/无未授权文件名 | **PASS** | §5：`298a1ff` → `d017b84`/`8d737b9`，`permanent=2`，`indexes/permanent.json` 入口可读 |
 | R1-A：内置定时器替代成功、注册/时区/频率/一次真实触发/空队列退出 | **PASS** | §6：00:20 触发、29 分支、0 候选、exit 0 |
-| 有任务路径最小隔离验证（临时 Vault + 合成 fixture） | **PASS（隔离）** | §6 七项演练全 PASS；真实包端到端未发生 |
-| 真实合格知识包自动领取→新增→回执端到端 | **PARTIAL（未发生）** | 当前无符合条件的真实 PENDING 包；不伪报、不合成冒充 |
-| 不覆盖/删除/迁移笔记、不触 KG 调度与历史、不启用反向导入、不上传私人内容 | **PASS** | 本轮真实库 0 写入（除候选首批 2 篇为授权新增）；KG 数据未动；Atlas main 未动 |
+| 有任务路径最小隔离验证（临时 Vault + 合成 fixture） | **PASS（隔离）** | §6 七项演练全 PASS；真实包端到端在 `KH-NOTE-02` 中另行走通，不并入本任务自评 |
+| 真实合格知识包自动领取→新增→回执端到端（本任务自身） | **PARTIAL（本任务未发生）** | 本任务筛选至今 0 候选；`KH-NOTE-02` 为手动按 ID 领取的真实包，已独立交付 |
+| 不覆盖/删除/迁移笔记、不触 KG 调度与历史、不启用反向导入、不上传私人内容 | **PASS** | 本任务真实库 0 写入（候选首批 2 篇为授权新增）；KG 数据未动；Atlas main 未动 |
 
 ## 9. 未完成项与已知局限
 
-1. **真实知识包端到端尚未发生**：内置定时器已能自动进入筛选并有模型参与，但至今 0 候选；领取→新增→回执只在隔离 fixture 上演过。待上游发布首条 `auto_ingest: true` 的真实包后自然验证。
+1. **本任务自身的真实包端到端未发生**：内置定时器已能进入筛选并有模型参与，但至今 0 候选；首条真实包（`KH-NOTE-02`）由手动按 ID 领取并已交付，未验证"定时器自动领到并写入"。
 2. **模型档位与计费不可核实**：调度工具不暴露模型选择与收费信息，不声称免费或零额度；未产生新增付费。
-3. 内置定时器依赖用户会话/本机可用；本地运行时被长任务占用时，触发会排队（本轮已观察到过一次延迟派发），不承诺秒级准时。
-4. Windows 每日任务依赖用户登录态；关机/休眠不执行，恢复后补跑一次。
-5. 候选首批仅 2 篇；普通笔记索引需按 `indexes/permanent.json` 入口读取，仍未扩展子目录。
+3. 多 push URL 与 `secret_hits` 缺失两条新门禁按"只做一轮最小验证"要求未构造失败样例，仅代码级硬失败。
+4. 内置定时器依赖用户会话/本机可用；本地运行时被长任务占用时触发会排队，不承诺秒级准时。
+5. Windows 每日任务依赖用户登录态；关机/休眠不执行，恢复后补跑一次。
+6. 普通笔记索引按 `indexes/permanent.json` 读取，目前 3 篇（候选首批 2 篇 + 本轮新增 1 篇），未扩展子目录。
 
 ## 10. 回滚方法
 

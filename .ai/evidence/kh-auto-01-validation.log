@@ -50,3 +50,14 @@ timezone=Asia/Shanghai (UTC+8)  host timezone id=China Standard Time
 [2026-11-29T00:22] task-path minimal isolated rehearsal (synthetic package + temp vault, no real queue, no real vault): hash/length PASS, lineage task->body->record->head PASS, authorization envelope PASS, dedupe 0 hit, write+readback PASS (324 bytes), no-overwrite PASS, idempotence PASS (second run 1 hit -> skip), private manifest PASS, sanitized receipt self-check PASS -> RESULT PASS failures=0
 [2026-11-29T00:22] KnowledgeHandoff-Hourly remains Disabled (dedup with built-in scheduler; not deleted)
 [2026-11-29T00:23] model tier / billing: scheduler API exposes schedule, timezone, runtime only -> cannot verify free-of-charge; not claimed, no paid service added
+
+# ============================================================
+# R2 hardening round (2026-11-29, Asia/Shanghai)
+# ============================================================
+[2026-11-29T00:39] R2 received: bind repo identity and daily branch, check ALL push URLs, secret_hits must be parseable, history-scan after commit before push, keep scene on failure
+[2026-11-29T00:39] KnowledgeAtlas-Daily disabled again for the repair window (snapshot preserved, hourly built-in untouched)
+[2026-11-29T00:40] daily wrapper hardened: approved constants for slug/branch/url (config must match), explicit refuse on main, fetch and push url lists via --all must each be exactly 1 and equal approved url, gh login == url owner, repo full_name == url owner/repo, private=true, secret_hits missing/unparseable -> refuse (not treated as 0), history-scan moved to after commit / before push, failure keeps scene (no reset/checkout/clean)
+[2026-11-29T00:41] R2 verification run (single round, real source increment only): identity ok gh=morerketoko repo=morerketoko/knowledge-atlas private=true -> dry-run added=1 secret_hits=0 -> sync secret_hits=0 -> verify_export PASS -> staged=14 files -> precheck PASS -> commit a51124fc3a6a254e81a6856bd72f29a3a091714a -> history-scan PASS on commits to push -> push + ls-remote readback consistent
+[2026-11-29T00:41] index readback: generated_at=2026-11-29T00:41:03+08:00 counts=videos=89,exams=29,cards=311,reviews=28,permanent=3
+[2026-11-29T00:41] KnowledgeAtlas-Daily re-enabled: state=Ready lastResult=0 next=2026-11-30 00:00; atlas main c32194a5072c77bd056046ed540360c4094c5b13 untouched; snapshot head a51124f
+[2026-11-29T00:41] negative branches (multiple push urls, missing secret_hits) not built as failure cases per "one minimal round"; they are hard code-level rejects only
