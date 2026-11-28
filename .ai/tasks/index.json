@@ -1,14 +1,14 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T18:02:03+08:00",
+  "generated_at": "2026-11-29T00:33:31+08:00",
   "root": ".ai/tasks",
-  "count": 4,
+  "count": 5,
   "by_status": {
     "CLAIMED": 0,
     "CHANGES_REQUESTED": 1,
     "BLOCKED": 0,
     "ACCEPTED": 3,
-    "PENDING": 0,
+    "PENDING": 1,
     "RUNNING": 0,
     "SUBMITTED": 0,
     "REVIEWING": 0
@@ -65,6 +65,19 @@
       "artifact_sha": "d3951a67778e169d049881b39e79df3c0aead426",
       "receipt_sha": "3483983d926020076ba582f353e8444d39b6f54f",
       "updated": "2026-11-28T18:02:03+08:00"
+    },
+    {
+      "task_id": "OBWEB-20261129-01",
+      "status": "PENDING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "",
+      "base": "ff77458632cf671f79f3838371229f522eb82414",
+      "branch": "task/OBWEB-20261129-01",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2026-11-29T00:33:31+08:00"
     }
   ]
 }
