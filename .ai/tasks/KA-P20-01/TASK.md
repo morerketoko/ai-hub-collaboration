@@ -34,27 +34,19 @@ acceptance:
   - "AC-11 隔离端到端测试、无真实 Vault 写入、无真实调度启用"
   - "AC-12 提供批准清单、回滚及后续试运行方案"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/KA-P20-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-28T16:05:04+08:00"
-artifact_sha: 0fd0df443f8694bbc1139944321746e4fc0288a2
-receipt_sha: 28375c201a4c5ac6fba53217d47038f8a3e4c2a5
-remote_head_sha: 28375c201a4c5ac6fba53217d47038f8a3e4c2a5
-head_sha: 0fd0df443f8694bbc1139944321746e4fc0288a2
-updated_at: "2026-11-28T16:52:28+08:00"
+claimed_at: "2026-11-28T17:11:26+08:00"
+artifact_sha: dc220ef366b6256760f3bac354dc074d3ececc93
+receipt_sha: 152065780f181df6ab4fe7ed3af0d289da242178
+remote_head_sha: 152065780f181df6ab4fe7ed3af0d289da242178
+head_sha: dc220ef366b6256760f3bac354dc074d3ececc93
+updated_at: "2026-11-28T17:15:21+08:00"
 ---
-
-
-
-
-
-
-
-
 
 # KA-P20-01 · Knowledge Atlas 2.0
 
@@ -100,3 +92,5 @@ updated_at: "2026-11-28T16:52:28+08:00"
 | 2026-11-28 16:05 | RUNNING | doubao |  |
 | 2026-11-28 16:20 | SUBMITTED | doubao |  |
 | 上游复审 | CHANGES_REQUESTED | chatgpt | REVIEW.md；PARTIAL，真实写入仍禁止 |
+| 2026-11-28 17:11 | RUNNING | doubao |  |
+| 2026-11-28 17:15 | SUBMITTED | doubao | R3 单篇受控入口收敛，128/128 PASS |

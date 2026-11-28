@@ -55,16 +55,16 @@
     },
     {
       "task_id": "KA-P20-01",
-      "status": "CHANGES_REQUESTED",
+      "status": "SUBMITTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
       "claimed_by": "doubao",
       "base": "40910e83e346b8144269e2c2ae3db28c106374a7",
       "branch": "task/KA-P20-01",
-      "artifact_sha": "572f8059e3c5fe3468dbaf274f397c811a06c846",
-      "receipt_sha": "0eb6c28363942b9513e1a7d717b57e1c41b67f78",
-      "updated": "2026-11-28T16:52:28+08:00"
+      "artifact_sha": "dc220ef366b6256760f3bac354dc074d3ececc93",
+      "receipt_sha": "152065780f181df6ab4fe7ed3af0d289da242178",
+      "updated": "2026-11-28T17:15:21+08:00"
     }
   ]
 }
