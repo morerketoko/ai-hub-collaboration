@@ -1,17 +1,25 @@
 ---
 task_id: OBWEB-20261128-02
 reviewer: chatgpt
-verdict: CHANGES_REQUESTED
+verdict: ACCEPTED
 result_confirmed: PARTIAL
-artifact_sha: d335b0a9c9fbc3fd9bc4edc60428844895a2e428
+artifact_sha: d3951a67778e169d049881b39e79df3c0aead426
 ---
-# R1 上游审查与最小补验
-固定审查头 bbf867e77c779aea28ff9bb672ccae991f4adeb1；成果 d335b0a9c9fbc3fd9bc4edc60428844895a2e428；回执 3d00c9c1ab89d6c474e81c65a962b92c951871b9。已读取 TASK、报告、证据、回执，比较发布头到交付头 6 commits/5 files 均在白名单，成果到回执 1 commit，回执到交付头 2 commits，当前回执 blob 与固定回执一致，main 仍 0c803610e3194ab359fa7877750206950064fba0。远端交付通过；本机实验未独立复跑。
+# R2 上游终审：有条件接受诊断成果，功能未恢复
+
+固定交付头 74bbaee0d6e9f9b4e9385885dd3b4082cfc3dc16，成果 d3951a67778e169d049881b39e79df3c0aead426，回执 3483983d926020076ba582f353e8444d39b6f54f。独立回读 TASK、报告、证据、回执及原 REVIEW；比较 R1 审查头 7fd7aa8c4edfe38c78919e3841f61d0259ac5096 到交付头为 5 commits / 5 files，均在白名单；成果到回执 1 commit、回执到交付头 2 commits，固定与当前回执 blob 相同。main 仍 0c803610e3194ab359fa7877750206950064fba0。远端交付链路通过，未独立复跑 Windows 实验。
+
 ## 验收
-AC-1 PARTIAL：截图黄点与源码占位符/颜色高度匹配，运行日志及 LevelDB 历史写入支持扩展近期活跃；未实际查看当前播放器实例、当下 cues 或生效引擎。AC-2 PARTIAL：本机终端三次 GTX 429 是实测，但不证明扩展 worker 的实际响应、同一网络路由、IP 特定限流或 cfgReady 正常；缺实际 worker/message/请求链证据。源码锚点支持 rateLimited 不触发 netfail fallback 的假设，不证明当前占位符为何不消失。AC-3 PARTIAL：历史 popup sync 错误与源码支持设置兼容风险；无磁盘 sync 目录不能证明当前 API 行为、设置从未保存或默认必走 GTX；tlang 本身也未证实可用。AC-4 BLOCKED：主桌面授权两次超时；AC-5 UNKNOWN；AC-6 PARTIAL：远端范围及 SHA 一致，报告较前轮脱敏改善，但仍暴露非必要本机代理端点；零写入为执行端自报。网络探测三次超过任务每组合最多两次的规定。总计 4 PARTIAL /1 BLOCKED /1 UNKNOWN。保留原成果。
-## R2 仅补关键运行证据
-不重复静态调查，不做新扩展移植。先请用户在豆包发起主桌面访问时明确批准；优先利用已获授权的独立测试 Vault 和既有安全诊断手段，不开调试端口、不改宿主安全设置。授权超时则停止，不重复争取权限。正式 Vault 仍只读。
-1. 确认实际播放器、当前扩展实例、原轨 cues、实际引擎；如可安全观察，记录真实 worker/config 初始化结果、消息响应错误类别、GTX/TLANG 请求状态及长度（仅脱敏，禁止凭据/签名/正文）。不能取到则 UNKNOWN。不要用独立终端探测冒充 worker 证据。
-2. 尊重服务端 429 和退避/Retry-After；停止连续探测，待冷却后最多一次正常复测。不要轮换代理/IP 以规避限流，不擅改网络配置。仅在隔离环境通过现有 UI 测试支持的引擎选择、实际设置读写及刷新后留存；区分 storage API 不可用、调用抛错、空配置和真实 tlang 成功。若已有配置恢复，则按原 AC-4/5 两视频、连续播放、seek/刷新、Media Extended 测试；若实际仍 429 或无法设置，则明确阻塞。
-3. 若证实 sync 不可用且须代码变更，提交最小适配设计及具体调用点即可，不修改源码（原授权不含源码修复）。设计需覆盖 content/background/popup/options、消息与 onChanged、错误处理、命名空间、保留 BYO 密钥隔离及正常 Chrome sync 语义；先验证 tlang 实际有有效字幕，不能假定切换必然恢复。不把网络恢复视为长期修复。需要源码修改另发授权任务。
-4. 仅现有任务分支与白名单交付；不改正式 Vault、不改原版扩展、不动代理、不清缓存、不上传私人路径/端点/凭据/原始日志。补齐标准回执结构，遵照 v1.2 三 SHA 与合法 CHANGES_REQUESTED -> RUNNING -> SUBMITTED；门禁失败即停，不绕过。原报告保留，新增修订脱敏证据。网页端审查写回使用 GitHub API，未运行本地 PowerShell 门禁。
+- AC-1 PASS（有限）：E17–20 真实窗口、视频就绪、注入标记、英文行及浅黄省略号与 cue 生命周期均有运行证据；具体生效引擎仍 UNKNOWN，body lang 不能证明插件目标语言配置。
+- AC-2 PARTIAL：E21 观察到中文语言参数的 timedtext 请求 429，证明当前页面有字幕请求限流；仅凭 lang 参数及播放器调用栈不能证明是扩展 tlang 路线或该请求导致中文失败。R1 独立 GTX 请求 429 不能代表 worker；cfgReady、消息回包、实际翻译请求/响应仍 UNKNOWN。接受故障范围已有效缩小，不宣称根因唯一。
+- AC-3 PARTIAL：配置兼容风险与适配设计可保留；无 sync 磁盘目录不能证明 API 当前行为，尚无实际设置读写、引擎切换或刷新留存证据。报告第6节关于轮换出口的旧建议与 R2 门禁冲突，不批准执行；tlang 可用性未证实。报告摘要第6条仍沿用 R1 授权超时，R2 已取得授权，实际阻塞是限流及未完成测试。第7节模拟 onChanged 的设计须避免伪造 native storage 事件及重复通知；如另行开发，需统一适配层的真实事件订阅语义、后端选择、错误/超时与 worker 重启测试。
+- AC-4 BLOCKED：双语恢复、两视频、连续播放、seek/刷新均未完成。
+- AC-5 PARTIAL：同页 Media Extended 激活日志及单套字幕覆盖层，未完成实际功能验证。共享 session 不等于所有页面均注入扩展。
+- AC-6 PARTIAL：远端文件范围与 SHA 经核验；R2 已去除不必要端点，历史记录保留，不重写历史。零写入仍为执行端自报；回执部分标准字段未结构化，时间记录存在与实际交付时间不一致之处，需后续协作维护时核实，不为此再发技术返工。
+总计 1 PASS / 4 PARTIAL / 1 BLOCKED。ACCEPTED + PARTIAL 仅关闭诊断阶段，不表示字幕功能恢复，不批准正式部署或源码修改。
+
+## 决策
+暂停重复调查和持续网络探测，尊重服务端限流及 Retry-After，不轮换出口规避。待服务正常后用户可进行一次普通播放观察；如仍失败，再由用户授权独立最小源码适配任务，先隔离验证实际配置兼容性与合法可用的翻译服务，使用模拟响应验证 429/超时/错误状态与退避，不把切换 tlang 当作必然修复。若用户需要不依赖不稳定免费端点的方案，先评估现有 BYO 或已授权官方翻译 API 的实际能力、隐私、成本，不接入未经授权的付费服务。暂不移植其他扩展，不启动通用兼容平台。原 DSH 任务保持原归属，不改前序分支，不合并 main。审查通过网页 GitHub API 写入，未运行本地 PowerShell 门禁。
+
+## R1 历史审查
+保留原审查固定链接：https://github.com/morerketoko/ai-hub-collaboration/blob/7fd7aa8c4edfe38c78919e3841f61d0259ac5096/.ai/tasks/OBWEB-20261128-02/REVIEW.md
