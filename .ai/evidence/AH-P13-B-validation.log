@@ -1,0 +1,65 @@
+AH-P13-B validation log (sanitized, doubao-side audit)
+at: 2026-11-28
+executor: doubao (Windows desktop runtime)
+scope: read-only audit of local AI-Hub memory volumes + approved public task reports
+privacy: no chat database opened, no raw chat text, no credentials, no private knowledge body
+
+[1] Memory volumes read (read-only, absolute roots withheld)
+format: path<TAB>bytes<TAB>sha256-16
+memory/INDEX.md	1838	961da27bdd80b9dd
+memory/USER_PREFERENCES.md	2328	4c5f1a65ec94a565
+memory/AI_WORKFLOW.md	2959	d397cc9b7a66221c
+memory/ENVIRONMENT.md	2599	0efd5a3e58ff9985
+memory/VAULT_RULES.md	2580	8479cc348c30c04c
+memory/DECISIONS.md	3074	baa4e6f4ce3e689a
+memory/LESSONS_LEARNED.md	3581	06a506b3a4ce4535
+memory/PROJECT_INDEX.md	1376	bab4462c90c6722b
+memory/projects/ai-hub.md	1857	400fdaec5967c554
+memory/projects/obsidian-knowledge-ops.md	1451	e547e31295d2d895
+=> 10 markdown volumes, 0 writes performed
+
+[2] Registry and sync script read (read-only)
+ai-hub:skills/_registry.json	11737	245ab829352c9284	entries=23
+ai-hub:scripts/Sync-Skills.ps1	4394	468993c1528ab2fc	not executed (no -Check, no -Apply)
+registry categories: B=9 C=11 D=1 E=2 total=23
+
+[3] Existing chat archive entry points
+doubao session store: present; not read (0 bytes)
+codex thread_history sqlite: present; not opened (0 bytes)
+dsh storages/workspace.json: not read
+chat export pipeline: NOT FOUND -> AC-1 chat-history part marked BLOCKED (no archive entry)
+nearby approved delivery mechanisms (source read only): New-CompassNote.ps1 (dedup + YAML), video-note-exporter (timestamp notes)
+dsh-chrono-archive: upstream-confirmed UI theme project, not used as chat archive
+
+[4] Public report grounding (fixed SHAs, read-only)
+foundation 534a9a0 -> docs/phase1/MEMORY_INTEGRATION.md, docs/phase1/SKILLS_COMPATIBILITY.md
+40910e8 -> .ai/reports/AH-P12-D.md (PowerShell 5.1 BOM PASS, 35/13 -> 0 errors, 31+11 tests)
+a0ea15a -> .ai/reports/AH-SR-01.md (DSH 61 skills; video-note-exporter DRIFT 1)
+5fccfba -> .ai/reports/AH-SR-02.md (118 items; 69 listed / 49 installed-not-listed)
+572f805 -> .ai/reports/KA-P20-01.md §9 (84/84 self-test, git quotepath fix)
+23bea61 -> .ai/tasks/KA-P20-01/TASK.md (SUBMITTED / PARTIAL)
+
+[5] KA evidence re-read (private implementation, not published)
+private script contains: "git -c core.quotepath=false status --porcelain -z" (2 sites)
+private selftest log tail: "checked 84 item(s) -> PASS 84 / FAIL 0"
+selftest cases present: T37b, T40b, T57b
+
+[6] Isolation and sync verification
+worktree: separate path for task/AH-P13-B (branch from origin/task/AH-P13-B)
+git worktree list -> 3 entries (main copy, AH-SR-02 copy, AH-P13-B copy); no branch switch in other worktrees
+remote urls: fetch == push == https://github.com/morerketoko/ai-hub-collaboration.git (single)
+claim precondition: local HEAD == origin/task/AH-P13-B == live ls-remote 4aa972f57ab26057719cb1927bf8403e1143e7cd
+claim push: 4aa972f..8ac96a1 -> refs/heads/task/AH-P13-B ; ls-remote readback 8ac96a1a06930708326893cbd2e2b30371902367
+
+[7] Pre-push gate (this commit)
+checkpoint-sync -Stage -WhatIfOnly -> RESULT: PASS, precheck exit 0
+staged: exactly 2 files under .ai/tasks/AH-P13-B/ (TASK.md, incremental-proposal.md)
+whitelist: .ai/ docs/ adapters/ README.md HANDOFF.md .gitignore
+no file outside allowed_scope staged
+
+[8] Boundary checks
+main ref before/after: refs/heads/main = 0c803610e3194ab359fa7877750206950064fba0 (unchanged, read-only)
+config writes: none (no Sync-Skills -Apply, no settings change, no skill install)
+scheduled jobs: none created
+private content: excluded; no absolute paths, no chat ids, no links to private repos
+=> RESULT (this stage): PASS
