@@ -180,3 +180,47 @@
 - `precheck.ps1 -AllowPath '.ai/tasks/','.ai/reports/','.ai/evidence/'` → `RESULT: PASS`
 - `history-scan.ps1 -Branch task/OBWEB-20261129-01 -AllowPath …` → `RESULT: PASS`
 - 脱敏复核：日志与报告无真实绝对路径、分区 id、Vault 名、扩展 id、账号、key、Cookie、字幕原文、截图。
+## H R3 真机验证（Electron 内真实加载，用户指定试验仓库）
+
+**E28 宿主与打开方式（真机）**
+- Obsidian 1.15.1；以 `--remote-debugging-port=9222` 启动后可经 DevTools 协议观察真实扩展上下文；`/json/version` 报 Chrome/150.0.7871.250、Electron/43.8.4。
+- 用「把指定仓库设为下次打开」的方式重启后成功开窗（标题含该仓库名），此前 R2 的 URI/路径/第二实例三条路径均失败，原因确认为单实例 + 运行中不重读注册表。
+- 关键发现：CDP `Target.createTarget` 返回 `Not supported`，且网页上下文 `location.href="chrome-extension://…"` 被拒绝 → **无法从外部新开扩展页**，popup/options 页面本轮无法直接打开。
+
+**E29 扩展真实加载（Bridge 0.1.0 报告）**
+- `managedExtensions[0].lastLoadedId` 有值、`lastLoadError: null`；Bridge 兼容性报告原文含 `unsupported: ["chrome.storage.sync"]`、`functionalRisk: HIGH`、`potentialBlockers` 指出 sync 出现在 popup/background 入口可能初始化崩溃。
+- 内容脚本隔离世界真实存在：`Runtime.executionContextCreated` 出现 `name=Dual Subtitles for YouTube™`、`origin=chrome-extension://…`、`auxData.type=isolated`（webview 内 YouTube 页面）。
+
+**E30 原版基线（真机，A/B 的 A）**
+- 在内容脚本隔离世界执行：
+  - `chrome.storage.sync.set({engine:"byo",byoProvider:"siliconflow"})` → 回调 `chrome.runtime.lastError = "\"sync\" is not available in this instance of Chrome"`
+  - `chrome.storage.sync.get(["engine","byoProvider"])` → 同样 lastError，无返回值
+  - `chrome.storage.local` 中无任何 `ytds.cfg.` 键（仅探针键）
+- 后台 worker：`cfg.engine === "auto"`；`translate("Hello","zh-CN")` 不报错而是走免费 gtx 分支 → **用户选的 BYO 被静默丢弃，与「只有黄点」现象一致**。
+- 结论：原版在该宿主内无法保存/保留 BYO 选择（真机证据，非模拟）。
+
+**E31 候选包（真机，A/B 的 B）**
+- 换 Bridge 指向候选目录后重启：扩展正常加载（`lastLoadError: null`），内容脚本隔离世界存在，后台 worker 可被 CDP 访问。
+- 内容脚本上下文：
+  - `chrome.storage.sync.area === "local"`（shim 观测到 sync 不可用并切换）
+  - 写 `{engine:"byo",byoProvider:"siliconflow",byoModel:"Qwen/Qwen2.5-7B-Instruct"}` → `storage.local` 出现 `ytds.cfg.engine` / `ytds.cfg.byoProvider` / `ytds.cfg.byoModel`
+  - 随即读回 → 前缀被剥离，返回 `{engine:"byo",byoProvider:"siliconflow",byoModel:"Qwen/Qwen2.5-7B-Instruct"}`，`lastError: null`
+- 后台 worker 上下文：`chrome.storage.sync.area === "local"`；`cfgKeys` 同上；`engine === "byo3"`（内容脚本上一次写入的值）→ **跨上下文读取一致**
+- `onChanged`：内容脚本注册 `(changes, area)` 监听（内部先判 `area !== "sync"` 直接 return，与三端源码写法一致）→ 写入后收到 `{area:"sync", keys:["engine"], engine:"byo2"}`；`removeListener` 后再次写入不再触发（`beforeRemove=1, total=1`）
+- BYO 请求路径：后台 `translate("Hello","zh-CN")` → 抛 `{code:"noKey", noKey:true, noPerm:false}`（引擎已解析为 byo + siliconflow，仅缺用户 key）
+
+**E32 宿主机权限能力（真机）**
+- `typeof chrome.permissions === "undefined"`：内容脚本与后台 worker 两个上下文均如此。
+- 因此 `ensureHostPermission()` 首行 `if (!chrome.permissions || !origin) return;` 直接放行；不会出现 `noPerm`。
+- 网络实测（无 key，不计费）：扩展上下文 `fetch("https://api.siliconflow.cn/v1/models")` → `{status:401, type:"cors"}` → 请求可达且响应可读；401 属正常「未带 key」。
+- 判读：**optional host permission 在该宿主内既无法申请也无法核验（API 缺失）**，实际访问不受该门禁阻断；真机未出现 noPerm。
+
+**E33 重启留存（真机）**
+- 候选包状态下重启 Obsidian 后重载页面：`area` 仍为 `local`，`sync.get(["engine","byoProvider","byoModel"])` 返回 `{engine:"byo", byoProvider:"siliconflow", byoModel:"Qwen/Qwen2.5-7B-Instruct"}`，`storage.local` 前缀键含 `engine/byoProvider/byoModel/byoSiteBy/targetLang`。
+- 结论：配置在真实重启后留存（R2 点名的「重启留存」项取得真机证据）。
+
+**E34 未覆盖与限制（如实记录）**
+- popup.html / options.html 页面本身未打开：CDP `Target.createTarget` 不支持、网页上下文禁止跳转 `chrome-extension://`，Obsidian 内也无入口。三端监听语义改由「内容脚本 + 后台」两个真实上下文的同款过滤代码验证。
+- 真实字幕渲染、seek/刷新、Media Extended 共存未验证（需真实 key 与视频，属 AC-4）。
+- 扩展 id 随加载目录变化：候选包与原版指向不同目录 → `storage.local` 分属不同扩展 id，设置不互通。升级时需固定 id（或一次性迁移），此点写入报告供上游决策。
+- 环境已还原：正常方式重启、正式仓库重新为当前打开仓库、候选/原版目录均保留本地；正式 Vault 与正式扩展未加载候选包。
