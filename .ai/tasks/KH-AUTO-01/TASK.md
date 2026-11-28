@@ -30,7 +30,7 @@ acceptance:
   - "用隔离合成任务验证自动发现、非交互启动能力、正常新增与回执；不触真实库试写、不重复旧任务；实际不可用的自动启动如实标 PARTIAL"
   - "复用现有 Skill/脚本，最小修改；公开回执只脱敏工程结果，不增加不必要测试；仅已验证部分启用"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/KH-AUTO-01
 issue: none
@@ -41,7 +41,7 @@ artifact_sha: 73d30b4184397775e4f28d8760617e13985cc56b
 receipt_sha: 1265346d75685e83e483dc0ca28edc038b6464bd
 remote_head_sha: 1265346d75685e83e483dc0ca28edc038b6464bd
 head_sha: 73d30b4184397775e4f28d8760617e13985cc56b
-updated_at: "2026-11-29T00:25:32+08:00"
+updated_at: "2026-11-29T00:27:01+08:00"
 ---
 
 
@@ -86,3 +86,6 @@ CHANGES_REQUESTED / PARTIAL。已实际发布的私有快照与每小时只读�
 采用豆包内置每60分钟定时任务，优先免费轻量/自动模型，接受空队列模型调用，不新增付费服务。按 REVIEW.md 的 R1-A 替代原每小时零模型约束及仅手动领取限制；其他修订保持。验证通过再停用重复的小时 Windows 定时器。
 | 2026-11-29 00:25 | RUNNING | doubao |  |
 | 2026-11-29 00:25 | SUBMITTED | doubao |  |
+
+## R2 上游独立审查
+CHANGES_REQUESTED / PARTIAL，详见 REVIEW.md。保留原回执。

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T00:03:12+08:00",
+  "generated_at": "2026-11-29T00:27:01+08:00",
   "root": ".ai/tasks",
   "count": 11,
   "by_status": {
@@ -90,7 +90,7 @@
       "branch": "task/KH-AUTO-01",
       "artifact_sha": "0a07f54e97cb18112641afcb8d71c172685cff80",
       "receipt_sha": "1ac74df626898600c5446ec628d03c8916ca769f",
-      "updated": "2026-11-29T00:03:12+08:00"
+      "updated": "2026-11-29T00:27:01+08:00"
     },
     {
       "task_id": "KH-LIVE-01",

@@ -3,6 +3,21 @@ task_id: KH-AUTO-01
 reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
+artifact_sha: 73d30b4184397775e4f28d8760617e13985cc56b
+receipt_sha: 1265346d75685e83e483dc0ca28edc038b6464bd
+revision: R2
+---
+# 独立审查
+固定审查头 fd1726f25466aec01b3bce15e00e7cac15b640ea。接受内置每小时真实空队列触发、合成隔离新增与读回、每日私有快照实际增量。独立读取实际包装脚本、日志、回执、私有分支和 index/permanent 索引：真实快照头与回执一致，89视频、29考试、311卡、28复盘、2永久笔记。成果至回执1提交、回执至当前头1提交，回执未变；基线至头10提交9路径均在范围。Windows与调度实际运行由执行端提供证据，上游未复跑。模型费用未验证，不宣称免费。真实自动知识包尚无运行证据；现在已有独立授权 KH-NOTE-02，正常每小时领取或手动领取即可，不重做合成测试。
+只剩必要的每日推送门禁修订：实际 kh-atlas-daily.ps1 使用 git remote get-url --push origin（无 --all），即使只有一个 remote 名也可能有多个 push URL；从可变配置读取 Branch/Slug/ExpectUrl 未绑定任务已批准的私有仓身份和分支。先暂停仅每日自动推送，保留已有快照、小时内置领取照常。固定仓身份及日常分支（拒绝 main/任意其他分支），检查全部 push URL 恰好1条且与唯一批准地址/fetch一致，校验 gh 实际身份/仓可见性与该 URL 同仓；secret_hits 缺失或不可解析应拒绝，不把缺失当0；待推提交后、push前按协议实际 history-scan，检查命令退出码，失败保留现场，不以全仓 reset/checkout/clean 清理他端改动。复用现有门禁，只做一轮最小无额外真实数据验证及回读，成功恢复每日任务；不改KG、Atlas授权范围、小时定时器或新造框架。已发布正常学习包不依赖本修订。
+本次连接器API核对实际远端引用、范围和内容；未运行本机PowerShell门禁，不冒充通过。不改main、不强推、不扩大授权。
+
+## 前次审查历史（原文保留）
+---
+task_id: KH-AUTO-01
+reviewer: chatgpt
+verdict: CHANGES_REQUESTED
+result_confirmed: PARTIAL
 artifact_sha: 0a07f54e97cb18112641afcb8d71c172685cff80
 receipt_sha: 1ac74df626898600c5446ec628d03c8916ca769f
 revision: R1
