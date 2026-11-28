@@ -1,57 +1,57 @@
 {
-  "schema_version": "1.2",
-  "generated_at": "2026-11-28T14:43:32+08:00",
-  "root": ".ai/tasks",
-  "count": 3,
-  "by_status": {
-    "PENDING": 0,
-    "CLAIMED": 0,
-    "CHANGES_REQUESTED": 1,
-    "RUNNING": 0,
-    "BLOCKED": 0,
-    "SUBMITTED": 0,
-    "REVIEWING": 0,
-    "ACCEPTED": 2
-  },
-  "tasks": [
-    {
-      "task_id": "AH-P12-A",
-      "status": "ACCEPTED",
-      "result": "PARTIAL",
-      "issuer": "chatgpt",
-      "executor": "doubao",
-      "claimed_by": "doubao",
-      "base": "0c803610e3194ab359fa7877750206950064fba0",
-      "branch": "task/AH-P12-A",
-      "artifact_sha": "5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b",
-      "receipt_sha": "4e1f05397278f30b265d5eab1f8d4e2a79ead7fa",
-      "updated": "2026-11-28T02:46:27+08:00"
-    },
-    {
-      "task_id": "AH-P12-B",
-      "status": "ACCEPTED",
-      "result": "PARTIAL",
-      "issuer": "chatgpt",
-      "executor": "dsh",
-      "claimed_by": "dsh",
-      "base": "fc0378f6a4bc710e9341f08b84e9a370831096f5",
-      "branch": "task/AH-P12-B",
-      "artifact_sha": "c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0",
-      "receipt_sha": "940d2bccbed464e6fef682187634ac07303aee15",
-      "updated": "2026-11-28T03:24:00+08:00"
-    },
-    {
-      "task_id": "AH-P13-C",
-      "status": "CHANGES_REQUESTED",
-      "result": "PARTIAL",
-      "issuer": "chatgpt",
-      "executor": "dsh",
-      "claimed_by": "dsh",
-      "base": "534a9a024360ebd6c9bf5dc6e8651ca65d46270c",
-      "branch": "task/AH-P13-C",
-      "artifact_sha": "de68aed94a77cbf4ff94c44c06f649c8990f36bd",
-      "receipt_sha": "2d2cd2b545a4a6b40359b3c1f67d4145eabc7fe8",
-      "updated": "2026-11-28T14:43:32+08:00"
-    }
-  ]
+    "schema_version":  "1.2",
+    "generated_at":  "2026-11-28T16:58:15+08:00",
+    "root":  ".ai/tasks",
+    "count":  3,
+    "by_status":  {
+                      "REVIEWING":  0,
+                      "ACCEPTED":  2,
+                      "BLOCKED":  0,
+                      "SUBMITTED":  1,
+                      "CLAIMED":  0,
+                      "PENDING":  0,
+                      "RUNNING":  0,
+                      "CHANGES_REQUESTED":  0
+                  },
+    "tasks":  [
+                  {
+                      "task_id":  "AH-P12-A",
+                      "status":  "ACCEPTED",
+                      "result":  "PARTIAL",
+                      "issuer":  "chatgpt",
+                      "executor":  "doubao",
+                      "claimed_by":  "doubao",
+                      "base":  "0c803610e3194ab359fa7877750206950064fba0",
+                      "branch":  "task/AH-P12-A",
+                      "artifact_sha":  "5b5ebec00f9a2cb371c86ccd0d4e8b1f1d59561b",
+                      "receipt_sha":  "4e1f05397278f30b265d5eab1f8d4e2a79ead7fa",
+                      "updated":  "2026-11-28T02:46:27+08:00"
+                  },
+                  {
+                      "task_id":  "AH-P12-B",
+                      "status":  "ACCEPTED",
+                      "result":  "PARTIAL",
+                      "issuer":  "chatgpt",
+                      "executor":  "dsh",
+                      "claimed_by":  "dsh",
+                      "base":  "fc0378f6a4bc710e9341f08b84e9a370831096f5",
+                      "branch":  "task/AH-P12-B",
+                      "artifact_sha":  "c63e9cf9e65e1aa8c3ea963e6148fe75ed54a7e0",
+                      "receipt_sha":  "940d2bccbed464e6fef682187634ac07303aee15",
+                      "updated":  "2026-11-28T03:26:00+08:00"
+                  },
+                  {
+                      "task_id":  "AH-P13-C",
+                      "status":  "SUBMITTED",
+                      "result":  "PARTIAL",
+                      "issuer":  "chatgpt",
+                      "executor":  "dsh",
+                      "claimed_by":  "dsh",
+                      "base":  "534a9a024360ebd6c9bf5dc6e8651ca65d46270c",
+                      "branch":  "task/AH-P13-C",
+                      "artifact_sha":  "9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba",
+                      "receipt_sha":  "5ed19ce03064839d7deed33e5e9128ef257ca948",
+                      "updated":  "2026-11-28T16:39:03+08:00"
+                  }
+              ]
 }
