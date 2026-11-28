@@ -2,12 +2,13 @@
 task_id: AH-P13-E
 status: SUBMITTED
 result: PARTIAL
+executor: doubao
 base_sha: ab0e8d0737c14febdb0abc2f73e37aea68bb56b4
-artifact_sha: c5265aa604440fcef19fb0b7b03f9bb109060cff
+artifact_sha: 8a9524f7d2dd9d6748ba39b96ca157702bd3d5d9
 branch: task/AH-P13-E
 ---
 
-# 回执 · AH-P13-E
+# 回执 · AH-P13-E（R1）
 
 ## 1. 基本信息
 
@@ -16,66 +17,67 @@ branch: task/AH-P13-E
 | task_id | `AH-P13-E` |
 | status | `SUBMITTED` |
 | result | `PARTIAL` |
+| executor | `doubao` |
 | base_sha | `ab0e8d0737c14febdb0abc2f73e37aea68bb56b4` |
-| artifact_sha | `c5265aa604440fcef19fb0b7b03f9bb109060cff` |
+| artifact_sha | `8a9524f7d2dd9d6748ba39b96ca157702bd3d5d9` |
 | branch | `task/AH-P13-E` |
-| sync.local_commit | 见下方状态提交 |
-| sync.remote_push | 回执提交后统一推送并回读 |
+| review_base | `f806b6f2d3f42057904a435391978e8fd0a16e6a` |
+| sync.local_commit | claim `726b1f3`、start `7ef21f7`、R1 成果 `8a9524f`、回执与状态提交见下一节 |
+| sync.remote_push | 回执与状态提交后统一普通推送并 `ls-remote` 回读，不强推 |
 
-## 2. changed[]
+## 2. 三 SHA 说明
 
-- `.ai/reports/AH-P13-E.md`
-- `.ai/evidence/AH-P13-E-validation.log`
-- `.ai/tasks/AH-P13-E/HANDOFF.md`
+- `artifact_sha`：本轮修订成果提交，包含报告、证据与 HANDOFF。
+- `receipt_sha`：由 TASK 记录的本回执提交（本文件不自引用）。
+- `remote_head`：推送完成后以 `git ls-remote origin refs/heads/task/AH-P13-E` 回读为准；不把 RUNNING 期旧观测当交付头。
+
+## 3. changed[]
+
+- `.ai/reports/AH-P13-E.md`（R1 修订：冻结声明、ACL/凭据/双活/数据库只读核查、受控方案）
+- `.ai/evidence/AH-P13-E-validation.log`（追加 R1 只读审计）
+- `.ai/tasks/AH-P13-E/HANDOFF.md`（R1 交接状态）
 - `.ai/tasks/AH-P13-E/RECEIPT.md`
 - `.ai/tasks/AH-P13-E/TASK.md`（状态字段）
 - `.ai/tasks/index.json`
 
-## 3. evidence[]
+## 4. evidence[]
 
 | 项 | 观测 |
 |---|---|
-| 复制 | 10,037 文件 / 1.118 GiB，`FAILED=0`，16 s，`/E /XJ /R:2` |
-| 锁定类别 | `CreateFileW` 返回 32（`ERROR_SHARING_VIOLATION`） |
-| 哈希 | 10,004 个非敏感文件比对，仅运行态 WAL/SHM 不同 |
-| 数据库 | 45 个库 `quick_check=ok`，0 失败 |
-| 停机窗口 | 75 s 内 0 文件变化；复制期间日志 WAL 有 1 次写入 |
-| AGENTS | 3,556 B → 4,520 B，原 SHA `F4CC2E3D…1BF3`，C 侧未变 |
-| 新会话 | 仅任务 ID → 读 `TASK.md`，复述 9 项 AC 与 `RUNNING`，未写未推 |
-| 普通会话 | 仅 `MIGRATION-OK`，无上传 |
-| 新写入位置 | 3 个会话文件全部落在 F Home，C 侧无新增会话 |
-| main | `0c803610e3194ab359fa7877750206950064fba0` 未变 |
+| 冻结 | R1 未迁移、未切换配置、未删除/覆盖/移动数据、未改 ACL |
+| 目标 ACL | 继承 `Users: 读` + `Authenticated Users: 完全控制`，与 C 盘不等效 |
+| 认证文件 | `auth.json` 78 B，未读正文；F 盘 53 份、C 盘 29 份，均为历史副本 |
+| 敏感类别 | 认证文件、锁文件、`cap_sid`、沙箱秘密目录、MCP OAuth 锁、含网关配置；只报类别 |
+| 进程 | 1 个 `codex app-server`（父 DSH），无 Codex++/桌面端；未关闭、未强杀 |
+| 双活采样 | 60 s 内 C/F 均 0 变化，当前空闲但双 Home 已配置 |
+| 数据库 | 45 库 `quick_check` 全 `ok`；F 多 3 个新会话对应行，无结构错误，未做修复写入 |
+| AGENTS | 已提交脱敏增量文本；默认沙箱仅任务 ID 仍 `E_ACCESSDENIED` |
 
-## 4. artifacts[]
+## 5. artifacts[]
 
-- `.ai/reports/AH-P13-E.md` — 迁移与验收报告
-- `.ai/evidence/AH-P13-E-validation.log` — 脱敏验证日志
-- `.ai/tasks/AH-P13-E/HANDOFF.md` — Codex 接手说明
-
-## 5. sync
-
-- local_commit：claim `726b1f38…0ac71`、start `7ef21f71…1eb36`、成果 `c5265aa6…60cff`、回执提交待生成、索引/状态提交待生成。
-- remote_push：按顺序推送后在远端回读；不强推、不改 main。
+- `.ai/reports/AH-P13-E.md`
+- `.ai/evidence/AH-P13-E-validation.log`
+- `.ai/tasks/AH-P13-E/HANDOFF.md`
 
 ## 6. workspace_state
 
-- 独立工作树，clean（提交完成后）。
-- 活跃 Home：`<F-CODEX-HOME>`，用户级变量；机器级未设置。
-- C 盘原 Home 保留；旧 F 部分副本保留且不可启动。
+- 工作树 clean；`main` 未变（`0c803610e3194ab359fa7877750206950064fba0`）。
+- C 盘 Home 与 F 盘 Home 均保留；F 新会话保留；旧 F 部分副本保留。
+- 用户级 `CODEX_HOME` 仍指向 F，未擅自撤销。
 
 ## 7. not_done[]
 
-- 进程级完全停机：DSH 所属 `codex app-server` 未关闭（任务书禁止关闭 DSH）。
-- 桌面端与 Codex++ 在用户级变量生效后的首次启动识别：未验证。
-- 历史会话实际 resume 打开：未验证。
-- `Sync-Skills.ps1` 硬编码与 Registry 来源更新：仅列为后续提案。
+- 进程级完全停机（需用户正常退出 DSH/Codex）。
+- 撤销用户级变量、凭据收敛、ACL 加固、单活收口（均需用户批准）。
+- 默认沙箱下的任务 ID 触发复测、历史 resume、桌面端与 Codex++ 识别新 Home。
 
 ## 8. open_questions[]
 
-1. Codex++ 是否无条件继承用户级 `CODEX_HOME`，需下次正常启动时实测。
-2. C 侧 app-server 持续写日志库，是否需要单独批准后由用户正常退出 DSH 以完成彻底停机。
-3. 旧 F 部分副本是否保留长期归档，等待用户决定。
+1. 是否批准先撤销用户级 `CODEX_HOME`，恢复 C 为唯一活跃 Home。
+2. 是否批准对目标 Home 做 ACL 加固（去除 `Users`/`Authenticated Users` 继承）。
+3. 53 份认证副本如何处置：由用户官方重新认证后隔离/删除，还是保留现状。
+4. 是否安排一次用户正常退出 DSH 的停机窗口，以建立一致性边界。
 
 ## 9. 安全声明
 
-未读取/导出/上传凭据，未强制终止进程，未提权，未使用卷影副本，未新建目录联接，未改 main、未强推、未合并，未改共享脚本与 Registry，未上传私人会话正文与真实用户绝对路径。
+未读取/导出/上传凭据正文，未强制终止进程，未提权，未使用卷影副本，未新建目录联接，未改 ACL，未改 main、未强推、未合并，未改共享脚本与 Registry，未上传私人会话正文与真实用户绝对路径。
