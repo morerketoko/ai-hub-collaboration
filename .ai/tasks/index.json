@@ -9,9 +9,9 @@
     "ACCEPTED": 2,
     "CLAIMED": 0,
     "BLOCKED": 0,
-    "CHANGES_REQUESTED": 0,
+    "CHANGES_REQUESTED": 1,
     "RUNNING": 0,
-    "SUBMITTED": 1
+    "SUBMITTED": 0
   },
   "tasks": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "task_id": "AH-P13-A",
-      "status": "SUBMITTED",
+      "status": "CHANGES_REQUESTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "codex",
