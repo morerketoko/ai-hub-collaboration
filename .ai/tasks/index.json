@@ -1,15 +1,15 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T20:32:02+08:00",
+  "generated_at": "2026-11-28T20:34:33+08:00",
   "root": ".ai/tasks",
   "count": 8,
   "by_status": {
-    "SUBMITTED": 2,
+    "SUBMITTED": 1,
     "CLAIMED": 0,
     "CHANGES_REQUESTED": 1,
     "PENDING": 0,
     "RUNNING": 0,
-    "ACCEPTED": 5,
+    "ACCEPTED": 6,
     "BLOCKED": 0,
     "REVIEWING": 0
   },
@@ -94,7 +94,7 @@
     },
     {
       "task_id": "KH-PILOT-02",
-      "status": "SUBMITTED",
+      "status": "ACCEPTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
@@ -103,7 +103,7 @@
       "branch": "task/KH-PILOT-02",
       "artifact_sha": "08a758e29f463834b3b28316c1fa05a1a1d7eee5",
       "receipt_sha": "05fe11c8d07373c86beea1fefeeed5faa6b851d9",
-      "updated": "2026-11-28T20:32:02+08:00"
+      "updated": "2026-11-28T20:34:33+08:00"
     },
     {
       "task_id": "KH-SETUP-01",

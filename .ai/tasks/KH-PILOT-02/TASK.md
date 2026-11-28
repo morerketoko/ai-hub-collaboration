@@ -24,7 +24,7 @@ acceptance:
   - "实际私有仓分支头与固定 commit 一致，正文1183字节及信封1269字节的完整SHA256核对一致"
   - "只读领取成功退出0，不写入任何知识库；简短脱敏回执可回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KH-PILOT-02
 issue: none
@@ -33,9 +33,9 @@ claimed_by: doubao
 claimed_at: "2026-11-28T20:29:30+08:00"
 artifact_sha: 08a758e29f463834b3b28316c1fa05a1a1d7eee5
 receipt_sha: 05fe11c8d07373c86beea1fefeeed5faa6b851d9
-remote_head_sha: 
+remote_head_sha: 8eda5c86d6dd70b8884d9e1c607bdf3a6477c022
 head_sha: 08a758e29f463834b3b28316c1fa05a1a1d7eee5
-updated_at: "2026-11-28T20:32:02+08:00"
+updated_at: "2026-11-28T20:34:33+08:00"
 ---
 
 
@@ -55,3 +55,7 @@ pwsh .ai/tasks/KH-PILOT-01/tools/kh-read.ps1 -TaskId KH-PILOT-02 -Record .ai/tas
 | 2026-11-28 20:29 | CLAIMED | doubao |  |
 | 2026-11-28 20:30 | RUNNING | doubao |  |
 | 2026-11-28 20:32 | SUBMITTED | doubao |  |
+
+## R1 上游验收
+ACCEPTED / PARTIAL，跨端只读传输已可用；新会话与真实入库仍未验证，停止原任务返工，详见 REVIEW.md。
+| 2026-11-28T20:34:33+08:00 | ACCEPTED | chatgpt | 传输阶段通过 |
