@@ -2,70 +2,98 @@
 task_id: KH-PILOT-01
 status: SUBMITTED
 result: PARTIAL
+revision: R1-rework
 base_sha: 479e613c607b6038dcb40e4774701bbf0c432923
-artifact_sha: cce9b53c022f79bc469b39aa072d3ee19fa915e3
+artifact_sha: 3ec58626fd45060f975c2262a8e5d17affb94e62
 artifact_branch: task/KH-PILOT-01
 branch: task/KH-PILOT-01
 executor: doubao
-submitted_at: "2026-11-28T19:35:00+08:00"
+submitted_at: "2026-11-28T19:52:34+08:00"
+reviewed_head: 7a5e920cc6f024fdfd956b9715f5340a55f9ebd4
 sync:
-  local_commit: cce9b53c022f79bc469b39aa072d3ee19fa915e3
+  local_commit: 3ec58626fd45060f975c2262a8e5d17affb94e62
   private_artifact_commit: 231217c8a98199056f0d69f6333e9258549c58ee
-  remote_push: "public task/KH-PILOT-01 (e0db499..cce9b53) 与 private task/KH-PILOT-01 (231217c) 均已推送并 ls-remote / raw 回读"
+  remote_push: "public task/KH-PILOT-01 298f6d4..3ec5862 已推送并 ls-remote 回读；private task/KH-PILOT-01 本轮未改动"
 workspace_state: clean
 ---
 
-# KH-PILOT-01 执行回执
+# KH-PILOT-01 回执（R1 返工 · 易用优先）
 
 ## 1. 结论
 
-私有知识包传输链路在真实 GitHub 上跑通：固定 repo/branch/commit/相对路径/字节/SHA256 的发布、领取与逐字节回读均有实测证据，负向拒绝 20/20 通过，合成分支不含原库历史，真实 Vault 与 Knowledge Garden 零写入，反向导入零调用。
+按 R1 审查 + 易用优先补充做了最小收尾：把私有包传输收敛成**一个只读入口、一条命令**，入库入口禁用归档，回归判定改为原因码+退出码，第二挑战候选字节已固定。传输链路可用；真实发布与真实新会话仍待外部动作。自报 **PARTIAL**。
 
-自报 **PARTIAL**，三个缺口如实保留：
+## 2. 变更（changed）
 
-1. **发布方向**只验证了本地执行端 → 私有仓；ChatGPT 连接器 → 私有仓未验证，需上游发布第二合成挑战（`PILOT-REQUEST.md` R1）。
-2. **AC-03 新会话仅凭任务 ID 领取**无法由执行端自行发起，已给出一句话指令与阻塞说明（R2）。
-3. **Knowledge Garden** 无合法合成测试接口，只验证隔离 Vault 的笔记工作流。
-
-执行端不自标 ACCEPTED，正式验收由上游独立复核。
-
-## 2. 验收矩阵
-
-| AC | 结果 | 依据 | 缺口 |
-|---|---|---|---|
-| AC-01 复用协议/Skills，核实身份、版本、权限与批准边界 | PASS | git 2.47.1、gh 已认证、私有仓 private=true/push=true、公开仓 push=true、协议 v1.2、依赖 A/B 均 ACCEPTED、生产 Skill 零修改 | 无 |
-| AC-02 合成包私有传输与固定回读 | PASS | orphan 分支 `231217c`，precheck PASS、history-scan clean、push URL 唯一、ls-remote 一致、raw 回读 3/3 = 1248B / `c42207aa…` | 发布者为本地执行端 |
-| AC-03 新会话仅凭任务 ID 取包 | BLOCKED | 执行端无法启动真实新会话 | 指令见 R2 |
-| AC-04 错仓/公开仓/错哈希/漂移/越界/未知分类/未授权全拒绝 | PASS | 20/20（16 verify + 4 ingest），拒绝路径零写入零推送 | 无 |
-| AC-05 合成笔记工作流，不碰真实 Vault、不调反向导入 | PARTIAL | 隔离 Vault 入库 1 篇、幂等 SKIP、冲突 REJECT、回读一致；真实库 4723 篇前后不变 | KG 无合法测试接口 |
-| AC-06 远端固定证据、复核入口、真实单包审批申请 | PARTIAL | `PUBLISH-RECORD.json`、`PILOT-REQUEST.md`、脱敏证据已入库 | 真实单包批准未获 |
-
-## 3. 关键结论（可复用）
-
-- **私有包分支必须无原库历史**。以私有仓 main 为祖先的首推会被 `history-scan` 全历史命中并 BLOCK（本次实测命中既有私有文件 493 个）；处置为删除本地未推送分支、改 orphan 根，未放宽门禁、未 force push。
-- **信封不得自引用 commit**。固定 commit 与包哈希由协作仓 `PUBLISH-RECORD.json` 外部绑定，领取方不采信包自报权限。
-- **幂等必须比包哈希**。入库会注入 `pkg_commit`/`pkg_sha256`，比对目标文件自身哈希必然误判冲突（首轮实测踩坑，已改）。
-
-## 4. 证据
-
-| 类型 | 内容 |
+| 路径 | 变更 |
 |---|---|
-| 真实远端 | 私有 `231217c`（orphan，parents=0）三次 raw 回读一致；公开 `cce9b53` ls-remote 核对 |
-| 门禁 | precheck 0、history-scan `checked 1 commit(s) -> clean`、push URL `get-url --push --all` 唯一 |
-| 测试 | `tools/run-kh-tests.ps1` exit 0，20/20 PASS |
-| 脱敏日志 | `.ai/evidence/kh-pilot-01-validation.log`（账号、邮箱、本地真实路径已占位化） |
-| 隔离性 | 真实 Vault 前后 `.md` 计数 4723 → 4723；既有 3 项未提交改动未触碰；KG 调度/成绩/卡片零写入 |
+| `tools/kh-read.ps1` | **新增，唯一交付入口**：从外部记录定位 repo/branch/commit/path，校验 private + pull 权限、分支撤回、payload 与信封的字节数/SHA256、任务/分类/动作/有效期，落盘到临时目录后停手 |
+| `tools/kh-handoff.ps1` | 降级为参数级回归夹具；移除 ingest 模式与 VaultRoot/SourceFile；只读/不写盘 |
+| `tools/_disabled/kh-ingest.ps1` | 入库脚本移出交付入口，加"非交付入口、禁用于真实 Vault"声明（历史证据保留） |
+| `tools/_disabled/run-ingest-tests.ps1` | 4 个入库用例归档，不再计入交付 |
+| `tools/run-kh-tests.ps1` | 判定改为"决定+原因码+退出码"三者比对；任一 FAIL 驱动退出 1；路径改为相对定位，无本机硬编码 |
+| `tools/tests/fixtures/envelope.json` | 合成信封夹具 |
+| `candidates/SYNTHETIC-ch-02.md` | 第二挑战候选字节（1183B / `2b539242…1211`） |
+| `candidates/CH-02-CANDIDATE.json` | 发布步骤（Git Data API 无父提交）、记录模板、新会话指令 |
+| `PUBLISH-RECORD.json` | 增加批准动作集合与"本版本启用集合"；动作词汇与信封对齐 |
+| `HANDOFF-DESIGN.md` / `PILOT-REQUEST.md` / `reports/KH-PILOT-01.md` / `evidence/…log` | 按 R1 重写并追加证据 |
+| `TASK.md` / `index.json` | 状态流转（claim → start → submit），未改历史 |
 
-## 5. 偏离与风险
+未改动：两仓 main、私有仓既有分支与文件、`PUBLISH-RECORD` 指向的合成 commit、生产 Skill/适配层/配置、真实 Vault、Knowledge Garden。
 
-1. `taskctl claim` 将 `TASK.md` 重写为 CRLF，产生较大 diff；属既有工具行为，与历史任务一致，未手工回改。
-2. 合成试验分支落在声明为"只读导出副本"的私有仓内；判断为不扩大导出范围（orphan、非镜像路径、无真实知识、不改 main 与白名单），口径待上游确认。
-3. 公开任务目录记录了合成件的 commit 与哈希（外部绑定的必要条件），不含任何真实内容哈希。
+## 3. 证据（evidence）
 
-## 6. 撤回方法
+| 项 | 结果 |
+|---|---|
+| 只读领取（真实远端） | `ALLOW\|OK`，payload 1248B / `c42207aa…0bb163d`，信封也已对记录核对，退出 0 |
+| 全新工作副本仅凭任务 ID | 复制仓库到全新目录后 `kh-read.ps1` → `ALLOW`，退出 0 |
+| 撤回信号 | 记录指向不存在分支 → `REJECT\|E_REVOKED`，退出 10 |
+| 错任务 | 记录 task_id 不符 → `REJECT\|E_TASK`，退出 10 |
+| 门禁回归 | 16 例 `SUMMARY\|16\|16\|0`，驱动退出 0；判定含原因码与退出码 |
+| 隔离 | 真实 Vault `.md` 4723 → 4723；两仓 main 未变；KG 零写入；反向导入零调用 |
 
-```powershell
-git -C <private-repo-clone> push origin --delete task/KH-PILOT-01   # 删除私有试验分支
-```
+原始日志（含账号/邮箱/本机路径）留本地；公开仅脱敏版本见 `.ai/evidence/kh-pilot-01-validation.log`。
 
-公开侧不回滚、不删证据，保留"曾发布什么、哈希是多少"的审计记录；不 force push、不合并 main。
+## 4. 交付物（artifacts）
+
+- 分支：https://github.com/morerketoko/ai-hub-collaboration/tree/task/KH-PILOT-01/.ai/tasks/KH-PILOT-01
+- 报告：https://github.com/morerketoko/ai-hub-collaboration/blob/task/KH-PILOT-01/.ai/reports/KH-PILOT-01.md
+- 脱敏证据：https://github.com/morerketoko/ai-hub-collaboration/blob/task/KH-PILOT-01/.ai/evidence/kh-pilot-01-validation.log
+
+## 5. 验收矩阵
+
+| AC | 本轮判定 | 依据 | 缺口 |
+|---|---|---|---|
+| AC-01 | PARTIAL | 入口 1 个、协议/适配层零修改、真实身份与权限实测 | 本地 Skill 版本盘点未做全 |
+| AC-02 | PASS | 固定 commit + 外部记录 + 字节回读一致 | 发布者仍为本地执行端 |
+| AC-03 | BLOCKED | 机器等价验证通过（全新副本） | 真实新会话需用户触发 |
+| AC-04 | PARTIAL | 哈希/字节/任务/撤回对记录判定；16 例含原因码退出码 | 链接/重解析点未测（本轮无任意路径写入器） |
+| AC-05 | PARTIAL | 入库入口禁用归档，不声称可用 | 无合法 KG 测试接口 |
+| AC-06 | PARTIAL | 回执补 v1.2 结构；申请集中一次 | 真实单包审批未获 |
+
+## 6. 未完成（not_done）
+
+1. 上游发布第二合成挑战（未执行，候选已固定）。
+2. 真实新会话领取（未触发）。
+3. 真实 Vault 入库（未授权，保持阻塞；入库端未加固）。
+4. 链接/重解析点、并发与恢复类测试（按 R1 推迟）。
+
+## 7. 待决（open_questions）
+
+1. `task/<id>` orphan 私有分支作为合成包位置是否批准；不批准请指定替代通道。
+2. 第二挑战是否按"本地固定字节 + 上游搬运同一字节"执行。
+3. 公开仓保留合成件 commit 与完整哈希是否可接受。
+
+## 8. 观测（remote_head_sha）
+
+- 接收审查时的观测头：`230cecde16a63b7d14323f6a28030db14cc1e103`（TASK.md 记录）
+- 本轮审查头：`7a5e920cc6f024fdfd956b9715f5340a55f9ebd4`
+- 本轮成果提交：`3ec58626fd45060f975c2262a8e5d17affb94e62`，推送后 `ls-remote` 一致
+
+## 9. 时间口径说明
+
+上一轮回执 `submitted_at` 写的是写作时间（19:35），实际状态提交在 19:13。本轮以状态提交时间为准（见 frontmatter），不修改过往记录。
+
+## 10. 撤回
+
+本轮不删除任何分支。机制：私有侧删分支 + 公开侧保留记录；固定 commit 可能仍被其它引用取到，因此不声称彻底删除；领取方以 `E_REVOKED`（分支缺失）识别撤回。
