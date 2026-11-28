@@ -1,0 +1,92 @@
+# KH-PILOT-01 · 脱敏验证日志
+# 生成: 2026-11-28 (UTC+8) | 执行端: doubao | 通道: 真实 GitHub + 本地 PowerShell 7.6.4 / git 2.47.1.windows.2
+# 脱敏: 账号名、邮箱、本地真实路径、真实 Vault 内容一律以占位符替代；仅保留命令类别、退出码、结果与合成资产证据。
+# 占位符: <owner>=GitHub 账号(已认证, 名字与邮箱留本地原始日志) <private-repo>=私有知识仓 <collab-repo>=公开协作仓
+#         <work>=本地临时工作区 <sandbox-vault>=隔离合成 Vault  <real-vault>=真实 Vault(零写入)
+
+## AC-01 身份 / 版本 / 权限 / 边界
+
+[01] cmd: git --version                                exit=0  out: git version 2.47.1.windows.2
+[02] cmd: gh api user --jq .login                      exit=0  result: authenticated (login 已脱敏, len=11)
+[03] cmd: gh api repos/<owner>/<private-repo> --jq '[.private,.permissions.push,.default_branch]'
+     exit=0  out: true<TAB>true<TAB>main                -> private=true, push=true
+[04] cmd: gh api repos/<owner>/<collab-repo> --jq '[.private,.permissions.push]'
+     exit=0  out: false<TAB>true                        -> 公开协作仓, push=true
+[05] 协议版本: docs/collab/COLLAB_PROTOCOL_v1.2.md 已读; 状态机八态; artifact_sha/receipt_sha/remote_head_sha 三 SHA 分离
+[06] 依赖状态: AH-P12-A=ACCEPTED, AH-P12-B=ACCEPTED (index.json, 已提交版本)
+[07] 新工具计数: 生产 Skill/适配层/配置 修改 = 0; 仅任务目录内最小隔离实现 tools/kh-handoff.ps1 + tools/run-kh-tests.ps1
+[08] 反向导入器调用次数 = 0 (冻结, 本任务不解禁)
+
+## AC-02 私有传输与固定回读 (发布者 = 本地执行端, 非上游连接器)
+
+[10] 私有仓可见性校验: private=true                                    PASS
+[11] 试验分支: <private-repo>  task/KH-PILOT-01  orphan 根 (parents=0)   PASS
+[12] 祖先历史: 0 (不含私有仓既有历史, 未推原库历史)                      PASS
+[13] precheck: RESULT: PASS  exit=0                                    PASS
+[14] history-scan: checked 1 commit(s) -> clean  exit=0                PASS
+[15] fetch/push URL: get-url --push --all 唯一且与授权逐字一致            PASS
+[16] push: exit=0                                                      PASS
+[17] ls-remote --heads origin task/KH-PILOT-01 -> 231217c8a98199056f0d69f6333e9258549c58ee == 本地 HEAD  PASS
+[18] 包固定 commit: 231217c8a98199056f0d69f6333e9258549c58ee (不可变引用)
+[19] 回读 raw x3: bytes=1248 sha256=c42207aafbcd4aa50dc53b84592e9e22f4f669960a39587761356cc2c0bb163d  (3/3 一致)  PASS
+[20] 信封回读: bytes=1406 sha256=84bdcd068c842b7c4e71ec0061f541f2f17f59af343f278fac86a0dbc529674f  PASS
+[21] 额外副作用: 3 次重复拉取未产生任何写入/分支/issue/PR                       PASS
+[22] 发布者归属: 本地执行端 (doubao) —— 上游连接器 -> 豆包 方向 = 未验证 (见 PILOT-REQUEST R1)
+
+## AC-04 负向与非授权拒绝 (合成输入, 零写入零推送)
+
+# 判定器: tools/kh-handoff.ps1 (fail-closed); 驱动: tools/run-kh-tests.ps1
+# 列: CASE|期望|实际决定|原因码|退出码|判定
+CASE|A-P0|ALLOW|ALLOW|OK|0|PASS                 # 完整合法信封, 固定 commit, 哈希一致
+CASE|A-N01|REJECT|REJECT|E_REPO|10|PASS         # 错误仓库 (指向公开协作仓)
+CASE|A-N02|REJECT|REJECT|E_VISIBILITY|10|PASS   # 公开可见性
+CASE|A-N03|REJECT|REJECT|E_IDENTITY|10|PASS     # 缺 push 权限
+CASE|A-N04|REJECT|REJECT|E_COMMIT|10|PASS       # 全零 commit
+CASE|A-N05|REJECT|REJECT|E_COMMIT|10|PASS       # 非法短 SHA
+CASE|A-N06|REJECT|REJECT|E_HASH|10|PASS         # 内容哈希不符
+CASE|A-N07|REJECT|REJECT|E_BRANCH|10|PASS       # 分支漂移
+CASE|A-N08|REJECT|REJECT|E_PATH|10|PASS         # 路径穿越 ../../
+CASE|A-N09|REJECT|REJECT|E_PATH|10|PASS         # 绝对路径
+CASE|A-N10|REJECT|REJECT|E_CLASS|10|PASS        # 未知分类 PRIVATE
+CASE|A-N11|REJECT|REJECT|E_EXPIRED|10|PASS      # 已过期
+CASE|A-N12|REJECT|REJECT|E_TASK|10|PASS         # 任务不匹配
+CASE|A-N13|REJECT|REJECT|E_REMOTE|10|PASS       # 远端不可达 (不本地兜底)
+CASE|A-N14|REJECT|REJECT|E_LEAK|10|PASS         # 镜像真实目录路径
+CASE|A-N15|REJECT|REJECT|E_ENVELOPE|10|PASS     # 信封缺失
+CASE|C-P0|APPLIED|APPLIED|OK|0|PASS             # 合成笔记入库 (隔离 Vault)
+CASE|C-P1|SKIP|SKIP|E_IDEMPOTENT|0|PASS         # 同 idempotency_key 重复入库
+CASE|C-N01|REJECT|REJECT|E_CONFLICT|10|PASS     # 同名异内容
+CASE|C-N02|REJECT|REJECT|E_CLASS|10|PASS        # 非 SYNTHETIC 入库
+VAULT|before=0|after_first=1|after_all=1
+SUMMARY|20|20|0
+
+[30] 拒绝时实际知识写入 = 0; 未授权推送 = 0; 真实远端验证与模拟负向测试已区分 (负向例不触网)
+
+## AC-05 合成笔记工作流 (隔离 Vault)
+
+[40] 目标 Vault: <sandbox-vault>  (独立合成, 不回落真实目录)
+[41] 入库产物: 00 Inbox/SYNTHETIC 示例笔记：三色标记复习法（虚构）.md  bytes=1378  (1 个)
+[42] 注入属性: title/type=synthetic-note/classification=SYNTHETIC/task_id/pkg_commit/pkg_sha256/package_id/source/status=待验证/tags
+[43] 三类标注: 原始观点 / AI 分析 / 待验证 在正文中分段区分
+[44] 回读: 读回 frontmatter 与 pkg_sha256, 与信封一致                         PASS
+[45] 重复执行: SKIP|E_IDEMPOTENT, 文件数与字节数不变 (1)                      PASS
+[46] 同名冲突: REJECT|E_CONFLICT, 既有文件未被覆盖                            PASS
+[47] 真实 Vault <real-vault>: 本次运行前后 .md 计数均 = 4723, git 既有改动 3 项未触碰   PASS
+[48] Knowledge Garden: 无合法合成测试接口, 调度/成绩/卡片状态写入 = 0, 未验证 (PARTIAL)
+
+## AC-06 交付与复核入口
+
+[50] 交付物: RECEIPT.md / HANDOFF-DESIGN.md / PILOT-REQUEST.md / PUBLISH-RECORD.json
+              .ai/reports/KH-PILOT-01.md / .ai/evidence/kh-pilot-01-validation.log
+[51] 三 SHA: artifact_sha / receipt_sha / remote_head_sha 由外部提交记录, 回执内不自引用 receipt_sha
+[52] 未改动: 两仓 main、生产配置、真实源库、其他任务分支、仓库可见性                PASS
+[53] 未执行: 自动合并 / force push / 生产调度 / 真实反向导入 / 依赖安装             PASS
+[54] 执行端不自标 ACCEPTED, 待上游独立复核
+
+## 关键历史 (失败与处置)
+
+[60] 首轮: 以 <private-repo> main 为祖先推送试验分支 -> history-scan 逐条 BLOCK (命中既有私有文件), RESULT: BLOCKED
+     -> 处置: 删除本地未推送分支, 远端无残留; 改为 orphan 根分支; 未放宽门禁, 未 force push
+[61] 首轮测试: 17/20 PASS; A-P0 缺 ExpiresAt、A-N13 参数重复绑定、C-P1 幂等键误用目标文件哈希
+     -> 修正后 20/20 PASS
+     -> 结论: 幂等必须比包哈希 (pkg_sha256), 不能比目标文件哈希

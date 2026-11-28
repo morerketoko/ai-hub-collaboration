@@ -37,7 +37,7 @@ acceptance:
   - "AC-05 合成笔记工作流验证，不接触真实 Vault，不调用反向导入器"
   - "AC-06 远端固定证据与回执、上游独立复核入口及真实单包审批申请"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result: 
 branch: task/KH-PILOT-01
 issue: none
@@ -48,8 +48,9 @@ artifact_sha:
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-28T19:05:31+08:00"
+updated_at: "2026-11-28T19:06:21+08:00"
 ---
+
 
 
 # KH-PILOT-01 · Knowledge Handoff 私有知识交付试验
@@ -90,3 +91,4 @@ updated_at: "2026-11-28T19:05:31+08:00"
 |---|---|---|---|
 | 2026-11-28T18:54:22+08:00 | PENDING | chatgpt | 隔离验证任务发布 |
 | 2026-11-28 19:05 | CLAIMED | doubao |  |
+| 2026-11-28 19:06 | RUNNING | doubao |  |

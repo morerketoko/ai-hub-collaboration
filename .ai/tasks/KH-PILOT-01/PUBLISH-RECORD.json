@@ -1,0 +1,53 @@
+{
+  "schema": "kh-handoff-publish-record/v1",
+  "task_id": "KH-PILOT-01",
+  "record_role": "external-binding",
+  "rationale": "信封不自引用 commit；固定仓库/分支/commit/路径/字节哈希由本协作仓记录在包外部绑定，领取方不得信任包自报权限",
+  "package": {
+    "package_id": "SYN-KH-01",
+    "classification": "SYNTHETIC",
+    "repo": "knowledge-atlas",
+    "repo_visibility": "private",
+    "branch": "task/KH-PILOT-01",
+    "branch_kind": "orphan-root",
+    "commit": "231217c8a98199056f0d69f6333e9258549c58ee",
+    "root_path": "pilot/kh-pilot-01/",
+    "files": [
+      {
+        "path": "pilot/kh-pilot-01/SYNTHETIC-note-a.md",
+        "bytes": 1248,
+        "sha256": "c42207aafbcd4aa50dc53b84592e9e22f4f669960a39587761356cc2c0bb163d",
+        "role": "payload"
+      },
+      {
+        "path": "pilot/kh-pilot-01/envelope.json",
+        "bytes": 1406,
+        "sha256": "84bdcd068c842b7c4e71ec0061f541f2f17f59af343f278fac86a0dbc529674f",
+        "role": "envelope"
+      }
+    ],
+    "task_scope": "KH-PILOT-01",
+    "authorized_scope": "pilot/kh-pilot-01/",
+    "expires_at": "2026-12-05T23:59:59+08:00",
+    "idempotency_key": "KH-PILOT-01/SYN-KH-01/c42207aa",
+    "allowed_actions": ["read", "ingest-sandbox"]
+  },
+  "publisher": {
+    "role": "executor-local",
+    "agent": "doubao",
+    "channel": "github-cli-authenticated",
+    "identity_evidence": "gh api user 已认证；登录名与邮箱在本记录中脱敏，原始日志留本地"
+  },
+  "published_at": "2026-11-28T19:08:03+08:00",
+  "readback": {
+    "method": "gh api -H 'Accept: application/vnd.github.raw' contents/<path>?ref=<commit>",
+    "pulls": 3,
+    "result": "3/3 字节数 1248、SHA256 与记录一致",
+    "extra_side_effects": "none"
+  },
+  "constraints": {
+    "history": "该分支为 orphan 根提交（parents=0），不含私有仓既有历史，不推送原库历史",
+    "untouched": ["knowledge-atlas/main", "ai-hub-collaboration/main", "真实 Vault", "Knowledge Garden 调度与成绩"],
+    "reverse_import": "disabled"
+  }
+}
