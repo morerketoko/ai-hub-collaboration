@@ -5,7 +5,7 @@
 - branch: `task/AH-P13-C`
 - 同步模式: `CHECKPOINT`（仅本任务分支；`main` 未动、未合并、未强推、未重写历史）
 - 版本: R1（回应 `REVIEW.md` 的 CHANGES_REQUESTED；R0 提交保留不改写）
-- 结果: **PARTIAL**（1 PASS / 6 PARTIAL / 0 FAIL）——不声明整体 PASS
+- 结果: **PARTIAL**（2 PASS / 5 PARTIAL / 0 FAIL）——不声明整体 PASS；AC-1..AC-5 为 PARTIAL（范围限制），AC-6/AC-7 为 PASS
 - 性质: 只读审计 + 增量提案；未安装依赖、未启用后台任务、未调用付费 API、未改生产配置
 
 ## 0. 结论
