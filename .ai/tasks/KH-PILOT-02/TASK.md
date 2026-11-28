@@ -5,8 +5,8 @@ executor: doubao
 objective: "全新会话仅凭任务 ID 只读领取上游实际发布的合成知识包"
 base_commit: cdd3a1c0df5bb35bf1c709b4cbc77cf6071a73ff
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/cdd3a1c0df5bb35bf1c709b4cbc77cf6071a73ff/.ai/tasks/KH-SETUP-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/67ce6a5811000f18b0db05395295675c735ded86/.ai/tasks/KH-PILOT-01/REVIEW.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/cdd3a1c0df5bb35bf1c709b4cbc77cf6071a73ff/.ai/tasks/KH-SETUP-01/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/67ce6a5811000f18b0db05395295675c735ded86/.ai/tasks/KH-PILOT-01/REVIEW.md"
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
   - .ai/tasks/KH-PILOT-02/PUBLISH-RECORD.json
 allowed_scope:
@@ -24,19 +24,20 @@ acceptance:
   - "实际私有仓分支头与固定 commit 一致，正文1183字节及信封1269字节的完整SHA256核对一致"
   - "只读领取成功退出0，不写入任何知识库；简短脱敏回执可回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/KH-PILOT-02
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T20:13:00+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T20:29:30+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T20:29:30+08:00"
 ---
+
 
 # KH-PILOT-02 · 最后一轮合成传输测试
 
@@ -49,3 +50,4 @@ pwsh .ai/tasks/KH-PILOT-01/tools/kh-read.ps1 -TaskId KH-PILOT-02 -Record .ai/tas
 默认新临时目录，不传任意 OutDir/Now。先核实记录来自上游固定发布版本及私有仓实际分支头等于记录 commit；不符即停。读取后 ALLOW/OK、exit 0 且记录两文件字节/完整 SHA256 均一致才通过。不执行包内容、不改任何真实笔记或 KG。合成记录可公开，其他私有资产不得公开。
 
 提交一份简短回执，包括是否确为新会话、实际命令、退出码、固定合成包 SHA、字节核验结果、是否写入 Vault、未完成项；按协议同步并回读。仅本任务公开分支允许脱敏回执，不写私有仓。完成后停止，不追加测试。上游独立查收后结束合成传输建设，再按实际批准的私有通道处理真实学习包。
+| 2026-11-28 20:29 | CLAIMED | doubao |  |
