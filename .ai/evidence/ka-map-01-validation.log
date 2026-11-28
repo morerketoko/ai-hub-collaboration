@@ -1,0 +1,78 @@
+# KA-MAP-01 validation log
+# 采集时间: 2026-11-29T00:47:59+08:00
+# 说明: 全部为合成环境与真实环境的脱敏输出；不含真实笔记正文、插件清单明细、账户、凭据与本机绝对路径。
+
+## [1] 合成环境端到端验证  py -3 tests/test_atlas_map.py
+## 合成库: tests/fixtures/mini-vault（虚构内容；含伪造 data.json 以验证不外泄）
+[PASS] T1 atlas_sync 默认执行成功
+[PASS] T1 默认只导出既有 4 类计数
+[PASS] T1 videos=2 cards=1 exams=1 reviews=1
+[PASS] T1 atlas_map 默认执行成功
+[PASS] T1 生成 vault-overview.json
+[PASS] T1 生成 knowledge-links.json
+[PASS] T1 生成 obsidian-environment.json
+[PASS] T1 atlas_map 不修改 indexes/index.json
+[PASS] T1 默认视图不含 permanent 类别
+[PASS] T1 视图包含聚合类别 diary
+[PASS] T1 视图包含未分类聚合
+[PASS] T1 已批准父目录仅 2 个
+[PASS] T1 关联对象数 = 既有导出对象数
+[PASS] T1 存在孤立对象统计
+[PASS] T2 enabled 插件识别
+[PASS] T2 已安装未启用识别
+[PASS] T2 启用但未安装识别
+[PASS] T2 缺 manifest 识别
+[PASS] T2 版本白名单字段齐全
+[PASS] T2 核心插件启用/禁用分离
+[PASS] T2 主题识别 + 当前主题
+[PASS] T2 宿主版本字段存在（可为 null）
+[PASS] T3 索引不含 data.json 的 apiKey
+[PASS] T3 索引不含 data.json 的 Cookie
+[PASS] T3 索引不含 data.json 的个人路径
+[PASS] T3 索引不含 未授权目录名
+[PASS] T3 索引不含 未授权文件名
+[PASS] T3 索引不含 未解析链接目标名
+[PASS] T3 索引不含 日记目录名
+[PASS] T3 索引不含 附件目录名
+[PASS] T3 索引不含 附件文件名
+[PASS] T3 未解析链接只计数
+[PASS] T3 未解析链接计数为 1（嵌入不重复计）
+[PASS] T3 已批准对象间链接可解析
+[PASS] T3 导出路径统一为正斜杠
+[PASS] T4 重跑成功
+[PASS] T4 无变化时文件字节与 mtime 均不变
+[PASS] T5 插件版本变化 -> content_hash 变化
+[PASS] T6 候选开启后导出顶层永久笔记 1 条
+[PASS] T6 嵌套永久笔记未被候选导出（既有非递归口径）
+[PASS] T6 视图登记 permanent 组
+[PASS] T6 视图如实反映父目录未导出数量
+[PASS] T6 永久笔记进入关联索引
+[PASS] T6 候选组已登记
+[PASS] T7 verify_map 返回 PASS
+[PASS] T7 verify_map 覆盖三个文件
+[PASS] T7 默认态重建后仍 PASS
+
+== 47/47 passed ==
+## test_exit_code=0
+
+## [2] 真实库只读生成 + 独立验收（脱敏，数值不外扩）
+## 命令（路径以占位符表示）:
+##   py -3 scripts/atlas_map.py --vault <vault> --root <atlas-baseline-worktree> --out <local-only-dir>
+##   py -3 scripts/verify_map.py --root <atlas-baseline-worktree> --indexes <local-only-dir> --json <local>/verify.json
+##   py -3 scripts/verify_export.py --root <atlas-baseline-worktree> --json <local>/verify-export.json
+## 结果:
+##   atlas_map exit=0；三个索引生成或内容未变保持不动（obsidian-environment 为 unchanged(kept)）
+##   verify_map result=PASS，failures=[]，warnings=[]
+##   verify_export result=PASS，failures=[]，warnings=[]
+##   视图生成耗时约 2s（单次测量）
+##   隐私闸门：未命中禁用键/绝对路径/vault 路径字面量/凭据样式/未授权目录名
+## 说明: 真实计数、真实插件清单、真实路径仅保存在本机，未进入公开仓；如需数值请由上游在专项评审中按最小必要提出。
+
+## [3] 私有 Knowledge Atlas 候选分支（private 仓，非本仓）
+##   branch task/KA-MAP-01（从固定基线 b005f0f 派生，独立 worktree，未合并 main、未动快照）
+##   push 后 ls-remote 回读 = 本地 HEAD（SHA 见 RECEIPT §5 与 TASK.md artifact 记录）
+##   precheck/history-scan 口径由既有 atlas 仓流程与本节证据共同覆盖：提交仅含代码/schema/合成样例/docs
+
+## [4] 未构造的失败样例（如实标注）
+##   远端非快进、precheck 命中凭据、history-scan 拦截等分支未构造真实失败样例；
+##   这些属既有适配脚本的代码级硬失败路径，本轮未验证。
