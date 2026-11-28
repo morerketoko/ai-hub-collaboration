@@ -63,3 +63,41 @@ config writes: none (no Sync-Skills -Apply, no settings change, no skill install
 scheduled jobs: none created
 private content: excluded; no absolute paths, no chat ids, no links to private repos
 => RESULT (this stage): PASS
+
+[R1] revision cycle (REVIEW d69aaf555bd7ad0cf6e5b8710925fe4086169e66, verdict CHANGES_REQUESTED)
+r1 start: taskctl start -> status RUNNING, committed separately at 2613799c36a585de54b34e706b9e52c0e6bf0a2f (before any file edit)
+note on first cycle: RUNNING existed only inside artifact commit 32ce826b7382aabbe797e0fef8d0be8ef964070d (TASK.md snapshot); no standalone transition commit. Not backfilled.
+
+[R1-1] privacy scan (commands: git rev-list / git show --name-only / git cat-file blob; python re)
+commits scanned: 8 (base..HEAD)
+leak hits: 1 commit / 1 file / 1 blob / 2 lines, class = local drive path
+  commit f891f2aeeb3b05332418eaf3c7316d0930740073
+  file   .ai/tasks/AH-P13-B/incremental-proposal.md
+  blob   b5494a2349fe... (prefix only; raw path not echoed)
+  lines  3, 134
+credential patterns (AKIA/ghp_/sk-/PRIVATE KEY/xox*): 0 hits across 8 commits and current files
+current task files rescanned (6): 0 hits
+raw path values: withheld per REVIEW instruction
+
+[R1-2] pre-existing exposure in base tree (read-only, not modified)
+base 534a9a024360ebd6c9bf5dc6e8651ca65d46270c: 378 hits in 46 files (evidence logs and phase1 reports)
+=> not introduced by this task; owner decision required; no edits performed outside allowed_scope
+
+[R1-3] remediation actions
+no history rewrite: no filter-branch / filter-repo / rebase / amend / force push
+no branch delete, no visibility change
+main ref: 0c803610e3194ab359fa7877750206950064fba0 (unchanged)
+current proposal uses relative refs (ai-hub:memory/, "Obsidian main vault")
+
+[R1-4] claim corrections (files edited, not rewritten wholesale)
+all cited SHAs expanded to 40 hex chars (7 short refs + 2 more: receipt 0eb6c28, main 0c80361)
+E2+ grade removed; AH-P12-D PASS reclassified as executor self-report (task still SUBMITTED)
+DW-03: added TOCTOU / no CAS / last-writer-wins boundary
+DW-09 + DW-12: evidence downgraded to E2, versions stated (PowerShell 5.1 build 19041, pwsh 7, Git 2.47.1, Python 3.12.0)
+AC-4: checkpoint-sync marked as depending on 4 PowerShell scripts, not zero-dep
+AC-5: template marked as format-only, not a recovery drill
+report AC-6 -> PARTIAL, AC-7 -> PARTIAL with stated state-chain gap
+
+[R1-5] boundary
+scope unchanged: .ai/tasks/AH-P13-B/, .ai/reports/AH-P13-B.md, .ai/evidence/AH-P13-B-validation.log, .ai/tasks/index.json
+result of this stage: PASS (for the revision work itself); task result remains PARTIAL
