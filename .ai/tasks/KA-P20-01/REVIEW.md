@@ -3,17 +3,17 @@ task_id: KA-P20-01
 reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
-artifact_sha: 0fd0df443f8694bbc1139944321746e4fc0288a2
-receipt_sha: 28375c201a4c5ac6fba53217d47038f8a3e4c2a5
+artifact_sha: dc220ef366b6256760f3bac354dc074d3ececc93
+receipt_sha: 152065780f181df6ab4fe7ed3af0d289da242178
+revision: R4
 ---
-审查头：fbec3a27840b3c7465a641cd4919ed7782f23cb7
-
-# R3 独立静态复审（限定单篇 create）
-私有固定实现 08e7ed56cd89bb416ec9f0257a7fd56443c57d01；源码 blob 94eaea7c77d55515b4c82b7bea3b74fea12ee4f1。对比上一版 9133126ab9a176016f128d5162501d1226b1f12f，实际仅策略、导入器、测试三文件变化。109/109 为执行端日志，未独立复跑 Windows。已读关键实现、测试日志、回执、差异清单，成果→回执→审查头祖先关系及回执 blob 一致，两仓 main 未变。R2 策略绑定、create-only、no-clobber、远端回读失败抛错均有改进。以下为静态发现，非现场事故。
-## 必修：只收敛单篇受控入口，不扩架构
-1. round_run(1725起) 遍历全部 plan items，未强制真实模式单篇、指定 change_id/目标/包哈希；clear_halt 在 dry 分支和锁前 unlink + 写账本，违背只读及持久停机。真实模式要求精确单包、独占人工窗口、本地可信启动参数绑定实现和草案，拒绝额外包，禁止 clear-halt/break-stale/export/commit/push/append；所有 dry-run 组合零写（包括 json-out 和 clear-halt 组合），停机人工处置另议。
-2. recover_journal(1234起) 只校验相对路径字符串，未检查实际祖先链接或持有 guard；未核对 reservation/approval/ledger 完整绑定；先补账后确认包，冲突后继续处理其他事务；未落盘先标 aborted 再释放预留，崩溃可永久悬挂；failed 状态跳过而写后 hash 不匹配会标 failed。真实单篇试运行最简做法：存在任何非终态/异常 journal、预留、HALT 即停，不自动恢复；保留合成恢复测试，明确不宣称真实自动恢复。若坚持恢复则修正阶段顺序、先校验路径/绑定/包、冲突立即停和每阶段注入。
-3. DirGuard(209起) Windows 句柄身份复核针对旧句柄，不是重新打开当前路径比较身份；POSIX 打开目录未 O_NOFOLLOW、持有 fd 不阻止 rename，verify 未比较当前路径 inode；CreateFileW 之外相关 Win32 函数未显式定义 HANDLE argtypes；open_chain 中途抛异常未保证释放已有句柄。限定 Windows 真实单篇，完善句柄生命周期与当前路径身份/不可变根验证；不能证明则拒绝。测试计划后父目录实际替换尝试（不仅预置 junction），记录 Windows x64 真机，POSIX 不作为生产。
-4. load_policy 先 parse 再另读 hash，策略与签名校验应使用同一份不可变字节；仓外 anchor/HMAC 是 owner 信任边界，生产锚未签发，不代签；强制审批和仓外配置绑定实际代码/目标/内容、有效期、真实库及仓库，不能依赖远程代码自称安全。git_push 已改善，但 round 的 push_sha 可为空且自动采用新 commit，未绑定事先批准 SHA；真实单篇入口禁用所有推送，广义推送/导出仍待后续专项。不得改生产策略或绕过 AGENTS。
-## 测试与范围
-保留109项有意义断言，注意 append 语义已改变，不称原测试语义完全保留。增加上述真实入口负面测试（多包、dry+clear、异常 journal、链接/句柄换位、无授权/错哈希、真实模式推送/导出拒绝），仅合成数据和隔离 Windows，保留已批准的既有能力。交付单篇手动入口的明确使用/审批流程；无需继续完善广义双向自动化才可试单篇。现行 AGENTS 禁写、owner 锚/审批及笔记分类尚未获准。真实 Vault 零写、调度禁用、两仓 main 不变。原回执保留。
+# R4 独立复审：冻结范围，仅修单篇入口的两个放行缺口
+审查头 c514ace794d98394e9ada0d413940cc5580cf19f，私有固定成果 90ef9a658195e708367a6a587e0f0d81ec51d4e6，源码 blob 5b99b138b45d14ebe2b986a181ca581280efd301，测试 blob 8bcb5b4fbe05b1e7f254ebf9cb051f54083b5f9a。实际比对 R2 私有 08e7ed56cd89bb416ec9f0257a7fd56443c57d01，只有导入器和测试两文件变化；公开六路径均在任务范围；成果→回执→审查头祖先关系成立且回执 blob 一致，两仓 main 仍为原固定 SHA。128/128 是执行端 Windows 隔离日志，未在上游独立复跑。T99 为 production 模式的合成环境测试，非真实 Vault 写入。
+## 接受的改进
+单包/禁止 export、commit、push、append；策略同一字节解析与哈希；Windows 祖先句柄重新比对、异常释放与 T29c 实际 rename 拒绝证据；未终结事务停止；真实签名和规则仍未启用。广义恢复、POSIX、自动调度、追加、镜像推送不作为本轮目标，不再扩展。
+## 两项最小必修
+1. P0 输出绕过写入门禁：scripts/ka_changes.py 2058起 _dump 对任意 json_out mkdir/write_text；main 末尾 except Reject/Exception 仍传 args.json_out，dry-run 拒绝或异常路径可落盘；preflight/validate/plan/verify 也直接传该值；正常 production round 的 json-out 可指向既有笔记，绕过 no-clobber。真实入口及任意 dry-run 的输出全部 stdout，禁止任何 json-out 文件写入（含成功、拒绝、异常、其他动作）；可对所有入口统一 stdout 以最小化实现，但保留合成测试兼容。dry-run 的 verify 不调用可能写报告的校验器，其他动作不得 fetch 或写。不要以测试 helper 自动删除文件掩盖问题：ka_import_selftest.py 232起 Env.run 在返回前读取并 unlink 报告，T90/T90b 的 not e.json.exists() 不能证明没写。增加绕过 helper 的直接 subprocess 断言：预先不存在文件不创建、已有合成哨兵文件字节不变，覆盖成功/拒绝/异常及生产正常调用；全在临时目录。禁止把真实路径用于测试。
+2. P0 owner 批准绑定实际实现：_assert_entry_binding(1844起) 仅比较调用方输入与工作区 HEAD；签名 policy/approval binding (404/615起) 无实现 blob/固定审批头，且 T99 使用批准提交后的 HEAD 作为 impl_sha；不能用运行时 rev-parse HEAD 自证批准版本。采用最小 owner 控制的本地核验清单/启动入口（不必新增大型框架）：独立于远程包，固定已审查源码 blob/实现基线，核验实际执行文件字节及审批提交只包含预期签名批准与精确单包，核验已授权目标/包/内容哈希、独占窗口、私有仓及真实根；不得由执行端代签或修改信任根。明确区分实现固定 SHA 与审批后 HEAD；审批后 HEAD 必须与预先由 owner 确认的值相符，源码与审查版本一致。可用 owner 人工核验并执行的逐条命令方案，不强求实现新签名体系。生产 dry-run 还应只读报告 pending journal/reservation/HALT，不在真实入口调用自动恢复；发现异常即停。测试错误源码、审批后额外改动、缺签名/目标不符、pending dry-run，使用合成数据。
+## 边界与下一步
+不再重构通用同步系统。保持既有 128 项有效回归及上述直接测试；仅限原任务独立分支，真实 Vault/生产锚/调度/main 不动。回执与固定 SHA、实际执行文件哈希和只读审批流程。修复后准备 owner 现场审批，不宣称生产验收。KA-VL-01 准备阶段 ACCEPTED/PARTIAL 保留，首份草案不改写。真实写入仍需确切目标、内容哈希、现行 AGENTS 的专项例外、用户独立批准/签名；不授权代签、修改真实文件或自动调度。若用户希望立即学习，可在现行规则外由用户本人使用 Obsidian 手动新建笔记，不作为自动导入验收，不授权 agent 绕过门禁。
+原回执及上一审查历史保留。
