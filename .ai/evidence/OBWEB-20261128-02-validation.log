@@ -1,0 +1,128 @@
+# OBWEB-20261128-02 · 验证证据日志（脱敏）
+
+记录口径：每条含「动作 / 命令形态 / 退出码或结果 / 脱敏观察」。真实本地绝对路径、分区 id、扩展 id 一律以占位符或断链形式给出，原始输出仅本地保留。
+
+时间段：2026-11-28 17:08 – 17:30（UTC+8）
+
+---
+
+## A 领取与状态流转（CHECKPOINT 门禁）
+
+**E1 claim**
+- 命令：`taskctl.ps1 -Action claim -TaskId OBWEB-20261128-02 -Executor doubao -SyncVerified`
+- 结果：`EXIT=0`；输出 `sync verified: HEAD == refs/remotes/origin/task/OBWEB-20261128-02`
+- 观察：领取前本地 HEAD = 远端跟踪引用（`767ce25…`），满足 `-SyncVerified`；`TASK.md` 由 `PENDING` → `CLAIMED`，`claimed_by=doubao`。
+
+**E2 claim 提交与推送**
+- 命令：`git add -- .ai/tasks/OBWEB-20261128-02/TASK.md` → `git commit` → `git push origin HEAD:refs/heads/task/OBWEB-20261128-02`
+- 结果：commit `7270d20…`；push `767ce25..7270d20`，`PUSH_EXIT=0`。
+
+**E3 claim 回读**
+- 命令：`git ls-remote origin refs/heads/task/OBWEB-20261128-02`
+- 结果：`7270d208fae0025fc4a2ada49c1a585fb47a07cb  refs/heads/…-02`（与本地 HEAD 一致）。
+
+**E4 start**
+- 命令：`taskctl.ps1 -Action start -TaskId OBWEB-20261128-02 -Executor doubao`
+- 结果：`EXIT=0`；`CLAIMED` → `RUNNING`。
+
+**E5 start 提交与推送 + 回读**
+- 结果：commit `9f830e6…`；push `7270d20..9f830e6`；`ls-remote` 回读 = `9f830e6a1ec5262e4f588768b1ad24543cee9619`，与本地 HEAD 一致。
+
+**E6 远端与门禁前置**
+- `git remote -v`：fetch 与 push 均为同一授权 URL（`https://github.com/<owner>/ai-hub-collaboration.git`），无第二 URL。
+- 分支：`task/OBWEB-20261128-02`（非 `main`）；未执行 force push / merge / reset --hard / clean。
+
+---
+
+## B 宿主与扩展实例（只读）
+
+**E7 宿主版本**
+- 对象：`<Obsidian 用户数据目录>/obsidian.log`
+- 观察：尾部可见当日多轮「Checking for update using Github / Success. / Latest version is 1.15.1 / App is up to date.」，以及两条「Loaded updated app …obsidian-1.15.1.asar」。→ 运行版本 1.15.1。
+
+**E8 Bridge 与扩展清单**
+- 对象：`<正式 Vault>/.obsidian/plugins/obsidian-web-extension-bridge/{manifest.json,data.json}`
+- 观察：Bridge `0.1.0`（`minAppVersion 1.12.0`，`isDesktopOnly`）；`data.json` 的 `lastValidationRun`（2026-11-27T21:30Z）记录：`Dual Subtitles for YouTube™ 3.7.0`、`Media Extended 1.0.0`、自测扩展三分区加载，四站点（example/google/youtube/bilibili）`finalStage=PASS`。
+- 同文件 `managedExtensions` 中 yt-dual-subs 的兼容性报告：`permissions=[storage,fontSettings]`、`hostPermissions=[https://translate.googleapis.com/*]`、`contentScripts=2`、`chromeApisFound` 含 `storage.sync`、`unsupported=[chrome.storage.sync]`、`functionalRisk=HIGH`、`potentialBlockers` 记「storage.sync 出现在 popup/background 入口脚本：初始化可能崩溃（真机已证实）」。
+- `lastPopupProbe`（历史，2026-09-06）控制台片段含 `Unchecked runtime.lastError: "sync" is not available in this instance of Chrome`。
+- 判定：E8 仅作**版本、id、静态兼容性**佐证，不作当前运行结论。
+
+**E9 分区存储布局**
+- 对象：`<宿主分区>` 根目录清单
+- 观察：存在 `Local Extension Settings`、`Local Storage`、`Session Storage`、`Service Worker` 等；**不存在** sync 存储目录（无 `Extension Settings` / sync 数据区）。→ 该 Electron 会话不具备 `chrome.storage.sync` 后端。
+
+**E10 扩展运行时活性（决定性运行证据）**
+- 对象：`<宿主分区>/Local Extension Settings/<扩展 id>`
+- 观察 1：目录 `LOG` 文件当日 `17:03:24` 被打开；`000003.log` 被运行中进程独占锁（直接读取报「文件正被另一进程使用」）。
+- 观察 2：以共享读方式拷贝后，可读键值为
+  - `fontLangsSeen`：`["en"]` → `["ja","en"]` → `["ar","ja","en"]` → `["en","ar","ja"]`
+  - `menuHintsLeft`：`0`
+- 解读：这两个键只在内容脚本拿到 cues 并渲染字幕行时写入 → 内容脚本存活、英文轨 cues 已解析渲染；最近看过的原语言含 `en`。
+- 观察 3：目录内无任何 `engine` / `targetLang` / 颜色类键 → 设置从未落盘（与 E9 一致）。
+
+**E11 全分区键值检索**
+- 动作：对 `<宿主分区>` 下 <8 MB 文件做 ASCII 检索 `ytds` / `gateUntil`
+- 结果：命中脚本缓存（`Code Cache`、`Service Worker\ScriptCache`）中的源码文本，以及字体库名 `ytds-fonts`；未命中已落盘的 `ytdsGtxGate` 门控值。
+- 解读：无法用 session 门控值直接证明「worker 收到过 429」，故该点保持推断。
+
+---
+
+## C 网络层实测（gtx 端点）
+
+**E12 三次独立观测**
+- 形态：`GET https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=<短语>`，系统代理生效（`HTTP(S)_PROXY` 指向本地代理端口；注册表 `ProxyEnable=1`）。
+- 结果：
+
+| 次序 | 结果 | 耗时 |
+|---|---|---|
+| 1 | HTTP 429 | 1280 ms |
+| 2 | HTTP 429 | 814 ms |
+| 3（间隔 8 s） | HTTP 429 | 1472 ms |
+
+- 解读：端点**可达**（有 HTTP 响应、延迟正常），但当前出口 IP 处于限流状态。观察次数已达关键组合上限（两次以上一致），不再重复。
+
+---
+
+## D 源码核对（只读锚点）
+
+| 编号 | 文件 | 行区间 | 结论 |
+|---|---|---|---|
+| S1 | `content.js` | ~119 | `DEFAULTS.transColor = "#ffe98a"`（译文行浅黄） |
+| S2 | `content.js` | 298–299、4311–4321 | `PENDING_ELLIPSIS_MS = 400`；超时未结算写 `…` |
+| S3 | `content.css` | 全文检索 | 无三点状态指示器（排除「黄点是扩展的进度 UI」） |
+| S4 | `inject.js` | 1–30、182–190 | MAIN world 钩 XHR/fetch 抓 `/api/timedtext`（含 pot），去 `tlang`、`fmt=json3` 取原轨 |
+| S5 | `inject.js` / `background.js` | 440 / 776–814 | 中文两条路线：页面内 tlang、后台 gtx |
+| S6 | `background.js` | 792–797 | `fetch` 抛错→`netfail`；429/403/503→`rateLimited` |
+| S7 | `background.js` | 369–380、703–716 | gtx 通道 `minInterval 1200 / backoff 2000→60000`；429 后翻倍并置 `gateUntil` |
+| S8 | `content.js` | 4277–4294、4382–4387 | 仅 `netfail` 累计并可能降级 tlang；429 走「端点可达」分支把计数清零 |
+| S9 | `content.js` / `background.js` | 411/902/1817/1938、62–97/108–132/134–170 | 设置读写全部 `storage.sync`；仅 BYO 密钥用 `storage.local` |
+| S10 | `content.js` | 59–82 | `engine` 默认 `auto`、`targetLang` 默认 `zh-CN` → 默认即 gtx 路径 |
+| S11 | `content.js` | 1105–1120 | `fontLangsSeen` 仅在原语言变化时写 `storage.local` |
+
+---
+
+## E 桌面会话与验收尝试
+
+**E13 主桌面访问（两次）**
+- 动作：`computer_use.switch_desktop("main")`
+- 结果 1：`RuntimeError: Main desktop authorization failed: user authorization for exclusive (main desktop) mode timed out`
+- 结果 2（重试）：同一错误，仍为授权超时。
+- 后续：工具仅能访问独立会话桌面，截图内无 Obsidian 窗口；判定**无法进入用户当前画面会话**。
+- 处置：AC-4 记 BLOCKED；不尝试端口转发 / 远程调试（任务明确禁止开端口），不尝试读取窗口内容替代真机观察。
+
+**E14 未做项**
+- 两个公开视频连续 ≥2 分钟播放、seek、刷新恢复：**未执行**（E13 阻塞）。
+- Media Extended 冲突观察：**未执行**（同上），AC-5 记 UNKNOWN。
+
+---
+
+## F 只读与脱敏自检
+
+**E15 零写入核对**
+- 正式 Vault：本轮未创建/修改/删除任何文件；未改动插件目录、未改扩展目录、未改 Bridge `data.json`。
+- 扩展侧：`Local Extension Settings` 仅以共享读方式拷贝；未写入、未清理缓存、未改设置。
+- 仓库侧：仅本任务白名单路径（`.ai/tasks/OBWEB-20261128-02/`、`.ai/reports/OBWEB-20261128-02.md`、`.ai/evidence/OBWEB-20261128-02-validation.log`、`.ai/tasks/index.json`）。
+
+**E16 脱敏核对**
+- 报告中不含真实本地绝对路径、分区 id、扩展 id、账号、Cookie、凭据。
+- 本日志中路径以 `<正式 Vault>` / `<宿主分区>` / `<扩展 id>` / `<Obsidian 用户数据目录>` 代指；远端 URL 中以 `<owner>` 代指账号段。
