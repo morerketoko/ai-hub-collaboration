@@ -6,9 +6,9 @@ objective: "部署每日零点知识增量导出与每小时获准知识包领�
 base_commit: 14fb004eb517faeba88843afd4a5562e72fff905
 context_refs:
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/14fb004eb517faeba88843afd4a5562e72fff905/.ai/tasks/KH-LIVE-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/44b1db4daafdfd828faf3e084f6daec3cb34e9a1/.ai/tasks/KH-READY-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/14fb004eb517faeba88843afd4a5562e72fff905/.ai/tasks/KH-LIVE-01/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/44b1db4daafdfd828faf3e084f6daec3cb34e9a1/.ai/tasks/KH-READY-01/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json"
 allowed_scope:
   - .ai/tasks/KH-AUTO-01/
   - .ai/tasks/index.json
@@ -30,19 +30,20 @@ acceptance:
   - "用隔离合成任务验证自动发现、非交互启动能力、正常新增与回执；不触真实库试写、不重复旧任务；实际不可用的自动启动如实标 PARTIAL"
   - "复用现有 Skill/脚本，最小修改；公开回执只脱敏工程结果，不增加不必要测试；仅已验证部分启用"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/KH-AUTO-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T23:36:45+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T23:40:34+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T23:40:34+08:00"
 ---
+
 
 # KH-AUTO-01 · 定时知识循环部署
 
@@ -68,3 +69,4 @@ updated_at: "2026-11-28T23:36:45+08:00"
 2. 手动触发每日任务一次，检查退出与实际私有远端回读；手动触发每小时检查一次验证无任务时无模型调用；若现有合法入口支持非交互启动，再使用隔离合成任务和临时 Vault 验证有任务路径、去重及回执（不写真实库、不重做庞大测试矩阵、不向真实队列投放未经授权任务）。能实际触发才记 PASS。真实后续包由上游发布明确自动授权任务，本次不擅自制造真实学习任务。
 3. 自动启动受限时，已经验证的每日导出与只读检查可独立投入运行，未验证入库动作保持关闭、报告唯一阻塞；禁止把“注册成功”当作“自动入库成功”。无实际非交互能力则保留可用手动领取，不为补齐指标新造系统。
 4. 简短交付报告：实际复用的 Skill/脚本、两个定时任务的状态与调度证据、真实执行结果、Atlas 可读分支/索引时间、普通笔记覆盖情况、自动启动真实能力、已知局限和停用方式；报告 PASS/PARTIAL/FAIL 与未完成项。原生门禁与本地任务执行需真跑，不能自报推断。所有发布仅授权路径，准确回执和固定 SHA，完成即停。
+| 2026-11-28 23:40 | CLAIMED | doubao |  |
