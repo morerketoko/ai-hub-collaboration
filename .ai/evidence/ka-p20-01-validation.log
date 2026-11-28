@@ -1,14 +1,14 @@
-KA-P20-01 R3 验证日志（脱敏）
+KA-P20-01 R4 验证日志（脱敏）
 执行端: doubao | 环境: Windows 10.0.26200 x64 (AMD64, i5-12400F), git 2.47.1, Python 3.12 | 时间: 2026-11-28 (Asia/Shanghai)
-私有成果: 90ef9a658195e708367a6a587e0f0d81ec51d4e6 (task/KA-P20-01, 已推送并回读一致)
-源码 blob: scripts/ka_changes.py=5b99b138b45d14ebe2b986a181ca581280efd301
-           scripts/ka_import_selftest.py=8bcb5b4fbe05b1e7f254ebf9cb051f54083b5f9a
+私有成果: 592292ee7d7b920522e43cda7fbc920b727045e6 (task/KA-P20-01)
+源码 blob: scripts/ka_changes.py=1e80e06902014e95030689f311e797a9e9ce5984
+           scripts/ka_import_selftest.py=68ba35b2fb858b104a0d1a3fabd0ffaeb155b8a1
            changes/trust-policy.json=800cdedb9aebec75d415a1914530d736a90bbb03
-固定基线: 40910e83e346b8144269e2c2ae3db28c106374a7 / 上一轮私有 08e7ed56cd89bb416ec9f0257a7fd56443c57d01
+固定基线: 40910e83e346b8144269e2c2ae3db28c106374a7 / R3 私有 90ef9a658195e708367a6a587e0f0d81ec51d4e6
 沙箱: 合成临时目录（路径已脱敏；仅合成数据，真实 Vault 零写）
-范围: R3 单篇受控入口收敛；保留 R2 109 项断言，新增 T29c/T90-T99c 共 19 项（合计 128）
+范围: R4 仅修两项放行缺口；保留 R3 128 项，新增/改写 T90-T109 与 T108 verify dry，合计 142
 
-命令: python scripts/ka_import_selftest.py  (exit 0，于提交 90ef9a6 之后执行)
+命令: python scripts/ka_import_selftest.py  (exit 0，于提交 592292e 之后执行)
 
 python  : <python>
 sandbox : <sandbox>
@@ -65,7 +65,7 @@ sandbox : <sandbox>
 [PASS] T55b append 被拒时文件字节未变
 [PASS] T56 并发 create 为 no-clobber：二次创建失败且原内容保留
 [PASS] T58 dry-run 不执行恢复（journal 原样保留） — exit=0 recovery={'skipped': 'dry-run 不执行 journal 恢复（只读）'}
-[PASS] T59 两包各自独立事务（txn 不共用） — exit=0 txns=['txn-cbe78cea108e', 'txn-d13cc380e31e'] codes=[] rejects=[]
+[PASS] T59 两包各自独立事务（txn 不共用） — exit=0 txns=['txn-ad03e685cd74', 'txn-7fd97b930bc1'] codes=[] rejects=[]
 [PASS] T60 账本坏行 → E_LEDGER_CORRUPT exit 3（fail-closed） — exit=3 codes=['E_LEDGER_CORRUPT']
 [PASS] T61 策略被改（无 owner 重签）→ E_POLICY_DRIFT（先于 offline 判定） — exit=4 codes=['E_POLICY_DRIFT']
 [PASS] T61b 生产策略 + owner 重签后 --offline → E_OFFLINE — exit=4 codes=['E_OFFLINE']
@@ -113,23 +113,37 @@ sandbox : <sandbox>
 [PASS] T90 真实入口 dry-run 零写（json-out 不落盘） — exit=0
 [PASS] T90b dry-run 后目标/账本/journal/lock 全部未变 — target=False json=False ledger=39
 [PASS] T91 dry-run+clear-halt 被拒且 halt 保留 — exit=4 error=E_CLEAR_HALT_FORBIDDEN
-[PASS] T92 实现 SHA 不匹配 → E_IMPL_SHA — exit=4 error=E_IMPL_SHA
+[PASS] T92 源码 blob 不符合已审查版本 → E_SOURCE_BLOB — exit=4 error=E_SOURCE_BLOB
 [PASS] T93 包哈希不匹配 → E_PACKAGE_SHA — exit=4 error=E_PACKAGE_SHA
 [PASS] T94 内容哈希不匹配 → E_CONTENT_SHA — exit=4 error=E_CONTENT_SHA
-[PASS] T95 缺独占人工窗口 → E_ENTRY_BINDING_REQUIRED — exit=4
+[PASS] T95 缺独占人工窗口 → E_MANIFEST_FIELD — exit=4 error=E_MANIFEST_FIELD
 [PASS] T96 真实入口拒绝额外包 → E_SINGLE_PACKAGE — exit=3 error=E_SINGLE_PACKAGE
 [PASS] T97 真实入口 --export → E_ENTRY_FLAG_FORBIDDEN — exit=4 error=E_ENTRY_FLAG_FORBIDDEN
 [PASS] T97 真实入口 --commit → E_ENTRY_FLAG_FORBIDDEN — exit=4 error=E_ENTRY_FLAG_FORBIDDEN
 [PASS] T97 真实入口 --push → E_ENTRY_FLAG_FORBIDDEN — exit=4 error=E_ENTRY_FLAG_FORBIDDEN
 [PASS] T97 真实入口 --break-stale-lock → E_BREAK_STALE_FORBIDDEN — exit=4 error=E_BREAK_STALE_FORBIDDEN
 [PASS] T97b 被拒后零写 — target=False json=False ledger=39
-[PASS] T98 存在未终结 journal → BLOCKED（E 级不自动恢复） — exit=3 pending=['journal txn-entry-stale.json state=prepared']
-[PASS] T98b 未恢复、未写入 — target=False json=False ledger=39
+[PASS] T98 dry-run 只读报告未终结 journal → DRY-RUN-BLOCKED — exit=3 pending=['journal txn-entry-stale.json state=prepared']
+[PASS] T98b 真实入口遇未终结 journal → BLOCKED（不自动恢复） — exit=3 pending=['journal txn-entry-stale.json state=prepared']
+[PASS] T98c 未恢复、未写入 — target=False json=False ledger=39
+[PASS] T100 审批后额外提交 → E_HEAD_BINDING — exit=4 error=E_HEAD_BINDING
+[PASS] T101 审批提交含非批准文件 → E_APPROVAL_COMMIT_SCOPE — exit=4 error=E_APPROVAL_COMMIT_SCOPE
+[PASS] T102 owner 清单目标不符 → E_TARGET_BIND — exit=4 error=E_TARGET_BIND
+[PASS] T103 entry-check 只读通过 — exit=0 result=OK
+[PASS] T104 绑定修正后 dry-run 通过 — exit=0
+[PASS] T105 成功路径：不存在的 json-out 未被创建（直接 subprocess） — exit=0
 [PASS] T99 真实单篇入口成功且无 export/commit/push — exit=0 result=OK
 [PASS] T99b 目标字节与包内容一致
 [PASS] T99c journal committed 且 applied 记录存在 — states=['committed'] applied=True
-[PASS] T37 无变化：不写文件、不产生空提交 — {'rc': 0, 'commit': {'committed': False, 'reason': '无变化，不产生空提交'}, 'changed': False, 'out': ': "txn-cb0fe0484107.json",\n        "state": "aborted"\n      },\n      {\n        "journal": "txn-crash2.json",\n        "state": "aborted"\n      },\n      {\n        "journal": "txn-fdcc441ee9a4.json",\n        "state": "aborted"\n      }\n    ]\n  },\n  "plan": {\n    "count": 0,\n    "rejects": [],\n    "noops": []\n  },\n  "commit": {\n    "committed": false,\n    "reason": "无变化，不产生空提交"\n  },\n  "result": "OK"\n}\n'}
-[PASS] T37b 导出产生的镜像改动按白名单提交（无越界、无空提交） — {'rc': 0, 'commit': {'committed': True, 'sha': '492739dac53b1eb75be7c3a80a3e78d27434e955', 'message': 'atlas(KA-P20-01): import 0 change(s)', 'paths': ['analytics/summary.json', 'garden/jsonl/cards.jsonl', 'garden/jsonl/exams.jsonl', 'garden/jsonl/reviews.jsonl', 'indexes/cards.json', 'indexes/daily.json', 'indexes/exams.json', 'indexes/index.json', 'indexes/sources.json', 'indexes/topics.json', 'indexes/videos.json', 'manifests/export-manifest.json', 'manifests/last-sync.json', 'manifests/sync-20261128-171311.json', 'notes/videos.jsonl', 'notes/videos/R1新增.md', 'notes/videos/事务乙.md', 'notes/videos/事务甲.md', 'notes/videos/冲突A.md', 'notes/videos/合成新增笔记.md', 'notes/videos/恢复乙.md', 'notes/videos/恢复甲.md', 'notes/videos/视频乙.md', 'notes/videos/视频甲.md', 'reports/daily/2026-09-01.md']}}
+[PASS] T99d 生产正常调用未改写既有 json-out 文件
+[PASS] T106 拒绝路径（缺 owner 清单）：既有哨兵字节不变 — exit=4
+[PASS] T107 异常路径：既有哨兵字节不变且输出 E_UNEXPECTED — exit=2
+[PASS] T108 preflight 动作不写 json-out — exit=4
+[PASS] T108 plan 动作不写 json-out — exit=0
+[PASS] T108 verify 动作不写 json-out — exit=0
+[PASS] T109 缺少 owner 签名 → 单包校验拒绝并给出 E_APPROVAL_SIG — exit=3 out={
+[PASS] T37 无变化：不写文件、不产生空提交 — {'rc': 0, 'commit': {'committed': False, 'reason': '无变化，不产生空提交'}, 'changed': False, 'out': ': "txn-0c97930495ff.json",\n        "state": "aborted"\n      },\n      {\n        "journal": "txn-1d1c177c0d02.json",\n        "state": "aborted"\n      },\n      {\n        "journal": "txn-crash2.json",\n        "state": "aborted"\n      }\n    ]\n  },\n  "plan": {\n    "count": 0,\n    "rejects": [],\n    "noops": []\n  },\n  "commit": {\n    "committed": false,\n    "reason": "无变化，不产生空提交"\n  },\n  "result": "OK"\n}\n'}
+[PASS] T37b 导出产生的镜像改动按白名单提交（无越界、无空提交） — {'rc': 0, 'commit': {'committed': True, 'sha': 'd14dd3c10bd5baa1504e2f3119caa6d6a486c3b8', 'message': 'atlas(KA-P20-01): import 0 change(s)', 'paths': ['analytics/summary.json', 'garden/jsonl/cards.jsonl', 'garden/jsonl/exams.jsonl', 'garden/jsonl/reviews.jsonl', 'indexes/cards.json', 'indexes/daily.json', 'indexes/exams.json', 'indexes/index.json', 'indexes/sources.json', 'indexes/topics.json', 'indexes/videos.json', 'manifests/export-manifest.json', 'manifests/last-sync.json', 'manifests/sync-20261128-181958.json', 'notes/videos.jsonl', 'notes/videos/R1新增.md', 'notes/videos/事务乙.md', 'notes/videos/事务甲.md', 'notes/videos/冲突A.md', 'notes/videos/合成新增笔记.md', 'notes/videos/恢复乙.md', 'notes/videos/恢复甲.md', 'notes/videos/视频乙.md', 'notes/videos/视频甲.md', 'reports/daily/2026-09-01.md']}}
 [PASS] T38 导出器不改动 changes/（变更包不被覆盖）
 [PASS] T39 导出校验失败 → 非 0 且报告 FAIL — exit=2
 [PASS] T39b 还原后恢复 PASS
@@ -138,8 +152,7 @@ sandbox : <sandbox>
 [PASS] T41 调度预演只输出命令、不注册 — exit=0
 [PASS] T42 确认系统中没有该计划任务 — query_exit=1
 [PASS] T43 真实 Vault 指纹未变 — files=454
-[PASS] T44 真实 Atlas 仓库未被测试写入（HEAD 未变） — 90ef9a65 vs 90ef9a65
+[PASS] T44 真实 Atlas 仓库未被测试写入（HEAD 未变） — 592292ee vs 592292ee
 [PASS] T45 真实变更区未被测试污染（无遗留包） — []
-
-checked 128 item(s) -> PASS 128 / FAIL 0
+checked 142 item(s) -> PASS 142 / FAIL 0
 RESULT: PASS
