@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T01:09:46+08:00",
+  "generated_at": "2026-11-29T03:19:40+08:00",
   "root": ".ai/tasks",
   "count": 5,
   "by_status": {
-    "REVIEWING": 0,
-    "PENDING": 0,
-    "CLAIMED": 0,
     "ACCEPTED": 3,
+    "PENDING": 0,
+    "REVIEWING": 0,
     "RUNNING": 0,
-    "BLOCKED": 0,
+    "CHANGES_REQUESTED": 1,
+    "CLAIMED": 0,
     "SUBMITTED": 1,
-    "CHANGES_REQUESTED": 1
+    "BLOCKED": 0
   },
   "tasks": [
     {
@@ -75,9 +75,9 @@
       "claimed_by": "doubao",
       "base": "ff77458632cf671f79f3838371229f522eb82414",
       "branch": "task/OBWEB-20261129-01",
-      "artifact_sha": "621319e539b9e33122e17c42fb24628403fc00e4",
-      "receipt_sha": "cbd8fd72b1033ae3eaeff511221c305668b7f269",
-      "updated": "2026-11-29T01:12:30+08:00"
+      "artifact_sha": "2108444b5149e3b90e5b5ceb2c8512605c8b3dca",
+      "receipt_sha": "f9d37d21e8eb70c7bcd197e9d0199c78be6a34f8",
+      "updated": "2026-11-29T03:19:39+08:00"
     }
   ]
 }

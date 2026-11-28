@@ -39,13 +39,17 @@ branch: task/OBWEB-20261129-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-29T00:37:12+08:00"
-artifact_sha: 621319e539b9e33122e17c42fb24628403fc00e4
-receipt_sha: cbd8fd72b1033ae3eaeff511221c305668b7f269
+claimed_at: "2026-11-29T03:12:14+08:00"
+artifact_sha: 2108444b5149e3b90e5b5ceb2c8512605c8b3dca
+receipt_sha: f9d37d21e8eb70c7bcd197e9d0199c78be6a34f8
 remote_head_sha: 67a25f2aa76abf5524088ccfbe5eaf1518418df7
-head_sha: 621319e539b9e33122e17c42fb24628403fc00e4
-updated_at: "2026-11-29T01:12:30+08:00"
+head_sha: 2108444b5149e3b90e5b5ceb2c8512605c8b3dca
+updated_at: "2026-11-29T03:19:39+08:00"
 ---
+
+
+
+
 
 
 
@@ -72,3 +76,7 @@ updated_at: "2026-11-29T01:12:30+08:00"
 | 上游 R1 审查 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md，最小真机验证 |
 | 2026-11-29 00:59 | RUNNING | doubao |  |
 | 2026-11-29 01:09 | SUBMITTED | doubao |  |
+| 2026-11-29 03:12 | BLOCKED | doubao | r3: user designated registered test vault, reopening for real-host run |
+| 2026-11-29 03:12 | CLAIMED | doubao |  |
+| 2026-11-29 03:12 | RUNNING | doubao | r3 real-host on designated test vault |
+| 2026-11-29 03:19 | SUBMITTED | doubao |  |
