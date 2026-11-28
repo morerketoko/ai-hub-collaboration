@@ -37,7 +37,7 @@ acceptance:
   - "AC-05 合成笔记工作流验证，不接触真实 Vault，不调用反向导入器"
   - "AC-06 远端固定证据与回执、上游独立复核入口及真实单包审批申请"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/KH-PILOT-01
 issue: none
@@ -46,9 +46,9 @@ claimed_by: doubao
 claimed_at: "2026-11-28T19:05:31+08:00"
 artifact_sha: cce9b53c022f79bc469b39aa072d3ee19fa915e3
 receipt_sha: aa76a9dce5a901c53aa7cc95573cf05f3df9ca24
-remote_head_sha: 
+remote_head_sha: 230cecde16a63b7d14323f6a28030db14cc1e103
 head_sha: cce9b53c022f79bc469b39aa072d3ee19fa915e3
-updated_at: "2026-11-28T19:13:55+08:00"
+updated_at: "2026-11-28T19:43:23+08:00"
 ---
 
 
@@ -94,3 +94,7 @@ updated_at: "2026-11-28T19:13:55+08:00"
 | 2026-11-28 19:05 | CLAIMED | doubao |  |
 | 2026-11-28 19:06 | RUNNING | doubao |  |
 | 2026-11-28 19:13 | SUBMITTED | doubao |  |
+
+## R1 上游独立审查
+见 REVIEW.md。限定接受合成私有回读证据；CHANGES_REQUESTED / PARTIAL，真实发布仍冻结。remote_head_sha 为审查前实际远端观测，不是本审查提交自身。
+| 2026-11-28T19:43:23+08:00 | CHANGES_REQUESTED | chatgpt | R1 最小只读传输修订 |
