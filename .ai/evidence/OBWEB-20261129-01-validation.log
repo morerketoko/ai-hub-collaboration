@@ -1,0 +1,137 @@
+# OBWEB-20261129-01 · 验证证据日志（脱敏）
+
+口径：每条含「动作 / 命令形态 / 退出码或结果 / 脱敏观察」。真实本地路径、扩展 id、分区 id、key 一律以占位符或断链给出；原始输出仅本地保留。本轮**未发起任何真实计费请求**。
+
+时间段：2026-11-29 00:33 – 02:10（UTC+8）
+
+---
+
+## A 领取与状态流转（CHECKPOINT）
+
+**E1 同步前置**
+- `git fetch origin --prune`；`checkout -B task/OBWEB-20261129-01 origin/task/OBWEB-20261129-01`
+- 观察：远端头 `5c827b0…`，本地 HEAD 与之一致；`taskctl claim` 输出 `sync verified: HEAD == refs/remotes/origin/task/OBWEB-20261129-01`。
+
+**E2 claim**
+- `taskctl.ps1 -Action claim -TaskId OBWEB-20261129-01 -Executor doubao -SyncVerified` → `EXIT=0`
+- commit `40304f4…`；push `5c827b0..40304f4`；`ls-remote` 回读 = `40304f4841ccd1444bd9da72038bd0b8fea080b4`。
+
+**E3 start**
+- `taskctl.ps1 -Action start` → `EXIT=0`（`PENDING`→`CLAIMED`→`RUNNING`）
+- commit `8a8cb6b…`；push `40304f4..8a8cb6b`；`ls-remote` 回读 = `8a8cb6b667afd5a89ef1edfccdf886d883c4fffe`。
+
+**E4 分支与远端**
+- 分支 `task/OBWEB-20261129-01`；`main` 全程未动；无 force push / merge / reset / clean。
+
+---
+
+## B 扩展取证（只读）
+
+**E5 版本与清单**
+- `manifest.json`：`manifest_version 3`、`version 3.7.0`、`minimum_chrome_version 111`、`permissions [storage, fontSettings]`、`host_permissions [translate.googleapis.com]`、`optional_host_permissions` 含 `https://api.siliconflow.cn/*` 与 `https://api.siliconflow.com/*`。
+
+**E6 SiliconFlow 为内置提供方**
+- `providers.js` 187–211：`id: "siliconflow"`，`sites` 两站（`.cn` / `.com`），`baseUrl https://api.siliconflow.cn/v1`，`keyUrl`、`pricingUrl`。
+- 判定：**无需 Custom 端点，无需新增权限**。
+
+**E7 请求构造**
+- `background.js` 1020–1050：`body = {model, messages, temperature: 0.2, stream: false}` + `provider.extraBody`；头 `Content-Type` + `Authorization: Bearer <key>`（空 key 不发）；`fetch(endpoint + "/chat/completions")`；`AbortSignal.timeout(BYO_TIMEOUT_MS)`。
+- `BYO_TIMEOUT_MS = 45000`（1546 行）。
+
+**E8 响应解析与错误分类**
+- `background.js` 1067–1087：`choices[0].message.content`；空内容 → `badShape`；仅 `reasoning_content` → `reasoning`；按 `N|text` 对齐；多行失败二分重试（1090–1105）。
+- `throwForStatus`（1468–1511）：401→`auth`；403→`forbidden`/`quota`；402→`quota`；429/456/≥500→`rateLimited`（`limited`/`quota`/`server`）；其余→`badRequest`/`http`。
+- `withNetRetry`（838–846）：仅 `netfail` 重试一次，间隔 600 ms。
+
+**E9 配置键与存储面**
+- 设置键（`engine`/`byoProvider`/`byoModel`/`byoBaseUrl`/`byoSiteBy`/`targetLang`…）全部 `chrome.storage.sync`；`byoKeys`/`ttsKeys` 走 `chrome.storage.local`。
+- 调用点：`background.js` 63/110/134–170、`content.js` 411/902/1817/1938、`popup.js` 200/1708/2485、`options.js` 455/702/721/798/3353/3371/3427。
+- 通道参数：`byoLane { minIntervalMs: 250, backoffBaseMs: 3000, backoffMaxMs: 60000, backoffShedMs: 10000, coalesceMs: 300, maxBatch: 8, maxBatchChars: 1800 }`（399–407）。
+
+---
+
+## C 隔离副本与候选包
+
+**E10 副本**
+- 原版只读取证副本 → `<原版目录>`（完整拷贝，未修改）。
+- 候选包 → `<候选包目录>`（基于原版拷贝后仅作 §E11 改动）。
+
+**E11 改动清单（5 文件 +126/−5）**
+- 新增 `settings-shim.js`（105 行）：sync 不可用时映射到 `storage.local` 的 `ytds.cfg.` 前缀；`get/set/remove` 语义与对象默认值保持；首次失败即切换并缓存判定。
+- `background.js`：顶部 `importScripts("settings-shim.js")`；`storage.onChanged` 增加对 `area === "local"` 且键带前缀的归一（不伪造 native 事件）。
+- `manifest.json`：`content_scripts` 中注入 `settings-shim.js`（仅 `content.js` 那条；MAIN world 的 `inject.js` 不加）；JSON 解析校验通过。
+- `popup.html` / `options.html`：各加一行 `<script src="settings-shim.js">`（置于其他脚本之前）。
+
+**E12 哈希（SHA-256 前 16 位）**
+
+| 文件 | 原版 | 候选 |
+|---|---|---|
+| `background.js` | `A8F35E131B2A2762` | `54FD061DB4F99971` |
+| `manifest.json` | `BA4A66207A3DD72E` | `581D2600BB8925E1` |
+| `popup.html` | `E677315EAB15B82B` | `3EA3C02234B2A9B6` |
+| `options.html` | `FE3D527FE6892B5D` | `EB0B2F9A380234C2` |
+| `settings-shim.js` | — | `FFAEB6ECA27C966E` |
+
+`git diff --no-index --stat` 汇总：5 files changed, 126 insertions(+), 5 deletions(-)。
+
+**E13 正式环境零写入**
+- 正式 Vault、原版扩展目录、Bridge 配置、既有凭据：本轮**未创建/修改/删除**任何文件；未改代理/DNS、未清缓存、未开调试端口、未安装依赖。
+
+---
+
+## D 模拟验证（Node 22 + VM + mock fetch）
+
+方法：VM 载入 `background.js`（含 `importScripts`），桩实现 `chrome.storage.{local,sync,session}`、`chrome.runtime.lastError`、`permissions`；`fetch` 由 mock 完全替代（不触网）。可切换「sync 会返回 `"sync" is not available in this instance of Chrome`」以模拟 Electron。harness 仅暴露内部函数，产品源码不因测试而改动；请求日志对 `Authorization` 记为 `Bearer <redacted>`。
+
+**E14 用例结果（两次完整运行，第二次 14/14）**
+
+| 用例 | 断言摘要 | 结果 |
+|---|---|---|
+| S0 | 原版 + sync 不可用 → `engine:"auto"`、`resolveByo` 报 `noProvider` | PASS |
+| S1 | 适配版读回 `ytds.cfg.*` → endpoint `https://api.siliconflow.cn/v1`、模型正确 | PASS |
+| S2 | URL `…/v1/chat/completions`、POST、头 `Content-Type`+`Authorization`、体 `model/stream:false/temperature:0.2/2 messages`、输出 `你好，世界` | PASS |
+| S3 | 401 → `code:"auth"`、`authFailed:true`、仅 1 次请求 | PASS |
+| S4 | 429 → `rateLimited:true`、`code:"limited"`、`backoffMs>0`、`gateUntil` 已置 | PASS |
+| S5 | 500 → `code:"server"` | PASS |
+| S6 | 空内容 → `badShape:true` | PASS |
+| S7 | 仅 `reasoning_content` → `code:"reasoning"` | PASS |
+| S8 | 同句二次调用命中缓存，`requests:1`，ns `byo:siliconflow:m:-:-` | PASS |
+| S9 | 重启后 `engine/byoProvider` 仍为 `byo`/`siliconflow` | PASS |
+| S10 | local 前缀变更 → `cfg.byoProvider` 更新、缓存 ns 变更 | PASS |
+| S11 | sync 区无 key、请求日志无 key、`Authorization` 仅记存在 | PASS |
+| S12 | 多行形状失败二分重试，3 次请求后结果 `["你好","世界"]` | PASS |
+| S13 | 挂起 → 2 次请求、90.99 s 后 `netfail`（45 s 超时 + 一次重试） | PASS |
+
+- 运行命令形态：`node run.js`（本地），退出码 `0`；结果写入本地 `results.json`（含本地路径，不上传）。
+- S13 时长实测 `90994 ms`，与「45 s × 2」一致；据此在报告中标注最坏 90 s。
+
+**E15 未做（明确）**
+- 任何真实 SiliconFlow 请求（无 key、无费用授权）。
+- 隔离 Vault 内加载候选包、播放/seek/刷新/Media Extended 共存验证。
+
+---
+
+## E 官方资料核对（只读）
+
+**E16 BYO 教程**
+- `gythiro.github.io/yt-dual-subs/guide.html?lang=zh`：提供方列表选择、「站点」行、key 粘贴、「用我的 Key 拉取模型」、「保存并测通」；自定义地址接受 Base URL 或完整 endpoint，`http://` 仅限回环。
+
+**E17 价格与限额**
+- `siliconflow.cn/pricing`：`Qwen/Qwen2.5-7B-Instruct` 当前「免费/免费」（中国站）。
+- `siliconflow.com/zh/models/qwen2-5-7b-instruct`：国际站 $0.05 / M 输入、$0.05 / M 输出；上下文 33K、最大输出 4K。
+- `docs.siliconflow.cn` Rate Limits：语言模型 RPM 1000–10000、TPM 5 万–500 万；免费模型为固定额度、按账户按模型，超限 429。
+
+---
+
+## F 门禁与交付自检
+
+**E18 precheck / history-scan**
+- `precheck.ps1 -AllowPath '.ai/tasks/','.ai/reports/','.ai/evidence/'` → `RESULT: PASS`
+- `history-scan.ps1 -Branch task/OBWEB-20261129-01 -AllowPath …` → `RESULT: PASS`（仅本分支新增提交）
+
+**E19 脱敏自检**
+- 报告/日志不含：真实绝对路径、分区 id、扩展 id、账号、key、Cookie、字幕原文、截图。
+- 第三方扩展源码、harness 源码、`results.json` 仅留本地，未进入公开仓。
+
+**E20 结果口径**
+- AC-4 未获授权 → `BLOCKED`，不计入 PASS；AC-1/2/3/5 有可复核证据；总结果 `PARTIAL`。
