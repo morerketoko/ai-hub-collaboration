@@ -35,19 +35,20 @@ acceptance:
   - "AC-6 公开材料人工复查及 precheck/history-scan 零违规，私人内容仅本地待授权"
   - "AC-7 远程回读、无原始聊天上传、无配置覆盖、无 main 改动"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
 result: PARTIAL
 branch: task/AH-P13-B
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T14:48:44+08:00"
-artifact_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
-receipt_sha: ea6ce33ee4b9ac1003c773dc6f3da63f2cddece7
-remote_head_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
-head_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
-updated_at: "2026-11-28T15:12:25+08:00"
+artifact_sha: 928dac7fd2cfa220cce1d0363a76caa577d40376
+receipt_sha: b7f18d6fdc0a64aba50a3ceab350b9a1aff54b59
+remote_head_sha: 928dac7fd2cfa220cce1d0363a76caa577d40376
+head_sha: 928dac7fd2cfa220cce1d0363a76caa577d40376
+updated_at: "2026-11-28T15:16:46+08:00"
 ---
+
 
 
 
@@ -73,3 +74,4 @@ updated_at: "2026-11-28T15:12:25+08:00"
 
 | 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；保留原始回执 |
 | 2026-11-28 15:12 | RUNNING | doubao |  |
+| 2026-11-28 15:16 | SUBMITTED | doubao |  |
