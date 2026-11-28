@@ -25,7 +25,7 @@ acceptance:
   - "同源候选保留为普通 Markdown，不重复整个解析；不触碰 KG 原生状态或成绩，不把候选标记为已作答"
   - "脱敏回执记录新增/跳过、关联、候选保留、读回、是否自动触发，明确实际限制，不公开私人内容"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/KH-NOTE-02
 issue: none
@@ -35,7 +35,7 @@ artifact_sha: 6d019858e83f6e63e15cdc1a149bf87fbcb0e185
 receipt_sha: 96099baff1a0f8ca4f4db5db9e6818cb553271f7
 remote_head_sha: 13df62141298bb3818d53fdc4e8e620a154429ec
 head_sha: 6d019858e83f6e63e15cdc1a149bf87fbcb0e185
-updated_at: "2026-11-29T00:38:02+08:00"
+updated_at: "2026-11-29T00:58:02+08:00"
 ---
 
 
@@ -50,3 +50,6 @@ updated_at: "2026-11-29T00:38:02+08:00"
 | 2026-11-29 00:36 | CLAIMED | doubao |  |
 | 2026-11-29 00:37 | RUNNING | doubao |  |
 | 2026-11-29 00:38 | SUBMITTED | doubao |  |
+
+## R1 上游独立审查
+ACCEPTED / PASS，详见 REVIEW.md。保留原回执。
