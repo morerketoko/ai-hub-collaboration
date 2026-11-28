@@ -26,19 +26,20 @@ acceptance:
   - "仅初始化新仓必要说明与最小交付规则，不复制任何真实资产或原库历史"
   - "回报固定仓库标识、初始 commit SHA、可见性和可用发布门禁；无需新开发"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/KH-SETUP-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T20:05:45+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: fe5d0b63305d4495fb7883ae416aa6a0de491b51
+receipt_sha: e209bb3368fe7c13a23bb1936e2f10ed01a15857
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T20:07:51+08:00"
+head_sha: fe5d0b63305d4495fb7883ae416aa6a0de491b51
+updated_at: "2026-11-28T20:09:00+08:00"
 ---
+
 
 
 
@@ -57,3 +58,4 @@ updated_at: "2026-11-28T20:07:51+08:00"
 | 2026-11-28T20:01:41+08:00 | PENDING | chatgpt | 发布最小初始化任务 |
 | 2026-11-28 20:05 | CLAIMED | doubao |  |
 | 2026-11-28 20:07 | RUNNING | doubao |  |
+| 2026-11-28 20:09 | SUBMITTED | doubao |  |
