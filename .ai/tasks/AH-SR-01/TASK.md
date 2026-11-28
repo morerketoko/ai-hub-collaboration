@@ -32,7 +32,7 @@ acceptance:
   - "AC-6 按需查阅入口及增量更新机制，默认不启用定时任务"
   - "AC-7 独立分支回读、固定 SHA、无新增 Skill 或本地安装、main 不变"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/AH-SR-01
 issue: none
@@ -43,7 +43,7 @@ artifact_sha: 4024186d980d51fe01cbed6f5f10bccf0144dd96
 receipt_sha: 7416ab8355fe9f977424e1344ef401f2fc727c19
 remote_head_sha: ec6f543fc2026b432f97fae8f8cbc1c04757b78c
 head_sha: 4024186d980d51fe01cbed6f5f10bccf0144dd96
-updated_at: "2026-11-28T04:35:21+08:00"
+updated_at: "2026-11-29T00:27:01+08:00"
 ---
 
 
@@ -70,3 +70,6 @@ updated_at: "2026-11-28T04:35:21+08:00"
 | 2026-11-28 04:28 | CLAIMED | dsh |  |
 | 2026-11-28 04:29 | RUNNING | dsh |  |
 | 2026-11-28 04:35 | SUBMITTED | dsh |  |
+
+## R1 上游独立审查
+ACCEPTED / PASS，详见 REVIEW.md。保留原回执。
