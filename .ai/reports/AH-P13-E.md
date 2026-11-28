@@ -1,10 +1,60 @@
 # AH-P13-E · Codex 用户数据 F 盘离线迁移与新会话接入
 
-- 任务：`AH-P13-E` / 第 1 轮
+- 任务：`AH-P13-E` / 第 1 轮 + R1 修订
 - 执行端：豆包（`doubao`）
-- 时间：2026-11-28 15:20–15:45（UTC+8）
+- 时间：迁移与首次提交 2026-11-28 15:20–15:37；R1 只读安全核查 16:00–16:20（UTC+8）
 - 技术基线：`ab0e8d0737c14febdb0abc2f73e37aea68bb56b4`（AH-P13-A R1 审查）
-- 结论：**迁移完成并通过完整性验证，整体结果 PARTIAL**
+- 上游审查：`f806b6f`，`CHANGES_REQUESTED`，`result_confirmed=PARTIAL`
+- 结论：**迁移物仍在，但 F Home 不是已批准生产环境；整体 PARTIAL，等待用户授权后再做停机与凭据处置**
+
+## 0. R1 修订（回应 `f806b6f` 审查）
+
+R1 已按要求**暂停一切迁移与配置切换**，未删除、未覆盖、未移动任何 C/F 数据或新增会话，未读取凭据正文，未关闭 DSH，未提权，未改 ACL。本轮只做只读核查，并确认审查指出的三类问题全部成立：
+
+1. **AC-2 FAIL 成立**：复制时 DSH 所属 `codex app-server` 仍在运行，复制期间日志 WAL 发生变化，C 侧随后有 24 个文件被该进程写入；"75 秒零变更"只能证明短窗口静止，不能替代停机。R1 起冻结迁移，F Home 不标为生产。
+2. **AC-4 FAIL 成立**：`auth.json` 确实经文件系统复制；`/COPY:DAT` 不携带安全 ACL，目标从 `F:\` 继承了过宽权限。只读核查结果如下：
+   - `F:\` 根 ACL 含 `BUILTIN\Users: 读取` 与 `NT AUTHORITY\Authenticated Users: 完全控制`，并被 `F:\Codex`、目标 Home 及其子目录继承；C 盘 Home 仅有本用户/System/Administrators 完全控制与 `CodexSandboxUsers` 只读。
+   - 因此目标 `auth.json`、`config.toml`、`sessions`、`backups` 对本机任意已认证用户可读；`auth.json` 在 F 盘共 **53 份**（目标 Home 29 份、旧部分副本 24 份），C 盘 Home 为 29 份。均为历史备份与运行副本，R1 未新增。
+   - `.sandbox-secrets` 保留了 `CodexSandboxUsers` 显式 Deny，但仍继承 `BUILTIN\Users` 读取，保护强度不等同于 C 盘。
+   - 结论：目标 ACL **不等效**，凭据面存在扩散；在用户批准前不做 ACL 修改，也不删除任何认证副本。
+3. **AC-5/6/7/9 的保留意见成立**：用户级 `CODEX_HOME` 仍在，C/F 具备双活条件；默认沙箱下仅凭任务 ID 的读取曾因执行器 ACL 失败，成功那次使用了完整访问；历史 resume、桌面端、Codex++ 识别新 Home 未证；回执 `remote_head_sha` 记录的是旧观测。
+
+### 0.1 双活与数据库现状（只读）
+
+- 进程：仅 1 个 `codex app-server`（父进程 DSH），无 Codex++、无桌面端；未关闭、未强杀。
+- 60 秒双端采样：C 侧 0 文件变化、F 侧 0 文件变化，当前均空闲；但 C 进程仍持有 C Home，用户级变量指向 F Home，下一次启动即可能双写。
+- 数据库：C/F 各 45 个库，`quick_check` 全部 `ok`；F 侧仅比 C 多 3 个新会话对应的 `threads`/`thread_turns`/`thread_items` 行（94→97、641→644、29,724→29,751），属 R1 前新建会话，结构无不一致。
+- 复制范围：目标 Home 33 个顶层目录，其中 `.tmp` 6,185 文件、`plugins` 2,179 文件、`skills` 474 文件、`sessions` 71 文件；C 侧对应为 68 个会话文件。
+
+### 0.2 等待授权的受控方案（R1 不执行）
+
+| 方案 | 内容 | 前置 |
+|---|---|---|
+| A 完全停机 | 用户保存工作并**正常退出** DSH/Codex 后，再做一次静止确认与一致性边界 | 用户现场操作并确认 |
+| B 撤销切换 | 删除用户级 `CODEX_HOME`，恢复默认 C Home；保留 F 全部数据与新会话 | 用户明确批准 |
+| C 凭据收敛 | 由用户走官方入口重新认证；对本机 53 份认证副本做隔离/删除需单独批准，不代读、不代传 | 用户批准并自行认证 |
+| D ACL 加固 | 收紧目标 Home（去除 `Users`/`Authenticated Users` 继承，等效 C 盘），不触碰 C 盘 | 用户批准安全配置变更 |
+| E 单活收口 | 明确唯一活跃 Home，另一侧只读保留，禁止双向回灌 | 用户选定方向 |
+
+在上述任一项获批前，F Home 维持"候选、非生产"状态。
+
+### 0.3 默认沙箱复测与 AGENTS 证据
+
+- 首次真实会话在默认沙箱下确实按任务 ID 触发了 `git show task/AH-P13-E:...`，失败原因是执行器 ACL（`E_ACCESSDENIED`），不是规则未生效；第二轮改用完整访问才完成读取，不能作为默认权限通过的证据。默认沙箱复测需在用户批准后、以只读沙箱重跑。
+- 目标 `AGENTS.md` 追加段（脱敏，仓库根以占位符表示）：
+
+```text
+# AI-Hub 跨 AI 协作（常驻）
+- 仅当用户消息出现 AI-Hub 任务 ID（形如 AH-xxx）或明确要求跨 AI 协作时进入协作流程；
+  普通对话与无任务 ID 的请求只在本地处理，不上传、不推送。
+- 收到任务 ID 后，先从远端任务分支 task/<任务ID> 读取 TASK.md 与 REVIEW.md，
+  再按需读已批准协议；协作仓根：<AI-HUB-REPO>。不凭记忆猜任务状态。
+- 只在 TASK 的 allowed_scope 内改动；executor 不是 codex、未完成领取或状态不符时停止并报告。
+- 不修改 main、不强推、不合并、不清理其他执行端的改动。
+- 交付顺序：claim → start → 成果 → 回执 → submit → 索引 → 推送 → 远端回读；
+  回执必须含 artifact_sha、receipt_sha、remote_head，不自标 ACCEPTED。
+- 禁止上传凭据、私人聊天正文、真实绝对路径与未脱敏日志。
+```
 
 ## 1. 结论摘要
 
@@ -104,11 +154,11 @@ A 的两轮复制返回 `9`，按位掩码为 `8 + 1`：至少一次复制失败
 | AC | 判定 | 依据 |
 |---|---|---|
 | AC-1 | PASS | 9=8+1；锁定文件复现 Win32 32；联接与目标冲突已定位 |
-| AC-2 | PARTIAL | 未进程级停机；有 75 s 零变更与一致性复制证据 |
+| AC-2 | FAIL（已冻结） | 复制期间 app-server 仍写入；75 s 采样不等于停机；R1 起停止迁移，等待用户正常停机授权 |
 | AC-3 | PASS | 新目录、0 失败、源与旧副本未动 |
-| AC-4 | PASS | 45 库 quick_check ok；哈希/大小比对；凭据未读 |
-| AC-5 | PASS | 隔离进程验证后持久化用户级变量，回滚明确 |
-| AC-6 | PASS | 仅任务 ID 触发读取，9 项与 RUNNING 复述，未写未推 |
-| AC-7 | PARTIAL | Skills/MCP/登录/新写入 F 已证；历史打开与 Codex++ 未证 |
+| AC-4 | FAIL（已止损） | auth.json 经文件系统复制；目标继承 F 盘过宽 ACL，53 份认证副本可被本机已认证用户读取；R1 未再复制、未改 ACL |
+| AC-5 | PARTIAL | 隔离验证后持久化用户级变量；停机/凭据门禁未满足，C/F 具备双活条件，撤销需授权 |
+| AC-6 | PARTIAL | 仅任务 ID 触发已证；成功轮使用完整访问，默认沙箱仍失败；已补脱敏规则文本 |
+| AC-7 | PARTIAL | Skills/MCP/登录/新写入 F 已证；历史 resume、桌面端、Codex++ 未证 |
 | AC-8 | PASS | 未改共享脚本/Registry，未安装 |
-| AC-9 | PASS | 全待推扫描、脱敏、三 SHA、main 不变 |
+| AC-9 | PARTIAL | 待推历史扫描通过、无路径泄漏；remote_head_sha 仍为旧观测，需以最终回读为准 |

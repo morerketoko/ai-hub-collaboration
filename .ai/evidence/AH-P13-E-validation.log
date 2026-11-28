@@ -51,3 +51,20 @@ directory_junction_created=false
 main_write=false
 force_push=false
 private_chat_uploaded=false
+
+# R1 read-only security audit (2026-11-28 16:00-16:20 +08:00)
+r1_freeze=true action=no_migration_no_config_switch_no_delete_no_overwrite_no_acl_change
+[r1-acl-f-root] observed=BUILTIN\Users:ReadAndExecute,Authenticated Users:FullControl inherited=true source=drive_root
+[r1-acl-c-home] observed=owner_full,system_full,administrators_full,CodexSandboxUsers_read no_users_ace=true
+[r1-acl-f-home] observed=inherits_users_read,authenticated_users_full equivalent_to_c=false
+[r1-acl-secrets] observed=explicit_deny_codex_sandbox_users=true inherited_users_read=true equivalent_to_c=false
+[r1-auth] observed=live_file_size=78 copies_f_total=53 copies_f_home=29 copies_c_home=29 content_read=false
+[r1-secret-categories] observed=auth_json,auth_locks,cap_sid,sandbox_secrets,mcp_oauth_locks,config_with_gateway categories_only=true
+[r1-processes] observed=codex_app_server=1 parent=DSH codexpp=0 desktop=0 killed=false
+[r1-dual-active-sample] observed=interval=60s c_changed=0 f_changed=0 state=idle_but_two_homes_configured
+[r1-db] observed=db_total=45 quick_check_ok=45 quick_check_bad=0
+[r1-db-diff] observed=state_5.threads=94/97 thread_history.thread_turns=641/644 thread_items=29724/29751 cause=3_new_sessions
+[r1-db-write] observed=repair=false vacuum=false write=false
+[r1-agents-text] observed=redacted_block_published=true path_placeholder=true
+[r1-default-sandbox] observed=task_id_triggered=true exec_failed=E_ACCESSDENIED default_permission_pass=false
+[r1-pending] observed=awaiting_user_authorization:full_stop,env_rollback,credential_containment,acl_hardening,single_home
