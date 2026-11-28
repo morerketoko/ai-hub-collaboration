@@ -28,7 +28,7 @@ acceptance:
   - "AC-04 真实入库门禁检查、单篇 owner 审批申请，未批准则 BLOCKED"
   - "AC-05 固定 SHA、脱敏报告、回执与远端回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/KA-VL-01
 issue: none
@@ -39,7 +39,7 @@ artifact_sha: 707869e7abb9dc66fe4d098883bb58a17ebf005c
 receipt_sha: dcf0a8307d27d7b91611f701c9313b0b77742bbe
 remote_head_sha: dcf0a8307d27d7b91611f701c9313b0b77742bbe
 head_sha: 707869e7abb9dc66fe4d098883bb58a17ebf005c
-updated_at: "2026-11-28T16:14:10+08:00"
+updated_at: "2026-11-28T16:52:28+08:00"
 ---
 
 
@@ -57,3 +57,4 @@ updated_at: "2026-11-28T16:14:10+08:00"
 | 2026-11-28 16:07 | CLAIMED | doubao |  |
 | 2026-11-28 16:07 | RUNNING | doubao |  |
 | 2026-11-28 16:14 | SUBMITTED | doubao |  |
+| 上游复审 | ACCEPTED | chatgpt | REVIEW.md；PARTIAL，真实写入仍禁止 |
