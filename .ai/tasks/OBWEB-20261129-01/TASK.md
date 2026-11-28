@@ -5,11 +5,11 @@ executor: doubao
 objective: "复用 yt-dual-subs BYO 接入 SiliconFlow OpenAI 兼容翻译，隔离验证字幕与配置持久化"
 base_commit: ff77458632cf671f79f3838371229f522eb82414
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ff77458632cf671f79f3838371229f522eb82414/docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ff77458632cf671f79f3838371229f522eb82414/.ai/tasks/OBWEB-20261128-02/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/d3951a67778e169d049881b39e79df3c0aead426/.ai/reports/OBWEB-20261128-02.md
-  - https://gythiro.github.io/yt-dual-subs/guide.html?lang=zh
-  - https://docs.siliconflow.cn/docs/api/chat-completions-post
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ff77458632cf671f79f3838371229f522eb82414/docs/collab/COLLAB_PROTOCOL_v1.2.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ff77458632cf671f79f3838371229f522eb82414/.ai/tasks/OBWEB-20261128-02/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/d3951a67778e169d049881b39e79df3c0aead426/.ai/reports/OBWEB-20261128-02.md"
+  - "https://gythiro.github.io/yt-dual-subs/guide.html?lang=zh"
+  - "https://docs.siliconflow.cn/docs/api/chat-completions-post"
 allowed_scope:
   - .ai/tasks/OBWEB-20261129-01/
   - .ai/reports/OBWEB-20261129-01.md
@@ -33,19 +33,20 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/OBWEB-20261129-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-29T00:33:31+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-29T00:37:12+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-29T00:37:12+08:00"
 ---
+
 
 # SiliconFlow 字幕翻译接入 · MVP
 
@@ -61,3 +62,4 @@ updated_at: "2026-11-29T00:33:31+08:00"
 
 ## 交付
 公开仓只放脱敏工程摘要与模拟测试证据，不上传第三方扩展源码、原字幕、凭据、个人路径或截图。前序历史已含不必要环境标识，禁止擅自改历史；新提交人工脱敏复核并通过既有 precheck/history-scan/URL/visibility/branch 门禁，发现阻塞停止，不绕过。按 v1.2 三 SHA 交成果、标准回执（changed/evidence/artifacts/not_done/open_questions 等）、状态索引及远端回读。仅本任务分支，main 不动；返回 ID、结果、SHA、链接、阻塞。暂缓 Bilibili、沉浸式翻译及豆包扩展移植。
+| 2026-11-29 00:37 | CLAIMED | doubao |  |
