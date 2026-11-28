@@ -1,16 +1,16 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T01:09:17+08:00",
+  "generated_at": "2026-11-29T01:09:46+08:00",
   "root": ".ai/tasks",
   "count": 5,
   "by_status": {
-    "BLOCKED": 0,
-    "PENDING": 0,
-    "ACCEPTED": 3,
-    "SUBMITTED": 1,
     "REVIEWING": 0,
-    "RUNNING": 0,
+    "PENDING": 0,
     "CLAIMED": 0,
+    "ACCEPTED": 3,
+    "RUNNING": 0,
+    "BLOCKED": 0,
+    "SUBMITTED": 1,
     "CHANGES_REQUESTED": 1
   },
   "tasks": [
@@ -77,7 +77,7 @@
       "branch": "task/OBWEB-20261129-01",
       "artifact_sha": "621319e539b9e33122e17c42fb24628403fc00e4",
       "receipt_sha": "cbd8fd72b1033ae3eaeff511221c305668b7f269",
-      "updated": "2026-11-29T01:09:14+08:00"
+      "updated": "2026-11-29T01:12:30+08:00"
     }
   ]
 }
