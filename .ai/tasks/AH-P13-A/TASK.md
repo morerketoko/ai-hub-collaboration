@@ -36,19 +36,20 @@ acceptance:
   - "AC-7 负面验证错误角色、过期基线、并发领取、非快进、敏感历史、URL 不一致均安全停止"
   - "AC-8 脱敏交付、无覆盖、无 main 变更，实际测试证据和回滚说明"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-P13-A
 issue: none
 supersedes: 
 claimed_by: codex
 claimed_at: "2026-11-28T15:04:31+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T15:05:37+08:00"
+artifact_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
+receipt_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
+remote_head_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
+head_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
+updated_at: "2026-11-28T15:15:34+08:00"
 ---
+
 
 
 
@@ -68,3 +69,4 @@ updated_at: "2026-11-28T15:05:37+08:00"
 先查已有本地规范和实际工作区状态，使用独立 clone/worktree，不触碰他端未提交修改。fetch/push URL 一致且唯一、目标公开仓、白名单、precheck 与 history-scan 必须通过；检查所有待推历史，人工复核脱敏工程摘要，不仅靠正则。不得上传真实私人路径、聊天原文、密钥、私人 Skill 正文、私有来源链接。敏感内容仅留本机，待单独授权。CHECKPOINT 领取必须与远端 HEAD 一致，先推领取并回读确认，再 RUNNING；冲突或非快进立即停，不强推。沿用 v1.2 三 SHA 和回执，真实命令、退出码、证据范围及 PASS/PARTIAL/FAIL/BLOCKED；全新会话或真实测试无法完成时明确 PARTIAL，不伪造。交付后置 SUBMITTED，等待 ChatGPT 审查，不自验收。禁止自动合并 main。报告前后对现有配置、共享主副本、main 做非敏感状态比对。
 | 2026-11-28 15:04 | CLAIMED | codex |  |
 | 2026-11-28 15:05 | RUNNING | codex |  |
+| 2026-11-28 15:15 | SUBMITTED | codex |  |
