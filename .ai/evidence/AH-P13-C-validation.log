@@ -1,0 +1,84 @@
+# AH-P13-C validation evidence
+schema: ai-hub/evidence/1.0
+generated_at: 2026-11-28T14:58:23+08:00
+task_id: AH-P13-C
+executor: dsh
+branch: task/AH-P13-C
+base_commit: 534a9a024360ebd6c9bf5dc6e8651ca65d46270c
+root: F:\dsh试验工作区\ah-p13-c\repo
+
+## E1 repo / branch / head
+branch=task/AH-P13-C
+head=dab98fff1478a16820e43304872e209644828cb3
+commits:
+  dab98ff chore(ah-p13-c): start task by dsh
+  85aae67 chore(ah-p13-c): claim task by dsh
+  3410819 checkpoint(AH-P13-C): publish Codex integration and shared context task
+
+## E2 worktree (untracked deliverables before commit)
+?? .ai/reports/AH-P13-C.md
+?? .ai/tasks/AH-P13-C/incremental-proposal.md
+
+## E3 deliverable SHA256
+B3AC50384C39C0B286D81625F9D8F74CCB12AF1E9B2BA1F65CAD42061EDFDDB6  .ai/reports/AH-P13-C.md
+F1B59EBE38E9C210B8C19873CC6D3DF0473CF7EFA45B722A9FBBE72F276923F9  .ai/tasks/AH-P13-C/incremental-proposal.md
+
+## E4 sizes (bytes)
+13155  .ai/reports/AH-P13-C.md
+4729   .ai/tasks/AH-P13-C/incremental-proposal.md
+
+## E5 remotes (ls-remote, read-only)
+0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+dab98fff1478a16820e43304872e209644828cb3	refs/heads/task/AH-P13-C
+
+## E6 production assets unchanged (read-only hash before/after)
+B0FFF30D7FB76D40F317ABAAABDB987DA2D017BDF23B7EFF7B881D3FDA4BEAA3  5115   F:\DSH\home\profiles\desktop\cordis.patch.yml
+2542122AD8DBA7D2F2D132BCA1970E4A1E9D0398EADDAAE1DFC7817CD78A42FF  16971  F:\DSH\home\AGENTS.md
+245AB829352C92840A597A65D1AA84050A4E2B8BADD1920B488957CE989A194A  11737  F:\AI-Hub\skills\_registry.json
+961DA27BDD80B9DD6F9643D2344D15258E3A76B4286359587F56B79252B31DAF  1838   F:\AI-Hub\memory\INDEX.md
+
+## E7 audit reads (all read-only; no writes outside allowed_scope)
+16971   F:\DSH\home\AGENTS.md (201 lines, collab section 153-201)
+3556    C:\Users\DIY\.codex\AGENTS.md
+25939   F:\AI-Hub\memory\*.md (8 volumes)
+11737   F:\AI-Hub\skills\_registry.json (21 entries, A-E)
+5813    docs/phase1/SKILLS_COMPATIBILITY.md
+3211    docs/phase1/MEMORY_INTEGRATION.md
+19763   docs/collab/COLLAB_PROTOCOL_v1.2.md
+reports via fixed SHA: 40910e83 (AH-P12-D), a0ea15a9 (AH-SR-01), 5fccfba0 (AH-SR-02)
+C:\Users\DIY\.codex\thread_history_1.sqlite 122 MB — entry/size only, body NOT read
+
+## E8 history archive accessibility
+codex_session_db_present=true size_mb=122 body_read=false reason=no per-record authorization in TASK
+dsh_session_dir_present=true body_read=false
+verdict=PARTIAL (entry-level audit only)
+
+## E9 skills counts (different definitions, not comparable)
+registry_entries=21 (hub _registry.json)
+dsh_inventory=61 (AH-SR-01, five sources)
+doubao_inventory=118 (AH-SR-02, 99+13+6)
+codex_local=10 (incl .system)
+dsh_local=14
+
+## E10 desensitization scan
+patterns: sk- , Bearer , Cookie , Set-Cookie , private absolute user dirs
+hits_in_report=7 (only the §7 statements that say these categories are absent)
+hits_in_proposal=2 (same category)
+private_chat_text=0
+credentials_read=0
+third_party_extension_source=0
+
+## E11 boundaries honored
+dependencies_installed=0
+background_jobs_started=0
+paid_api_calls=0
+scheduler_changes=0
+main_branch_modified=false
+writes_outside_allowed_scope=0
+force_push=false
+
+## E12 gate results (filled at submit time)
+precheck=PASS (adapters/doubao/precheck.ps1, exit 0)
+history_scan=PASS (base 34108191..dab98ff, 2 commits clean, exit 0)
+push=PENDING
+readback=PENDING
