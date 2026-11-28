@@ -30,19 +30,21 @@ acceptance:
   - "用隔离合成任务验证自动发现、非交互启动能力、正常新增与回执；不触真实库试写、不重复旧任务；实际不可用的自动启动如实标 PARTIAL"
   - "复用现有 Skill/脚本，最小修改；公开回执只脱敏工程结果，不增加不必要测试；仅已验证部分启用"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/KH-AUTO-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T23:40:34+08:00"
-artifact_sha: 73d30b4184397775e4f28d8760617e13985cc56b
-receipt_sha: 1265346d75685e83e483dc0ca28edc038b6464bd
-remote_head_sha: 1265346d75685e83e483dc0ca28edc038b6464bd
-head_sha: 73d30b4184397775e4f28d8760617e13985cc56b
-updated_at: "2026-11-29T00:27:01+08:00"
+artifact_sha: 5d041dbdd3c5158e37416348f3c665caf576a74e
+receipt_sha: f1d71eb26e98f18d68a5a054f158c7bc80032cc1
+remote_head_sha: 475e1e2bc9820badfe3d9c8d314386699d3389cd
+head_sha: 5d041dbdd3c5158e37416348f3c665caf576a74e
+updated_at: "2026-11-29T00:42:37+08:00"
 ---
+
+
 
 
 
@@ -89,3 +91,5 @@ CHANGES_REQUESTED / PARTIAL。已实际发布的私有快照与每小时只读�
 
 ## R2 上游独立审查
 CHANGES_REQUESTED / PARTIAL，详见 REVIEW.md。保留原回执。
+| 2026-11-29 00:42 | RUNNING | doubao |  |
+| 2026-11-29 00:42 | SUBMITTED | doubao |  |
