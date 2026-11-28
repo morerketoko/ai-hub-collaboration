@@ -1,0 +1,57 @@
+{
+  "schema": "kh-handoff-publish-record/v1",
+  "task_id": "KH-PILOT-02",
+  "record_role": "external-binding",
+  "package": {
+    "package_id": "SYN-CH-02",
+    "classification": "SYNTHETIC",
+    "repo": "morerketoko/knowledge-handoff",
+    "repo_visibility": "private",
+    "branch": "task/KH-PILOT-02",
+    "branch_kind": "clean-initial-baseline",
+    "commit": "3e1fe0eac9fec28d7d79f60b58939fefc3e54306",
+    "root_path": "packages/kh-pilot-02/",
+    "files": [
+      {
+        "path": "packages/kh-pilot-02/SYNTHETIC-ch-02.md",
+        "bytes": 1183,
+        "sha256": "2b5392422594e9fdd59cd2d0821feef0cc35caeb729e7aa754cb52d6ea071211",
+        "role": "payload"
+      },
+      {
+        "path": "packages/kh-pilot-02/envelope.json",
+        "bytes": 1269,
+        "sha256": "23a10cc551ff2e013c5e6cd7ad1bb66ae65ebd2a0a1afa2c9c6bf860f9155fc6",
+        "role": "envelope"
+      }
+    ],
+    "task_scope": "KH-PILOT-02",
+    "authorized_scope": "packages/kh-pilot-02/",
+    "expires_at": "2026-12-05T23:59:59+08:00",
+    "idempotency_key": "KH-PILOT-02/SYN-CH-02/2b539242",
+    "allowed_actions": [
+      "READ_ONLY_FETCH",
+      "BYTE_HASH_VERIFY"
+    ],
+    "enabled_in_this_version": [
+      "READ_ONLY_FETCH",
+      "BYTE_HASH_VERIFY"
+    ]
+  },
+  "publisher": {
+    "role": "issuer-upstream",
+    "agent": "chatgpt",
+    "channel": "github-connector-git-data-api"
+  },
+  "published_at": "2026-11-28T20:13:00+08:00",
+  "readback": {
+    "method": "fixed commit Contents API base64 decoded, SHA256 recalculated before and after ref",
+    "result": "both files bytes/hash match; private branch head verified; main unchanged"
+  },
+  "constraints": {
+    "baseline": "25f0139526b94e0bd9b4fc548ddde6d2a8f8f327",
+    "native_powershell_precheck": "not run by connector",
+    "native_powershell_history_scan": "not run by connector; actual added paths and one-commit history checked via API",
+    "scope": "synthetic-only; no real knowledge, Vault or KG writes"
+  }
+}
