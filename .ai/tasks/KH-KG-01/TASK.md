@@ -27,13 +27,20 @@ acceptance:
   - "若现有原生接口支持且有现成隔离环境，以合成例做一次最小验证；如无安全入口则保留普通 Markdown 候选，不开发新导入器"
   - "脱敏回执说明可用方式、真实限制、所需后续授权；不写真实 KG 或私人内容，不改变正常笔记交付与自动模式"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: SUBMITTED
+result: PASS
 branch: task/KH-KG-01
 issue: none
 claimed_by: doubao
 claimed_at: "2026-11-29T00:38:32+08:00"
-updated_at: "2026-11-29T00:38:32+08:00"
+artifact_sha: 568c49dc2a37a53f7d7439604f20a4f8414f3d1e
+receipt_sha: baa33f6bba92afa779514450f9de830a18175898
+remote_head_sha: 7a5fe599175397d487193a0a38d41692775de9e2
+head_sha: 568c49dc2a37a53f7d7439604f20a4f8414f3d1e
+updated_at: "2026-11-29T00:39:49+08:00"
 ---
+
+
 
 # 错题来源复用规则候选
 
@@ -49,3 +56,5 @@ updated_at: "2026-11-29T00:38:32+08:00"
 ## 执行与回执
 只读查看已存在的本地 Skill、KG 版本、插件说明、模板及必要配置结构；不上传真实配置、样例、私人文件名、真实路径、原文、哈希。交付一份脱敏规则文档，列出经验证的接口与字段语义、重复处理、回读方式及未验证边界；现成隔离环境存在且确有必要时仅做一次合成验证，不安装依赖、不新造导入器。无原生支持则提供最小 Markdown 候选规范与限制，完成即停止。不得改变 KH-AUTO-01 或既有已验收规则。公开同步仅本任务脱敏工程产物与索引，按协议 CHECKPOINT 与本地实际门禁执行，固定成果及回执 SHA。
 | 2026-11-29 00:38 | CLAIMED | doubao |  |
+| 2026-11-29 00:39 | RUNNING | doubao |  |
+| 2026-11-29 00:39 | SUBMITTED | doubao |  |
