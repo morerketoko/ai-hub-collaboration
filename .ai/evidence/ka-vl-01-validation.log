@@ -1,0 +1,63 @@
+KA-VL-01 验证日志（脱敏）
+执行端: doubao | 环境: Windows 10/11 本机, git 2.47.1, gh 2.94.0, Python 3.12 | 时间: 2026-11-28 (Asia/Shanghai)
+说明: 私人路径、真实文件名/正文、内容哈希值均不写入本文件；仅在私有审批材料中保留。
+
+§1 固定输入回读
+$ git -C <private-repo> rev-parse <pinned-commit>^{commit}
+exit 0 | a161a69abefd36b892e4a28934d3f9bac30f4aaf
+$ git -C <private-repo> rev-parse <pinned-commit>:<draft-path>
+exit 0 | 275e72fa686b53486907c90ae8b2ebe3b84696e6 （与任务书 blob 一致）
+$ git cat-file blob <pinned-commit>:<draft-path> | (python: len / utf-8 decode / sha256)
+exit 0 | bytes=6515 | utf-8=OK (3065 chars) | lines=67 | trailing_newline=true | tabs=0
+         sha256 已计算并与私有申请材料记录一致（公开不列值）
+$ git ls-tree <pinned-commit> <changes-inbox>
+exit 0 | 100644 blob 275e72f... <draft>.md
+        100644 blob 5bcb675... <inbox>/README.md
+结论: 草案为刻意不可执行的 .md，未被改写；importer 仅扫描 inbox/*.json（ka_changes.py:1518-1522），该文件不在扫描范围。
+
+§2 Skills 复用（Registry AH-SR-02 @ 5fccfba00d679ec0d019131f2718e710b3645c58）
+$ git show 5fccfba:.ai/tasks/AH-SR-02/skills-inventory.json | (match)
+exit 0 | doubao.user.github-checkpoint-sync / doubao.user.obsidian-markdown / doubao.user.video-note-exporter 均存在
+本地读取（<user-skills-root>/{github-checkpoint-sync,obsidian-markdown,video-note-exporter}/SKILL.md）
+exit 0 | 仅复用，未安装、未新增重复 Skill
+注 1: video-note-exporter 本地 4 个文件（SKILL.md / standalone-prompt.md / diagram.mjs / sync-note.ps1）；
+     其 §8 会自动提交并推送真实 vault 到 GitHub —— 本任务明文禁止真实镜像推送，**未调用其 §8 同步**，只采用排版/tag 规范。
+注 2: 该 Skill 要求时间锚点（[MM:SS]/?t=），草案无字幕/时间轴；按 §0.8 不得编造时间戳，因此未套用锚点模板。
+
+§3 私有仓身份与可见性
+$ gh repo view <private-repo> --json visibility,isPrivate,defaultBranchRef
+exit 0 | {"isPrivate":true,"visibility":"PRIVATE","defaultBranchRef":"main"}
+$ git -C <private-repo> remote -v
+exit 0 | fetch 与 push 同一 https URL（唯一 origin）
+结论: private=true，远端唯一，未改可见性。
+
+§4 真实库只读查重（只读，无写入）
+扫描范围: 真实 Vault 全库 *.md，文件数 4723；白名单根下 *.md，87 篇
+- 文件名匹配 Vibe|学习科学|可视化学习: 0
+- 正文匹配 “Vibe Learning”/视频 BV 号/“可视化学习”: 0
+- 候选名（<主题>笔记.md）大小写/Unicode 全库同名冲突: 0
+- 主题近义（Mayer/自我解释/提取练习/多媒体学习）标题: 0
+口径: 仅标题/关键词命中，duplicate_check=title-only ≠ 语义查重；语义重复仍需 owner 在独占窗口人工阅读判断。
+
+§5 合成 Vault 隔离预览（完全合成数据，不接触真实库）
+$ python <private-workspace>/ka_vl_synth.py
+exit 0 | checked 6 -> PASS 6 / FAIL 0
+  VL-S1 合成单篇 create 成功且字节一致 (exit=0, applied=1)
+  VL-S2 沙箱路径独立，未触碰真实库
+  VL-S3 同包重放零写、不重复记账 (noops=1, applied 仍=1)
+  VL-S4 目标已存在 → E_TARGET_EXISTS，原字节保留 (exit=3)
+  VL-S5 父目录 junction → E_LINK，链接外零写 (exit=3)
+  VL-S6 真实 Vault 零写自检
+说明: 使用 R2 修订后的 importer 与合成策略/合成信任锚；非真实草案、非真实审批。R2 尚未复审通过前，仅此隔离预览有效。
+
+§6 真实库门禁（fail-closed 证明）
+$ python <private-repo>/scripts/ka_changes.py round --dry-run --no-export --atlas <private-repo> --vault <real-vault>
+exit 4 | {"error":"E_POLICY_ANCHOR","detail":"缺仓外策略绑定…真实模式一律拒绝","status":"rejected"}
+$ git -C <private-repo> rev-parse HEAD
+exit 0 | 9133126ab9a176016f128d5162501d1226b1f12f （前后未变）
+结论: 未签发 owner 仓外 policy-anchor / 生产批准前，真实模式无法进入计划与写入；本轮零真实写入。
+
+§7 未执行 / 阻塞
+- 真实单篇 create: 未执行（BLOCKED）。原因: (a) R2 KA-P20-01 仍 CHANGES_REQUESTED；(b) owner 仓外信任锚与批准未签发；(c) 草案为主题研究型笔记，需 owner 明确批准分类例外。
+- 生产 hook / 15 分钟调度 / 自动导出 / 镜像推送: 未启用。
+- 真实草案内容未上传公开仓；公开报告仅含脱敏状态。
