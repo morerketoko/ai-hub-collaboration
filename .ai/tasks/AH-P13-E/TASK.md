@@ -5,10 +5,10 @@ executor: doubao
 objective: "Codex 用户数据 F 盘离线迁移与新会话接入验证"
 base_commit: ab0e8d0737c14febdb0abc2f73e37aea68bb56b4
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ab0e8d0737c14febdb0abc2f73e37aea68bb56b4/.ai/tasks/AH-P13-A/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ececcb6bbe4880ae8c33f1cd84585d457d88b756/.ai/tasks/AH-P13-A/MIGRATION_REPORT.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ececcb6bbe4880ae8c33f1cd84585d457d88b756/.ai/reports/AH-P13-A.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/ab0e8d0737c14febdb0abc2f73e37aea68bb56b4/docs/collab/COLLAB_PROTOCOL_v1.2.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ab0e8d0737c14febdb0abc2f73e37aea68bb56b4/.ai/tasks/AH-P13-A/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ececcb6bbe4880ae8c33f1cd84585d457d88b756/.ai/tasks/AH-P13-A/MIGRATION_REPORT.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ececcb6bbe4880ae8c33f1cd84585d457d88b756/.ai/reports/AH-P13-A.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/ab0e8d0737c14febdb0abc2f73e37aea68bb56b4/docs/collab/COLLAB_PROTOCOL_v1.2.md"
 allowed_scope:
   - .ai/tasks/AH-P13-E/
   - .ai/reports/AH-P13-E.md
@@ -35,19 +35,20 @@ acceptance:
   - "AC-8 不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务"
   - "AC-9 全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/AH-P13-E
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T15:19:24+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T15:21:43+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T15:21:43+08:00"
 ---
+
 
 # AH-P13-E · 离线迁移与新环境验证
 
@@ -81,3 +82,4 @@ updated_at: "2026-11-28T15:19:24+08:00"
 - AC-7：验证历史会话、实际 Skills、MCP、原生登录与 Codex++ 兼容、新写入实际落在 F 盘，未覆盖项诚实标注。
 - AC-8：不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务。
 - AC-9：全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变。
+| 2026-11-28 15:21 | CLAIMED | doubao |  |
