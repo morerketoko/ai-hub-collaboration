@@ -35,19 +35,21 @@ acceptance:
   - "AC-8 不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务"
   - "AC-9 全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/AH-P13-E
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T15:21:43+08:00"
-artifact_sha: c5265aa604440fcef19fb0b7b03f9bb109060cff
-receipt_sha: 03309fac970f305d6df6c736827080fae42f6b59
-remote_head_sha: 7ef21f71facf5c26a289ee03407d38f14b31eb36
-head_sha: c5265aa604440fcef19fb0b7b03f9bb109060cff
-updated_at: "2026-11-28T15:37:38+08:00"
+artifact_sha: 8a9524f7d2dd9d6748ba39b96ca157702bd3d5d9
+receipt_sha: 986984451942e68fdaefffd99022f53c3116c65c
+remote_head_sha: f806b6f2d3f42057904a435391978e8fd0a16e6a
+head_sha: 8a9524f7d2dd9d6748ba39b96ca157702bd3d5d9
+updated_at: "2026-11-28T15:51:51+08:00"
 ---
+
+
 
 
 
@@ -89,3 +91,5 @@ updated_at: "2026-11-28T15:37:38+08:00"
 | 2026-11-28 15:37 | SUBMITTED | doubao |  |
 
 | 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；原回执保留 |
+| 2026-11-28 15:51 | RUNNING | doubao |  |
+| 2026-11-28 15:51 | SUBMITTED | doubao |  |
