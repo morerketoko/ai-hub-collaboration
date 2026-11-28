@@ -1,0 +1,53 @@
+# AH-P13-E validation summary
+timestamp=2026-11-28T15:20:00+08:00..15:45:00+08:00
+
+[preflight-process] observed=codex_cli=0.171.0-alpha.13.2 codexpp=2.8.0 desktop=none app-server=1 parent=DSH
+[preflight-env] observed=user=empty machine=empty process=empty
+[preflight-space] observed=c_free=12.4GB f_free=255.4GB
+[preflight-source] observed=files=10037 dirs=4462 bytes=1144.98MiB
+[preflight-reparse] observed=junctions=1 path=plugins/cache/openai-bundled/chrome/latest
+[preflight-longpath] observed=max_path_len=211 threshold=260
+[preflight-acl] observed=root_owner_acl_ok sandbox_secrets_deny_for_sandbox_users=true
+[preflight-old-f-copy] observed=files=9929 bytes=845.89MiB untouched=true
+
+[robocopy-dryrun] exit=3 observed=files=10037 failed=0 extras=4
+[lock-probe] observed=guard_win32_error=32 name=ERROR_SHARING_VIOLATION
+[quiescence-sample] observed=interval=75s changed=0 files=10037
+[copy] exit=1 observed=files=10037 failed=0 bytes=1.118GiB elapsed=16s flags=E,XJ,COPY:DAT,DCOPY:DAT,R:2,W:2
+[copy-wal-recheck] observed=logs_wal_changed_during_copy=true action=sqlite_online_backup
+[copy-junction] observed=source_junction_followed=false target_real_dir_files=51 target_new_junction=false
+
+[verify-counts] observed=src=10088 dst=10088 after_materializing_junction=true
+[verify-sizes] observed=mismatch=0
+[verify-hashes] observed=hashed=10004 mismatch=2 paths=logs_2.sqlite-wal,logs_2.sqlite-shm
+[verify-locked] observed=unreadable_zero_byte=3 reason=sharing_violation
+[verify-sqlite] observed=databases=45 quick_check_ok=45 quick_check_bad=0
+[logs-snapshot] observed=quick_check=ok table_logs_rows=28593
+
+[isolated-home-test] observed=user_env=unset process_env=<F-CODEX-HOME> exit=0 reply=MIGRATION-OK session_written_to=F
+[persist-home] observed=user_env=<F-CODEX-HOME> machine_env=empty
+[rollback] observed=delete_user_env_CODEX_HOME then use_C_HOME no_machine_change
+
+[agents-before] observed=bytes=3556 sha256=F4CC2E3DA9418B95BBDA7317EBC22F84129DC949ABCFF13C45B369E89FDB1BF3
+[agents-after] observed=bytes=4520 sha256=E04D37B6F852AC4AA918C9628603D784871A026C33E34FC316AD5B1251D84570 appended_rules=6
+[agents-source-unchanged] observed=sha256=F4CC2E3DA9418B95BBDA7317EBC22F84129DC949ABCFF13C45B369E89FDB1BF3
+
+[new-session-id-only] observed=exit=0 read_task=true acceptance_items=9 status=RUNNING executor=doubao review=absent modified=false pushed=false
+[new-session-sandbox-note] observed=first_attempt_exit=0 read_task=false reason=E_ACCESSDENIED sandbox_executor
+[new-session-ordinary] observed=exit=0 reply=MIGRATION-OK upload=false
+[new-session-writes] observed=sessions_dir=F path=sessions/2026/11/28 files=3 c_side_new_sessions=0
+[mcp-load] observed=servers=5 oauth_warnings=canva,linear,chatcut write_ops=0
+
+[source-drift-after-switch] observed=changed_files=24 reason=DSH_owned_app_server_and_codexpp_startup no_delete_by_migration=true
+[remote-main] observed=0c803610e3194ab359fa7877750206950064fba0 unchanged=true
+[shared-scripts] observed=taskctl_unchanged=true checkpoint_sync_unchanged=true precheck_unchanged=true sync_skills_unchanged=true registry_unchanged=true
+
+credentials_read=false
+credentials_uploaded=false
+force_terminate=false
+admin_elevation=false
+volume_shadow_copy=false
+directory_junction_created=false
+main_write=false
+force_push=false
+private_chat_uploaded=false
