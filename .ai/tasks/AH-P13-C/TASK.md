@@ -35,7 +35,7 @@ acceptance:
   - "AC-6 去重并提供现有 memory 分册的增量提案，不建立第二真源"
   - "AC-7 脱敏审查、无私人聊天原文、无生产改动、无额外 API 压测及 main 变更"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-P13-C
 issue: none
@@ -46,7 +46,7 @@ artifact_sha: 9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba
 receipt_sha: 5ed19ce03064839d7deed33e5e9128ef257ca948
 remote_head_sha: 0312cd22ec7e6ddd1263675082c472f9495062c0
 head_sha: 9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba
-updated_at: "2026-11-28T17:58:00+08:00"
+updated_at: "2026-11-29T00:27:01+08:00"
 ---
 
 
@@ -75,3 +75,6 @@ updated_at: "2026-11-28T17:58:00+08:00"
 | 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；保留原始回执 |
 | 2026-11-28 15:14 | RUNNING | dsh |  |
 | 2026-11-28 16:39 | SUBMITTED | dsh |  |
+
+## R2 上游独立审查
+ACCEPTED / PARTIAL，详见 REVIEW.md。保留原回执。

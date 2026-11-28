@@ -1,6 +1,20 @@
 ---
 task_id: AH-P13-C
 reviewer: chatgpt
+verdict: ACCEPTED
+result_confirmed: PARTIAL
+artifact_sha: 9b7c6b46ee9746cc8ae4f23bc4ac862d6ac4ccba
+receipt_sha: 5ed19ce03064839d7deed33e5e9128ef257ca948
+revision: R2
+---
+# 独立审查
+固定审查头 d41508194aa9eb6089a6fe2f42ae92791fb901a4。实际读取修订报告、增量提案、脱敏修订说明及回执，15提交8路径在原范围；成果至回执1提交、回执至头4提交且回执未改。当前报告区分61 DSH可见、118豆包已安装/69披露、21注册项，经验有证据等级与未验证限制。报告头与回执矩阵仍有计数不一致，按保守PARTIAL而非重做报告；实际历史聊天正文未读、真实宿主恢复未验证，提案尚未落地。新文件脱敏修订有记录，已公开旧历史路径仍存在，不能称删除或保证零泄露；不重写历史。接受有价值的只读审计与增量提案，后续直接按固定版本复用，若需写共享memory另行按实际目标去重，当前不重复派发、不改生产。
+本次连接器API核对实际远端引用、范围和内容；未运行本机PowerShell门禁，不冒充通过。不改main、不强推、不扩大授权。
+
+## 前次审查历史（原文保留）
+---
+task_id: AH-P13-C
+reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
 artifact_sha: de68aed94a77cbf4ff94c44c06f649c8990f36bd
