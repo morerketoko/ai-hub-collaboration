@@ -35,7 +35,7 @@ acceptance:
   - "AC-6 公开材料人工复查及 precheck/history-scan 零违规，私人内容仅本地待授权"
   - "AC-7 远程回读、无原始聊天上传、无配置覆盖、无 main 改动"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/AH-P13-B
 issue: none
@@ -69,3 +69,5 @@ updated_at: "2026-11-28T14:53:49+08:00"
 | 2026-11-28 14:48 | CLAIMED | doubao |  |
 | 2026-11-28 14:49 | RUNNING | doubao |  |
 | 2026-11-28 14:53 | SUBMITTED | doubao |  |
+
+| 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；保留原始回执 |

@@ -4,9 +4,9 @@
   "root": ".ai/tasks",
   "count": 3,
   "by_status": {
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "RUNNING": 0,
-    "CHANGES_REQUESTED": 0,
+    "CHANGES_REQUESTED": 1,
     "PENDING": 0,
     "ACCEPTED": 2,
     "CLAIMED": 0,
@@ -42,7 +42,7 @@
     },
     {
       "task_id": "AH-P13-B",
-      "status": "SUBMITTED",
+      "status": "CHANGES_REQUESTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
