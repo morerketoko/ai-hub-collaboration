@@ -28,19 +28,22 @@ acceptance:
   - "AC-4 公开回执仅脱敏工程结论；私有候选通过既有 precheck/history-scan/唯一远端/private/分支门禁，固定 SHA 与实际回读；不改运行快照或 main"
   - "AC-5 提供评审后接入原每日导出流程的方法，不新建第二套系统、无需额外定时器；技术支持可按需读取精简索引"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: SUBMITTED
+result: PARTIAL
 branch: task/KA-MAP-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-29T00:38:53+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-29T00:47:47+08:00"
+artifact_sha: 9d624c48f5e02c0c4b37fa9b18130ef7b0de351b
+receipt_sha: 8c2920e9c49424f8f0ddb66f4489b87bb18915e9
+remote_head_sha: c5d9b02b0b656b3eb8484d57715c95148c11c381
+head_sha: 9d624c48f5e02c0c4b37fa9b18130ef7b0de351b
+updated_at: "2026-11-29T00:48:28+08:00"
 ---
+
+
+
 
 # KA-MAP-01 · 知识库维护视图与插件资产盘点
 
@@ -66,3 +69,6 @@ updated_at: "2026-11-29T00:38:53+08:00"
 - 通过独立审查后，以批准的字段和范围发布真实元数据至 private，回读真实索引，并接入现有每日导出任务（需 KH-AUTO-01 已验收）；届时通过专项批准修订明确授权，避免用户反复审批。不得将未审候选当作已部署。
 - 用户授权本任务独立分支的 CHECKPOINT 同步，仅实际批准的路径与候选内容；复用既有 precheck/history-scan，核对唯一 fetch/push URL 与批准仓、private/public、真实分支、固定基线和差异；任何凭据、未授权正文或路径不得推，禁止 force、main、扩权、改可见性。公开协作仓仅任务、脱敏脚本/工程状态、数量和回执，不含私人索引、真实插件列表、实际本机路径或私密内容。
 - 最终回执：实际复用能力、候选固定 SHA、公开回执路径、字段白名单、覆盖与缺失项、测试与回读、接入步骤。未知如实标明。不需要重新设计学习流程或自动入库。完成即可停止。
+| 2026-11-29 00:47 | CLAIMED | doubao |  |
+| 2026-11-29 00:47 | RUNNING | doubao |  |
+| 2026-11-29 00:48 | SUBMITTED | doubao |  |
