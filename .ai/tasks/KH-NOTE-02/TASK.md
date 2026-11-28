@@ -25,13 +25,20 @@ acceptance:
   - "同源候选保留为普通 Markdown，不重复整个解析；不触碰 KG 原生状态或成绩，不把候选标记为已作答"
   - "脱敏回执记录新增/跳过、关联、候选保留、读回、是否自动触发，明确实际限制，不公开私人内容"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: SUBMITTED
+result: PASS
 branch: task/KH-NOTE-02
 issue: none
 claimed_by: doubao
 claimed_at: "2026-11-29T00:36:03+08:00"
-updated_at: "2026-11-29T00:36:03+08:00"
+artifact_sha: 6d019858e83f6e63e15cdc1a149bf87fbcb0e185
+receipt_sha: 96099baff1a0f8ca4f4db5db9e6818cb553271f7
+remote_head_sha: 13df62141298bb3818d53fdc4e8e620a154429ec
+head_sha: 6d019858e83f6e63e15cdc1a149bf87fbcb0e185
+updated_at: "2026-11-29T00:38:02+08:00"
 ---
+
+
 
 # 正常知识入库
 
@@ -41,3 +48,5 @@ updated_at: "2026-11-29T00:36:03+08:00"
 
 按现有 Obsidian 规范和 obsidian-markdown Skill 查重、按真实模板决定拆分及关联，新增后逐份读回。保留复习候选与来源ID，不要求重新总结，不将候选转成真实 KG 数据；若需要编辑既有笔记则跳过并说明。规则候选 KH-KG-01 独立待核验，不是本任务依赖，不阻塞普通笔记。不得扩大自动模式，不改配置、成绩或调度。实际私人清单及原始证据留本地，公开回执仅通用计数、结果、限制。同步仅本任务允许的脱敏工程文件，按现行协议完成回执提交和读回。无需用户搬运附件；完成即停。
 | 2026-11-29 00:36 | CLAIMED | doubao |  |
+| 2026-11-29 00:37 | RUNNING | doubao |  |
+| 2026-11-29 00:38 | SUBMITTED | doubao |  |
