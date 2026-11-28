@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T23:36:45+08:00",
+  "generated_at": "2026-11-28T23:51:21+08:00",
   "root": ".ai/tasks",
   "count": 11,
   "by_status": {
-    "REVIEWING": 0,
-    "PENDING": 1,
+    "CLAIMED": 0,
     "BLOCKED": 0,
     "ACCEPTED": 8,
     "CHANGES_REQUESTED": 1,
     "RUNNING": 0,
-    "SUBMITTED": 1,
-    "CLAIMED": 0
+    "REVIEWING": 0,
+    "SUBMITTED": 2,
+    "PENDING": 0
   },
   "tasks": [
     {
@@ -80,6 +80,19 @@
       "updated": "2026-11-28T04:23:42+08:00"
     },
     {
+      "task_id": "KH-AUTO-01",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "doubao",
+      "base": "14fb004eb517faeba88843afd4a5562e72fff905",
+      "branch": "task/KH-AUTO-01",
+      "artifact_sha": "0a07f54e97cb18112641afcb8d71c172685cff80",
+      "receipt_sha": "1ac74df626898600c5446ec628d03c8916ca769f",
+      "updated": "2026-11-28T23:51:21+08:00"
+    },
+    {
       "task_id": "KH-LIVE-01",
       "status": "ACCEPTED",
       "result": "PARTIAL",
@@ -143,19 +156,6 @@
       "artifact_sha": "fe5d0b63305d4495fb7883ae416aa6a0de491b51",
       "receipt_sha": "e209bb3368fe7c13a23bb1936e2f10ed01a15857",
       "updated": "2026-11-28T20:13:00+08:00"
-    },
-    {
-      "task_id": "KH-AUTO-01",
-      "status": "PENDING",
-      "result": "",
-      "issuer": "chatgpt",
-      "executor": "doubao",
-      "claimed_by": "",
-      "base": "14fb004eb517faeba88843afd4a5562e72fff905",
-      "branch": "task/KH-AUTO-01",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2026-11-28T23:36:45+08:00"
     }
   ]
 }

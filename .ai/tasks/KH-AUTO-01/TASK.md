@@ -30,19 +30,21 @@ acceptance:
   - "用隔离合成任务验证自动发现、非交互启动能力、正常新增与回执；不触真实库试写、不重复旧任务；实际不可用的自动启动如实标 PARTIAL"
   - "复用现有 Skill/脚本，最小修改；公开回执只脱敏工程结果，不增加不必要测试；仅已验证部分启用"
 sync_mode: CHECKPOINT
-status: CLAIMED
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/KH-AUTO-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T23:40:34+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: 0a07f54e97cb18112641afcb8d71c172685cff80
+receipt_sha: 1ac74df626898600c5446ec628d03c8916ca769f
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T23:40:34+08:00"
+head_sha: 0a07f54e97cb18112641afcb8d71c172685cff80
+updated_at: "2026-11-28T23:51:21+08:00"
 ---
+
+
 
 
 # KH-AUTO-01 · 定时知识循环部署
@@ -70,3 +72,5 @@ updated_at: "2026-11-28T23:40:34+08:00"
 3. 自动启动受限时，已经验证的每日导出与只读检查可独立投入运行，未验证入库动作保持关闭、报告唯一阻塞；禁止把“注册成功”当作“自动入库成功”。无实际非交互能力则保留可用手动领取，不为补齐指标新造系统。
 4. 简短交付报告：实际复用的 Skill/脚本、两个定时任务的状态与调度证据、真实执行结果、Atlas 可读分支/索引时间、普通笔记覆盖情况、自动启动真实能力、已知局限和停用方式；报告 PASS/PARTIAL/FAIL 与未完成项。原生门禁与本地任务执行需真跑，不能自报推断。所有发布仅授权路径，准确回执和固定 SHA，完成即停。
 | 2026-11-28 23:40 | CLAIMED | doubao |  |
+| 2026-11-28 23:49 | RUNNING | doubao |  |
+| 2026-11-28 23:51 | SUBMITTED | doubao |  |
