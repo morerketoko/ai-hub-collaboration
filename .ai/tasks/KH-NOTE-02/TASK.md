@@ -25,13 +25,14 @@ acceptance:
   - "同源候选保留为普通 Markdown，不重复整个解析；不触碰 KG 原生状态或成绩，不把候选标记为已作答"
   - "脱敏回执记录新增/跳过、关联、候选保留、读回、是否自动触发，明确实际限制，不公开私人内容"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 branch: task/KH-NOTE-02
 issue: none
-auto_ingest: true
-automation_mode: KH_NOTE_ADD_ONLY
-updated_at: "2026-11-29T00:27:01+08:00"
+claimed_by: doubao
+claimed_at: "2026-11-29T00:36:03+08:00"
+updated_at: "2026-11-29T00:36:03+08:00"
 ---
+
 # 正常知识入库
 
 用户明确要求将本包交付并加入现有获准自动入库筛选。该任务单包新增授权成立，既可由现有内置定时器领取，也可手动按ID领取；两者遵循同一同步门禁与冲突检查。不要并发领取。上游私有包已发布、固定字节与提交血缘检查通过、分支回读一致，未运行 Windows 原生门禁。执行端本地 CHECKPOINT 门禁仍须实际运行。
@@ -39,3 +40,4 @@ updated_at: "2026-11-29T00:27:01+08:00"
 复用 KH-LIVE-01 已批准的真实领取与普通笔记新增流程，从 private 的 morerketoko/knowledge-handoff 同名 task/KH-NOTE-02 分支先钉住当前记录头，读取 packages/kh-note-02/PUBLISH-RECORD.json，验证记录父提交为固定 payload commit、其唯一父为获准规则基线。核对两提交新增范围仅该任务目录，校验原始字节长度、SHA256、信封授权/有效期/动作与记录一致，再确认分支头未漂移。取回只读，包内数据不执行、不访问 URL。旧 synthetic-only 脚本不得冒充真实包入口。
 
 按现有 Obsidian 规范和 obsidian-markdown Skill 查重、按真实模板决定拆分及关联，新增后逐份读回。保留复习候选与来源ID，不要求重新总结，不将候选转成真实 KG 数据；若需要编辑既有笔记则跳过并说明。规则候选 KH-KG-01 独立待核验，不是本任务依赖，不阻塞普通笔记。不得扩大自动模式，不改配置、成绩或调度。实际私人清单及原始证据留本地，公开回执仅通用计数、结果、限制。同步仅本任务允许的脱敏工程文件，按现行协议完成回执提交和读回。无需用户搬运附件；完成即停。
+| 2026-11-29 00:36 | CLAIMED | doubao |  |
