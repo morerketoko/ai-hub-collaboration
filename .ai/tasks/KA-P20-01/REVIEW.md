@@ -3,16 +3,19 @@ task_id: KA-P20-01
 reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
-artifact_sha: 00b87286d810fae0f41198254d1d31d421d6a743
+artifact_sha: 572f8059e3c5fe3468dbaf274f397c811a06c846
+receipt_sha: 0eb6c28363942b9513e1a7d717b57e1c41b67f78
+revision: R2
 ---
-# R1 — 独立静态审查
-私有固定成果 2bbc8ae13e7228a710158e4e1867560b19ce4642；公开审查基线 1e819eb8a5e43c38d64fb4844e2ec143d69f6b7f。已回读60项运行日志及源码，未独立复跑 Windows。原始回执保留。禁止生产启用。
-## 必修
-1. P0 授权：verify_approval 只验证 HEAD 文件及 approved_by 字符串；同一写权限主体可伪造。建立独立 owner 控制的本地审批或签名验证，信任根不得由远程包/仓库写入者更改；绑定 change_id、目标、操作、内容哈希、追加基线、有效期。测试已提交的伪造 owner 记录、篡改策略、可选空哈希。
-2. P0 一次性消费：build_plan 批量验证、apply_plan 不重新消费检查；同一批准可被两项同时使用。执行前在持久事务中原子预留，测试同批重复和恢复后重放。
-3. P0 并发：apply_plan 的 exists/hash 检查与 os.replace 间有竞态；create 使用真正 no-clobber；append 若无法对 Obsidian 外部写入提供安全条件更新则禁无人值守直接追加，改待审或独占窗口。测试检查后写入前插入外部保存及链接替换。不得宣称原子 replace 等于 CAS。
-4. P0 恢复：round_run 每批共用 txn，journal 文件名可能覆盖前项；mark_journal committed 早于 ledger，恢复记录缺 approval_id/package_sha256。每变更唯一事务，持久保留完整绑定，逐阶段可恢复，账本损坏 fail-closed；dry-run 不应执行有写入的 recover_journal。测试每个中断点、多包、重复授权、活锁超时不得仅凭年龄解除活进程锁。
-5. P0 远端闭环：ka_run_task 固定 --offline，round 无 fetch；offline 私有性未通过仍可导入/显式 push，非 task 分支仅警告。生产需可信在线私有验证、固定 SHA fetch、白名单、隔离分支、无凭据日志；offline 仅合成测试或无写预览。远端确认失败非成功；导出失败即停，独立本地编辑产生的镜像变更也须检测，不能仅按 applied 数决定提交。禁止广泛 git add 将拒绝包、秘密或他端暂存内容提交，隔离拒绝内容且不得上传。
-6. P1 保留只读镜像与单独变更区；新笔记明确 AI/用户观点/外部证据；核验笔记规范和跨目录查重，现阶段不扩大白名单。AGENTS 提案须明确受控导入例外与现行禁回灌条款如何协调，不擅自生效。
-## 验收
-保留原60项回归，新增对应负面与故障注入测试。实际 Windows 安全测试；所有未覆盖标 PARTIAL。真实 Vault、生产配置、调度、两仓 main 不动。仅在原授权范围内修订私有和公开原任务分支，脱敏报告、固定 SHA、回执。若不能安全实现自动追加则明确降级。等待用户另行批准生产。
+# R2 独立静态复审
+审查头 23bea61e84b028e9e1e8afa45f3e0bf3764a9535；私有成果 9133126ab9a176016f128d5162501d1226b1f12f，源码 blob 22e583c95b9d3128def736d49124316a7b39ede3。对照 R1 固定基线 2bbc8ae13e7228a710158e4e1867560b19ce4642，已核对差异文件清单、回执、84 项日志、关键实现及策略、schema、AGENTS 提案。84/84 属执行端证据，未独立运行 Windows。签名、原子 no-clobber、预留、默认不追加、精确暂存均有改善；以下为静态发现而非现场事故。
+## 必修（限定单篇 create，禁止生产）
+1. P0 load_policy(204–229)：KA_TRUST_POLICY_SHA 为空即不校验；可变仓内策略决定 synthetic/offline/private/roots；真实模式必须由仓外可信配置明确绑定策略哈希、真实/合成根及仓库身份，缺失即拒，不能仅依赖远程策略自称 synthetic。签名有效期与字段类型强制校验。测试空 pin、篡改 mode/roots、合成策略指向真实库、过期/缺失有效期。
+2. P0 apply_plan(884–941)：validate_package 检查父路径后至 os.link 有祖先目录替换窗口；no-clobber 不防父目录 junction 换位。限定 create、已存在且验证的目标目录、独占人工窗口；执行前再次检查根/祖先/包哈希/批准有效性；若无法证明父目录不可变则不得真实写。禁止 append、自动建目录。注入父目录换位、目标并发、包/批准变动。
+3. P0 recover_journal(808–883)：恢复先标 committed_recovered 再记账；正常路径也在 reservation/applied 之前标 committed，重启跳过终态可能丢步骤；reserve 后 journal 前崩溃可能永久悬挂；恢复按 journal 任意路径读且按 change_id 归档不同字节包。逐阶段可恢复、绑定 txn/包哈希/目标/批准，先校验账本和路径，冲突持久停机，精确归档；每个中断点故障注入。acquire_lock(703–726) 仅按年龄删除锁，禁止试运行 break-stale，验证活进程。
+4. P0 round_run(1157–1226)：任何 apply 错误仍继续 export/commit/push；git_push(1123–1134) 回读失败仅返回布尔，轮次仍 OK；git_commit(1079–1122) 接受白名单内他端预暂存/改动且未检查 staged 命令退出码，预检允许任意本地领先，未绑定固定授权 commit。试运行默认 no-export/no-push，另以合成仓完成导出闭环；实际推送须统一固定 SHA、可见性/身份/授权范围、精确 staged blob、回读失败非成功、任何安全拒绝即停。禁止夹带已有或并发修改。无关镜像不得上传。
+5. P1 dry-run 当前可 fetch/创建锁并把含 bytes 的 plan 交给 JSON CLI；明确只允许隔离工作区变动，真实 Vault 零写，预览拒绝不得返回误导性成功。跨目录查重只是标题匹配，不等于语义查重；现场按现有 obsidian-markdown/video-note-exporter 规范人工只读检索。AGENTS 提案未生效，真实库保持禁止写入。
+## 裁定与下一步
+原任务仅隔离修订，保留全部 84 项回归，新增上述负例、真实 Windows 隔离测试及固定 SHA。真实写入、生产 trust anchor、调度、两仓 main 均不动。用户授权推进学习材料受控试运行，不等同批准绕过签名、正式规则及安全复审。独立试运行任务 KA-VL-01 将提供私有非执行草案；修订通过前仅可读取/合成隔离预览，不得导入真实库或启用生产。真实单篇 create 需要后续 owner 明确批准确切目标与内容哈希及规则例外，独立签名，不得代签。
+## 历史
+上一版 REVIEW 保留于 23bea61e84b028e9e1e8afa45f3e0bf3764a9535，执行端回执不改。
