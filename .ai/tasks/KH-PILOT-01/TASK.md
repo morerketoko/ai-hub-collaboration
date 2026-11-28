@@ -7,10 +7,10 @@ base_commit: 479e613c607b6038dcb40e4774701bbf0c432923
 context_refs:
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
   - docs/collab/CAPABILITY_MATRIX.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/tasks/AH-P12-A/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/635bc709eca49d9ab3dfad405cdca0587b4fddce/.ai/tasks/KA-P20-01/REVIEW.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/fc0378f6a4bc710e9341f08b84e9a370831096f5/.ai/tasks/AH-P12-A/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/534a9a024360ebd6c9bf5dc6e8651ca65d46270c/.ai/tasks/AH-P12-B/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/635bc709eca49d9ab3dfad405cdca0587b4fddce/.ai/tasks/KA-P20-01/REVIEW.md"
 allowed_scope:
   - .ai/tasks/KH-PILOT-01/
   - .ai/reports/KH-PILOT-01.md
@@ -37,19 +37,20 @@ acceptance:
   - "AC-05 合成笔记工作流验证，不接触真实 Vault，不调用反向导入器"
   - "AC-06 远端固定证据与回执、上游独立复核入口及真实单包审批申请"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/KH-PILOT-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T18:54:22+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T19:05:31+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T19:05:31+08:00"
 ---
+
 
 # KH-PILOT-01 · Knowledge Handoff 私有知识交付试验
 
@@ -88,3 +89,4 @@ updated_at: "2026-11-28T18:54:22+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-11-28T18:54:22+08:00 | PENDING | chatgpt | 隔离验证任务发布 |
+| 2026-11-28 19:05 | CLAIMED | doubao |  |
