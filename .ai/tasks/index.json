@@ -1,16 +1,16 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-28T23:51:21+08:00",
+  "generated_at": "2026-11-29T00:00:15+08:00",
   "root": ".ai/tasks",
   "count": 11,
   "by_status": {
     "CLAIMED": 0,
     "BLOCKED": 0,
     "ACCEPTED": 8,
-    "CHANGES_REQUESTED": 1,
+    "CHANGES_REQUESTED": 2,
     "RUNNING": 0,
     "REVIEWING": 0,
-    "SUBMITTED": 2,
+    "SUBMITTED": 1,
     "PENDING": 0
   },
   "tasks": [
@@ -81,7 +81,7 @@
     },
     {
       "task_id": "KH-AUTO-01",
-      "status": "SUBMITTED",
+      "status": "CHANGES_REQUESTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
@@ -90,7 +90,7 @@
       "branch": "task/KH-AUTO-01",
       "artifact_sha": "0a07f54e97cb18112641afcb8d71c172685cff80",
       "receipt_sha": "1ac74df626898600c5446ec628d03c8916ca769f",
-      "updated": "2026-11-28T23:51:21+08:00"
+      "updated": "2026-11-29T00:00:15+08:00"
     },
     {
       "task_id": "KH-LIVE-01",

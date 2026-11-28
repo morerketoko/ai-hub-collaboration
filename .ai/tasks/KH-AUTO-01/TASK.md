@@ -30,7 +30,7 @@ acceptance:
   - "用隔离合成任务验证自动发现、非交互启动能力、正常新增与回执；不触真实库试写、不重复旧任务；实际不可用的自动启动如实标 PARTIAL"
   - "复用现有 Skill/脚本，最小修改；公开回执只脱敏工程结果，不增加不必要测试；仅已验证部分启用"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/KH-AUTO-01
 issue: none
@@ -39,9 +39,9 @@ claimed_by: doubao
 claimed_at: "2026-11-28T23:40:34+08:00"
 artifact_sha: 0a07f54e97cb18112641afcb8d71c172685cff80
 receipt_sha: 1ac74df626898600c5446ec628d03c8916ca769f
-remote_head_sha: 
+remote_head_sha: d7805a82535e2b2dfa91fac2476b7a2f8e1f2739
 head_sha: 0a07f54e97cb18112641afcb8d71c172685cff80
-updated_at: "2026-11-28T23:51:21+08:00"
+updated_at: "2026-11-29T00:00:15+08:00"
 ---
 
 
@@ -74,3 +74,7 @@ updated_at: "2026-11-28T23:51:21+08:00"
 | 2026-11-28 23:40 | CLAIMED | doubao |  |
 | 2026-11-28 23:49 | RUNNING | doubao |  |
 | 2026-11-28 23:51 | SUBMITTED | doubao |  |
+
+## R1 上游验收与最小修订
+CHANGES_REQUESTED / PARTIAL。已实际发布的私有快照与每小时只读发现可用；修复无人值守推送门禁、暂存范围及公开路径脱敏，按 REVIEW.md 收尾普通笔记候选。无需解决豆包无非交互入口的局限。日更定时先暂停至修复通过，小时检查继续。
+| 2026-11-29T00:00:15+08:00 | CHANGES_REQUESTED | chatgpt | 最小必要修订 |
