@@ -5,13 +5,13 @@
   "count": 3,
   "by_status": {
     "CHANGES_REQUESTED": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "CLAIMED": 0,
     "RUNNING": 0,
     "BLOCKED": 0,
     "REVIEWING": 0,
     "PENDING": 0,
-    "ACCEPTED": 2
+    "ACCEPTED": 3
   },
   "tasks": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "task_id": "AH-P13-B",
-      "status": "SUBMITTED",
+      "status": "ACCEPTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
