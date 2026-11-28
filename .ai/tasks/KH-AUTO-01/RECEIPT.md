@@ -2,29 +2,44 @@
 task_id: KH-AUTO-01
 status: SUBMITTED
 result: PARTIAL
-revision: R1 + R1-A
+revision: R1 + R1-A + R2
 base_sha: 14fb004eb517faeba88843afd4a5562e72fff905
-artifact_sha: 73d30b4184397775e4f28d8760617e13985cc56b
+artifact_sha: 5d041dbdd3c5158e37416348f3c665caf576a74e
 artifact_branch: task/KH-AUTO-01
 branch: task/KH-AUTO-01
 executor: doubao
-submitted_at: "2026-11-29T00:30:00+08:00"
+submitted_at: "2026-11-29T00:58:00+08:00"
 sync:
-  local_commit: 73d30b4184397775e4f28d8760617e13985cc56b
+  local_commit: 5d041dbdd3c5158e37416348f3c665caf576a74e
   atlas_repo: "私有仓 knowledge-atlas（private=true），日常快照分支 task/KH-AUTO-01，main 未动"
-  atlas_snapshot_head: "b005f0fd3b3ea6deebb3db0ee0e94ad0647b6121（ls-remote 回读一致）"
+  atlas_snapshot_head: "a51124fc3a6a254e81a6856bd72f29a3a091714a（ls-remote 回读一致）"
   atlas_candidate: "candidate/KH-AUTO-01-permanent-notes = 298a1ffa3742e99c3ef8856bf4be8d1104f0ce9d（未合并 main）"
-  remote_push: "public task/KH-AUTO-01：本次修订提交已推送并 ls-remote 回读一致"
+  remote_push: "public task/KH-AUTO-01：本轮 R2 修订提交已推送并 ls-remote 回读一致"
 workspace_state: clean
 ---
 
-# KH-AUTO-01 回执（R1 + R1-A 修订）
+# KH-AUTO-01 回执（R1 + R1-A + R2 修订）
+
+## 0. R2 修订（最新一轮）
+
+| R2 要求 | 落地 | 实测 |
+|---|---|---|
+| 仓身份与日常分支不得从可变配置漂移 | 脚本内批准常量（私有仓 slug、`task/KH-AUTO-01`、批准远端地址）；配置三项必须相等，否则拒跑；显式拒绝 `main` | 实跑通过 |
+| 全部 push URL 恰好 1 条且与 fetch 一致 | `git remote get-url --all` 与 `--push --all` 分别校验：各 1 条、都等于批准地址 | 实跑通过（此前只取首条，已修正） |
+| gh 实际身份/可见性与 URL 同仓 | `gh api user` 登录名 == URL owner；`repos/<slug>.full_name` == URL owner/repo；`.private=true` | 实跑打印 `gh=morerketoko repo=morerketoko/knowledge-atlas private=true` |
+| `secret_hits` 缺失或不可解析必须拒绝 | 统一 `Assert-NoSecrets`：正则不匹配即 `Fail`，`>0` 即 `Fail`，dry-run 与 sync 后各判一次 | 实跑两次 `secret_hits=0` 记录在日志 |
+| 提交后、push 前实际跑 history-scan | 顺序改为 precheck → commit → history-scan（`base..HEAD`）→ push | 实跑 `history-scan: RESULT: PASS`（1 提交） |
+| 失败保留现场，不以全仓 reset/checkout/clean 清理他端改动 | 移除自动回滚；失败只记录阻塞与退出码 | 代码审查 + 解析通过 |
+| 只做一轮最小验证并回读，成功才恢复每日任务 | 先停用 `KnowledgeAtlas-Daily` → 修 → 一轮真实增量验证 → 恢复 | 恢复后 `Ready`、`LastTaskResult=0`、下次 2026-11-30 00:00 |
+
+R2 验证跑（源端真实增量，未造测试数据）：`added=1`、`secret_hits=0`、`verify PASS`、`staged=14`、`precheck PASS`、commit `a51124f`、提交后 `history-scan PASS`、推送回读一致；`counts = videos=89, exams=29, cards=311, reviews=28, permanent=3`。
+多 push URL 与 `secret_hits` 缺失两条分支按"只做一轮"要求未构造失败样例，为代码级硬失败。
 
 ## 1. 本轮做了什么
 
 | 修订项 | 落地内容 | 实测 |
 |---|---|---|
-| R1-① 每日导出补门禁 | 工作区检查先于任何快进；分支固定；`origin` 唯一且 fetch=push=批准私有地址；`private=true`；只快进；`secret_hits>0` 阻断（sync 前后各一次）；`verify_export` 必须 PASS；关键 git 退出码逐个判；失败即停并只回滚六类派生目录 | 一次真实运行：`added=3`、`staged=18`、`verify PASS`、`precheck PASS`、`history-scan PASS`、推送回读一致；随后 `added=0` 零提交 |
+| R1-① 每日导出补门禁（R2 收紧） | 工作区先于快进；拒绝 main 并与批准分支/仓/URL 常量绑定；全部 fetch/push URL 各恰好 1 条；gh 身份与仓同源；`secret_hits` 缺失即拒；只快进；`verify_export` PASS；提交后 push 前 history-scan；失败保留现场不回滚 | R1 跑 `added=3`/`staged=18`；R2 跑 `added=1`/`staged=14`，两次均 `verify PASS`、`precheck PASS`、提交后 scan PASS、回读一致 |
 | R1-① 失败门禁 | 隔离验证：dirty 工作区 → `BLOCK ... exit 3`；合成密钥 → `secret_hits=2` 阻断 | 通过 |
 | R1-② 七类派生输出 | `git add` 覆盖 `notes/indexes/manifests/analytics/garden/reports`；校验完整 staged diff；提交前确认无未暂存/未跟踪残留；新增/修改/移除同等适用 | 18 文件提交；非视频增量 fixture `added=3`、`skipped_by_tag=1`（只计数不记路径）、`selftest_sync PASS` |
 | R1-③ 公共文件去真实路径 | 三脚本改为 `-ConfigPath` 读取本机私有配置（仓外、不入库）；注册脚本 `-TaskRoot` 默认 `$PSScriptRoot`，新增 `register/enable/disable/unregister/status` | 脚本/报告/日志/回执内无盘符、无账户目录、无真实文件名 |
@@ -35,7 +50,7 @@ workspace_state: clean
 
 | 任务 | 调度 | 状态 | 最近结果 / 下次 |
 |---|---|---|---|
-| `KnowledgeAtlas-Daily` | 每天 00:00（Windows） | Enabled / Ready | `LastTaskResult=0`；下次 2026-11-30 00:00 |
+| `KnowledgeAtlas-Daily` | 每天 00:00（Windows） | Enabled / Ready（R2 修复期停用，验证后恢复） | `LastTaskResult=0`；下次 2026-11-30 00:00 |
 | `KnowledgeHandoff-Hourly` | 每 60 分钟（Windows） | Disabled（被内置定时器替代） | 仅停用，未删除 |
 | 内置每 60 分钟定时任务 | 每小时第 20 分（Asia/Shanghai） | Active | 已真实触发 1 次，空队列正常退出 |
 
@@ -45,11 +60,11 @@ workspace_state: clean
 
 ## 3. 每日导出实际结果（私有 Atlas 快照分支）
 
-- 真实增量：`added=3`（2 篇普通永久笔记 + 1 篇日复盘派生），`staged=18`，`verify_export PASS`
-- 提交 `b005f0fd3b3ea6deebb3db0ee0e94ad0647b6121` → 推送 → `ls-remote` 回读一致
-- 索引回读：`counts = videos=89, exams=29, cards=311, reviews=28, permanent=2`；`entrypoints` 含 `permanent: indexes/permanent.json`
+- R1 轮：`added=3`（2 篇普通永久笔记 + 1 篇日复盘派生）、`staged=18`，提交 `b005f0fd`
+- R2 轮：`added=1`、`staged=14`，提交 `a51124fc3a6a254e81a6856bd72f29a3a091714a` → 推送 → `ls-remote` 回读一致
+- 索引回读（最新）：`counts = videos=89, exams=29, cards=311, reviews=28, permanent=3`；`entrypoints` 含 `permanent: indexes/permanent.json`
 - 无变化：`added=0` → `no-change: nothing to commit`，不产生时间戳噪声提交
-- main 未合并、未改动；源库只读（除授权首批 2 篇新笔记副本）
+- main 未合并、未改动；源库只读（除授权新增的普通笔记副本）
 
 ## 4. 每小时检查与自动领取
 
