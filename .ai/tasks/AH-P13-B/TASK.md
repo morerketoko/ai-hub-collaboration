@@ -35,19 +35,20 @@ acceptance:
   - "AC-6 公开材料人工复查及 precheck/history-scan 零违规，私人内容仅本地待授权"
   - "AC-7 远程回读、无原始聊天上传、无配置覆盖、无 main 改动"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-P13-B
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T14:48:44+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T14:49:15+08:00"
+artifact_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
+receipt_sha: ea6ce33ee4b9ac1003c773dc6f3da63f2cddece7
+remote_head_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
+head_sha: 32ce826b7382aabbe797e0fef8d0be8ef964070d
+updated_at: "2026-11-28T14:53:49+08:00"
 ---
+
 
 
 
@@ -67,3 +68,4 @@ updated_at: "2026-11-28T14:49:15+08:00"
 先查已有本地规范和实际工作区状态，使用独立 clone/worktree，不触碰他端未提交修改。fetch/push URL 一致且唯一、目标公开仓、白名单、precheck 与 history-scan 必须通过；检查所有待推历史，人工复核脱敏工程摘要，不仅靠正则。不得上传真实私人路径、聊天原文、密钥、私人 Skill 正文、私有来源链接。敏感内容仅留本机，待单独授权。CHECKPOINT 领取必须与远端 HEAD 一致，先推领取并回读确认，再 RUNNING；冲突或非快进立即停，不强推。沿用 v1.2 三 SHA 和回执，真实命令、退出码、证据范围及 PASS/PARTIAL/FAIL/BLOCKED；全新会话或真实测试无法完成时明确 PARTIAL，不伪造。交付后置 SUBMITTED，等待 ChatGPT 审查，不自验收。禁止自动合并 main。报告前后对现有配置、共享主副本、main 做非敏感状态比对。
 | 2026-11-28 14:48 | CLAIMED | doubao |  |
 | 2026-11-28 14:49 | RUNNING | doubao |  |
+| 2026-11-28 14:53 | SUBMITTED | doubao |  |
