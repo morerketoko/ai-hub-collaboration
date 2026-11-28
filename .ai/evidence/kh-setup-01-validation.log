@@ -1,0 +1,50 @@
+# KH-SETUP-01 · 脱敏验证日志
+# 生成 2026-11-28 (UTC+8) | 执行端 doubao | 真实 GitHub + git 2.47.1.windows.2 / PowerShell 7.6.4
+# 脱敏: 本地真实路径以 <local-clone> 代替; 不含账号邮箱、凭据、真实知识内容
+
+## 0. 领取
+
+[01] git clone --branch task/KH-SETUP-01 <collab-repo> <local-clone>            exit=0  head=4873712
+[02] taskctl -Action claim -TaskId KH-SETUP-01 -Executor doubao -SyncVerified   exit=0
+     "sync verified: HEAD == refs/remotes/origin/task/KH-SETUP-01"
+     "live remote verified: refs/heads/task/KH-SETUP-01 = 48737121bcb8a766ebe632af387867634a6ceb41"
+[03] claim 推送: 4873712..88021c0, ls-remote 回读 88021c0 == 本地 HEAD            exit=0
+
+## 1. 前置核实（不猜）
+
+[10] gh api user --jq .login  -> 与仓 owner 一致; token scopes: repo                  PASS
+[11] gh api repos/<owner>/knowledge-handoff -> 404 Not Found（同名仓不存在）          PASS
+[12] base_commit 67ce6a58 存在且为任务分支祖先（merge-base --is-ancestor = yes）        PASS
+[13] 任务分支唯一新增: .ai/tasks/KH-SETUP-01/TASK.md; 其余文件与 main 一致              PASS
+
+## 2. 建仓
+
+[20] gh repo create <owner>/knowledge-handoff --private --description "..."          exit=0
+[21] gh api repos/<owner>/knowledge-handoff:
+     full_name=<owner>/knowledge-handoff | private=true | default_branch=main
+     repo_id=1475537066 | owner=<owner> | permissions=admin,maintain,pull,push,triage  PASS
+[22] 本地: git init -b main; 仅写 README.md + AGENTS.md（通用工程说明，无知识资产）
+[23] 精确暂存: git add -- README.md AGENTS.md                                        exit=0
+[24] precheck -AllowPath @('README.md','AGENTS.md')  -> RESULT: PASS                  exit=0
+     （首次以字符串传参被正确拦截为越界，改用数组后通过：门禁本身 fail-closed，未放宽）
+[25] history-scan -Branch main -AllowPath @('README.md','AGENTS.md')
+     "base: (none - remote branch absent -> first push: scan full history)"
+     "checked 1 commit(s) -> clean / RESULT: PASS"                                   exit=0
+[26] git push -u origin main                                                         exit=0
+[27] ls-remote refs/heads/main = 25f0139526b94e0bd9b4fc548ddde6d2a8f8f327 == 本地 HEAD  PASS
+
+## 3. 固定基线与回读
+
+[30] 初始 commit: 25f0139526b94e0bd9b4fc548ddde6d2a8f8f327（唯一提交，无父提交之外的历史）
+[31] 树: AGENTS.md, README.md（仅 2 个文件；无知识正文、无索引、无配置、无凭据）
+[32] API 元数据: README.md 2075B blob 2eabf64b… | AGENTS.md 1565B blob 6714251…
+[33] raw 逐字节回读 README.md: 2075B, SHA256 c692f77a8539bce0e95707c000f3e6b092a985deb6209d0c3faacafa7424d381  PASS
+[34] 提交列表: 仅 1 个提交 "init: private knowledge handoff channel (README + AGENTS, no knowledge assets)"
+[35] 可见性: private=true（未改任何既有仓可见性）                                       PASS
+
+## 4. 未验证 / 未执行
+
+[40] 上游连接器（ChatGPT）对新仓的访问能力: 未验证（执行端无法代为发起上游连接；需上游按同一 API 路径回读确认）
+[41] 未发布任何任务包（本任务只初始化）；未创建 KH-PILOT-02；未重跑既有合成试验
+[42] 未合并/修改任何既有 main；未安装工具；未传入凭据；未扩大权限
+[43] 真实 Vault 与 Knowledge Garden 零写入；反向导入零调用
