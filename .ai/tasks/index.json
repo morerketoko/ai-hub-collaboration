@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "generated_at": "2026-11-28T15:53:38+08:00",
   "root": ".ai/tasks",
-  "count": 4,
+  "count": 5,
   "by_status": {
     "REVIEWING": 0,
     "ACCEPTED": 2,
@@ -10,7 +10,7 @@
     "CLAIMED": 0,
     "RUNNING": 0,
     "CHANGES_REQUESTED": 1,
-    "PENDING": 0,
+    "PENDING": 1,
     "SUBMITTED": 1
   },
   "tasks": [
@@ -64,6 +64,19 @@
       "branch": "task/KA-P20-01",
       "artifact_sha": "572f8059e3c5fe3468dbaf274f397c811a06c846",
       "receipt_sha": "0eb6c28363942b9513e1a7d717b57e1c41b67f78",
+      "updated": "2026-11-28T15:53:38+08:00"
+    },
+    {
+      "task_id": "KA-VL-01",
+      "status": "PENDING",
+      "result": null,
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": null,
+      "base": "d1422157024511d37bad21cbdd633a2d6e0f4a4d",
+      "branch": "task/KA-VL-01",
+      "artifact_sha": null,
+      "receipt_sha": null,
       "updated": "2026-11-28T15:53:38+08:00"
     }
   ]
