@@ -5,10 +5,10 @@ executor: doubao
 objective: "优先恢复 Obsidian 内原有 yt-dual-subs YouTube 中英双语字幕，定位中文不显示原因"
 base_commit: 3d0651295af6a80ce1654235f7c3c0daa819da66
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/3d0651295af6a80ce1654235f7c3c0daa819da66/docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/3d0651295af6a80ce1654235f7c3c0daa819da66/.ai/tasks/OBWEB-20261128-01/REVIEW.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/985e2d9b8d1067a1a8045164740889e964e768cd/.ai/reports/OBWEB-20261128-01.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/b5a725ac78463d68c1ac39284203489bd70f7936/.ai/tasks/AH-SR-02/skills-inventory.json
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/3d0651295af6a80ce1654235f7c3c0daa819da66/docs/collab/COLLAB_PROTOCOL_v1.2.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/3d0651295af6a80ce1654235f7c3c0daa819da66/.ai/tasks/OBWEB-20261128-01/REVIEW.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/985e2d9b8d1067a1a8045164740889e964e768cd/.ai/reports/OBWEB-20261128-01.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/b5a725ac78463d68c1ac39284203489bd70f7936/.ai/tasks/AH-SR-02/skills-inventory.json"
 allowed_scope:
   - .ai/tasks/OBWEB-20261128-02/
   - .ai/reports/OBWEB-20261128-02.md
@@ -32,19 +32,20 @@ acceptance:
   - "AC-5 不干扰播放及 Media Extended，无双字幕接管冲突"
   - "AC-6 正式环境零写入，脱敏交付，三 SHA 与远端回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: CLAIMED
+result: 
 branch: task/OBWEB-20261128-02
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-28T17:08:01+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-28T17:14:00+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-28T17:14:00+08:00"
 ---
+
 
 # OBWEB-20261128-02 · 豆包接续：原有 YouTube 双语字幕恢复
 
@@ -66,3 +67,4 @@ updated_at: "2026-11-28T17:08:01+08:00"
 
 ## 上游交接约定（本任务适用）
 已授权远程任务必须先真实发布或写回并回读验证，再提供一条可复制的接单指令。更换执行端时独立任务、保留前序归属；不要求用户搬运完整报告。无法发布则明确报错及未完成项。不将该约定视为修改其他任务或全局配置的授权。
+| 2026-11-28 17:14 | CLAIMED | doubao |  |
