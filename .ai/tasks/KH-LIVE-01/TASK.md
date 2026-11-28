@@ -23,19 +23,21 @@ acceptance:
   - "保留来源、用户原话、AI 整理与掌握状态边界；复习建议可作普通笔记，不伪造 KG 成绩或状态"
   - "脱敏回执列新增/跳过数量与原因、Skill、关联数量、读回结果、是否新会话及必要未完成项；完成即停止"
 sync_mode: CHECKPOINT
-status: CLAIMED
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/KH-LIVE-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-28T21:00:00+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: 7e2f20ff21182c03ebb27d81de5081430560ff9e
+receipt_sha: d236bdd90984b671a4ef1cb2a7896a2596678d1e
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-28T21:00:00+08:00"
+head_sha: 7e2f20ff21182c03ebb27d81de5081430560ff9e
+updated_at: "2026-11-28T21:05:23+08:00"
 ---
+
+
 
 
 # KH-LIVE-01 · 正常使用（首包）
@@ -53,3 +55,5 @@ updated_at: "2026-11-28T21:00:00+08:00"
 ## 回执
 公开回执仅通用工程结果：任务 ID、是否新会话、领取成功/核验一致、调用 Skill、实际新增/跳过数量、关联和复习材料数量、读取确认、未完成项；不得包含真实包标题、正文、内容哈希、真实文件名、路径、用户原话或个人数据。真实明细留本地，若日后需要独立核实再走经授权私有方式。本任务不写私有交付仓、不上传笔记到任何远端。依 v1.2 提交/推送/回读公开回执，固定成果与回执 SHA；完成即停。用户无需再次提供文件。
 | 2026-11-28 21:00 | CLAIMED | doubao |  |
+| 2026-11-28 21:02 | RUNNING | doubao |  |
+| 2026-11-28 21:05 | SUBMITTED | doubao |  |
