@@ -41,7 +41,7 @@ FML 窗口报告 4 个依赖错误：
 上传的 DSH 会话包中还能复核：
 
 - 历史 `build_pack.py` 创建目标实例时，先将整个 `DST` 目录递归删除：`shutil.rmtree(DST, ignore_errors=True)`，而 `DST` 指向整个 `maid-trinkets` 实例根目录。
-- 该脚本生成 args 时只替换了正斜杠路径（`SRC.replace("\\\\", "/")` 后替换）；历史上曾出现反斜杠形式的旧 gameDir 未被替换、游戏扫描朋友实例 mods 的问题。
+- 该脚本生成 args 时只替换了正斜杠路径（`SRC.replace("\\", "/")` 后替换）；历史上曾出现反斜杠形式的旧 gameDir 未被替换、游戏扫描朋友实例 mods 的问题。
 - DSH 后来手动修正过 args.txt 中正斜杠和反斜杠两种形式，并在某次历史启动中记录了女仆本体加载成功。
 - 历史 Mod 清单曾包含 `touhoulittlemaid-1.5.3-neoforge+mc1.21.1.jar` 和 `cloth-config-15.0.140-neoforge.jar`；初次构建脚本输出 42 个 JAR，之后又补充蓝图依赖和补丁。历史存在不等于当前目标目录仍存在，也不等于本次运行读取了它们。
 
