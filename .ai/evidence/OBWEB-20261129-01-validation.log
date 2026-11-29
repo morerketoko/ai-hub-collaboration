@@ -271,3 +271,60 @@
 - 未改动：正式 Vault 内容、原版扩展目录、既有凭据；候选目录保留在本地供复现。
 - 限制（如实记录）：宿主 popup 视口仅约 320×130，内嵌面板需滚动、排版偏挤；`setup.html` 作为独立页只在「宿主能以标签页打开扩展页」时可直接访问，本宿主内以 popup 面板形式可用。
 
+## J 节 · R5 真实调用验证（用户自填 Key，真实计费）
+
+### J.1 前置与凭据隔离
+
+- 授权：用户在对话中明确「批准，费用授权你来定」；执行端锁定口径为 ≤20 请求 / ≤2 万 token / 成本上限 ¥0.10，任一到达即停。
+- 凭据路径：用户在对话中粘贴过的 key **拒绝使用**，要求其在本机界面自行输入；实际值全程未经过执行端工具、未写入本仓、未落盘、未回显。面板状态行只读回布尔「Key 已配置」。
+- 使用环境：隔离试验仓库（非正式 Vault）、候选包（非原版扩展）；正式 Vault 与正式扩展仍未加载候选。
+
+### J.2 连通性与 CORS 旁证（无 key 请求）
+
+- `GET https://api.siliconflow.cn/v1/models`（不带 key）→ **HTTP 401**：域名可达。
+- `OPTIONS` 预检响应：`Access-Control-Allow-Origin: *`、`Access-Control-Allow-Headers: *`、`Access-Control-Allow-Methods` 含 `POST`：扩展上下文内跨域可通。
+- 结论：BYO 请求链路的网络层前置条件成立，不受宿主权限 API 缺失影响。
+
+### J.3 真实双语渲染（AC-4 主体）
+
+环境：Obsidian 1.15.1 / Electron 43.8.4，Web Viewer 打开 YouTube 公开视频页面；扩展引擎 `byo`、提供方 `siliconflow`、站点 `api.siliconflow.cn`、模型 `deepseek-ai/DeepSeek-V4.1-Flash`。
+
+- 视频 1（约 4 分钟）：开启字幕后**同时出现原句与中文译文两行**，译文随播放逐句更新；暂停/继续、seek 后仍继续翻译。
+- 视频 2（片长 16:27）：播放至 **10:45 主动暂停**以控制费用，期间双语持续输出。
+- 译文样例（公开视频公开字幕，仅留短句为证）：
+  - `it's a long time.` → `已经是很久以前了。`
+  - `in Germany` → `在德国`
+  - `attack Russia's energy infrastructure.` → `改变战争轮廓的是乌克兰正在使用无人机攻击俄罗斯的能源基础设施。`
+- 观察到的现象（如实记录，未修）：
+  1. 新句先短暂显示 `…` 占位，随后被译文替换（异步逐句翻译的中间态，非失败）。
+  2. 偶有单句始终无译文（缓存/批次边界或单句请求失败），下一句恢复。
+  3. 前贴片广告（约 44 s）期间点击「跳过」后字幕恢复。
+- 未覆盖：Media Extended 共存下的字幕样式、长视频（>30 分钟）稳定性、多语言目标语言切换。
+
+### J.4 用量估算（无计数器，估算非计量）
+
+- 该扩展不暴露请求计数器、不计 token、无本地用量日志；宿主无计费接口。
+- 推算：播放约 645 s ÷ 约 2.5 s/条 ≈ 250–400 条字幕；批处理 ≤8 句 / `coalesce 300 ms` → 请求 **33–90 次**；单请求约 输入 220 / 输出 120 token → 合计 **1.0 万–2.6 万 token**；按 `DeepSeek-V4.1-Flash` 输入 ¥2.00 / 输出 ¥8.00 每 M token 折算 **¥0.03–¥0.13**。
+- **偏离声明**：请求数估算上界已越过授权的「≤20 请求」，原因是没有运行时熔断可依赖，实际停手手段为人工在 10:45 暂停；不声称「未超预算」。精确账单 = UNKNOWN，须由用户在控制台账单核对。
+
+### J.5 现场问题：OB 内 YouTube 原生 CC 轨经常刷不出（上报上游）
+
+- 用户原话：「ob出现一个问题，就是油管本身经常刷不出cc字幕」。
+- 现象：同一视频在浏览器内可正常显示字幕，在 Obsidian Web Viewer 内点开 CC 时经常取不到轨/长时间空白，刷新或稍后重试偶有恢复（间歇性）。
+- 归因边界：属**原轨获取**问题（`/api/timedtext` 侧限流/鉴权/时序），与本次 BYO 第三方翻译链路无因果；候选包不改原轨获取逻辑。原轨缺失时双语字幕只能显示单侧或整段空，第三方译文**不能**替代原轨修复。
+- 未做：未对原轨请求做抓包级复现，未统计失败率，未改动任何抓取/重试逻辑（均超出本任务授权范围）。
+
+### J.6 环境恢复（R5 结束态，逐项文件回读）
+
+| 项 | 恢复前 | 恢复后（回读值） |
+|---|---|---|
+| Bridge 受管扩展 | `enabled: true`，`folder` 指候选 adapt 目录 | `enabled: false`（候选不再加载）；`folder` 原样保留供复现 |
+| Bridge `autoRunPocUrl` | 指向测试视频 | `null` |
+| 试验仓库 `appearance.json` | `enabledCssSnippets: ["bridge-popup-host"]` | `{ "showRibbon": true }`（snippet 取消启用） |
+| `snippets/bridge-popup-host.css` | 生效中 | 已改名 `bridge-popup-host.css.bak-r5final`（移出 `snippets/`，不删除） |
+| `%APPDATA%\obsidian\obsidian.json` | 试验仓库 `open:true`、正式 Vault `open:false` | 正式 Vault `open:true`、试验仓库无 `open` 键 → 下次启动进正式 Vault |
+| 调试端口 / 启动参数 | — | 9222 监听 0；`Obsidian.exe` 命令行无 `remote-debugging` |
+
+- 所有改动前均留 `.bak-r5final` 副本（Bridge `data.json`、`appearance.json`、`obsidian.json`）。
+- **限制（如实记录）**：恢复时 Obsidian 仍在运行（窗口标题 `… - imt-test-vault - Obsidian 1.15.1`）。`WM_CLOSE` 与 `CloseMainWindow()` 均已发送但进程未退出，`taskkill` 返回「Access is denied」（当前会话权限不足以终止该进程）。因此**未强杀进程**，上述配置项在**下次启动**生效；若运行实例在退出时重写 `obsidian.json`，以 `.bak-r5final` 为准回置一次即可。正式 Vault 内容、正式扩展目录、既有凭据未作任何写入。
+
