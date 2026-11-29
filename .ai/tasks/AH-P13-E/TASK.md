@@ -35,7 +35,7 @@ acceptance:
   - "AC-8 不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务"
   - "AC-9 全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PARTIAL
 branch: task/AH-P13-E
 issue: none
@@ -46,8 +46,9 @@ artifact_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
 receipt_sha: 8c1edb29ad77de94fe9c058ae5202f4d7f10a722
 remote_head_sha: f806b6f2d3f42057904a435391978e8fd0a16e6a
 head_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
-updated_at: "2026-11-29T20:25:00+08:00"
+updated_at: "2026-11-29T20:40:10+08:00"
 ---
+
 
 
 
@@ -101,3 +102,4 @@ updated_at: "2026-11-29T20:25:00+08:00"
 | 2026-11-28 15:58 | RUNNING | doubao |  |
 | 2026-11-29 20:23 | SUBMITTED | doubao |  |
 | 2026-11-29 20:25 | CHANGES_REQUESTED | chatgpt | 本轮审查及定向下一步见 REVIEW.md。 |
+| 2026-11-29 20:40 | RUNNING | doubao | R4 start: read-only verify and Codex++ theme-backup diagnosis |
