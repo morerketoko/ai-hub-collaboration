@@ -11,10 +11,10 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/a4ecfd6a8b6e990cd75d0e0974b62a656408e534/docs/collab/COLLAB_PROTOCOL_v1.2.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/commit/0c803610e3194ab359fa7877750206950064fba0"
 allowed_scope:
-  - ".ai/tasks/AH-P14-01/"
-  - ".ai/reports/AH-P14-01.md"
-  - ".ai/evidence/AH-P14-01-validation.log"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/AH-P14-01/
+  - .ai/reports/AH-P14-01.md
+  - .ai/evidence/AH-P14-01-validation.log
+  - .ai/tasks/index.json
 forbidden_scope:
   - "main、AH-P13-A、AH-P13-E 及其他任务分支；不修改或接管正在进行的 AH-P13-E R4"
   - "任何应用安装、卸载、升级、修复安装、Windows Apps Move、注册表写入、系统/用户环境变量修改、目录联接、符号链接、ACL/所有权修改"
@@ -26,16 +26,19 @@ forbidden_scope:
   - "修改共享脚本、Registry、MCP 配置、Skills、AGENTS、定时任务或任何无关应用"
 depends_on: []
 deliverables:
-  - ".ai/tasks/AH-P14-01/RECEIPT.md"
-  - ".ai/tasks/AH-P14-01/INVENTORY-SUMMARY.md"
-  - ".ai/reports/AH-P14-01.md"
-  - ".ai/evidence/AH-P14-01-validation.log"
+  - .ai/tasks/AH-P14-01/RECEIPT.md
+  - .ai/tasks/AH-P14-01/INVENTORY-SUMMARY.md
+  - .ai/reports/AH-P14-01.md
+  - .ai/evidence/AH-P14-01-validation.log
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 branch: task/AH-P14-01
 issue: none
-updated_at: "2026-11-30T01:14:00+08:00"
+claimed_by: dsh
+claimed_at: "2026-11-30T01:44:46+08:00"
+updated_at: "2026-11-30T01:44:46+08:00"
 ---
+
 
 # AH-P14-01 · Codex / 豆包 C→F 迁移前盘点
 
@@ -170,3 +173,4 @@ C. 不建议迁移或已经在 F 的组件。
 - 不改 main、不强推、不合并、不覆盖他端提交。
 - 回执按协议记录 task_id、status、result、base_sha、artifact_sha、branch、changed、evidence、artifacts、sync、workspace_state、not_done、open_questions。receipt_sha 只写 TASK.md，不写入回执自身。
 - 本轮执行完成即停止，等待上游独立审查，不自行启动搬迁。
+| 2026-11-30 01:44 | CLAIMED | dsh | DSH claim: HEAD==origin/task/AH-P14-01 cc8cb47 |
