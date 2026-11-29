@@ -69,3 +69,15 @@ A 仍为 `CHANGES_REQUESTED`，本文件不构成对 A 的验收，也不改 A �
 3. 3 条空引用建议保留并标注，不伪造会话文件；如要清理索引，需单独批准。
 4. 认证副本处置需用户本人操作，不由执行端代劳。
 5. 所有新会话与 F 侧修复后数据均保留；不得用 C 备份覆盖 F 新数据。
+
+## 8. R4 只读复核（2026-11-29）
+
+- F 仍为唯一活跃 Home；用户级变量指向 F，机器级为空；C 自 20:22 起业务写入为 0。
+- F ACL 保持：宽泛主体 0、`CodexSandboxUsers` 只读、secrets 显式拒绝保留；未改权限。
+- F 数据库 102 条线程全部指向 F，0 条指向 C；3 条历史空引用保留。
+- Codex++ 2.9.0 的 `Dream Skin theme backup belongs to a different config.toml` 已定位到内置 `dream_skin.rs` 的备份身份保护；迁移后 config 路径/内容变化可直接触发。
+- C/F 的 `[desktop]` 主题块逐行相同，排除主题数据损坏；F `[desktop]` 为普通 TOML 表。
+- 未找到 `dream-skin-base-theme-backup.json`，无法读取旧身份逐字比对；结论为“高度相关、机制已定位、根因未完全证实”。
+- 未修改 config、ACL、数据库、Codex++ 数据或备份；未启动 Codex++ 复现。
+- 详细结果与最小可逆处置建议见 `.ai/tasks/AH-P13-E/R4-RESULT.md`。
+

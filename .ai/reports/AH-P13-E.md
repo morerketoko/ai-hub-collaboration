@@ -1,6 +1,6 @@
 # AH-P13-E · Codex 用户数据 F 盘离线迁移与新会话接入
 
-> R3 安全收尾结果已单独记录在 `.ai/tasks/AH-P13-E/R3-RESULT.md`；本文件保留 R1/R2 历史内容，不重写、不覆盖旧结论。
+> R3 安全收尾结果已单独记录在 `.ai/tasks/AH-P13-E/R3-RESULT.md`；R4 只读复核与 Codex++ 主题备份诊断见 `.ai/tasks/AH-P13-E/R4-RESULT.md`；本文件保留 R1/R2 历史内容，不重写、不覆盖旧结论。
 
 - 任务：`AH-P13-E` / 第 1 轮 + R1 修订
 - 执行端：豆包（`doubao`）

@@ -104,3 +104,23 @@ r3_start_pushed_readback=true
 [r3-force] force_terminate=false force_push=false admin_elevation=false
 [r3-result] PARTIAL reason=c_original_appended_once,residual_unverified_entries,procedural_tray_window
 
+# R4 read-only verification and Codex++ Dream Skin diagnosis (2026-11-29 20:39-20:45 +08:00)
+r4_start_sha=93119df28c8a20d6dbe857c96a3eec80a0298152
+[r4-home] user_cod_home=f_home machine_cod_home=empty active_process=codex_child_of_dsh codexpp=running_at_start_then_exited
+[r4-c-writes] since=2026-11-29T20:22:00 total=0 wal=0 shm=0 lock=0 session=0 sqlite=0
+[r4-f-writes] observed=logs_2.sqlite_and_state_5.sqlite_updating source=dsh
+[r4-acl] root_protected=true broad_hits=0 scan_lines=144553 sandbox_users_readonly=true secrets_deny=true owner_changed=false
+[r4-auth-acl] broad_principals=0 sandbox_users_readonly=true content_read=false
+[r4-db] threads=102 rollout_c=0 rollout_f=102 missing_rollout_files=3 write=false vacuum=false
+[r4-config] c_home_refs=0 sandbox=workspace-write desktop_table=regular toml_parse=ok
+[r4-theme] c_f_desktop_theme_block_equal=true
+[r4-codexpp] version=2.9.0
+[r4-dream-strings] module=crates/codex-plus-core/src/dream_skin.rs error=dream_skin_theme_backup_belongs_to_different_config_toml related=unsupported_schema,serialized_value_missing,desktop_must_be_table,base_theme_backup_json
+[r4-dream-mechanism] guard=backup_config_identity_mismatch migration_config_identity_changed=true
+[r4-dream-proof] backup_file_found=false stored_identity_read=false relation=highly_consistent_not_fully_proven
+[r4-dream-impact] cli_auth_session_unaffected=true theme_restore_only=true
+[r4-changes] config=false acl=false db=false backups=false registry=false codexpp_data=false
+[r4-desktop-test] repeated_launch=false login=false
+[r4-result] PARTIAL reason=dream_backup_payload_not_found,fix_not_executed,overall_task_open
+
+
