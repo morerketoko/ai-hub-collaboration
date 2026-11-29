@@ -124,3 +124,8 @@ r4_start_sha=93119df28c8a20d6dbe857c96a3eec80a0298152
 [r4-result] PARTIAL reason=dream_backup_payload_not_found,fix_not_executed,overall_task_open
 
 
+# R4 authorized follow-up (2026-11-29 21:08:41)
+- 用户批准 R4-RESULT.md 第 6 节最小可逆方案。
+- 只读搜索 dream-skin-base-theme-backup.json：F:\Codex\home、F:\Codex\backups、Codex++ Roaming/Local、Temp、Documents、Downloads、Desktop 均 0 命中；Temp 仅见 dream_skin.rs 调试残留（未动）。
+- 结论：备份本体不在常规文件系统路径，疑似存于 Codex++ EBWebView 私有存储（LevelDB），按协议不读取。
+- 未经界面重建/重应用，不做重命名处置；保持只读，等待用户在 Codex++ 界面重应用主题后复核。
