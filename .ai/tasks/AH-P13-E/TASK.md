@@ -35,19 +35,20 @@ acceptance:
   - "AC-8 不修改共享脚本/Registry，不安装、不批量 Apply，保留 Codex 后续独立验收与接手任务"
   - "AC-9 全待推历史扫描、脱敏证据、三 SHA、远端回读及 main 不变"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
 result: PARTIAL
 branch: task/AH-P13-E
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-29T20:39:41+08:00"
-artifact_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
-receipt_sha: 8c1edb29ad77de94fe9c058ae5202f4d7f10a722
+artifact_sha: 39e350f2cb8a9ca2d075f6db655fda5fd051721e
+receipt_sha: 72bf33af5c61d29259e2e280d44a269df299d928
 remote_head_sha: f806b6f2d3f42057904a435391978e8fd0a16e6a
-head_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
-updated_at: "2026-11-29T20:40:10+08:00"
+head_sha: 39e350f2cb8a9ca2d075f6db655fda5fd051721e
+updated_at: "2026-11-29T20:46:46+08:00"
 ---
+
 
 
 
@@ -103,3 +104,4 @@ updated_at: "2026-11-29T20:40:10+08:00"
 | 2026-11-29 20:23 | SUBMITTED | doubao |  |
 | 2026-11-29 20:25 | CHANGES_REQUESTED | chatgpt | 本轮审查及定向下一步见 REVIEW.md。 |
 | 2026-11-29 20:40 | RUNNING | doubao | R4 start: read-only verify and Codex++ theme-backup diagnosis |
+| 2026-11-29 20:46 | SUBMITTED | doubao |  |
