@@ -31,13 +31,14 @@ deliverables:
   - .ai/reports/AH-P14-01.md
   - .ai/evidence/AH-P14-01-validation.log
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 branch: task/AH-P14-01
 issue: none
 claimed_by: dsh
 claimed_at: "2026-11-30T01:44:46+08:00"
-updated_at: "2026-11-30T01:44:46+08:00"
+updated_at: "2026-11-30T01:45:28+08:00"
 ---
+
 
 
 # AH-P14-01 · Codex / 豆包 C→F 迁移前盘点
@@ -174,3 +175,4 @@ C. 不建议迁移或已经在 F 的组件。
 - 回执按协议记录 task_id、status、result、base_sha、artifact_sha、branch、changed、evidence、artifacts、sync、workspace_state、not_done、open_questions。receipt_sha 只写 TASK.md，不写入回执自身。
 - 本轮执行完成即停止，等待上游独立审查，不自行启动搬迁。
 | 2026-11-30 01:44 | CLAIMED | dsh | DSH claim: HEAD==origin/task/AH-P14-01 cc8cb47 |
+| 2026-11-30 01:45 | RUNNING | dsh | DSH start: claimed, entering read-only inventory |
