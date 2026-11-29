@@ -18,7 +18,8 @@ allowed_scope:
   - .ai/evidence/ah-db-route-01-validation.log
 forbidden_scope:
   - "原始知识库、插件数据/配置、系统权限、软件安装/升级、付费服务、认证/令牌/会话、应用内置Skill及平台安全策略、浏览器既有用户配置、其他执行端成果、自动任务时间/代码、main、强推、公开私人材料"
-depends_on: [AH-SR-02, AH-P12-D, KH-AUTO-01, KA-MAP-01]
+depends_on:
+  - "[AH-SR-02, AH-P12-D, KH-AUTO-01, KA-MAP-01]"
 deliverables:
   - ".ai/tasks/AH-DB-ROUTE-01/ROUTING.md：精简可复用执行路由规则及已验证工具表"
   - ".ai/tasks/AH-DB-ROUTE-01/RECEIPT.md：实际生效入口、验证证据及限制"
@@ -30,19 +31,21 @@ acceptance:
   - "AC-3 实际至少完成本地合成Markdown新增查重读回及Git远端只读发现两类任务，全程0前台识屏/鼠标键盘控制调用；证明已有门禁及自动流程未改动；若有现成无头工具再做一次无敏感公开网页探测"
   - "AC-4 记录实际耗时、结构化调用与视觉调用次数（可见才记录）、真实计费可见性；不虚构节省比例；无额外付费、无新定时器、无扩大权限，正常流程不受影响"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: BLOCKED
+result: 
 branch: task/AH-DB-ROUTE-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-29T18:51:27+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-29T20:14:42+08:00"
+artifact_sha: 
+receipt_sha: 
+remote_head_sha: 
+head_sha: 
+updated_at: "2026-11-29T20:14:47+08:00"
 ---
+
+
 # 豆包低干扰执行策略 · MVP
 
 用户要求尽可能减少占用前台屏幕、鼠标键盘和视觉模型额度，同时保留执行能力。不是禁用 Computer Use，也不要求修改软件内部实现。依据已批准 AH-SR-02 清单：存在 computer-operator、computer-use-automation、browser-use 等声明技能；github-remote、github-checkpoint-sync、obsidian-markdown、obsidian-bases、skill-creator-for-work 亦已登记。实际已交付的 KH-AUTO-01 / KA-MAP-01 已证明 PowerShell/Python/git/gh 和既有知识流程可用，清单声明不等于所有工具已实测。优先复用本机现行 Skills Registry 和 AH-P12-D 常驻短规则（实际路径与接口以本机为准；上游公开镜像没有主注册表文件，不要新建第二真源）。按协议工作区隔离、依赖实际 ACCEPTED、先收尾其他 active task，检查当前远端及身份。
@@ -66,3 +69,5 @@ updated_at: "2026-11-29T18:51:27+08:00"
 | 时间 | 状态 | 角色 | 说明 |
 |---|---|---|---|
 | 2026-11-29T18:51:27+08:00 | PENDING | chatgpt | 发布低干扰执行策略 |
+| 2026-11-29 20:14 | CLAIMED | doubao |  |
+| 2026-11-29 20:14 | BLOCKED | doubao | E_DEP: 待依赖全部 ACCEPTED 后解除。实测(origin/task/AH-DB-ROUTE-01 @c2ad201)：AH-SR-02 在该分支无 TASK.md；AH-P12-D=SUBMITTED/PARTIAL；KH-AUTO-01=CHANGES_REQUESTED/PARTIAL；KA-MAP-01=ACCEPTED/PASS。需上游补 AH-SR-02 任务书、验收 AH-P12-D、处理 KH-AUTO-01 返修后重新 start。 |
