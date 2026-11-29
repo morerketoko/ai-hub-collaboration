@@ -1,24 +1,25 @@
 # STATE（MC-MAID-20261129-01，覆盖式更新）
 
-- 项目 / 任务 ID：AI-Hub 协作 / `MC-MAID-20261129-01`，UX 状态核查轮（READ_ONLY，基线 `34cf2b8`）
-- 最后更新（ISO 8601，含时区）：2026-11-30T02:28:00+08:00
+- 项目 / 任务 ID：AI-Hub 协作 / `MC-MAID-20261129-01`，UX-RESOURCEPACK-RETEST 轮（SANDBOX_WRITE，仅 TEST）
+- 最后更新（ISO 8601，含时区）：2026-11-30T02:47:00+08:00
 - 执行端：豆包（Windows 本机）
-- 授权等级 / SYNC 模式：`READ_ONLY` / `CHECKPOINT`（仅本任务目录脱敏文件；REVIEW-03 要求不再写 `.ai/reports/`）
-- 当前目标与阶段：执行 `UX-STATE-CHECK.md`，查清用户看到的实例、模组启用状态与 UI 是否被意外关闭；同时补 REVIEW-03 §4 的 78 项源清单
-- 最近有效操作：4 实例映射与 BAT/args.txt 核对、mods 与禁用目录计数、78 件 JAR 元数据解析生成 `source-mod-manifest.csv`、三套资源包 mcmeta 兼容性、全部会话日志检索资源包与光影加载
-- 最新验收状态：**PARTIAL**（实例映射 PASS、模组启用 PASS、资源包存在 PASS、光影 PASS、世界安全 PASS；资源包实际加载为"未加载"（FA​IL 事实）；Double Hotbar/Quick Skin UNKNOWN）
-- 当前阻塞：无（本轮只读，未做修复）
-- 下一步（只写一项）：在 TEST 内用游戏 UI 启用 CozyUI+（下）、ysnEX（上）、L10nMods，并在同一会话复验 UI、双排栏、皮肤与 Complementary A/B，截图落本机证据目录
-- 恢复任务所需材料：`UX-STATE-CHECK-REPORT.md` + `source-mod-manifest.csv` + `EVIDENCE-INDEX.md`（E-11~E-16）+ 本文件
+- 授权等级 / SYNC 模式：`SANDBOX_WRITE`（仅 TEST）/ `CHECKPOINT`（仅本任务目录）
+- 当前目标与阶段：在 TEST 通过游戏 UI 启用 CozyUI+ / ysnEX / L10nMods 并复验 UI、双排栏、Quick Skin、Complementary
+- 最近有效操作：备份 TEST 的 options/iris/quickskin（5 件，哈希已记）；启动 TEST；CozyUI+ 本体经游戏 UI 成功启用并落盘（用户在场接手完成最终应用）；确认日志重载链出现 `file/CozyUI+_v1.10.zip`
+- 最新验收状态：**PARTIAL**（UXR-8 安全 PASS；UXR-1/UXR-2/UXR-9 PARTIAL；UXR-3/4/5/6/7 UNKNOWN）
+- 当前阻塞：桌面控制会话被用户 Esc 取消，界面级复验无法继续；ysnEX 与 L10nMods 仍未启用
+- 下一步（只写一项）：在 TEST 资源包界面把 ysnEX 与 L10nMods 加到 CozyUI 之上并应用，然后进 `UX测试世界` 复验背包/箱子/女仆 GUI/双排栏
+- 恢复任务所需材料：`UX-RESOURCEPACK-RETEST-REPORT.md` + `UX-STATE-CHECK-REPORT.md` + `EVIDENCE-INDEX.md`（E-11~E-20）+ 本机备份目录
 - 已验证基线：
-  - TARGET 31 顶层 JAR、资源包/光影目录为空、`resourcePacks:[]`（世界重建基线，未迁入 UX 件）
-  - TEST 78 顶层 JAR、0 禁用、三套资源包齐备且 mcmeta 兼容 1.21.1、但**从未启用**（全部会话无 `file/` 包）
-  - TEST 光影 `Using shaderpack: BSL_v10.1.8.zip`（01:40:09、01:58:15）；`iris.properties` enableShaders=true
-  - 测试世界 `UX测试世界` 仅存在于 TEST，01:55:41 保存
-  - base `a3be680`（= 远端 HEAD）
+  - TEST `options.txt` = `resourcePacks:["vanilla","mod_resources","file/CozyUI+_v1.10.zip"]`，哈希 `25B6368D…FED78BD`；变更前 `04A6D0D9…F2C6F280`
+  - TEST 日志 02:37:45 重载链含 `file/CozyUI+_v1.10.zip`，无资源包加载错误
+  - 主菜单全景与按钮风格已呈 CozyUI 样式（屏幕观测，无持久截图）
+  - iris.properties / Quick Skin 配置本轮未变更；BSL 仍为启用光影
+  - 逻辑基线 `3a824aa`（= 远端 HEAD）；TARGET/SRC/REF/存档/备份零写入
 
 ## 更正记录
 
-- 2026-11-30：本轮以运行日志实证排除"gameDir 错指朋友实例 / FML 扫描朋友 mods"假设；此前一切基于该假设的推断作废。
-- 2026-11-30：第 2 轮验收计数按 REVIEW-02 更正为 PASS 5 / PARTIAL 1 / UNKNOWN 4（原写法自相矛盾）；REVIEW-02 要求的 `build_pack.py` 真实脱敏 Python Diff 已补入 `EVIDENCE-UX/build_pack-fix-diff.txt`（真实代码行，路径占位脱敏）。
-- 2026-11-30：**撤回**体验迁移轮"CozyUI+ 游戏内实测通过"结论——日志证明该资源包从未加载（`resourcePacks:[]`、无 `file/` 包、CozyUI 0 命中）；P0-UI 改判 UNKNOWN。Double Hotbar/Quick Skin 因无持久证据同降 UNKNOWN。REVIEW-03 §4 的 78 项源清单已补为 `source-mod-manifest.csv`。
+- 2026-11-30：以运行日志实证排除"gameDir 错指朋友实例"假设。
+- 2026-11-30：第 2 轮验收计数按 REVIEW-02 更正为 PASS 5 / PARTIAL 1 / UNKNOWN 4；补 build_pack 真实脱敏 Diff。
+- 2026-11-30：**撤回**"CozyUI+ 游戏内实测通过"——日志证明当时从未加载；P0-UI 改判 UNKNOWN。
+- 2026-11-30：资源包"从未加载"已破除：CozyUI+ 本体经 UI 启用并在日志重载链中出现；但叠加层、世界内 GUI、光影 A/B、重启持久化仍未验证，不得据此宣称 P0-UI 全部通过。

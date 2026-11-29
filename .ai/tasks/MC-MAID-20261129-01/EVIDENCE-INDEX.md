@@ -20,3 +20,7 @@
 | E-14 | 资源包是否实际加载（决定性） | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST 日志（latest.log 与历史 gz） | `Reloading ResourceManager` 仅 `vanilla, mod_resources, mod/...`；`file/` 判定 False；`CozyUI` 0 命中 → 从未加载 |
 | E-15 | 光影生效证据 | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST 日志 + `config/iris.properties` | `Using shaderpack: BSL_v10.1.8.zip`（01:40:09、01:58:15 两次）；`enableShaders=true` |
 | E-16 | 世界归属核查 | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST `saves` | `UX测试世界` 01:55:41 最后保存，仅存在于 TEST；TARGET/SRC 未变 |
+| E-17 | 资源包首次真实加载（复验轮） | 结论入 `UX-RESOURCEPACK-RETEST-REPORT.md` §1/§4 | 本机 TEST `options.txt` + `logs/latest.log` | options `resourcePacks:["vanilla","mod_resources","file/CozyUI+_v1.10.zip"]`；02:37:45 重载链含该包；无加载错误 |
+| E-18 | 复验前后配置哈希 | 结论入复验报告 §2 | 本机 `BACKUP/ux-test-20261130-pre-retest/` | options 前 `04A6D0D9…F2C6F280` → 后 `25B6368D…FED78BD`；iris 与 4 个 quickskin 配置备份哈希已记录 |
+| E-19 | 资源包未启用的原因（操作层） | 结论入复验报告 §5 | 本机会话观测 | 虚拟点击经 IPC 后间隔超游戏 250ms 双击阈值，双击/拖拽均未触发转移；最终由用户在场应用 |
+| E-20 | 相机截图证据缺口 | 复验报告 §3 UXR-9 | 本机会话 | 主题变化为屏幕观测，未持久化截图；仅作辅助依据 |
