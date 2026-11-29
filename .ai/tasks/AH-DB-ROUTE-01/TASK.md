@@ -19,7 +19,10 @@ allowed_scope:
 forbidden_scope:
   - "原始知识库、插件数据/配置、系统权限、软件安装/升级、付费服务、认证/令牌/会话、应用内置Skill及平台安全策略、浏览器既有用户配置、其他执行端成果、自动任务时间/代码、main、强推、公开私人材料"
 depends_on:
-  - "[AH-SR-02, AH-P12-D, KH-AUTO-01, KA-MAP-01]"
+  - AH-SR-02
+  - AH-P12-D
+  - KH-AUTO-01
+  - KA-MAP-01
 deliverables:
   - ".ai/tasks/AH-DB-ROUTE-01/ROUTING.md：精简可复用执行路由规则及已验证工具表"
   - ".ai/tasks/AH-DB-ROUTE-01/RECEIPT.md：实际生效入口、验证证据及限制"
@@ -37,12 +40,12 @@ branch: task/AH-DB-ROUTE-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-29T20:14:42+08:00"
+claimed_at: "2026-11-29T20:15:29+08:00"
 artifact_sha: 
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-29T20:14:47+08:00"
+updated_at: "2026-11-29T20:15:38+08:00"
 ---
 
 
@@ -69,5 +72,5 @@ updated_at: "2026-11-29T20:14:47+08:00"
 | 时间 | 状态 | 角色 | 说明 |
 |---|---|---|---|
 | 2026-11-29T18:51:27+08:00 | PENDING | chatgpt | 发布低干扰执行策略 |
-| 2026-11-29 20:14 | CLAIMED | doubao |  |
-| 2026-11-29 20:14 | BLOCKED | doubao | E_DEP: 待依赖全部 ACCEPTED 后解除。实测(origin/task/AH-DB-ROUTE-01 @c2ad201)：AH-SR-02 在该分支无 TASK.md；AH-P12-D=SUBMITTED/PARTIAL；KH-AUTO-01=CHANGES_REQUESTED/PARTIAL；KA-MAP-01=ACCEPTED/PASS。需上游补 AH-SR-02 任务书、验收 AH-P12-D、处理 KH-AUTO-01 返修后重新 start。 |
+| 2026-11-29 20:15 | CLAIMED | doubao |  |
+| 2026-11-29 20:15 | BLOCKED | doubao | E_DEP 实测：depends_on 第一项 AH-SR-02 在该分支无 TASK.md（start 退出码 3）；其后 AH-P12-D=SUBMITTED/PARTIAL、KH-AUTO-01=CHANGES_REQUESTED/PARTIAL 亦未达 ACCEPTED；仅 KA-MAP-01=ACCEPTED。解除条件：上游补 AH-SR-02 任务文件并验收 AH-P12-D、处理 KH-AUTO-01 返修后重新 start。附：taskctl 写回会把行内数组 depends_on 规范成单字符串，本提交已改回块列表。 |
