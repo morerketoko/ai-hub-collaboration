@@ -1,0 +1,169 @@
+# AH-P14-01 只读盘点验证日志（脱敏）
+
+- task_id: AH-P14-01
+- executor: dsh
+- 采集窗口: 2026-11-30 01:46 – 02:11 (+08:00)
+- 模式: READ_ONLY（只读盘点；未迁移、未清理、未改动任何盘点对象）
+- 本日志进入公共仓库，已脱敏：真实用户民写为 %USERPROFILE%，包身份哈希写为 <pkg-hash>，认证文件名按任务约束不出现。
+
+## 1. 领取与状态检查点（collab 基础设施，非盘点对象）
+
+| 时间 | 动作 | 结果 |
+|---|---|---|
+| 01:44:46 | taskctl claim（-SyncVerified） | exit 0；sync verified + live remote verified；TASK.md → CLAIMED |
+| 01:44–01:45 | 提交并推送 claim 记录 | c1665e9 push 成功，ls-remote 回读一致 |
+| 01:45:28 | taskctl start | TASK.md → RUNNING |
+| 01:45–01:46 | 提交并推送 RUNNING | 38dfe0c push 成功，回读一致 |
+
+门禁命令（两轮均执行）：`adapters/doubao/precheck.ps1`、`adapters/doubao/history-scan.ps1`，AllowPath = 任务白名单 4 项，均 PASS（详见 §9）。
+
+## 2. 基线快照（动作前，01:46–01:52）
+
+### 2.1 磁盘水位（GB）
+
+| 盘 | 已用 | 可用 |
+|---|---:|---:|
+| C | 225.87 | 11.61 |
+| D | 1103.44 | 767.09 |
+| E | 212.80 | 80.17 |
+| F | 348.12 | 253.14 |
+| G | 528.85 | 1326.62 |
+
+### 2.2 进程映像（Get-CimInstance Win32_Process，只读）
+
+- codex PID 66544：`%LOCALAPPDATA%\OpenAI\Codex\bin\05cc0fd428644ef6\codex.exe app-server`，启动 11-29 20:14:25，父进程 DeepSeek Harness(50460)。
+- codex-plus-plus PID 10528：`F:\Codex++\codex-plus-plus.exe`，启动 11-29 22:33:59，父进程 uTools。
+- codex-windows-sandbox-service PID 54760：Path 不可读 → UNKNOWN。
+- DeepSeek Harness 7 个进程，映像 `F:\DSH\Desktop\DeepSeek Harness.exe`。
+- Doubao 21 个进程，映像 `E:\Doubao\app\Doubao.exe`，最早启动 11-28 15:46:09；另有 node 子进程映像位于 `%LOCALAPPDATA%\Doubao\User Data\sandbox_runtime\bases\<hash>\node\node.exe`（豆包自带沙箱运行时，C 盘）。
+- 未启动、未停止、未挂起任何进程。
+
+### 2.3 环境变量（只读）
+
+- User 级：CODEX_HOME=F:\Codex\home；DSH_HOME=F:\DSH\home；CODEX_PLUS_STATE_DIR 无该值名（GetValueKind 抛 "The specified registry key does not exist."）。
+- Machine 级：CODEX_HOME / CODEX_PLUS_STATE_DIR / DSH_HOME 均不存在或为空。
+- 仅读取，未写入任何注册表值。
+
+### 2.4 目录统计（files / MiB / maxmtime）
+
+| 路径 | files | MiB | maxmtime |
+|---|---:|---:|---|
+| %USERPROFILE%\.codex | 10,026 | 1,159.0 | 11-30 01:32 |
+| %LOCALAPPDATA%\OpenAI\Codex | 3,206 | 853.8 | 11-26 19:52 |
+| %LOCALAPPDATA%\Packages\OpenAI.Codex_<pkg-hash> | 16,123 | 713.0 | 11-29 20:30 |
+| %PROGRAMFILES%\WindowsApps\OpenAI.Codex_26.1120.6357.0 | 2,907 | 1,743.7 | — |
+| %PROGRAMFILES%\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0 | 17,569 | 1,090.0 | — |
+| %USERPROFILE%\.cache\codex-runtimes | 203 | 1.7 | 11-29 |
+| %USERPROFILE%\Documents\Codex | 77 | 0.9 | 09-05 |
+| %APPDATA%\Codex++ | 34 | 1.4 | 11-29 22:34 |
+| %LOCALAPPDATA%\Doubao\User Data | 76,515 | 6,823.5 | 11-30 06:19* |
+| %APPDATA%\doubao | 2 | ≈0 | — |
+| %LOCALAPPDATA%\ByteDance | 2 | ≈0 | — |
+| %USERPROFILE%\.agents | 361 | 2.8 | — |
+| F:\Codex\home | 10,021 | 1,457.1 | 11-30 01:47（活动写入中） |
+| F:\Codex\backups | 9,929 | 845.9 | 11-28 14:56 |
+| F:\Codex\cache | 0 | 0 | — |
+| F:\Codex\manifests | 1 | 0.0 | 11-28 15:16 |
+| F:\Codex++ | 2 | 129.6 | — |
+| F:\DSH（整体） | 56,362 | 3,791.5 | 11-30 01:47 |
+| E:\Doubao | 4,425 | 1,786.7 | 11-30 00:43 |
+
+\* 06:19 为未来时间戳异常，见 §6.1。
+
+## 3. 重解析点全深度扫描（只读）
+
+在全盘点目录树内枚举 ReparsePoint（未跟随目标）：
+
+| 路径 | 类型 | 目标 |
+|---|---|---|
+| %USERPROFILE%\.dsh | Junction | F:\DSH\home |
+| %USERPROFILE%\.codex\plugins\cache\openai-bundled\chrome\latest | Junction | 同级 26.1120.50957 |
+| F:\Codex\home\plugins\cache\openai-bundled\chrome\latest | Junction | 同级 26.1120.50957 |
+
+- %USERPROFILE%\.codex 与 %LOCALAPPDATA%\Doubao\User Data 树内无其他重解析点。
+- %LOCALAPPDATA% 下 `doubao` 与 `Doubao` 为同目录大小写差异（非链接，LinkType 空）。
+- 未跟随、未创建、未修改任何链接。
+
+## 4. 身份与版本证据（只读）
+
+- HKCU 卸载项 32 条中相关三条：DeepSeek Harness 0.2.2-rc.3（位置 F:\DSH\Desktop）；Codex++ 2.9.0（F:\Codex++）；豆包 2.37.18（未写 InstallLocation）。HKLM 64/32 位均无相关项。
+- exe 版本资源：codex.exe 无版本资源（版本取自本地 AH-P13-A 清单 = 0.171.0-alpha.13.2）；codex-plus-plus.exe 2.9.0；Doubao.exe 147.0.7727.149、uninstall.exe 2.37.18；DeepSeek Harness.exe 0.2.2-rc.3。
+- Appx：OpenAI.Codex 26.1120.6357.0（SignatureKind=Store）；OpenAI.CodexPrimaryRuntime.v26-1123-915-0 26.1123.915.0（SignatureKind=Developer，IsFramework=True）。Get-AppxVolume 仅 C 一个卷且为默认卷 → 现状态无法 Move-AppxPackage 到 F。
+- 快捷方式：豆包.lnk → E:\Doubao\Doubao.exe；DeepSeek Harness.lnk → F:\DSH\Desktop\…；Codex++.lnk 与卸载项 → F:\Codex++\…。
+- 本地 AH-P13-A 清单（F:\Codex\manifests\）佐证：CLI 版本、第一轮迁移 robocopy 退出码 9、失败备份目录、C 原件完整保留；其中含认证文件存在性元数据，本日志按任务约束不引用其文件名。
+
+## 5. 关键测量
+
+### 5.1 不含联接的真实字节（robocopy /L /XJ）
+
+| 路径 | 字节 |
+|---|---:|
+| %USERPROFILE%\.codex | 1,215,262,651 |
+| F:\Codex\home | 1,527,847,247 |
+| %LOCALAPPDATA%\Doubao\User Data | 7,163,103,622 |
+
+### 5.2 Codex Home 三态
+
+- 活动 Home：F:\Codex\home（CODEX_HOME 指向；logs_2.sqlite 于 01:46:55、02:05:15 两次观测均在写入）。
+- C 原备份：%USERPROFILE%\.codex（sessions 最新写入 11-29 20:17:28 后不再增长；LinkType 空）。
+- 旧 F 部分副本：F:\Codex\backups\20261128-150125-AH-P13-A\home（无 sessions 子目录；最后写入 11-28 14:56:44）。
+- sessions 对比：C 68 文件/43.5 MiB；F 139 文件/293.0 MiB；F:\Codex\backups\sessions 不存在。
+
+### 5.3 C 原备份今日写入排查（m 排序查询，只读）
+
+今日（11-30）被写入的文件仅 2 个：
+1. %USERPROFILE%\.codex\.tmp\codex-plus-plugin-market\index-full-v2.json（15,523,092 B，01:32:28）
+2. %USERPROFILE%\.codex\sqlite\logs_2.sqlite-shm（32,768 B，01:31:58）
+
+时间与 Codex++（22:33 启动）活动吻合，命名空间为 codex-plus-plugin-market → 指向 Codex++ 插件市场仍按默认位置读写；无官方文档证据 → 结论记 UNKNOWN，仅记录观测。
+
+### 5.4 sqlite 根文件对照（未打开、未校验、未读表）
+
+- logs_2.sqlite 两侧均 69,189,632 B；C 侧最后写入 11-29 20:05，F 侧 11-30 02:05（持续写入）。
+- thread_history_1.sqlite：C 123,396,096 B / F 123,633,664 B。
+- state_5.sqlite：C 638,976 B / F 659,456 B。
+- 首写时间均早于迁移日，属迁移前文件的体积演进，未据此打开任何库。
+
+### 5.5 豆包 User Data 构成（按体积降序，MiB）
+
+sdk_storage 2,350.3（其中 log 子树 36 文件 / 2,249.0）；sandbox_runtime 1,671.8；Default 1,569.1（下含 .doubao 229.3、sandbox_envs_dir 285.3、Cache 279.4、Code Cache 270.1、connector_runtime 254.9 等）；update 804.8（单文件待装更新包 843,891,689 B，mtime 11-26 03:59）；gecko_cache 210.4；aha 143.0；其余 < 80。E:\Doubao\app 内最大为 local_webcontents 587.9 与 task-mode-resource 157.8。
+
+## 6. 异常观测
+
+1. 未来时间戳：%LOCALAPPDATA%\Doubao\User Data 下 .skills\jianying-create\* 等文件 mtime=2026-11-30 06:19:30，比采样时钟（02:11）超前约 4 小时。判定为时间戳异常，不影响体积结论。
+2. C 原备份今日两文件写入（见 §5.3）。
+3. CODEX_PLUS_STATE_DIR 值名不存在 → Codex++ 状态目录覆盖能力 UNKNOWN。
+4. .tmp 两侧同规模（6,186 文件 / 261.0 MiB）但为独立副本（索引 mtime：C 11-30 01:32 / F 11-29 20:15:32），非链接。
+5. codex-windows-sandbox-service 进程映像不可读 → UNKNOWN。
+6. 文档取证：内置搜索接口 HTTP 402 不可用；通用搜索回退结果不相关；改用定向抓取——codex 仓库 docs/config.md 仅剩指路（正文迁 developers.openai.com，未取回 → CODEX_HOME 语义按"本地实测"计）；Microsoft Learn Move-AppxPackage 文档取回，语义与适用前提（目标盘需 Appx 卷）确认。
+
+## 7. 最终快照与前后对照（02:05–02:11）
+
+| 路径 | files（前→后） | MiB（前→后） | maxmtime（前→后） | 判定 |
+|---|---|---|---|---|
+| %USERPROFILE%\.codex | 10,026→10,026 | 1,159.0→1,159.0 | 01:32→01:32 | 未变 |
+| %LOCALAPPDATA%\OpenAI\Codex | 3,206→3,206 | 853.8→853.8 | 11-26→11-26 | 未变 |
+| %APPDATA%\Codex++ | 34→34 | 1.4→1.4 | 22:34→22:34 | 未变 |
+| %LOCALAPPDATA%\Doubao\User Data | 76,515→76,560 | 6,823.5→6,830（/XJ 复核字节恒为 7,163,103,622） | 06:19* | 活动应用自身写入 |
+| Packages\OpenAI.Codex_<pkg-hash> | 16,123→16,123 | 713.0→713.0 | 20:30→20:30 | 未变 |
+| F:\Codex\home | 10,021→10,021 | 1,457.1→1,457.1 | 01:47→02:05 | 活动 Home 正常写入 |
+| F:\DSH\home | 48,140→48,140 | 2,471.4→2,471.5 | —→02:05 | 活动 Home 正常写入 |
+
+- 执行侧未创建/修改/删除/移动/重命名任何文件；C 侧全部观测目标在前后快照间保持元数据不变（豆包差异来自其常驻进程自身）。
+- 收尾状态（02:11:04）：环境变量未变；卸载项未变；进程数 codex=1 / codex-plus-plus=1 / doubao=21 / dsh=7，与基线一致；.dsh Junction 未变；C 盘 225.88 used / 11.60 free（基线 225.87/11.61，差值为系统正常波动）。
+
+## 8. 边界自检（逐条对照 TASK forbidden_scope）
+
+- 未安装/卸载/升级/修复应用；未执行 Windows Apps Move；未写注册表；未改环境变量。
+- 未创建/删除联接或链接；未改 ACL/所有权。
+- 未复制/移动/重命名/覆盖/删除任何 C/F 现存目录、文件、数据库、缓存、配置、备份。
+- 未读会话正文；未读数据库表；未对活动库跑 quick_check；未读/哈希/上传任何凭据（认证文件仅确认存在性元数据，文件名不入公共交付物）。
+- 未全盘扫描；未跟随未知重解析点（§3 三个联接均只记录目标，未进入）。
+- 公共交付物全脱敏：无真实用户名、无完整用户绝对路径、无凭据文件名。
+
+## 9. 门禁与交付记录（推送前回填）
+
+- 成果提交：`(artifact_sha)` —— 本日志、INVENTORY-SUMMARY.md、reports/AH-P14-01.md
+- precheck：`(round1)`；history-scan：`(round1)`
+- 回执提交：`(receipt_sha)`；submit/index 提交：`(final_sha)`
+- push 前门禁：`(round2)`；push 后 ls-remote：`(remote_head)`（推送成功后回填）
