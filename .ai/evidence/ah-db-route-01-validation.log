@@ -1,0 +1,94 @@
+# AH-DB-ROUTE-01 验证日志（脱敏）
+
+- 任务：`AH-DB-ROUTE-01`（issuer chatgpt / executor doubao），sync_mode `CHECKPOINT`，分支 `task/AH-DB-ROUTE-01`
+- 执行日期：2026-11-29（UTC+8）；所有路径以 `<repo>`、`<temp>`、`<user-skill-root>` 代指
+- 全程**未使用**截屏、鼠标键盘模拟、前台窗口切换；无新增定时任务、无额外付费服务、未扩权
+
+## D 依赖解除（按 REVIEW.md UNBLOCK）
+
+### E01 逐项回读依赖（只读 git）
+
+命令形态：`git show origin/task/<dep>:.ai/tasks/<dep>/TASK.md`，再 `git rev-parse --verify <artifact>^{commit}`。
+
+| 依赖 | status | result | artifact_sha（回读） | REVIEW 记载 | 提交本地存在 |
+|---|---|---|---|---|---|
+| AH-SR-02 | ACCEPTED | PARTIAL | `b5a725ac78463d68c1ac39284203489bd70f7936` | 同 | 是 |
+| AH-P12-D | ACCEPTED | PARTIAL | `ff0815db0edb4b2b473a03493ea7024c57ab46a1` | 同 | 是 |
+| KH-AUTO-01 | ACCEPTED | PARTIAL | `5d041dbdd3c5158e37416348f3c665caf576a74e` | 同 | 是 |
+| KA-MAP-01 | ACCEPTED | PASS | `94ee904db866743f33314942423dadda1bccbbf8` | 同 | 是 |
+
+结论：四依赖实际批准版本与 REVIEW 记载**逐字一致**，且成果提交在本地可解析。
+
+### E02 仓库外临时任务根 + taskctl start
+
+- 在 `<temp>/ah-db-route-01-root/` 下按 `<dep>/TASK.md` 物化四份**原样**依赖任务书（`git show` 直出，未加工、未改状态），并把本任务 `TASK.md` 复制进同一根。
+- `taskctl.ps1 -Action start -TaskId AH-DB-ROUTE-01 -Repo <repo> -Root <temp>/ah-db-route-01-root -Executor doubao` → **exit 0**，临时根内本任务 `status: RUNNING`。
+- 回写：仅把**本任务** `TASK.md` 从临时根拷回 `<repo>`，差异为 `CLAIMED → RUNNING`、`updated_at` 与一条时间线行（`git diff` 实核 6 插入 / 4 删除，无其他内容变化）。
+- 未把任何他端任务文件复制进本分支；共享脚本零改动（`git status` 仅 TASK.md）。
+
+### E03 领取期两次门禁拒绝（留证，非本次阻塞）
+
+- 首次 `start` → exit 3 `E_DEP: depends_on '[AH-SR-02, AH-P12-D, KH-AUTO-01, KA-MAP-01]' not found`：**根因是 taskctl 写回把行内数组规范成单字符串**，不是依赖真的未批准。
+- 改为块列表后 `start` → exit 3 `E_DEP: depends_on 'AH-SR-02' not found`：该分支内确无该任务文件（跨分支可见性问题），按上游 REVIEW 用临时任务根解决。
+- 该工具行为已在上游 REVIEW 后保留记录，未修改共享脚本。
+
+## Q 低干扰执行验证
+
+### E04 本机能力核对（AC-1，只读）
+
+| 能力 | 结果 | 依据 |
+|---|---|---|
+| Shell | PowerShell 7.6.4（`$PSVersionTable`） | 可调用 |
+| 系统 | Windows 11 专业版 build 26200 | 只读查询 |
+| git | 2.47.1.windows.2 | 可调用 |
+| gh | 2.94.0，已登录（账号脱敏），`gh api` 只读调用 exit 0 | 可调用 |
+| python | 3.13.18 | 可调用 |
+| node | v22.23.2 | 可调用 |
+| obsidian | 已安装，**存在运行中实例**；CLI 未验证（未安装、未调用） | 部分未知 |
+| 门禁脚本 | `adapters/doubao/{precheck,history-scan,checkpoint-sync,sanitize-for-upload}.ps1`、`adapters/shared/taskctl.ps1` 均存在 | 可调用 |
+| 用户级 Skill 根 | `<user-skill-root>` 存在且已有多个技能目录 | 可写入（备份+可删） |
+| MCP/连接器 | 会话内可见（GitHub、地图、剪映、醒图、即梦、企查查法律、腾讯会议、金融数据等），未逐一实测 | 已连接/未知 |
+
+未复制任何配置或凭据；`gh auth status` 输出已把账号名替换为 `<redacted>`。
+
+### E05 部署最小常驻策略（AC-2）
+
+- 入口选择：**用户级自定义 Skill**（平台既有的 `<user-skill-root>`），不碰应用内置 Skill、不改系统配置、不改平台安全策略。
+- 生成：`init_skill.py quiet-execution-routing --path <user-skill-root>` → exit 0；随后重写 `SKILL.md`（27 行，frontmatter 仅 `name`/`description`），删除脚本/引用/资产示例目录。
+- 手工校验：`name` 与目录名一致、`description` 非空且含触发场景、目录内仅 `SKILL.md`；`SKILL.md` SHA-256 `928276C9A2B394936BE9C6337EFAB95D1BB0DD266AE6D5847CD2F2341E9DEF80`。
+- `quick_validate.py` **未跑通**：缺 `PyYAML`（`ModuleNotFoundError`），按任务边界不安装依赖，改为手工校验上述三项。
+- 撤销：删除该技能目录即恢复原状（无其他改动）。跨新会话生效未能验证（本会话无法开新会话取证），按「限制」记录。
+
+### E06 合成 Markdown 新增 / 查重 / 读回（AC-3 之一）
+
+- 目录：`<temp>/ah-db-route-01-verify/notes/`（独立合成目录，非真实笔记库）。
+- 写入：`quiet-routing-smoke.md`（UTF-8 无 BOM），写入耗时 **9 ms**。
+- 查重：排除自身后同标题匹配 **0**（此前目录为空）；随后读回。
+- 读回：130 字符、`title` 命中、SHA-256 `7687DAB48C86DA02BCC08D8F0D311A4368782A375816CA06DDD6C497C35DCDA3`，读回耗时累计 **52 ms**。
+
+### E07 Git 远端只读发现（AC-3 之二）
+
+- `git ls-remote --heads origin task/AH-DB-ROUTE-01` → exit 0，读到头 `1e91c46…`（与当时 `origin/task/AH-DB-ROUTE-01` 一致）。
+- `gh api repos/<owner>/<repo> --jq .default_branch` → `main`，exit 0；`.visibility` → `public`。
+- 均为只读；未创建/修改远端对象。
+
+### E08 结构化 vs 视觉调用计数（AC-4）
+
+| 项 | 数值 | 说明 |
+|---|---|---|
+| 结构化工具调用（PowerShell/文件/Git/gh/python） | 约 15 次 | 本轮 D+Q 段实际调用，可从工具记录逐条核对 |
+| 截屏 / 视觉调用 | **0** | 本轮全程未调用 `screenshot`、未做 OCR、未读像素 |
+| 鼠标/键盘模拟 | **0** | 未调用任何点击或按键 |
+| 前台窗口切换 | **0** | 未置前、未激活任何应用 |
+| 真实计费 | unknown | 无计费接口；未使用任何付费服务 |
+| 失败重试 | 2 次门禁拒绝后一次定向修复（改块列表 + 临时任务根） | 未反复试错 |
+
+耗时（可核对区间）：能力核对 3.6 s；合成笔记写入+查重+读回 0.06 s；git/gh 只读发现含网络约 8.5 s；其余为文件读写与命令往返。
+
+## L 限制（如实记录）
+
+1. 跨新会话的规则生效未取证；技能是否被下次会话按描述触发，属平台行为，未做假设。
+2. `quick_validate.py` 因缺依赖未执行，仅手工校对 frontmatter。
+3. Obsidian 官方 CLI 未验证；本轮未启动或操作 Obsidian 界面。
+4. 依赖校验依赖「临时任务根」这一变通，属上游 REVIEW 指定的方式，未改共享脚本。
+5. `taskctl` 会把行内数组 `depends_on` 规范为单字符串（已在上游可见记录，未在本任务内修改）。
