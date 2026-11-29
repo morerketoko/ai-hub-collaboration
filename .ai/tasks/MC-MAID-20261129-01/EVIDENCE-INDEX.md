@@ -1,0 +1,16 @@
+# EVIDENCE-INDEX — MC-MAID-20261129-01（第 2 轮，脱敏索引）
+
+> 原始日志、真实路径、详细坐标只存本机证据目录，不入公开仓。下表为脱敏索引；代称 `MC_*` 仅在本机解析。
+
+| 编号 | 证据 | 形态 | 位置 | 关键摘录（脱敏） |
+|---|---|---|---|---|
+| E-01 | 故障现场 FML 日志（2026-11-29 22:45 启动） | 原文本地留存 | 本地证据目录 `latest-故障现场-20261129-2245.log` | `--gameDir, MC_INSTANCE`；`Found mod file … [locator: {mods folder locator at MC_INSTANCE/mods}]`；`touhou_little_maid … [MISSING]`×3、`cloth_config … [MISSING]`×1 |
+| E-02 | 故障崩溃报告 `crash-2026-11-29_22.45.44-fml.txt` | 原文本地留存 | 本地证据目录 | 4 个 Mod loading issue，与截图一致 |
+| E-03 | BAT 与 args.txt 字节级核验 | 哈希与结构入 REPORT | 本机 `MC_LAUNCH_BAT` / `MC_INSTANCE/args.txt` | BAT SHA-256 `BC01E13B…48B8D5`；args.txt SHA-256 `B2A1795D…E3DF3D`；`--gameDir` 正确 |
+| E-04 | 备份完整性 | SHA-256 入本地报告 | 本机两处备份 | 初始备份 22 条目可读；主存档备份 347 条目可读；原主存档 0 写入 |
+| E-05 | 依赖 JAR 恢复记录 | 哈希入 REPORT §2 | `MC_INSTANCE/mods/` | touhoulittlemaid `101CEF1F…84D2A7A`；cloth-config `65E722E0…B4F3C0D4`；源/目标一致 |
+| E-06 | 修复验证 FML 日志（2026-11-30 00:44 启动） | 原文本地留存 | 本地证据目录 `latest-修复验证-20261130-0044.log` | 两 JAR `Found mod file`（locator=`MC_INSTANCE/mods`）；Mod 列表含 `touhou_little_maid` 1.5.3、`cloth_config` 15.0.140；4 错误=0；`Game took 23.415 seconds to start` |
+| E-07 | build_pack.py 修复 Diff | Diff 文本本地留存 | 本地证据目录 `build_pack-修复Diff.txt` | rmtree 移除 + 双斜杠替换，共两处 |
+| E-08 | 临时目录双次运行测试 | 输出本地留存 | 本地证据目录 `build_pack_test\` | exit 0×2；资产存活；白名单复制；双斜杠替换全中 |
+| E-09 | 数据包只读核验 | 结论入 REPORT §4 | `MC_TARGET_SAVE/datapacks/blueprints` | pack_format 48；load→restore:onload；#done 守卫；items 94 条 |
+| E-10 | 目标世界时间戳核对 | 结论入 REPORT §4 | `MC_TARGET_SAVE` | 全部 region/entities/level 文件停留在创建时刻，无重建写入 |
