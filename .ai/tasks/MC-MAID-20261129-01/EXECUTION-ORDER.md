@@ -31,7 +31,7 @@ FML 窗口报告 4 个依赖错误：
 
 用户提供的 2026-11-29 上游报告称：
 
-- 目标实例：`F:\Minecraft\instances\maid-trinkets`
+- 目标实例：`MC_INSTANCE`
 - Minecraft 1.21.1 + NeoForge 21.1.267，报告称 47 个 JAR；
 - 之前有过主菜单启动记录，日志出现 `Sound engine started`、`Model loading time: 3494 ms`，此前依赖错误计数为 0；
 - 蓝图与数据包已准备，但世界尚未实际进入、未证明函数已执行；
@@ -49,27 +49,27 @@ FML 窗口报告 4 个依赖错误：
 
 ## 3. 本地环境与文件定位
 
-已知目标路径：
+以下是本机路径代称。`MC_INSTANCE`、`MC_TOOLS`、`MC_BLUEPRINTS`、`MC_TARGET_SAVE` 与只读的 `MC_ORIGINAL_SAVE` 沿用 `TASK.md` 第 2 节。具体映射只从已有的本机交接信息取得，不写入 GitHub。
 
-- Minecraft 根目录：`F:\Minecraft`
-- 目标实例：`F:\Minecraft\instances\maid-trinkets`
-- 工具：`F:\Minecraft\tools`
-- 蓝图：`F:\Minecraft\blueprints`
-- 目标世界：`F:\Minecraft\instances\maid-trinkets\saves\自动化基地`
-- 数据包：`F:\Minecraft\instances\maid-trinkets\saves\自动化基地\datapacks\blueprints`
-- 启动入口预期为：`F:\Minecraft\instances\maid-trinkets\启动-女仆饰品版.bat`
-- 响应文件：`F:\Minecraft\instances\maid-trinkets\args.txt`
-- 构建脚本：`F:\Minecraft\tools\build_pack.py`
-- 蓝图导出脚本：`F:\Minecraft\tools\mc_blueprint.py`
-- 存档数据包生成脚本：`F:\Minecraft\tools\make_save_pack.py`
-- 官方 Vanilla 1.21.1 服务端：`F:\Minecraft\tools\srv1211\server.jar`（**不是 NeoForge 模组服务端**）
+- Minecraft 根目录：`MC_ROOT`
+- 目标实例：`MC_INSTANCE`
+- 工具：`MC_TOOLS`
+- 蓝图：`MC_BLUEPRINTS`
+- 目标世界：`MC_TARGET_SAVE`
+- 数据包：`MC_DATAPACK`
+- 启动入口预期为：`MC_LAUNCH_BAT`
+- 响应文件：`MC_INSTANCE/args.txt`
+- 构建脚本：`MC_TOOLS/build_pack.py`
+- 蓝图导出脚本：`MC_BLUEPRINT_EXPORT_SCRIPT`
+- 存档数据包生成脚本：`MC_DATAPACK_GENERATOR`
+- 官方 Vanilla 1.21.1 服务端：`MC_VANILLA_SERVER_JAR`（**不是 NeoForge 模组服务端**）
 
 备份位置（必须只读核对，不能覆盖）：
 
-- 目标世界初始备份：`F:\Minecraft\instances\maid-trinkets\saves\_初始备份_自动化基地.zip`
-- 原主存档备份：`F:\Minecraft\backups\主存档1_原版备份_20261127.zip`
+- 目标世界初始备份：`MC_TARGET_SAVE_BACKUP`
+- 原主存档备份：`MC_ORIGINAL_SAVE_BACKUP`
 
-如果实际路径与以上不同，先只读定位并报告，不扫描整盘、不跨项目寻找。
+如果某个代称尚未映射，先按 `TASK.md` 第 2 节在用户给定的 Minecraft 根目录内最小范围只读定位。仍不能确认就报告缺哪一项；不扫描整盘、不跨项目寻找。
 
 ## 4. 阶段一：P0 保护与现场只读盘点
 
@@ -90,7 +90,7 @@ FML 窗口报告 4 个依赖错误：
 1. 确认用户双击的 BAT 完整路径；检查其内容与工作目录设置。不要仅凭文件名假定入口正确。
 2. 检查 BAT 是否有 `cd /d "%~dp0"`，以及 `javaw.exe` 路径、`@args.txt` 是否相对当前 BAT 目录解析。
 3. 读取目标 `args.txt` 原始字节、编码、SHA-256；不要直接用默认 UTF-8 读写 GBK 文件。
-4. 正确解析 `--gameDir` 及其后一个参数值。必须明确指向 `F:\Minecraft\instances\maid-trinkets`，不能指向 `朋友1.21.1`。
+4. 正确解析 `--gameDir` 及其后一个参数值。必须明确指向 `MC_INSTANCE`，不能指向 `朋友1.21.1`。
 5. 同时检查 `-DlibraryDirectory`、classpath、natives、version 路径。共享 libraries / versions 指向既有 junction 可以接受；游戏数据目录、mods 目录不能错指朋友实例。
 6. 记录 BAT 完整路径、工作目录、响应文件绝对路径和 SHA-256。注意 Java 命令行可能只显示 `@args.txt` 而不展开参数，不能只依赖进程命令行判断。
 
