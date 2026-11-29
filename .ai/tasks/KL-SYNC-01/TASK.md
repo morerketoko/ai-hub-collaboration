@@ -24,7 +24,7 @@ acceptance:
   - "AC-2 保留原始导出及已有台账，通过现有collector按ID追加本次真实作答；私有lab-live实际读回匹配10个事件ID，不生成测试成绩"
   - "AC-3 修复实际根因后正常快捷方式启动能回收已导出记录并安全同步，失败则清楚提示；无需手动输入参数或复制文件"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/KL-SYNC-01
 issue: none
@@ -34,7 +34,7 @@ artifact_sha: a0de84b721905af3c4fba7657f7ccf2fa66626bd
 receipt_sha: 30a636d7f1a53afe6e45cd34ccc599eb47f0e18e
 remote_head_sha: 30a636d7f1a53afe6e45cd34ccc599eb47f0e18e
 head_sha: a0de84b721905af3c4fba7657f7ccf2fa66626bd
-updated_at: "2026-11-29T20:51:17+08:00"
+updated_at: "2026-11-29T21:05:51+08:00"
 ---
 
 
@@ -44,3 +44,6 @@ updated_at: "2026-11-29T20:51:17+08:00"
 | 2026-11-29 20:48 | CLAIMED | doubao |  |
 | 2026-11-29 20:48 | RUNNING | doubao |  |
 | 2026-11-29 20:51 | SUBMITTED | doubao |  |
+
+## R1 上游独立验收
+ACCEPTED / PASS。真实首次作答回流已验证，详见 REVIEW.md。停止专项修复。
