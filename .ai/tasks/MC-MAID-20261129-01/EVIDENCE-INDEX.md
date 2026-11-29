@@ -14,3 +14,9 @@
 | E-08 | 临时目录双次运行测试 | 输出本地留存 | 本地证据目录 `build_pack_test\` | exit 0×2；资产存活；白名单复制；双斜杠替换全中 |
 | E-09 | 数据包只读核验 | 结论入 REPORT §4 | `MC_TARGET_SAVE/datapacks/blueprints` | pack_format 48；load→restore:onload；#done 守卫；items 94 条 |
 | E-10 | 目标世界时间戳核对 | 结论入 REPORT §4 | `MC_TARGET_SAVE` | 全部 region/entities/level 文件停留在创建时刻，无重建写入 |
+| E-11 | 实例映射与启动入口核查（UX-STATE-CHECK 轮） | 结论入 `UX-STATE-CHECK-REPORT.md` §2 | 本机 4 个实例 | 4 实例 mods 计数 78/31/78/218；两个 NeoForge BAT 结构一致；args.txt `--gameDir` 与日志首行一一对应 |
+| E-12 | 源 Mod 全量清单（REVIEW-03 §4 整改） | 仓内 CSV | 本任务目录 `source-mod-manifest.csv` | 78 行，每行含源 JAR 名/modId/版本/类别/迁移状态/目标版本/测试级别 |
+| E-13 | 资源包 mcmeta 兼容性 | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST 三套 ZIP | CozyUI 本体 format 15/支持 1–64；ysnEX min 15/支持 15–999；L10nMods 支持 1–64，均兼容 1.21.1 |
+| E-14 | 资源包是否实际加载（决定性） | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST 日志（latest.log 与历史 gz） | `Reloading ResourceManager` 仅 `vanilla, mod_resources, mod/...`；`file/` 判定 False；`CozyUI` 0 命中 → 从未加载 |
+| E-15 | 光影生效证据 | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST 日志 + `config/iris.properties` | `Using shaderpack: BSL_v10.1.8.zip`（01:40:09、01:58:15 两次）；`enableShaders=true` |
+| E-16 | 世界归属核查 | 结论入 UX-STATE-CHECK-REPORT §4 | 本机 TEST `saves` | `UX测试世界` 01:55:41 最后保存，仅存在于 TEST；TARGET/SRC 未变 |

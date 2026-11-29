@@ -62,3 +62,12 @@
 1. 世界重建第 3 轮（NEXT-ROUND-03）验收通过后，是否按矩阵 §7 顺序把 P0/P1 迁入正式实例；注册表新增件是否需要先并入重建验收基线。
 2. Axiom 替代深度：接受 WorldEdit+Forgematica 组合，还是等 Axiom NeoForge 原生版；若源「原理图」为 .axiom 格式，是否需要转换管线。
 3. 4 件无原生件（itemswapper、mcllm 及两个自定义件）接受缺失，还是授权引入第三方非官方移植（不建议，未验证来源）。
+
+## 8. 后续更正（UX-STATE-CHECK 轮，2026-11-30 02:24）
+
+只读核查（`UX-STATE-CHECK-REPORT.md`）发现并更正本报告两处结论，原文保留不改写：
+
+1. **撤回 AC-M4 / UX-5 的"CozyUI+ 游戏内实测通过"**：TEST 全部会话日志的 `Reloading ResourceManager` 均无任何 `file/` 资源包，`CozyUI` 关键词 0 命中，当前 `options.txt` 为 `resourcePacks:[]`。资源包文件齐备且 mcmeta 兼容 1.21.1，但**从未被启用**，该项应为 **UNKNOWN**（文件存在、配置未生效、未加载）。
+2. **Double Hotbar 与 Quick Skin 降级为 UNKNOWN**：仅有会话内屏幕观测，无持久化截图或日志证据；模组本体确认已加载。
+3. 光影（BSL）不受影响，日志与 `iris.properties` 双向确认生效。
+4. 已补 REVIEW-03 §4 要求的 `source-mod-manifest.csv`（78 条全量，含 `ironchest`、`spikyspikes`、`toms_storage`、`icys-better-horses` 等上一轮错分类项的更正）。
