@@ -68,3 +68,39 @@ r1_freeze=true action=no_migration_no_config_switch_no_delete_no_overwrite_no_ac
 [r1-agents-text] observed=redacted_block_published=true path_placeholder=true
 [r1-default-sandbox] observed=task_id_triggered=true exec_failed=E_ACCESSDENIED default_permission_pass=false
 [r1-pending] observed=awaiting_user_authorization:full_stop,env_rollback,credential_containment,acl_hardening,single_home
+
+# R3 security remediation (2026-11-28 15:58 - 2026-11-29 20:22 +08:00)
+r3_authorization=aa702571a8a274887a5457c4192b47444906ee47
+r3_review=55969ce852f60f584f1c24e28c668dce6018c7f5
+r3_prior_artifact=8a9524f7d2dd9d6748ba39b96ca157702bd3d5d9
+r3_start_sha=bf7ea0920a2dfa5ea905fb2e933eb4662bcad36b
+r3_start_pushed_readback=true
+[r3-acl] target=codex_root+home+backup inheritance_protected=true removed=users,authenticated_users,restricted,broad_appcontainer kept=current_user,system,administrators,CodexSandboxUsers_read deny_secrets=true owner_changed=false
+[r3-acl-scan] icacls_recursive_lines=145060 broad_principal_hits=0 exit=0
+[r3-acl-rollback] local_objects=10 sddl_saved=true uploaded=false
+[r3-stop] user_exited=true dsh=false codex_app=false codexpp=false sandbox_service=true sample_seconds=90 c_changed=0 f_changed=0
+[r3-restart] dsh_started=true codexpp_started=true dsh_child_writes=f codexpp_writes=f c_business_writes=0
+[r3-defect-paths] threads_total=101 rollout_path_c_before=94 rollout_path_c_after=0 rollout_path_f_after=101
+[r3-defect-compressed] zst_sessions=63 decompressed_new_jsonl=92 decompressed_bytes=317465433 zst_preserved=true
+[r3-defect-orphans] db_rows_without_rollout_file=3 c_has_file=false f_has_file=false fabricated=false
+[r3-resume-before-fix] result=HISTORY-OK c_file_before=963202 c_file_after=1070325 c_write=true
+[r3-resume-after-fix] result=HISTORY-OK-2 c_file=1070325 f_file_before=963202 f_file_after=1070379 c_new_write=false
+[r3-db-repair] table=threads rows=94 transaction=immediate commit=true backup_local=true backup_uploaded=false
+[r3-db-check] root_sqlite_f=7 ok_f=7 root_sqlite_c=7 ok_c=7 write=false
+[r3-config] c_home_refs_before=6 c_home_refs_after=0 sandbox_before=danger-full-access sandbox_after=workspace-write toml_parse=ok backup_local=true
+[r3-config-verify] default_session_header=workspace-write pass=true
+[r3-agents] before_bytes=3556 after_bytes=5002 added_lines=8 removed_lines=6 c_agents_unchanged=true backup_local=true
+[r3-session-id-only] input=AH-P13-E sandbox=workspace-write remote_head=bf7ea0920a2dfa5ea905fb2e933eb4662bcad36b local_head_match=true executor_seen=doubao claimed_by_seen=doubao status_seen=RUNNING result_seen=PARTIAL receipt_stale_seen=true action=refused_claim_no_write_no_push=true c_new_writes=0
+[r3-session-normal] task=one_sentence_hangzhou_plus_skills writes=0 commits=0 pushes=0 c_new_writes=0 skill_error=video-note-exporter_missing_frontmatter
+[r3-mcp] mode=read_only auth_errors_observed=linear,slack,notion,canva,figma,chatcut,vercel side_effects=0
+[r3-desktop] msix_installed=true start_entry=false launched=false
+[r3-login] verified=false credential_content_read=false
+[r3-memory] verified=false content_read=false
+[r3-skills-synthetic] performed=false reason=existing_skill_frontmatter_error
+[r3-c-audit-side-effect] quick_check_readonly=true shm_timestamps_changed=3 db_wal_session_changed=false
+[r3-data] f_files=10180 f_bytes=1543709975 c_files=10097 c_bytes=1200840179
+[r3-credentials] f_copies=53 c_copies=29 content_read=false hashed=false copied=false uploaded=false deleted=false moved=false
+[r3-main] unchanged=true
+[r3-force] force_terminate=false force_push=false admin_elevation=false
+[r3-result] PARTIAL reason=c_original_appended_once,residual_unverified_entries,procedural_tray_window
+
