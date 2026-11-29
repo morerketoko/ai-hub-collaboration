@@ -30,13 +30,19 @@ acceptance:
   - "AC-4 正常启动自动检查更新，离线仍可使用；以受控一次内容变更验证更新不丢本地历史；建立实际作答文件私有回流，按ID去重"
   - "AC-5 一条日常使用入口、固定代码/内容SHA及实际回执，明确自动回流是否成立；无需新平台、长期二次维护或额外审批"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PASS
 branch: task/KL-INIT-01
 issue: none
 claimed_by: doubao
 claimed_at: "2026-11-29T20:11:11+08:00"
-updated_at: "2026-11-29T20:12:21+08:00"
+artifact_sha: c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b
+receipt_sha: 868cfdd26bd4a9d18909a9a1a3264ceb88273c8f
+remote_head_sha: 868cfdd26bd4a9d18909a9a1a3264ceb88273c8f
+head_sha: c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b
+updated_at: "2026-11-29T20:18:56+08:00"
 ---
+
 
 
 # Knowledge Lab V0.1 一次性部署
@@ -46,3 +52,4 @@ updated_at: "2026-11-29T20:12:21+08:00"
 一次最小真实浏览器验证即可：隔离示例作答、刷新、导出、重复导入/回流去重、一个内容更新及保留历史。生产个人题库不生成虚假成绩。当前seed手写草稿临时使用、无持久高亮、无远端自动部署/写入，均非V0.1阻塞；以后按真实需求迭代。现有 Obsidian 可嵌入则顺便试一次，不兼容直接浏览器打开，不阻塞。复用原协议实际门禁，精确白名单、唯一目标、私有可见性、precheck/history-scan、普通提交及回读；不重造门禁、不要求大量边缘测试。新私有项目日常维护由ChatGPT直接更新已授权lab-live分支，非快进停止核对；首次初始化后明确README/AGENTS约定允许新增修改自身项目代码、内容、真实证据读取（records由本地回流写，ChatGPT不改实际作答）。完成即停止。
 | 2026-11-29 20:11 | CLAIMED | doubao |  |
 | 2026-11-29 20:12 | RUNNING | doubao |  |
+| 2026-11-29 20:18 | SUBMITTED | doubao |  |
