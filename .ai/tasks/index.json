@@ -1,14 +1,14 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T20:25:00+08:00",
+  "generated_at": "2026-11-29T20:39:38+08:00",
   "root": ".ai/tasks",
   "count": 13,
   "by_status": {
     "REVIEWING": 0,
-    "ACCEPTED": 9,
+    "ACCEPTED": 10,
     "BLOCKED": 0,
     "SUBMITTED": 1,
-    "CLAIMED": 1,
+    "CLAIMED": 0,
     "PENDING": 0,
     "RUNNING": 0,
     "CHANGES_REQUESTED": 2
@@ -172,16 +172,16 @@
     },
     {
       "task_id": "AH-DB-ROUTE-01",
-      "status": "CLAIMED",
-      "result": "",
+      "status": "ACCEPTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
-      "claimed_by": "",
+      "claimed_by": "doubao",
       "base": "5bdaa4e7004d9ca2f2b27808875d72ca10efd502",
       "branch": "task/AH-DB-ROUTE-01",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2026-11-29T20:25:00+08:00"
+      "artifact_sha": "54209c178dda1cd4104c0c97d944e13a95764cdd",
+      "receipt_sha": "0451b61d62b7d05e61229e93c97a6f5480018631",
+      "updated": "2026-11-29T20:39:38+08:00"
     }
   ]
 }
