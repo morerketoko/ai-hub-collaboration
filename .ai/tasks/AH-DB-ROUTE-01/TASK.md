@@ -34,19 +34,20 @@ acceptance:
   - "AC-3 实际至少完成本地合成Markdown新增查重读回及Git远端只读发现两类任务，全程0前台识屏/鼠标键盘控制调用；证明已有门禁及自动流程未改动；若有现成无头工具再做一次无敏感公开网页探测"
   - "AC-4 记录实际耗时、结构化调用与视觉调用次数（可见才记录）、真实计费可见性；不虚构节省比例；无额外付费、无新定时器、无扩大权限，正常流程不受影响"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/AH-DB-ROUTE-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-29T20:15:29+08:00"
-artifact_sha: 
-receipt_sha: 
+artifact_sha: 54209c178dda1cd4104c0c97d944e13a95764cdd
+receipt_sha: 0451b61d62b7d05e61229e93c97a6f5480018631
 remote_head_sha: 
-head_sha: 
-updated_at: "2026-11-29T20:33:19+08:00"
+head_sha: 54209c178dda1cd4104c0c97d944e13a95764cdd
+updated_at: "2026-11-29T20:35:24+08:00"
 ---
+
 
 
 
@@ -77,3 +78,4 @@ updated_at: "2026-11-29T20:33:19+08:00"
 | 2026-11-29 20:15 | BLOCKED | doubao | E_DEP 实测：depends_on 第一项 AH-SR-02 在该分支无 TASK.md（start 退出码 3）；其后 AH-P12-D=SUBMITTED/PARTIAL、KH-AUTO-01=CHANGES_REQUESTED/PARTIAL 亦未达 ACCEPTED；仅 KA-MAP-01=ACCEPTED。解除条件：上游补 AH-SR-02 任务文件并验收 AH-P12-D、处理 KH-AUTO-01 返修后重新 start。附：taskctl 写回会把行内数组 depends_on 规范成单字符串，本提交已改回块列表。 |
 | 2026-11-29 20:25 | CLAIMED | chatgpt | 远端依赖已批准，按 REVIEW.md 临时物化校验后 start。 |
 | 2026-11-29 20:33 | RUNNING | doubao |  |
+| 2026-11-29 20:35 | SUBMITTED | doubao |  |
