@@ -1,0 +1,37 @@
+diff --git "a/<TOOLS>/build_pack.py (原版备份)" "b/<TOOLS>/build_pack.py (修复版)"
+index 41c73d2..aca6d99 100644
+--- "a/<TOOLS>/build_pack.py (原版备份)"
++++ "b/<TOOLS>/build_pack.py (修复版)"
+@@ -32,8 +32,10 @@ WANT = [
+ 
+ 
+ def main():
++    # 安全修复（2026-11-30）：禁止删除实例根目录，只创建缺失目录、按白名单更新 jar
+     if os.path.isdir(DST):
+-        shutil.rmtree(DST, ignore_errors=True)
++        print("目标已存在，不删除任何文件，仅创建缺失目录并更新白名单 jar：", DST)
++    os.makedirs(DST, exist_ok=True)
+     mods = os.path.join(DST, "mods")
+     os.makedirs(mods, exist_ok=True)
+ 
+@@ -67,10 +69,14 @@ def main():
+ 
+     # args.txt：沿用朋友的（含 -cp / -p / natives 路径），把实例路径换掉
+     raw = open(os.path.join(SRC, "args.txt"), "rb").read().decode("gbk", "replace")
+-    old = SRC.replace("\\", "/")
+-    new = DST.replace("\\", "/")
+-    assert old in raw, "args.txt 里找不到旧路径"
+-    raw = raw.replace(old, new)
++    # 路径替换同时覆盖正斜杠与反斜杠两种形式
++    pairs = [(SRC.replace("\\", "/"), DST.replace("\\", "/")), (SRC, DST)]
++    hit = False
++    for o, n in pairs:
++        if o in raw:
++            raw = raw.replace(o, n)
++            hit = True
++    assert hit, "args.txt 里找不到旧路径（正/反斜杠均未命中）"
+     open(os.path.join(DST, "args.txt"), "wb").write(raw.encode("gbk", "replace"))
+ 
+     bat = (
+
+
