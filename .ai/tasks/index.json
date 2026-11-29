@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T20:27:19+08:00",
+  "generated_at": "2026-11-29T20:50:54+08:00",
   "root": ".ai/tasks",
-  "count": 12,
+  "count": 13,
   "by_status": {
     "REVIEWING": 0,
-    "SUBMITTED": 1,
+    "PENDING": 0,
     "BLOCKED": 0,
     "CHANGES_REQUESTED": 1,
+    "SUBMITTED": 1,
+    "CLAIMED": 0,
     "ACCEPTED": 10,
-    "PENDING": 0,
-    "RUNNING": 0,
-    "CLAIMED": 0
+    "RUNNING": 1
   },
   "tasks": [
     {
@@ -169,6 +169,19 @@
       "artifact_sha": "c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b",
       "receipt_sha": "868cfdd26bd4a9d18909a9a1a3264ceb88273c8f",
       "updated": "2026-11-29T20:27:19+08:00"
+    },
+    {
+      "task_id": "KL-SYNC-01",
+      "status": "RUNNING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "doubao",
+      "base": "737a2ad1a8d758a1c2fabbd1754016f7615d1f1f",
+      "branch": "task/KL-SYNC-01",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2026-11-29T20:48:23+08:00"
     }
   ]
 }

@@ -1,0 +1,97 @@
+KL-SYNC-01 验证日志（脱敏：不含题目/作答正文、事件 ID、本机绝对路径）
+执行端：doubao / Windows / Windows PowerShell 5.1 与 pwsh 7 / git / gh / node v22.23.2
+时间：2026-11-29 晚（Asia/Shanghai）
+
+## 1. 现场勘察（先看事实，不猜根因）
+
+私有项目实际头（本地 = 远端）：
+$ git rev-parse HEAD            -> eb0cb50499da066f7b648e5c3b1b6b82892064fb
+$ git rev-parse origin/lab-live -> eb0cb50499da066f7b648e5c3b1b6b82892064fb
+$ git log --oneline -2
+eb0cb50 lab(KC-LAB): default attempt collection and safe private sync
+e6faa28 lab(KC-LAB): 启动器修复（Invoke-Git 命名冲突）+ -NoOpen 自检开关 + 双击入口 Start-Lab.cmd
+
+台账状态：
+records/attempts.jsonl 行数 = 0
+records/imported 文件数 = 0
+
+启动日志尾部（launcher.log）：
+[2026-11-29 20:35:41] 已快进到 eb0cb504
+[2026-11-29 20:35:41] 已在浏览器打开：<lab>/index.html
+（此后没有任何记录——回收逻辑只在启动时执行，而最后一次启动早于本次导出）
+
+导出文件定位（只按 knowledge-lab-attempts-*.json 匹配，不扫描其他资料）：
+系统已知下载目录 = C:\Users\<user>\Downloads（注册表 User Shell Folders 解析，非硬编码）
+  knowledge-lab-attempts-2026-11-29T12-38-12-476Z.json  4,189 B  2026-11-29 20:38:13
+records/imported 为空 → 文件从未被回收
+解析：{"schema":1,"kind":"lab-attempts","n":10,"uniqueIds":10}
+records/attempts.jsonl 为 0 行 → 未提交、未推送的前置条件是"未回收"。
+
+快捷方式实际目标：
+target = ...\Doubao\User Data\sandbox_runtime\bases\<hash>\pwsh\pwsh.exe
+args   = -NoProfile -ExecutionPolicy Bypass -File "<lab>\launcher\Start-Lab.ps1"
+说明：目标解释器位于平台运行时的临时目录，属易失路径，不适合作为长期日常入口。
+
+## 2. 根因判定（区分三段）
+
+| 环节 | 状态 | 依据 |
+|---|---|---|
+| 未回收 | **是（主因）** | 导出落在系统下载目录且时间晚于最后一次启动；records/imported 为空；日志无回收行 |
+| 未提交 | 否（被主因阻断） | 台账 0 行，collector 从未见到该文件 |
+| 未推送 | 否（被主因阻断） | 同上；推送门禁此前已 PASS |
+
+次因一：归档跨盘失败。下载目录在 C:，仓库在其他盘，`renameSync` 抛 EXDEV，
+collector 仅打印"原导出仍保留，可在下次回收"，`records/imported` 始终为空。
+次因二：入口解释器不稳定（sandbox_runtime 下的 pwsh）。
+
+## 3. 修复与执行（保留原始导出与既有台账）
+
+### 3.1 按正常入口回收真实作答（未重新答题、未复制粘贴文件）
+$ powershell -File <lab>\launcher\Start-Lab.ps1        （与快捷方式同一命令行，无额外参数）
+已是最新版本 eb0cb504
+作答回收：原导出仍保留，可在下次回收 {"files":1,"added":10,"duplicate":0,"conflict":0,"invalid":0,"dry_run":false}
+作答记录已推送 lab-live
+已在浏览器打开：<lab>/index.html
+elapsed_s=23.5
+
+结果：records/attempts.jsonl = 10 行，commit f46b9b9，已推送。
+
+### 3.2 修复归档跨盘回退（collector）
+rename 失败时改为 copyFile + unlink；两者都失败才提示"已并入台账，原导出无法归档"，并只提示不重复计数。
+$ node tools/collect-attempts.mjs <系统下载目录>
+{"files":1,"added":0,"duplicate":10,"conflict":0,"invalid":0,"dry_run":false}
+records/imported 文件数 = 1
+系统下载目录中同名前缀文件数 = 0
+→ 幂等成立（10 条全部判重），原件已归档，下载目录已清空。
+
+### 3.3 入口改用稳定解释器
+- 快捷方式 target 改为 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+- 参数不变：-NoProfile -ExecutionPolicy Bypass -File "<lab>\launcher\Start-Lab.ps1"
+- 启动器脚本存为 UTF-8 with BOM（5.1 正确解析中文）；Start-Lab.cmd 同步改为 powershell.exe
+- 提交 99cd658 推送 lab-live
+
+### 3.4 用"正常快捷方式启动"复验（无参数）
+$ powershell -NoProfile -ExecutionPolicy Bypass -File "<lab>\launcher\Start-Lab.ps1"
+已是最新版本 99cd658b
+作答回收：没有找到导出文件
+已在浏览器打开：<lab>/index.html
+elapsed_s=11 exit=0
+→ 无需手动输入参数、无需复制文件；无新导出时不产生空提交。
+
+## 4. 远端回读（唯一目标：private knowledge-lab@lab-live）
+
+$ git ls-remote origin -h refs/heads/lab-live -> 99cd658badfc5c5562e1d4dfd0fd110a2d390c62
+$ gh api repos/<owner>/knowledge-lab/git/trees/lab-live?recursive=1（records 前缀）
+records/attempts.jsonl                                          2,986 B
+records/conflicts.jsonl                                             0 B
+records/imported/knowledge-lab-attempts-2026-11-29T12-38-12-476Z.json  4,189 B
+
+事件一致性（本机导出 vs 远端台账）：
+{"export":10,"remote":10,"idMatch":true,"unique":10}
+→ 10 个事件 ID 一一匹配、无重复、无合成测试事件、无冲突行。
+
+## 5. 边界
+
+- 未删除任何作答历史；冲突清单为空；未 reset / 未强推 / 未 force。
+- 未改 Obsidian / Knowledge Garden；未安装依赖；未新增常驻服务或定时器。
+- 公开面仅记录计数、根因、修复状态与 SHA，不含事件 ID、题目、作答正文、本机路径。
