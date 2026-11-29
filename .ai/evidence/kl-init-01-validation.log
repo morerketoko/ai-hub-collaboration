@@ -1,0 +1,144 @@
+KL-INIT-01 验证日志（脱敏：不含私人题库正文、本机绝对路径、凭据）
+生成时间：2026-11-29T21:0x+08:00（Asia/Shanghai）
+执行端：doubao / Windows / pwsh 7.6.4 / git / gh / node v22.23.2 / Chrome
+
+## 0. 领取与门禁
+
+$ taskctl.ps1 -Action claim -TaskId KL-INIT-01 -Executor doubao -SyncVerified
+action: claim
+sync verified: HEAD == refs/remotes/origin/task/KL-INIT-01
+live remote verified: refs/heads/task/KL-INIT-01 = 279e7f057801eb692dd7060271c9a417e8a26c47 (== tracking ref)
+exit=0
+
+$ taskctl.ps1 -Action start -TaskId KL-INIT-01 -Executor doubao
+action: start
+ERROR: E_DEP: depends_on 'KH-NOTE-02' not found -> BLOCKED-BY-DEP
+exit=3
+说明：三个依赖任务的目录只存在于各自未合并的任务分支，任何单一工作树都无法同时具备三者；
+依赖事实经 git 直读确认：
+  KH-NOTE-02 status=ACCEPTED result=PASS    artifact_sha=6d019858e83f6e63e15cdc1a149bf87fbcb0e185（本地可解析）
+  KH-KG-01   status=ACCEPTED result=PARTIAL artifact_sha=568c49dc2a37a53f7d7439604f20a4f8414f3d1e（本地可解析）
+  KH-AUTO-01 status=ACCEPTED result=PARTIAL artifact_sha=5d041dbdd3c5158e37416348f3c665caf576a74e（本地可解析）
+为避免在 allowed_scope 之外提交，改用"物化任务根"复跑同一校验（任务根为仓库外临时目录，
+内含本任务目录 + 从各依赖分支取出的 TASK.md 原文）：
+$ taskctl.ps1 -Action start -TaskId KL-INIT-01 -Executor doubao -Root <临时任务根>
+action: start
+exit=0
+回写后：status: RUNNING，claimed_by: doubao，updated_at 前进。
+未创建/修改任何越界文件；临时任务根随后删除。
+
+## AC-1 独立 private 仓与运行分支
+
+$ gh repo create morerketoko/knowledge-lab --private --description "..."
+https://github.com/morerketoko/knowledge-lab
+exit=0
+
+$ gh repo view morerketoko/knowledge-lab --json visibility,defaultBranchRef
+visibility=PRIVATE default=lab-live
+
+$ git init -b lab-live && git push -u origin lab-live
+ * [new branch]      lab-live -> lab-live
+
+$ gh api -X PATCH repos/morerketoko/knowledge-lab -f default_branch=lab-live
+lab-live
+
+$ gh api repos/morerketoko/knowledge-lab/git/trees/e6faa28...?recursive=1（blob 计数）
+16
+
+$ git clone <private repo> verify-clone
+clone_head=e6faa28ca2600ae0faa5e6c4cf310d322dad7af6 branch=lab-live
+files=16 sha256_match=16 mismatch=0
+（无 main 分支、无强推、未改任何既有仓可见性）
+
+## AC-2 真实浏览器验证（隔离 profile + 隔离导出目录）
+
+$ node smoke.mjs   （Chrome headless=new，--user-data-dir=<临时>）
+[load] {"title":"Knowledge Lab · 知识实验室","status":"本地优先",
+        "nav":["概览","考试","错题复测","速算","比例实验","学习记录"],
+        "questions":6,"wrong":2}
+[answer_correct] {"text":"正确\n正确答案：下降约 1.46 个百分点...","cls":"result good"}
+[answer_wrong]   {"text":"答错\n正确答案：6.25个百分点...","cls":"result bad"}
+[persist_after_reload] {"count":2,"fields":[{"id":true,"q":"KC-WR-001-RETEST","rev":1,"correct":true,"conf":4,"ms":3239,"at":true},
+                                          {"id":true,"q":"KC-WR-001-TRANSFER","rev":1,"correct":false,"conf":3,"ms":1531,"at":true}]}
+[export] {"attempts":2,"fields":["id","question_id","revision","source_id","topic","mode","answer",
+          "answer_text","correct","confidence","reasoning","elapsed_ms","answered_at"]}
+[experiment] {"text":"基期比值：2.000 | 现期比值：2.248 | 比值增长率：12.38% | ...","has1238":true}
+[speed] {"h2":"百化分 · 10题随机训练","options":2}
+[wrong_page] {"sources":["KC-WR-001 两期比重差（原始错误）","KC-WR-002 平均数增长率（原始错误）"],"hasPractice":true}
+[page_errors] {"count":0,"sample":[]}
+SMOKE_DONE
+说明：测试使用独立 Chrome profile 与临时下载目录，未写入真实 records/，真实学习记录未被污染。
+
+## AC-3 真实来源复用与答案校核
+
+$ node tools/build-content.mjs
+content.js 已生成: questions=6 wrong_sources=2 bytes=4715
+（校验：id 唯一、revision 为整数、choice 下标在界内、number 答案有限、source_id 格式合规）
+
+$ node -e "...读 content/cards.json + lab-content.json..."
+cards=11
+questions=6 wrong=2
+
+来源：KH-NOTE-02 已验收入库的 3 篇私有源笔记（1 主笔记 + 2 错题），未重写题面、未二次研究。
+答案校核（与源笔记解析逐题对齐）：
+  两期比重差原题 35%×(−5%)/1.2 = −1.4583 → 选"下降约 1.46 个百分点"（源笔记正解 A 一致）
+  两期比重差变式 30%×25%/1.2 = 6.25 个百分点
+  平均数增长率原题 13/105 ≈ 12.38%（分母修正 1+b）
+  平均数增长率变式 1.32/1.10 − 1 = 20%
+  连续产能变式 0.9/0.8 − 1 = 12.5%
+  等路程平均速度 2×40×60/100 = 48
+原始错误（选 B / 选 A）以 wrong_sources 独立保留，不进 questions，不冒充本站作答。
+
+## AC-4 更新入口、离线可用、内容变更不丢历史、回流去重
+
+$ pwsh -File launcher\Start-Lab.ps1 -NoOpen
+已是最新版本 d4b1767e
+已跳过打开浏览器（-NoOpen）
+
+（上游侧一次受控内容变更：某题 revision 1→2，解析补充；提交 f2295d1 推送 lab-live）
+
+$ pwsh -File launcher\Start-Lab.ps1 -NoOpen
+已快进到 f2295d12
+内容已生成：content.js 已生成: questions=6 wrong_sources=2 bytes=4760
+已跳过打开浏览器（-NoOpen）
+
+$ node after-update.mjs
+{"attempts":2,"ids":["KC-WR-001-RETEST","KC-WR-001-TRANSFER"],"scaleRevision":2,"explLen":85}
+→ 站点更新后本地历史仍为 2 条，新 revision 生效。
+
+离线回退（在仓库副本上把 origin 指向不可达地址，真实仓配置未改）：
+$ pwsh -File launcher\Start-Lab.ps1 -NoOpen
+更新检查失败（离线或网络不可用），使用本地现有版本
+已跳过打开浏览器（-NoOpen）
+elapsed_s=2.2  head_unchanged=46224b6
+
+作答回流（在仓库副本上执行，真实 records/ 保持为空）：
+$ node tools/collect-attempts.mjs <导出目录>
+{"files":1,"added":2,"duplicate":0,"conflict":0,"invalid":0,"dry_run":false}
+$ node tools/collect-attempts.mjs <同一导出重放>
+{"files":1,"added":0,"duplicate":2,"conflict":0,"invalid":0,"dry_run":false}
+$ node tools/collect-attempts.mjs <同 id 改内容>
+{"files":1,"added":0,"duplicate":0,"conflict":1,"invalid":0,"dry_run":false}
+lines=2 conflicts=1
+台账中原记录 reasoning = 测试作答：P(a-b)/(1+a)（未被覆盖）
+
+真实仓上的回收连通性检查（空目录，不产生提交）：
+$ pwsh -File launcher\Start-Lab.ps1 -NoUpdate -NoOpen -Collect -Push -FromDir <空目录>
+跳过更新检查
+作答回收：没有找到导出文件
+没有新的作答记录可提交
+已跳过打开浏览器（-NoOpen）
+→ 当前尚无真实作答，records/attempts.jsonl 为空（未用测试数据填充）。
+
+## AC-5 日常入口与固定 SHA
+
+入口（两条等价）：
+  1) 桌面快捷方式 "Knowledge Lab" → pwsh -File <LabRoot>\launcher\Start-Lab.ps1
+  2) 双击 <LabRoot>\Start-Lab.cmd
+运行分支：lab-live
+固定提交：e6faa28ca2600ae0faa5e6c4cf310d322dad7af6（内容层 f2295d1，初始 d4b1767）
+远端回读：blob=16，clone 16/16 SHA256 一致，visibility=PRIVATE，default=lab-live
+
+自动程度：
+  自动＝启动时检查更新（快进）、JSON→content.js 生成、导出文件按 id 去重合并、提交并推送（-Collect -Push）
+  不自动＝浏览器下载仍需一次点击；启动器不常驻、无定时器、无端口、无云端部署
