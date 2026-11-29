@@ -17,11 +17,13 @@
 
 ## 2. 上传的 DSH 会话记录中可复核的历史事实
 
+本说明沿用 `TASK.md` 第 2 节的本机路径代称。`MC_SOURCE_INSTANCE` 指历史参数所用的旧实例，不能用作目标实例；具体映射只在本机保留。
+
 1. `build_pack.py` 的原始实现将 `SRC` 仅转换为正斜杠后执行一次 `raw.replace(old, new)`；它没有替换 Windows 反斜杠形式。
-2. 初次运行时，日志曾显示 Mod 文件从 `F:\\Minecraft\\instances\\朋友1.21.1\\mods` 加载，证明旧 `--gameDir` 路径问题曾真实发生。
+2. 初次运行时，日志曾显示 Mod 文件从 `MC_SOURCE_INSTANCE\mods` 加载，证明旧 `--gameDir` 路径问题曾真实发生。
 3. 后续 DSH 在命令中显式执行了两次替换：
-   - `F:\\Minecraft\\instances\\朋友1.21.1` → `F:\\Minecraft\\instances\\maid-trinkets`
-   - `F:/Minecraft/instances/朋友1.21.1` → `F:/Minecraft/instances/maid-trinkets`
+   - `MC_SOURCE_INSTANCE`（正斜杠） → `MC_INSTANCE`（正斜杠）
+   - `MC_SOURCE_INSTANCE`（反斜杠） → `MC_INSTANCE`（反斜杠）
    命令输出旧路径剩余数为 0。
 4. 同一历史运行的日志检查输出 `spiky=True`、`toms_storage=True`、`ironchest=True`、`touhou=True`、`Sound engine started=True`；随后日志还记录女仆模型加载约 3494 ms。
 5. 历史 `mods` 目录清单中确实出现过：
@@ -32,7 +34,7 @@
 
 ## 3. 新发现的 P0 数据保护问题
 
-当前 `F:\\Minecraft\\tools\\build_pack.py` 历史版本包含：
+当前 `MC_TOOLS/build_pack.py` 历史版本包含：
 
 ```python
 if os.path.isdir(DST):
