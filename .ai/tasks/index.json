@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T18:51:27+08:00",
+  "generated_at": "2026-11-29T20:25:00+08:00",
   "root": ".ai/tasks",
   "count": 13,
   "by_status": {
@@ -8,8 +8,8 @@
     "ACCEPTED": 9,
     "BLOCKED": 0,
     "SUBMITTED": 1,
-    "CLAIMED": 0,
-    "PENDING": 1,
+    "CLAIMED": 1,
+    "PENDING": 0,
     "RUNNING": 0,
     "CHANGES_REQUESTED": 2
   },
@@ -172,7 +172,7 @@
     },
     {
       "task_id": "AH-DB-ROUTE-01",
-      "status": "PENDING",
+      "status": "CLAIMED",
       "result": "",
       "issuer": "chatgpt",
       "executor": "doubao",
@@ -181,7 +181,7 @@
       "branch": "task/AH-DB-ROUTE-01",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2026-11-29T18:51:27+08:00"
+      "updated": "2026-11-29T20:25:00+08:00"
     }
   ]
 }
