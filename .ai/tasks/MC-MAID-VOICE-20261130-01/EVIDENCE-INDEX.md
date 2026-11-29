@@ -41,3 +41,44 @@ Get-NetTCPConnection -State Listen -LocalPort 9882 | Select-Object LocalPort,Own
 - 游戏内播放音频、TLM 读取新站点配置的日志：任务禁止启动目标实例，故无。
 - 数据包 `/reload`、`/function fix:tts` 执行记录：未安装，故无。
 - Player2 `4315` 转发健康检查：服务未运行，故无。
+
+---
+
+# R2 证据（Player2 + 4315 统一启动）
+
+| 编号 | 用途 | 关键摘录（脱敏） | 对应验收项 |
+|---|---|---|---|
+| EV-19 | Player2 安装 | `F:\Player2\player2.exe` 93,606,704 B；同目录 `uninstall.exe`、`generate_openapi.exe`；启动前无 `player2` 进程 | P2-1 |
+| EV-20 | 启动与端口写入 | 入口启动后进程 03:48:44 出现；`api.port` mtime 03:48:47，内容为 4 位数字；启动前该文件为 11-27 旧 5 位端口且无人监听 | P2-1、P2-2 |
+| EV-21 | 4315 归属反转 | `Get-NetTCPConnection -LocalPort 4315` → `0.0.0.0:4315`，PID=player2（非转发器）。与历史"随机端口 + 转发器"模型不同 | P2-3 |
+| EV-22 | 非录音健康检查 | `GET http://127.0.0.1:4315/` → HTTP 404（已应答）；未调用 `/v1/stt/start|stop`，未录音 | P2-7 |
+| EV-23 | 转发器旁路实测 | `P2_FORWARD_PORT=4316` 启动 `p2_forward.py`，`GET http://127.0.0.1:4316/` → HTTP 404，证明 4316→`api.port`→Player2 通 | P2-3 |
+| EV-24 | 逐次重读 | 临时 `APPDATA` 下 `api.port` 写 40001，改写 40002，`target_port()` 返回 40001→40002，`重新读取生效=True` | P2-3 |
+| EV-25 | 守护重启 | 旁路强杀转发器子进程 → 4.4 s 后新 PID 监听；重启后 `GET` 仍 404 | P2-4 |
+| EV-26 | 守护单实例 | 守护运行中再启一份 → 4316 监听数 1→1 | P2-4、P2-5 |
+| EV-27 | 入口幂等 | 连续 3 次 `voice_env.ps1` + 1 次经 BAT：均退出码 0；末态 `tlm_proxy`=1、`player2`=1、`p2_forward`=0 | P2-5 |
+| EV-28 | 重复代理清理 | 发现 PID 52528（持有 9882）与 PID 50572（不持端口）并存；入口清理后者，清理后代理进程数 1、9882 归属唯一 | P2-5 |
+| EV-29 | STT 配置恢复 | 改前 SHA-256 `ECC89476…A165` → 备份 `stt.json.20261130-035444.r2.bak` → 改后 `CDE47686…7C0C`；站点集合/player2 字段/headers 与 R1 备份一致（True/True/True） | P2-6 |
+| EV-30 | BAT 编码陷阱 | 含中文 BAT + `chcp 65001` 时守护的 `:loop` 未执行（4316 无监听）；改纯 ASCII 后 4316 正常监听。中文输出改由 `voice_env.ps1`（UTF-8 BOM）承担 | P2-4、P2-5 |
+| EV-31 | 隔离 | 目标存档 `自动化基地` 01:12:48 未变；旧实例 sites 11-27 15:56:54 未变；`Get-ScheduledTask` 无 maid/voice/player2 任务；未新增 Run 项 | P2-9 |
+| EV-32 | 既有自启动（非本任务） | HKCU Run 存在 `Player2 = F:\Player2\player2.exe --autostart`，且 Player2 `state.json` 含 `autostart: true`（应用自身设置） | P2-9（说明项） |
+
+## R2 复核方式（本机，只读）
+
+```powershell
+# 一键状态
+Get-NetTCPConnection -State Listen -LocalPort 9882,4315 | Select-Object LocalAddress,LocalPort,OwningProcess
+Get-Process player2 | Select-Object Id,StartTime
+# STT 站点
+(Get-Content <TARGET>/config/touhou_little_maid/sites/stt.json -Raw | ConvertFrom-Json).player2 | Select-Object enabled,url
+# 非录音连通（不触碰麦克风）
+try { (Invoke-WebRequest 'http://127.0.0.1:4315/' -UseBasicParsing).StatusCode } catch { $_.Exception.Response.StatusCode.value__ }
+# 入口日志
+Get-Content <VOICE_DIR>/voice_env.log -Tail 20
+```
+
+## R2 未提供的证据
+
+- 游戏内语音识别（按 X）与女仆出声：执行端未启动目标游戏，需用户手动验证。
+- 4315 端口上的转发器实跑：该端口被 Player2 自身占用，功能验证改在旁路 4316。
+
