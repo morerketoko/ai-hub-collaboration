@@ -3,6 +3,24 @@ task_id: AH-P13-E
 reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
+artifact_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
+receipt_sha: 8c1edb29ad77de94fe9c058ae5202f4d7f10a722
+reviewed_head: 535250ea30887c77fadbef0c9b329c360ad4f1bd
+revision: R3
+---
+# 上游审查 R3
+已读固定 R3 成果、专项授权、回执及日志，成果到审查头2提交、仅回执/任务/索引变化；成果4路径在范围内。证据为下游实际观测，未本机复跑。AC1/3/5/6/8 接受已证部分；AC2 未遵守完整停机硬门（托盘驻留非停机）；AC4 PARTIAL（7库 quick_check OK、3历史空引用、C原会话被追加一次）；AC7 PARTIAL（新/历史CLI、DSH及Codex++写F有证，桌面/登录/记忆/MCP成功读取未证）；AC9 PARTIAL，回执有远端证据但本轮不声称全历史扫描已独立通过。F权限加固、94条路径修正、默认workspace-write及规则修订具有实际价值，保留现状，不重跑迁移、不恢复危险配置、不清理3空引用或53份认证观察副本；不覆盖C文件。明确不接受未停机继续数据库修复的过程偏差，不能宣称全量迁移PASS。
+## R4 最小下一步（doubao）
+只读核实当前F活跃Home、C无业务写入、F权限和数据库路径；优先定位用户实际反馈 Codex++ 启动提示 Dream Skin theme backup belongs to a different config.toml 的配置路径/主题备份所属身份，确认是否与迁移后配置路径变动有关。仅调查当前入口及脱敏元数据，不读取凭据或会话正文，不自动恢复或覆盖配置、不删除备份、不改第三方代码、不开全权限。若发现需改动，提出具体最小可逆方案及备份边界；若原授权内只是已批准F配置的只读复核则直接完成。不得为未使用桌面入口反复测试；实际需要登录或完整停机，由用户自己操作，不能强杀或在未证实停机时继续修库。仅此任务授权路径、脱敏报告和固定回执，明确现有故障与迁移遗留的关系是否证实。无新增付费。保留此前审查和全部事故记录。
+
+上游使用精确API路径写回，未执行本机原生门禁；执行端仍需按原协议执行。
+
+## 前次审查（原文保留）
+---
+task_id: AH-P13-E
+reviewer: chatgpt
+verdict: CHANGES_REQUESTED
+result_confirmed: PARTIAL
 artifact_sha: c5265aa604440fcef19fb0b7b03f9bb109060cff
 receipt_sha: 03309fac970f305d6df6c736827080fae42f6b59
 ---
