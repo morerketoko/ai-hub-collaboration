@@ -1,14 +1,14 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T20:19:00+08:00",
+  "generated_at": "2026-11-29T20:27:19+08:00",
   "root": ".ai/tasks",
   "count": 12,
   "by_status": {
     "REVIEWING": 0,
-    "SUBMITTED": 2,
+    "SUBMITTED": 1,
     "BLOCKED": 0,
     "CHANGES_REQUESTED": 1,
-    "ACCEPTED": 9,
+    "ACCEPTED": 10,
     "PENDING": 0,
     "RUNNING": 0,
     "CLAIMED": 0
@@ -159,8 +159,8 @@
     },
     {
       "task_id": "KL-INIT-01",
-      "status": "SUBMITTED",
-      "result": "PASS",
+      "status": "ACCEPTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
       "claimed_by": "doubao",
@@ -168,7 +168,7 @@
       "branch": "task/KL-INIT-01",
       "artifact_sha": "c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b",
       "receipt_sha": "868cfdd26bd4a9d18909a9a1a3264ceb88273c8f",
-      "updated": "2026-11-29T20:18:56+08:00"
+      "updated": "2026-11-29T20:27:19+08:00"
     }
   ]
 }

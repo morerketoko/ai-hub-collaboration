@@ -30,8 +30,8 @@ acceptance:
   - "AC-4 正常启动自动检查更新，离线仍可使用；以受控一次内容变更验证更新不丢本地历史；建立实际作答文件私有回流，按ID去重"
   - "AC-5 一条日常使用入口、固定代码/内容SHA及实际回执，明确自动回流是否成立；无需新平台、长期二次维护或额外审批"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: PASS
+status: ACCEPTED
+result: PARTIAL
 branch: task/KL-INIT-01
 issue: none
 claimed_by: doubao
@@ -40,7 +40,7 @@ artifact_sha: c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b
 receipt_sha: 868cfdd26bd4a9d18909a9a1a3264ceb88273c8f
 remote_head_sha: 868cfdd26bd4a9d18909a9a1a3264ceb88273c8f
 head_sha: c73242dc605d8ecc610bcd297d7ee9f3bde7ae5b
-updated_at: "2026-11-29T20:18:56+08:00"
+updated_at: "2026-11-29T20:27:19+08:00"
 ---
 
 
@@ -53,3 +53,6 @@ updated_at: "2026-11-29T20:18:56+08:00"
 | 2026-11-29 20:11 | CLAIMED | doubao |  |
 | 2026-11-29 20:12 | RUNNING | doubao |  |
 | 2026-11-29 20:18 | SUBMITTED | doubao |  |
+
+## R1 上游独立验收
+ACCEPTED / PARTIAL，详见 REVIEW.md。核心MVP投入使用；不另派发测试任务。
