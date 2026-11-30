@@ -33,13 +33,18 @@ acceptance:
   - "AC-5 至少一个执行端真实合成探针端到端创建与回读；逐端标注实际可用/未验证，Codex 实际上报优先，不伪造调用"
   - "AC-6 固定私有仓及规则 SHA、探针 issue、部署范围和回滚说明；公开仅脱敏工程证据；原主分支和其他任务不变"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-ACT-01
 issue: none
 claimed_by: doubao
 claimed_at: "2026-11-30T16:35:50+08:00"
-updated_at: "2026-11-30T16:35:53+08:00"
+artifact_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
+receipt_sha: ae0901a7bfd913d9c1ae1cfeed851cf8614a0b31
+head_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
+updated_at: "2026-11-30T16:40:42+08:00"
 ---
+
 
 
 
@@ -70,3 +75,4 @@ updated_at: "2026-11-30T16:35:53+08:00"
 按原 CHECKPOINT 协议领取、回读、提交报告与回执。只提交脱敏设计/规则与结果统计到公共任务分支；私有活动内容留在活动仓；公开记录可以包含仓库及合成探针链接、固定 SHA，不复制私人 Issue 内容。复用原 precheck/history-scan、白名单和唯一远端门禁；非快进停，不强推。明确两个仓的权限、实际端口、未验证事项、最小回滚（撤销新追加规则，停止活动发送；不删除仓/历史）。如发现连接器无法读取新私有仓，记录真实 404/权限状态，不自动扩权。完成即停止，不开发 Dashboard、数据库、消息队列、额外 bot 或新自动化。
 | 2026-11-30 16:35 | CLAIMED | doubao |  |
 | 2026-11-30 16:35 | RUNNING | doubao |  |
+| 2026-11-30 16:40 | SUBMITTED | doubao |  |
