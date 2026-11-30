@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-30T22:19:50+08:00",
+  "generated_at": "2026-11-30T23:29:48+08:00",
   "root": ".ai/tasks",
   "count": 1,
   "by_status": {
@@ -8,24 +8,24 @@
     "CHANGES_REQUESTED": 0,
     "REVIEWING": 0,
     "PENDING": 0,
-    "ACCEPTED": 0,
+    "ACCEPTED": 1,
     "SUBMITTED": 0,
-    "RUNNING": 1,
+    "RUNNING": 0,
     "BLOCKED": 0
   },
   "tasks": [
     {
       "task_id": "AH-CODEX-BOOT-01",
-      "status": "RUNNING",
-      "result": "",
+      "status": "ACCEPTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "doubao",
       "claimed_by": "doubao",
       "base": "0c803610e3194ab359fa7877750206950064fba0",
       "branch": "task/AH-CODEX-BOOT-01",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2026-11-30T22:17:07+08:00"
+      "artifact_sha": "15cd2d3341d6efa50f337ddc43c6538618b7cc14",
+      "receipt_sha": "fe0a2821d03314a01e4e196dc0ff570e56a9e6fb",
+      "updated": "2026-11-30T23:29:48+08:00"
     }
   ]
 }
