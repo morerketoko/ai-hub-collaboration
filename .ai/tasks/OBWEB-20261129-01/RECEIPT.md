@@ -4,7 +4,7 @@ status: SUBMITTED
 result: PARTIAL
 round: R5
 base_sha: ff77458632cf671f79f3838371229f522eb82414
-artifact_sha: 851b697b6b933712a19dfc90a5638cca27c92c51
+artifact_sha: 86665718f1d2ef60201d6fb1ea09e0e95f910b74
 branch: task/OBWEB-20261129-01
 executor: doubao
 submitted_at: "2026-11-29T20:15:00+08:00"
@@ -138,3 +138,8 @@ R6 按 R5 审查指令完成最小收尾，全程零真实收费请求：
 
 1. CC 最小方案三选一：timedtext 空 body 退避重试并如实报"轨道空" / 引导宿主登录 YouTube / 接受降级单语并 UI 明示。
 2. 保守 token/费用门禁方案（报告 §3.4）是否采纳；真实请求验证与正式部署授权时点。
+
+### R6 三 SHA（修正提交）
+
+- artifact_sha：`86665718f1d2ef60201d6fb1ea09e0e95f910b74`（R6 报告 + 证据 + R6 回执节）。front-matter 的 artifact_sha 已由 `851b697…`（R5 轮次值，误留）修正为本值；R5 正文历史原样保留不改写。
+- receipt_sha 与 remote_head_sha 依 v1.2 只记录在 `TASK.md`，本回执不自引用。
