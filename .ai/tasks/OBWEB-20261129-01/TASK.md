@@ -33,7 +33,7 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/OBWEB-20261129-01
 issue: none
@@ -44,7 +44,7 @@ artifact_sha: 86665718f1d2ef60201d6fb1ea09e0e95f910b74
 receipt_sha: d85445f09fc5d7e8fa43376166327d21d69f9461
 remote_head_sha: d85445f09fc5d7e8fa43376166327d21d69f9461
 head_sha: 86665718f1d2ef60201d6fb1ea09e0e95f910b74
-updated_at: "2026-11-30T15:44:08+08:00"
+updated_at: "2026-11-30T17:54:24+08:00"
 ---
 
 
