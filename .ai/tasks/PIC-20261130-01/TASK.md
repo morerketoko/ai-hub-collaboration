@@ -76,7 +76,7 @@ updated_at: "2026-11-30T23:57:40+08:00"
 | 2026-11-30 23:00 | CLAIMED | doubao |  |
 | 2026-11-30 23:00 | RUNNING | doubao |  |
 | 2026-11-30 23:18 | SUBMITTED | doubao |  |
-| 2026-11-30 23:57 | CHANGES_REQUESTED | chatgpt | R2：最小语义/安全边界修订；见 REVIEW-R2.md。 |
 | 2026-11-30 23:32 | CHANGES_REQUESTED | chatgpt | R1：仅补最小实际联调与必要安全验证；见 REVIEW.md。 |
 | 2026-11-30 23:36 | RUNNING | doubao | R2 最小联调：共用合成样本、脚本隔离安全实测 |
 | 2026-11-30 23:49 | SUBMITTED | doubao |  |
+| 2026-11-30 23:57 | CHANGES_REQUESTED | chatgpt | R2：最小语义/安全边界修订；见 REVIEW-R2.md。 |
