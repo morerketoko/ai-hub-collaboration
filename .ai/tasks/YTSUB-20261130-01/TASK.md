@@ -6,7 +6,7 @@ objective: "回流 YouTube 视频字幕自动获取链路对特定视频服务�
 base_commit: 0c803610e3194ab359fa7877750206950064fba0
 context_refs:
   - docs/collab/COLLAB_PROTOCOL_v1.2.md
-  - ".ai/reports/YTSUB-20261130-01.md"
+  - .ai/reports/YTSUB-20261130-01.md
   - "https://www.youtube.com/watch?v=FORdPIWOH5k"
 allowed_scope:
   - .ai/tasks/YTSUB-20261130-01/
@@ -32,19 +32,21 @@ acceptance:
   - "AC-3 按 v1.2 协议建任务包（TASK/RECEIPT/REPORT/证据/索引），脱敏后过 precheck 与 taskctl validate"
   - "AC-4 仅推独立任务分支，push URL 一致、ls-remote 回读一致；main 不动"
 sync_mode: CHECKPOINT
-status: PENDING
+status: RUNNING
 result: 
 branch: task/YTSUB-20261130-01
 issue: none
 supersedes: 
-claimed_by: 
-claimed_at: 
+claimed_by: doubao
+claimed_at: "2026-11-30T16:18:11+08:00"
 artifact_sha: 
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-11-30T16:11:33+08:00"
+updated_at: "2026-11-30T16:18:11+08:00"
 ---
+
+
 
 # YTSUB-20261130-01 · 回流 YouTube 视频字幕自动获取链路对特定视频服务端不下发的阻塞现场，请上游决策可行获取路径与降级口径
 
@@ -73,3 +75,5 @@ updated_at: "2026-11-30T16:11:33+08:00"
 
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
+| 2026-11-30 16:18 | CLAIMED | doubao |  |
+| 2026-11-30 16:18 | RUNNING | doubao |  |
