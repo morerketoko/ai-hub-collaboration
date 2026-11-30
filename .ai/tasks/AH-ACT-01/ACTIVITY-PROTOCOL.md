@@ -41,7 +41,14 @@ actions_already_taken / evidence_summary / next_suggestion / related_task / even
 
 不上传：原始对话/会话、源码私密内容、账号与凭据、真实绝对路径、机器标识、Cookie/令牌、私人知识、附件、截图、未脱敏原始日志。
 
-上报器内置拒绝：命中路径/令牌/邮箱/凭据特征即 `exit 3`，不发送、不回显命中内容，只在本地留草稿。不能安全脱敏 → 只留本地并明确"未上报"，不另投公开仓、不改权限。
+上报器内置拒绝：命中路径/令牌/邮箱/凭据特征即 `exit 3`，不发送、不回显命中内容。被拒绝时的本地草稿**只保留** `event_key`、时间、命中类别与重编辑提示，**不保存原始命中字段**；只有通过脱敏检查的正文才允许在网络/创建失败时留作可重试草稿。Issue 表单的隐私勾选不是技术脱敏保证，优先用带发送前校验的脚本。
+
+## 5.1 目标仓锁定（v0.2，R1 修订）
+
+- 上报器把目标写死为 `morerketoko/ai-hub-activity`，**不提供 `-Repo` 可覆盖参数**；传入未知参数直接失败，不产生任何 `gh` 调用。
+- 每次创建前读取仓库元数据，断言 `full_name` 精确相等且 `private=true`；不存在、无权限、不可达、字段缺失一律 fail-closed（`exit 4`），不创建 Issue。
+- 离线/负向测试使用 mock `gh` 注入（`-GhPath` 仅测试用），不改写目标仓、不制造向其他仓发送的路径。
+- 退出码：`0` 成功/去重/预演；`2` 用法或创建/回读失败（留脱敏草稿）；`3` 脱敏命中（草稿仅元信息）；`4` 目标仓不可用/无法验证。
 
 ## 6. 授权与自动性
 
@@ -79,5 +86,6 @@ actions_already_taken / evidence_summary / next_suggestion / related_task / even
 - 私有仓：`morerketoko/ai-hub-activity`（private，默认分支 `activity-home`）
 - 初始化提交：`1bd90d4960e36a478487e87a5c213316126ac437`
 - 探针记录提交：`d5d3b54df2bac6fad97615e6dd393faef8824d57`
-- 合成探针：`https://github.com/morerketoko/ai-hub-activity/issues/1`（TEST，已关闭，历史保留）
-- 规则全文（私有）：仓库内 `ACTIVITY-RULES.md`
+- **R1 修复提交：`1d874f2469b7b655f4da9eb0376a4439f2e1ae1b`**（目标锁定、private 断言、拒绝草稿脱敏、离线回归 16/16）
+- 合成探针：#1（R0，已关闭）、#2（R1，已关闭）`https://github.com/morerketoko/ai-hub-activity/issues/2`
+- 规则全文（私有）：仓库内 `ACTIVITY-RULES.md`；回归：`tests/run-negative-tests.ps1`

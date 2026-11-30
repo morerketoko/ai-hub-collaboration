@@ -133,3 +133,64 @@ $ git ls-remote origin refs/heads/main refs/heads/task/AH-P14-01 refs/heads/task
 38dfe0c7748f80b58f6a3d0264e36af333ab6f05	refs/heads/task/AH-P14-01
 b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82	refs/heads/task/AH-SR-02
 （三者在推送前后均未变化）
+
+## R1 修订验证（2026-11-30T17:05–17:40+08:00）
+
+## E21 R1 重新领取
+$ pwsh <shared>/taskctl.ps1 -Action claim -TaskId AH-ACT-01 -Repo <worktree> -Executor doubao -SyncVerified
+sync verified: HEAD == refs/remotes/origin/task/AH-ACT-01
+live remote verified: refs/heads/task/AH-ACT-01 = e0a77d8d6005097bf35539889ca13c0cf3419a89
+rework after CHANGES_REQUESTED: run -Action start
+$ pwsh <shared>/taskctl.ps1 -Action start ...
+exit=0（两条均 0）
+
+## E22 离线回归（mock gh，无网络）
+$ pwsh ./tests/run-negative-tests.ps1
+T1a 脚本无 -Repo 参数              PASS
+T1b -Repo 传参被拒且无 gh 调用      PASS  exit=1
+T2 public 仓                       PASS  exit=4 want=4 create=0
+T3 元数据缺 private 字段            PASS  exit=4 want=4 create=0
+T4 仓不存在 404                     PASS  exit=4 want=4 create=0
+T5 元数据不可达                     PASS  exit=4 want=4 create=0
+T6 普通盘符路径 C:\Users\demo\...   PASS  exit=3 drafts=1 rawInDraft=False
+T7 其他盘符 D:\work\project         PASS  exit=3 drafts=1 rawInDraft=False
+T8 UNC \\server\share\file          PASS  exit=3 drafts=1 rawInDraft=False
+T9 POSIX /home/demo/file            PASS  exit=3 drafts=1 rawInDraft=False
+T10 邮箱                            PASS  exit=3 drafts=1 rawInDraft=False
+T11 ghp_ 令牌                       PASS  exit=3 drafts=1 rawInDraft=False
+T12 sk- 密钥                        PASS  exit=3 drafts=1 rawInDraft=False
+T13 同 event_key 去重不新建         PASS  exit=0
+T14 固定目标创建+回读               PASS  exit=0 create=1
+T15 创建失败留脱敏草稿              PASS  exit=2 drafts=1
+TOTAL 16 | PASS 16 | FAIL 0
+exit=0
+
+## E23 真实探针（固定目标）
+$ pwsh ./scripts/new-activity.ps1 -Reporter doubao -Type discovery -MarkTest -EventKey probe-ah-act-01-r1-20261130 ...
+CREATED: ai-hub-activity#2 state=OPEN
+https://github.com/morerketoko/ai-hub-activity/issues/2
+exit=0
+
+## E24 去重缺陷与新发现
+$ （首次重试，修复前，搜索索引延迟）
+CREATED: ai-hub-activity#3 state=OPEN   <- 重复，本轮记为缺陷
+$ （改为本地枚举比对后重试）
+DUPLICATE: ai-hub-activity#3 (state=OPEN) 复用，不新建
+exit=0
+$ gh issue list --state all --json number,state
+[3,"CLOSED"],[2,"CLOSED"],[1,"CLOSED"]
+（#3 已关闭并标注为重复探针；未删除历史）
+
+## E25 私有仓修复提交与回读
+$ git commit -m "fix(activity): lock target repo, assert private, sanitize blocked drafts; add offline regression tests"
+1d874f2469b7b655f4da9eb0376a4439f2e1ae1b（6 文件）
+$ git push
+d5d3b54..1d874f2  activity-home -> activity-home
+$ git ls-remote origin refs/heads/activity-home
+1d874f2469b7b655f4da9eb0376a4439f2e1ae1b	refs/heads/activity-home
+
+## E26 未改动项回读
+$ git ls-remote origin refs/heads/main refs/heads/task/AH-P14-01
+0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+38dfe0c7748f80b58f6a3d0264e36af333ab6f05	refs/heads/task/AH-P14-01
+（与 R0 一致；仓库可见性未改）

@@ -33,18 +33,20 @@ acceptance:
   - "AC-5 至少一个执行端真实合成探针端到端创建与回读；逐端标注实际可用/未验证，Codex 实际上报优先，不伪造调用"
   - "AC-6 固定私有仓及规则 SHA、探针 issue、部署范围和回滚说明；公开仅脱敏工程证据；原主分支和其他任务不变"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PARTIAL
 branch: task/AH-ACT-01
 issue: none
 claimed_by: doubao
-claimed_at: "2026-11-30T16:35:50+08:00"
+claimed_at: "2026-11-30T17:09:40+08:00"
 artifact_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
 receipt_sha: ae0901a7bfd913d9c1ae1cfeed851cf8614a0b31
-head_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
 remote_head_sha: 76f57b6dae1a8cd2dd571e4d6e41c45d7e67b67a
-updated_at: "2026-11-30T16:49:00+08:00"
+head_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
+updated_at: "2026-11-30T17:09:41+08:00"
 ---
+
+
 
 
 
@@ -78,3 +80,4 @@ updated_at: "2026-11-30T16:49:00+08:00"
 | 2026-11-30 16:35 | RUNNING | doubao |  |
 | 2026-11-30 16:40 | SUBMITTED | doubao |  |
 | 2026-11-30 16:49 | CHANGES_REQUESTED | chatgpt | R1：锁定私有目标、修复路径脱敏与草稿留存门禁 |
+| 2026-11-30 17:09 | RUNNING | doubao | R1 rework start |
