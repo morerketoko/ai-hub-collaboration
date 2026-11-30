@@ -31,12 +31,12 @@ deliverables:
   - .ai/reports/AH-P14-01.md
   - .ai/evidence/AH-P14-01-validation.log
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
 branch: task/AH-P14-01
 issue: none
 claimed_by: dsh
 claimed_at: "2026-11-30T01:44:46+08:00"
-updated_at: "2026-11-30T01:45:28+08:00"
+updated_at: "2026-11-30T22:53:00+08:00"
 ---
 
 
@@ -176,3 +176,5 @@ C. 不建议迁移或已经在 F 的组件。
 - 本轮执行完成即停止，等待上游独立审查，不自行启动搬迁。
 | 2026-11-30 01:44 | CLAIMED | dsh | DSH claim: HEAD==origin/task/AH-P14-01 cc8cb47 |
 | 2026-11-30 01:45 | RUNNING | dsh | DSH start: claimed, entering read-only inventory |
+| 2026-11-30 02:38 | SUBMITTED | dsh | DSH commits ecf4c4d (inventory+report+log) / fdb7261 (RECEIPT.md), 2 ahead of origin 38dfe0c |
+| 2026-11-30 22:53 | SUBMITTED | dsh | DSH submit: artifact_sha ecf4c4d, receipt_sha fdb7261; TASK→SUBMITTED, index→SUBMITTED/PARTIAL; push + remote readback pending |
