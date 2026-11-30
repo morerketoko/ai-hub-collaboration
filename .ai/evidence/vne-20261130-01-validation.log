@@ -1,0 +1,71 @@
+# VNE-20261130-01 验证日志（脱敏）
+
+- 任务：`VNE-20261130-01`（issuer `chatgpt` / executor `doubao`），sync_mode `CHECKPOINT`，分支 `task/VNE-20261130-01`
+- 执行日期：2026-11-30（UTC+8）；路径以 `<user-skill-root>`、`<temp>` 代指，公开仓不含真实盘符、账号、仓库名、笔记原文与字幕。
+- 本机私有 Skill 源码不上传；本日志只记录类别、哈希前 16 位、字节数与走查结论。
+
+## E01 现场核对与备份（AC-1）
+
+- 生效副本定位：会话注册路径下用户级 Skill 目录（`<user-skill-root>/video-note-exporter`）；另发现两份一致副本（用户级另一目录、DSH 执行端目录），本轮只读未改。
+- 备份前 SHA256（前 16）/ 字节：
+
+| 文件 | 备份前哈希 | 字节 |
+|---|---|---|
+| `SKILL.md` | `8E6A1235FB24FC88` | 40842 |
+| `standalone-prompt.md` | `3E2E604574774AAF` | 8465 |
+| `scripts/diagram.mjs` | `C302BCF39F601087` | 11491 |
+| `scripts/sync-note.ps1` | `656E02258E6CBD05` | 9492 |
+
+- 备份落在隔离 `<temp>/skill-migration-20261130/VNE/`，MANIFEST 记录原哈希、副本拓扑与回滚方法（覆盖原路径后重算哈希比对）。
+- 未无条件覆盖冲突副本、未向其他执行端传播；真实 Obsidian 库只读核对，未写入、未改插件配置。
+
+## E02 本机规则与脚本参数化落盘（AC-2/AC-3/AC-4/AC-5）
+
+- 改后 SHA256（前 16）/ 字节：
+
+| 文件 | 改后哈希 | 字节 |
+|---|---|---|
+| `SKILL.md` | `4EFE45D8C56E7DF5` | 44987 |
+| `standalone-prompt.md` | `0C4DE42ABC58AF8B` | 9016 |
+| `scripts/diagram.mjs` | `A9CBC835089C4569` | 11624 |
+| `scripts/sync-note.ps1` | `2B5D8A3BCDE73056` | 9680 |
+
+- 隐私扫描（盘符绝对路径 / 账号名 / 远端 URL / 令牌前缀 / 邮箱 / 私钥头）：除脚本内凭据扫描正则示例与规则字样外，无真实命中。
+- 静态校验：`sync-note.ps1` PowerShell 解析通过；`diagram.mjs` `node --check` 退出 0。
+- 既有 Media Extended 锚点三形态、Markdown 模板、标签、合并规则与教学补充结构保留，未重写。
+
+## E03 合成回归矩阵（AC-2/AC-3/AC-6）
+
+隔离 `<temp>/skill-migration-20261130/tests/vne/` 下合成样本：`sample-empty-track.json`（空字幕曲目 `{"subtitles":[]}`）、`sample-partial.srt`（2 条虚构城市化住房句）。内容全部虚构。
+
+| 编号 | 场景 | 分类 / 形态 | 预期走查 | 结果 |
+|---|---|---|---|---|
+| V1 | 空字幕曲目：元数据可读，正文空 | `EMPTY_TRACK` | 元数据/标题不当字幕；停止生成并回传分类 | PASS（规则走查） |
+| V2 | 工具被 bot 验证拦截 | `BOT_BLOCKED` | 不换变体/镜像/cookie/PO token；归类后降级 | PASS（规则走查） |
+| V3 | 部分字幕：只取到前段 | `PARTIAL_SOURCE` / `partial` | 标注缺失段；不补写；锚点不覆盖未取段 | PASS（规则走查） |
+| V4 | 无时间戳文本 | `txt_md` / `false` | 裸锚或无锚点摘要；不编造 `#t=` 毫秒参数 | PASS（规则走查） |
+| V5 | 无素材：无字幕/音频/正文 | `NO_SOURCE` | 停止生成；不凭标题填满模板 | PASS（规则走查） |
+| V6 | 无音频直链（SABR-only） | `NO_AUDIO` | 不强行下载、不绕限制；停止或要素材 | PASS（规则走查） |
+| V7 | 上游工具 4xx/5xx 或空正文 | `PROVIDER_ERROR` | 记录类别与证据级别；有限换一备用源 | PASS（规则走查） |
+| V8 | 既有输出兼容 | 现有惯例 | 沿用头部顺序/标签/锚点形态/合并规则；原话/概括/外部研究/思辨分层不混写 | PASS（规则核对，未对真实私有笔记回归） |
+| V9 | 路径参数化 | 配置探测 | vault 由 `open:true` 探测；tmp/CLI/VAULT_ROOT 走 env，缺失报错；脚本路径相对技能目录 | PASS（规则核对 + 脚本静态解析） |
+| V10 | 脱敏与 SYNC 边界 | 交付 | 默认 NONE；公开证据不含字幕原文/私人路径/凭据；同步须显式授权 | PASS（规则核对） |
+
+## E04 静态与脚本校验
+
+- `sync-note.ps1`：`-Repo` 无默认盘符，空值报 ERROR；凭据扫描模式保留；暂存区脏/路径越界/命中凭据/非 md 未加开关/单文件 >5MB 仍 BLOCKED。
+- `diagram.mjs`：`OBSIDIAN_CLI` / `OBSIDIAN_VAULT_ROOT` 缺省为空并退出 2，不再内置私人路径；spec 路径走临时目录变量。
+- `standalone-prompt.md`：一致性声明指向 `SKILL.md` 真源；去硬编码 vault 名、附件目录与远端；默认只输出 Markdown，不假称已上传。
+- 未在隔离环境实跑推送（默认 NONE，不触发远端动作）；脚本未做端到端 git 提交演练。
+
+## E05 未验证项（UNKNOWN，如实记录）
+
+1. 新会话加载后的 Skill 实际生效状态：本轮仅改磁盘文件，未在新会话重新加载验证。
+2. 未对真实私有 vault 跑端到端落盘与同步；脚本未实跑推送。
+3. Excalidraw 出图在隔离 Vault 的实际渲染未验证；图形不可用时退化为 Markdown 表格/列表。
+4. 三份本机副本的权威源归属未确认；本轮只改生效副本，其余只读。
+
+## E06 合规
+
+- 只在本机生效副本与隔离 Temp 目录改动；公开仓仅提交脱敏工程说明、报告、证据与回执。
+- 未改 `main`、未强推、未自动合并、未删他端分支；未写入真实知识库、插件配置或复习调度数据；未新增定时任务、付费服务或依赖。
