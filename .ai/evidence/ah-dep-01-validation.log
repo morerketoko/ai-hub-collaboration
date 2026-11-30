@@ -1,0 +1,55 @@
+# AH-DEP-01 validation evidence (executor: dsh)
+
+environment:
+- host: Windows, PowerShell 5.1.26100.8875 (no pwsh installed); taskctl executed via UTF-8 BOM temp copies (PS5.1 no-BOM parse limitation)
+- git: E:\Git\cmd\git.exe
+- worktree: F:\AI-Hub\worktrees\AH-DEP-01 (branch task/AH-DEP-01)
+- note: all timestamps local +08:00; commands run 2026-11-30 23:5x - 2026-12-01 00:3x
+
+## A. functional tests: adapters/shared/tests/validate-remote-deps.ps1
+- cmd: powershell.exe -NoProfile -ExecutionPolicy Bypass -File <worktree>\adapters\shared\tests\validate-remote-deps.ps1
+- sandbox: F:\AI-Hub\test-workspace\ah-dep-01-sandbox (recreated per run; disposable fixtures only)
+- final run: PASS, 27/27 assertions, exit 0
+- matrix:
+  - T1  sync_mode NONE, local dep ACCEPTED           -> start exit 0, task -> RUNNING
+  - T1b sync_mode NONE, local dep PENDING            -> exit 3 (E_DEP)
+  - T2  sync_mode CHECKPOINT, stale local dep (PENDING left in worktree), remote task/<dep> ACCEPTED -> start exit 0, log line "dep ok: task/AH-DEP-X ACCEPTED at <head8> (artifact <art8>)"; stale local copy NOT consulted
+  - T2b CHECKPOINT, local dep directory entirely missing, remote ACCEPTED -> exit 0 (remote-first; no local materialization needed)
+  - T3  CHECKPOINT, remote branch task/<dep> absent   -> exit 3 (E_DEP_REMOTE)
+  - T4  remote TASK.md status SUBMITTED (non-terminal)-> exit 3 (E_DEP_STATE)
+  - T5  remote TASK.md task_id mismatch               -> exit 3 (E_DEP_ID)
+  - T6  remote artifact_sha not ancestor of dep head  -> exit 3 (E_DEP_ANCESTRY)
+  - T7  depends_on: [AH-DEP-X, AH-DEP-Y] inline array -> parsed as two independent IDs; start exit 0; after write-back Save-Task normalizes to two block-list items; IDs preserved
+  - T8  malformed inline array "depends_on: [AH-DEP-X, AH-DEP-Y" -> show exit 2 (E_FM_BAD_LIST), fail-closed
+  - T9  remote -Overview on 2-branch fixture remote: read=OK row (ACCEPTED, legacy=False), branch without TASK.md -> read=NO_TASK legacy=True; .ai/tasks/index.json bytes unchanged (Byte-compare); worktree clean after run
+
+## B. original regression: adapters/shared/tests/validate-p12a.ps1 (unmodified, via BOM copies + PATH shim pwsh.cmd -> powershell.exe)
+- cmd: powershell.exe -NoProfile -ExecutionPolicy Bypass -File <p12a-bom>\adapters\shared\tests\validate-p12a.ps1
+- EAP note: temp-copy-only patch wrapping bash-like native git stderr (2>&1 under EAP=Stop) at 5 call sites; worktree original untouched
+- final run: PASS, 31/31 (T1-T31), RESULT: PASS, exit 0
+- covers claim/start/submit/review/reject/block/show/index/validate + checkpoint-sync T24-T31 (non-ff push refused, remote discovery, legacy v1.0 tolerated, no-main-touch)
+- regression log (temp sandbox): F:\AI-Hub\test-workspace\p12a-bom\.ai\evidence\p12a-validation.log
+
+## C. AC-3 real-origin read-only overview demo (no fixture)
+- cmd: taskctl (BOM copy, patched) -Action remote -Remote origin -Overview, cwd = AH-DEP-01 worktree
+- origin: https://github.com/morerketoko/ai-hub-collaboration.git
+- observed: count=45 task/* branches; readOK=38, noTask=3 (legacy), parseErr=4; status census: ACCEPTED=31, CLAIMED=1, RUNNING=2, CHANGES_REQUESTED=4, blank=7
+- self: AH-DEP-01 status=RUNNING branch=task/AH-DEP-01; dep AH-P12-A status=ACCEPTED result=PARTIAL artifact 5b5ebec0
+- index.json untouched: hash before == after (25DA1BF9...); overview writes NOTHING to .ai/tasks/index.json
+- refs/taskctl-overview/* temporary refs deleted after run (best-effort cleanup observed)
+
+## D. AC-1 stale-local non-blocking demonstration
+- covered by T2/T2b: remote verified via ls-remote + fetch into refs/taskctl-dep/<id>; local TASK.md stale or absent does NOT block; all failure modes (missing remote, non-terminal, ID mismatch, artifact not ancestor) fail-closed exit 3
+
+## E. AC-2 NONE semantics unchanged
+- T1/T1b reproduce original local-only behavior (exit codes, E_DEP codes, dirty-worktree path untouched in code: sync_mode!=CHECKPOINT keeps original block verbatim)
+- validate-p12a full regression passes on patched taskctl
+
+## F. AC-4 fixture isolation
+- validate-remote-deps.ps1 builds its own bare remote + clones under F:\AI-Hub\test-workspace\ah-dep-01-sandbox; no shared repo touched; sandbox disposable
+
+## G. scope check
+- changed (allowed_scope): adapters/shared/taskctl.ps1 (+149/-26), adapters/shared/tests/validate-remote-deps.ps1 (new, 374 lines)
+- no other repo files modified; no shared protocol/script edits outside allowed_scope; no migration of any kind
+
+RESULT (inventory/work tests only): PASS

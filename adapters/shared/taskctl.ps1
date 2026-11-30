@@ -63,6 +63,7 @@ param(
   [string]$HeadSha = '',
   [string]$Remote = 'origin',
   [switch]$SyncVerified,
+  [switch]$Overview,
   [switch]$DryRun
 )
 
@@ -185,10 +186,13 @@ function Unquote([string]$v) {
   return $v
 }
 
-function Read-FrontMatter([string]$path) {
-  if (-not (Test-Path -LiteralPath $path)) { Die ("task file not found: {0}" -f $path) 2 }
-  $lines = @(Get-Content -LiteralPath $path -Encoding UTF8)
-  if ($lines.Count -lt 3 -or $lines[0].Trim() -ne '---') { Die ("no frontmatter: {0}" -f $path) 2 }
+# 核心解析：接受行数组，供文件与 git blob 双入口复用。
+# E03 修复（AH-DEP-01）：行内数组 "key: [A, B]" 现拆成独立元素（此前被当作单个字符串）；
+# 含逗号的元素请改用块列表（"  - item"），行内数组元素不得包含逗号，解析失败 fail-closed。
+function Read-FrontMatterCore([string[]]$lines, [string]$label) {
+  if ($lines.Count -lt 3 -or $lines[0].Trim() -ne '---') {
+    return [pscustomobject]@{ Ok = $false; Error = ("no frontmatter: {0}" -f $label); Front = $null; Body = @() }
+  }
   $fm = [ordered]@{}
   $i = 1
   $lastKey = $null
@@ -202,15 +206,52 @@ function Read-FrontMatter([string]$path) {
     }
     elseif ($l -match '^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$') {
       $k = $matches[1]
-      $v = Unquote ($matches[2].Trim())
+      $v = $matches[2].Trim()
       if ($v -eq '' -or $v -eq '[]') { $fm[$k] = @(); $lastKey = $k }
-      else { $fm[$k] = @($v); $lastKey = $null }
+      elseif ($v.StartsWith('[')) {
+        if ($v -notmatch '^\[(.*)\]\s*$') {
+          return [pscustomobject]@{ Ok = $false; Error = ("E_FM_BAD_LIST: malformed inline array '{0}: {1}' in {2}" -f $k, $v, $label); Front = $null; Body = @() }
+        }
+        $inner = $matches[1].Trim()
+        $vals = @()
+        if ($inner -ne '') {
+          foreach ($el in ($inner -split ',')) {
+            $t = Unquote ($el.Trim())
+            if ($t -eq '') {
+              return [pscustomobject]@{ Ok = $false; Error = ("E_FM_BAD_LIST: empty element in inline array '{0}: {1}' in {2}" -f $k, $v, $label); Front = $null; Body = @() }
+            }
+            if ($t -match ',') {
+              return [pscustomobject]@{ Ok = $false; Error = ("E_FM_BAD_LIST: comma inside element of inline array '{0}: {1}' in {2} (use block list)" -f $k, $v, $label); Front = $null; Body = @() }
+            }
+            $vals += $t
+          }
+        }
+        $fm[$k] = $vals
+        $lastKey = $null
+      }
+      else { $fm[$k] = @((Unquote $v)); $lastKey = $null }
     }
     $i++
   }
-  if ($i -ge $lines.Count) { Die ("unterminated frontmatter: {0}" -f $path) 2 }
+  if ($i -ge $lines.Count) {
+    return [pscustomobject]@{ Ok = $false; Error = ("unterminated frontmatter: {0}" -f $label); Front = $null; Body = @() }
+  }
   $body = if ($i + 1 -lt $lines.Count) { $lines[($i + 1)..($lines.Count - 1)] } else { @() }
-  return [pscustomobject]@{ Front = $fm; Body = $body; Path = $path }
+  return [pscustomobject]@{ Ok = $true; Error = ''; Front = $fm; Body = $body }
+}
+
+function Read-FrontMatter([string]$path) {
+  if (-not (Test-Path -LiteralPath $path)) { Die ("task file not found: {0}" -f $path) 2 }
+  $lines = @(Get-Content -LiteralPath $path -Encoding UTF8)
+  $r = Read-FrontMatterCore $lines $path
+  if (-not $r.Ok) { Die $r.Error 2 }
+  return [pscustomobject]@{ Front = $r.Front; Body = $r.Body; Path = $path }
+}
+
+# 从 git blob 文本解析（供远端依赖核验与 overview 使用，不落盘）
+function Read-TaskText([string]$text, [string]$label) {
+  $lines = @($text -split "`r?`n")
+  return (Read-FrontMatterCore $lines $label)
 }
 
 function Get-Field($fm, [string]$key) {
@@ -468,25 +509,68 @@ switch ($Action) {
       Die ("E_STATE: start requires CLAIMED/CHANGES_REQUESTED (now {0})" -f $task.Status) 3
     }
     $deps = Get-List $task.Front 'depends_on'
-    foreach ($d in $deps) {
-      $dp = Get-TaskPath $d
-      if (-not (Test-Path -LiteralPath $dp)) { Die ("E_DEP: depends_on '{0}' not found -> BLOCKED-BY-DEP" -f $d) 3 }
-      $df = Read-FrontMatter $dp
-      $ds = Get-Field $df.Front 'status'
-      if ($ds -ne 'ACCEPTED') { Die ("E_DEP: depends_on '{0}' status={1} (need ACCEPTED) -> BLOCKED-BY-DEP" -f $d, $ds) 3 }
-      # 依赖必须读已批准版本：工作区脏文件不算批准版本
-      if (Test-GitRepo) {
-        $rel = Get-RepoRelPath $dp
-        if ($rel) {
-          $dirty = Invoke-GitOut @('status', '--porcelain', '--', $rel)
-          if ($dirty.Code -eq 0 -and (@($dirty.Out | Where-Object { $_ }).Count -gt 0)) {
-            Die ("E_DEP_DIRTY: depends_on '{0}' has uncommitted changes -> read the approved (committed) version first" -f $d) 3
-          }
+    $syncMode = Get-Field $task.Front 'sync_mode'
+    if ($syncMode -eq 'CHECKPOINT') {
+      # AC-1（AH-DEP-01）：CHECKPOINT 任务的依赖一律以唯一批准远端 task/<dep> 最新固定提交为准。
+      # 本地工作树的依赖 TASK.md 只是陈旧快照，缺失/过期不阻塞；远端缺失/未知/非终态/字段不符 fail-closed。
+      if (-not (Test-GitRepo)) { Die ("E_NO_GIT: CHECKPOINT dependency check requires a git repository: {0}" -f $script:Repo) 2 }
+      $tasksRel = Get-RepoRelPath $script:TasksRoot
+      foreach ($d in $deps) {
+        $ls = Invoke-GitOut @('ls-remote', '--heads', $script:Remote, ('refs/heads/task/' + $d))
+        if ($ls.Code -ne 0) { Die ("E_DEP_REMOTE: ls-remote {0} task/{1} failed" -f $script:Remote, $d) 3 }
+        $depHead = $null
+        foreach ($line in @($ls.Out)) {
+          if (-not $line) { continue }
+          $parts = $line -split "`t"
+          if ($parts.Count -ge 2 -and $parts[1].Trim() -eq ('refs/heads/task/' + $d)) { $depHead = $parts[0].Trim(); break }
         }
-        $depArt = Get-Field $df.Front 'artifact_sha'
-        if ($depArt) {
-          $full = Resolve-Commit $depArt
-          if (-not $full) { Die ("E_DEP_ARTIFACT: depends_on '{0}' approved artifact {1} is not present locally" -f $d, $depArt) 3 }
+        if (-not $depHead) { Die ("E_DEP_REMOTE: dependency task/{0} not found on remote '{1}' -> BLOCKED-BY-DEP" -f $d, $script:Remote) 3 }
+        # 固定读取远端批准版本：拉到任务专用临时 ref（不碰 origin/* 跟踪引用；--force 保证重复执行幂等）
+        $ft = Invoke-GitOut @('fetch', '--no-tags', '--force', $script:Remote, ('refs/heads/task/' + $d + ':refs/taskctl-dep/' + $d))
+        if ($ft.Code -ne 0) { Die ("E_DEP_REMOTE: fetch task/{0} from {1} failed" -f $d, $script:Remote) 3 }
+        $depHead = Resolve-Commit ('refs/taskctl-dep/' + $d)
+        if (-not $depHead) { Die ("E_DEP_REMOTE: fetched ref refs/taskctl-dep/{0} not resolvable" -f $d) 3 }
+        $rel = if ($tasksRel) { $tasksRel + '/' + $d + '/TASK.md' } else { '.ai/tasks/' + $d + '/TASK.md' }
+        $has = Invoke-GitOut @('cat-file', '-e', ($depHead + ':' + $rel))
+        if ($has.Code -ne 0) { Die ("E_DEP_TASKFILE: {0} lacks {1} -> BLOCKED-BY-DEP" -f $depHead.Substring(0, 8), $rel) 3 }
+        $blob = Invoke-GitOut @('cat-file', 'blob', ($depHead + ':' + $rel))
+        if ($blob.Code -ne 0) { Die ("E_DEP_TASKFILE: cannot read {0}:{1}" -f $depHead.Substring(0, 8), $rel) 3 }
+        $parsed = Read-TaskText (@($blob.Out) -join "`n") $rel
+        if (-not $parsed.Ok) { Die ("E_DEP_PARSE: {0}" -f $parsed.Error) 3 }
+        $rid = Get-Field $parsed.Front 'task_id'
+        if ($rid -ne $d) { Die ("E_DEP_ID: remote task/{0} package declares task_id '{1}' -> refuse" -f $d, $rid) 3 }
+        $rs = Get-Field $parsed.Front 'status'
+        if ($rs -ne 'ACCEPTED') { Die ("E_DEP_STATE: remote task/{0} status={1} (need ACCEPTED) -> BLOCKED-BY-DEP" -f $d, $rs) 3 }
+        $depArt = Get-Field $parsed.Front 'artifact_sha'
+        if (-not $depArt) { Die ("E_DEP_FIELD: remote task/{0} has no artifact_sha -> cannot verify approved artifact" -f $d) 3 }
+        $full = Resolve-Commit $depArt
+        if (-not $full) { Die ("E_DEP_ARTIFACT: depends_on '{0}' approved artifact {1} is not present locally" -f $d, $depArt) 3 }
+        if (-not (Test-Ancestor $full $depHead)) { Die ("E_DEP_ANCESTRY: depends_on '{0}' artifact {1} is not an ancestor of remote head {2}" -f $d, $depArt, $depHead.Substring(0, 8)) 3 }
+        Say ("dep ok: task/{0} ACCEPTED at {1} (artifact {2})" -f $d, $depHead.Substring(0, 8), $depArt.Substring(0, 8))
+      }
+    }
+    else {
+      # NONE 及历史任务：保持原有本地语义（AC-2 不变）
+      foreach ($d in $deps) {
+        $dp = Get-TaskPath $d
+        if (-not (Test-Path -LiteralPath $dp)) { Die ("E_DEP: depends_on '{0}' not found -> BLOCKED-BY-DEP" -f $d) 3 }
+        $df = Read-FrontMatter $dp
+        $ds = Get-Field $df.Front 'status'
+        if ($ds -ne 'ACCEPTED') { Die ("E_DEP: depends_on '{0}' status={1} (need ACCEPTED) -> BLOCKED-BY-DEP" -f $d, $ds) 3 }
+        # 依赖必须读已批准版本：工作区脏文件不算批准版本
+        if (Test-GitRepo) {
+          $rel = Get-RepoRelPath $dp
+          if ($rel) {
+            $dirty = Invoke-GitOut @('status', '--porcelain', '--', $rel)
+            if ($dirty.Code -eq 0 -and (@($dirty.Out | Where-Object { $_ }).Count -gt 0)) {
+              Die ("E_DEP_DIRTY: depends_on '{0}' has uncommitted changes -> read the approved (committed) version first" -f $d) 3
+            }
+          }
+          $depArt = Get-Field $df.Front 'artifact_sha'
+          if ($depArt) {
+            $full = Resolve-Commit $depArt
+            if (-not $full) { Die ("E_DEP_ARTIFACT: depends_on '{0}' approved artifact {1} is not present locally" -f $d, $depArt) 3 }
+          }
         }
       }
     }
@@ -695,6 +779,45 @@ switch ($Action) {
       count = @($items).Count
       tasks = @($items)
       lookup = $(if ($TaskId) { $(if (@($items).Count -gt 0) { 'FOUND' } else { 'NOT_FOUND' }) } else { 'LIST' })
+    }
+    if ($Overview) {
+      # AC-3（AH-DEP-01）：只读全局任务摘要——逐远端 task/* 读各自 TASK.md 固定头，
+      # 历史任务/缺 TASK 显式标记 legacy，绝不以任何单分支 index 当全局；只写 stdout，不写 index.json。
+      $of = Invoke-GitOut @('fetch', '--no-tags', '--force', $script:Remote, '+refs/heads/task/*:refs/taskctl-overview/*')
+      if ($of.Code -ne 0) { Die ("E_REMOTE: overview fetch from {0} failed" -f $script:Remote) 2 }
+      $tasksRel = Get-RepoRelPath $script:TasksRoot
+      $detail = @()
+      foreach ($it in @($items)) {
+        $rel = if ($tasksRel) { $tasksRel + '/' + $it.task_id + '/TASK.md' } else { '.ai/tasks/' + $it.task_id + '/TASK.md' }
+        $row = [ordered]@{ task_id = $it.task_id; ref = $it.ref; head = $it.sha }
+        $has = Invoke-GitOut @('cat-file', '-e', ($it.sha + ':' + $rel))
+        if ($has.Code -ne 0) {
+          $row['read'] = 'NO_TASK'; $row['legacy'] = $true
+        }
+        else {
+          $blob = Invoke-GitOut @('cat-file', 'blob', ($it.sha + ':' + $rel))
+          $parsed = if ($blob.Code -eq 0) { Read-TaskText (@($blob.Out) -join "`n") $rel } else { [pscustomobject]@{ Ok = $false; Error = 'blob read failed' } }
+          if ($parsed.Ok) {
+            $row['read'] = 'OK'; $row['legacy'] = $false
+            foreach ($k in @('task_id', 'status', 'result', 'executor', 'claimed_by', 'branch', 'base_commit', 'sync_mode', 'artifact_sha', 'head_sha', 'receipt_sha', 'remote_head_sha', 'updated_at')) {
+              $v = Get-Field $parsed.Front $k
+              if ($v) { $row[$k] = $v }
+            }
+          }
+          else { $row['read'] = 'PARSE_ERROR'; $row['legacy'] = $false; $row['error'] = $parsed.Error }
+        }
+        $detail += $row
+      }
+      $out = [ordered]@{
+        remote = $script:Remote
+        generated_at = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ssK')
+        count = @($detail).Count
+        tasks = @($detail)
+      }
+      $out | ConvertTo-Json -Depth 5
+      # 清理临时 overview refs（尽力而为，失败不影响输出）
+      foreach ($it in @($items)) { $null = Invoke-GitOut @('update-ref', '-d', ('refs/taskctl-overview/' + $it.task_id)) }
+      exit 0
     }
     $obj | ConvertTo-Json -Depth 4
     if ($TaskId -and @($items).Count -eq 0) { exit 2 }
