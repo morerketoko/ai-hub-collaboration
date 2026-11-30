@@ -10,10 +10,10 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/a9e2a06200035722550f4d6284bd7cdb6102667e/.ai/tasks/YTSUB-20261130-01/TASK.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82/.ai/tasks/AH-SR-02/skills-inventory.json"
 allowed_scope:
-  - ".ai/tasks/VNE-20261130-01/"
-  - ".ai/reports/VNE-20261130-01.md"
-  - ".ai/evidence/vne-20261130-01-validation.log"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/VNE-20261130-01/
+  - .ai/reports/VNE-20261130-01.md
+  - .ai/evidence/vne-20261130-01-validation.log
+  - .ai/tasks/index.json
   - "本机 video-note-exporter 的已确认用户级源文件及生效副本、该技能的隔离备份与合成测试目录"
 forbidden_scope:
   - "公开仓中的私人知识、视频字幕原文、真实私人路径、私有提案正文、凭据、带签名 URL、原始中间产物"
@@ -32,19 +32,22 @@ acceptance:
   - "AC-6 用合成输入和现有授权的本机样本做成功与失败回归，至少包含空字幕、工具拦截、部分覆盖、无时间戳、无素材、既有输出兼容；测试通过方可在授权范围内激活本机改进，回读并给出未验证项"
   - "AC-7 独立分支提交脱敏工程资产，按既有门禁与协议回读固定 SHA；不得把真实视频字幕或私有内容入公开仓"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: SUBMITTED
+result: PARTIAL
 branch: task/VNE-20261130-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-30T22:42:00+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-30T23:20:50+08:00"
+artifact_sha: f51e7a678bf3be28886f4a113909ee64e3113348
+receipt_sha: 3e9b797f15540ca620db98e1941ca2824ec6b25d
+remote_head_sha: 3e9b797f15540ca620db98e1941ca2824ec6b25d
+head_sha: f51e7a678bf3be28886f4a113909ee64e3113348
+updated_at: "2026-11-30T23:24:55+08:00"
 ---
+
+
+
 
 # VNE-20261130-01 · video-note-exporter 素材路由与可靠性改进
 
@@ -65,3 +68,6 @@ updated_at: "2026-11-30T22:42:00+08:00"
 ## 同步授权与回执
 
 本任务按用户既定 AI-Hub 授权，仅将上述脱敏工程文件在本任务分支 CHECKPOINT；复用现行 v1.2 白名单、precheck、history-scan、唯一 fetch/push URL、可见性、-SyncVerified 领取及固定 SHA 门禁。不公开完整本机 Skill 文件中私人内容，不扩大权限；用户级改动仅上述范围，先备份，测试不通过不得激活。上游通过 GitHub 连接器发布，不声称执行本机门禁。完成后提供 AC 矩阵、合成验证证据、实际部署状态和回滚方法，提交并回读。
+| 2026-11-30 23:20 | CLAIMED | doubao |  |
+| 2026-11-30 23:21 | RUNNING | doubao |  |
+| 2026-11-30 23:24 | SUBMITTED | doubao |  |
