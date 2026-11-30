@@ -36,7 +36,7 @@ acceptance:
   - "AC-7 负面验证错误角色、过期基线、并发领取、非快进、敏感历史、URL 不一致均安全停止"
   - "AC-8 脱敏交付、无覆盖、无 main 变更，实际测试证据和回滚说明"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PARTIAL
 branch: task/AH-P13-A
 issue: none
@@ -47,8 +47,9 @@ artifact_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
 receipt_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
 remote_head_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
 head_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
-updated_at: "2026-11-28T15:15:34+08:00"
+updated_at: "2026-11-30T22:27:47+08:00"
 ---
+
 
 
 
@@ -72,3 +73,4 @@ updated_at: "2026-11-28T15:15:34+08:00"
 | 2026-11-28 15:15 | SUBMITTED | codex |  |
 
 | 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；原回执保留 |
+| 2026-11-30 22:27 | RUNNING | codex |  |
