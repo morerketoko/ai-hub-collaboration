@@ -152,3 +152,12 @@
 - 女仆/背包共存通过。
 
 并明确说明是否使用了 Computer Use、是否有任何本地文件/配置改动、回滚方式、未验证项。
+
+
+## 11. 任务依赖与 TEST 独占
+
+本任务与 MC-MAID-UX-SCHEM-20261130-01 使用同一 UX TEST 实例。为避免两个执行流同时改写 mods/options/config 或同一个测试世界：
+- 依赖任务：MC-MAID-UX-SCHEM-20261130-01。
+- 可并行：本任务 Phase A 的只读核验与外部版本核对。
+- 不可并行：任何 TEST JAR/config 写入、启动验证、世界内操作。
+- MCP Fabric 的 Phase B/C/D 必须等 UX-SCHEM 的 Phase B/C/E 完成、TEST 处于可安全关闭状态后再执行；如用户希望先装 MCP，须先在状态文件记录暂停 UX-SCHEM 的写入阶段，并由同一执行端串行处理，不可双任务并发写 TEST。
