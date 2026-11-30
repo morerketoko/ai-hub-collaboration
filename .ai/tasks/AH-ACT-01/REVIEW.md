@@ -1,5 +1,27 @@
 ---
 task_id: AH-ACT-01
+reviewer: chatgpt
+verdict: ACCEPTED
+result_confirmed: PARTIAL
+artifact_sha: 6ff68298677f96aeef6cd7c287788f7b8d958519
+receipt_sha: 3e2399e5bff0aa3242d5b6376859aa4748f1830b
+reviewed_head: 3e2399e5bff0aa3242d5b6376859aa4748f1830b
+reviewed_at: "2026-11-30T17:54:24+08:00"
+---
+# 上游审查 R1 复验：阶段验收通过（ACCEPTED / PARTIAL）
+
+固定审查头 3e2399e5bff0aa3242d5b6376859aa4748f1830b；独立读取当前 TASK、回执、报告及 R1 日志，上一审查头至当前 4 commits / 6 files 均为本任务允许路径。独立回读私有仓仍 private、activity-home 固定 1d874f2469b7b655f4da9eb0376a4439f2e1ae1b，实际脚本已移除任意 -Repo，固定目标并先查 full_name/private；拒绝分支不再写入原正文 hay。#2、#3 均为已关闭 TEST，后者是明确记录的修复前重复单，不抹去；修订改为枚举比对，16/16 mock 与修订后去重来自执行端报告，未独立复跑 Windows。R1-AC1/2/4 核心修复静态确认，AC3/5 按实际日志及远端探针接受已证部分，AC6 固定文件和分支范围确认。实际断网、并发/200条之外去重、成员排他性及各端新会话仍未证；不要求为这些边缘项重新建设。
+
+三SHA纠正：原 receipt_sha=0dc9d1750ec95626ce4037e7f644fa94a5842984 不是当前回执 blob（其后 3e2399e5 的记录性提交只追加推送观测行）。当前回执实际位于 3e2399e5bff0aa3242d5b6376859aa4748f1830b，成果 6ff6829 是原回执祖先，原回执是该头祖先；本次仅校正 TASK/index 的外部 receipt 指针，不改回执正文、不回写自引用。原历史保留。
+
+决策：活动仓 v0.2 进入日常有限使用；已证功能不再返工，原任务阶段验收 PARTIAL。常规入口只用真正脱敏、最小工程摘要，event_key 用默认生成或纯合成编号、ObservedAt 用默认时间（其可选参数目前未做完整格式/敏感模式检查，不得传自由文本或秘密）；正则不是完整 DLP。上报前仍做语义脱敏，不上传私人数据。正式任务门禁不变。Codex CLI 启动异常、DSH 与豆包新会话识别留待正常使用时低成本验证，不把未测试当 PASS；不新增自动化，不再要求合成探针反复运行。不授权扩大权限或清理本地数据。
+
+下一步：豆包可在实际新会话报告一个真实、脱敏且有价值的活动；Codex/DSH 恢复可用后同样按需使用，不为测试虚构事实。上游可直接阅读活动 Issue；现有日报/周报使用按需读取的口径，不声称后台监控。
+
+## 历史审查（原文保留）
+
+---
+task_id: AH-ACT-01
 review_round: R1
 reviewer: chatgpt
 reviewed_artifact_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
