@@ -1,0 +1,110 @@
+# AH-CODEX-BOOT-01 验证证据日志
+
+- 采集时间：2026-11-30 22:14–22:2x +08:00
+- 采集端：doubao（Windows 本地执行端）
+- 脱敏规则：本机绝对路径以占位符替换（`<CODEX_HOME>`、`<NPM_GLOBAL>`、`%TEMP%`、`<relay-id>`）；不记录配置与目录原文、认证材料、会话正文、账户信息。命令与退出码为实测值，输出为截断/替换后的等价记录。
+
+## E01 入口与版本（只读）
+
+```
+$env:CODEX_HOME                                   -> <CODEX_HOME>（独立 Home，非默认用户目录）
+& <NPM_GLOBAL>\codex.cmd --version                -> exit 0 ; codex-cli 0.142.0
+运行包根                                          -> <NPM_GLOBAL>/node_modules/@openai/codex
+config.toml                                       -> 11,054 B ; 2026-11-30 22:14:42
+config 关键键                                      -> model_provider="custom" / model="gpt-5.6-sol" /
+                                                     model_reasoning_effort="medium" /
+                                                     model_catalog_json → <CODEX_HOME>/model-catalogs/relay-<relay-id>.json
+```
+
+## E02 生效目录来源与生成器归属
+
+```
+目录文件                                          -> 227,637 B ; 2026-11-28 15:06:32 ; sha256 6A179424CBEB…97BA6D
+目录结构                                          -> {"models":[...]}，5 条：deepseek-ai/DeepSeek-V4.1-Flash,
+                                                     zai-org/GLM-5.3, deepseek-ai/DeepSeek-V4-Pro,
+                                                     moonshotai/Kimi-K2.7-Code, zai-org/GLM-5.3-Flash
+supports_reasoning_summaries 出现次数               -> 0
+default_reasoning_summary                          -> 5 条均为 "none"
+生成器二进制 model-catalogs / relay- / model_catalog_json / supports_reasoning_summaries 命中次数
+                                                   -> 5 / 25 / 9 / 75（Codex++ 可执行文件，只读扫描）
+生成器字符串上下文                                  -> 可见 "model-catalogs/codex-plus-gateway.json"、"model_catalog_json"、
+                                                     "manager.backfill_relay_*"、"model-catalogs/*.json"
+同类目录对照                                        -> model-catalogs/codex-plus-gateway.json（456,313 B，10 模型）同样 0 处含该字段
+                                                     ；config.toml 未引用该文件（本轮未修改）
+```
+
+## E03 最小复现（修复前，真实入口）
+
+```
+& <NPM_GLOBAL>\codex.cmd debug models              -> exit 1
+Error: failed to parse model_catalog_json path '<CODEX_HOME>/model-catalogs/relay-<relay-id>.json'
+       as JSON: missing field 'supports_reasoning_summaries' at line 72 column 5
+```
+
+## E04 版本 schema 与字段语义依据（只读）
+
+```
+CLI 二进制字段相邻串                                -> ...base_instructions | model_messages |
+                                                     supports_reasoning_summaries | default_reasoning_summary |
+                                                     support_verbosity...（同一模型元数据结构体内）
+CLI 配置键串                                        -> model_messages | supports_reasoning_summaries |
+                                                     default_reasoning_summary | ... | model_supports_reasoning_summaries |
+                                                     model_catalog_json（存在同名配置级覆盖键）
+官方第三方接入文档示例（0.1xx 世代）                 -> 阿里云 Model Studio / Kimi / BytePlus ModelArk 的
+                                                     model catalog 示例对非 OpenAI 模型均写
+                                                     "supports_reasoning_summaries": false
+本目录既有权值                                      -> default_reasoning_summary = "none"（5/5），与 false 一致
+结论                                               -> 该字段是"provider 是否回传 reasoning summary"的声明，
+                                                     非为绕过反序列化而填的任意值
+```
+
+## E05 隔离验证（临时 CODEX_HOME + 目录副本，未触碰真实 Home）
+
+```
+%TEMP%\codex-boot-check-<hhmmss>\config.toml        -> 仅一行 model_catalog_json 指向副本
+catalog-false.json（5 条补 false）                  -> CODEX_HOME 指向临时目录后 debug models -> exit 0，渲染全量 5 模型
+catalog-true.json（5 条补 true）                    -> exit 0（解析层面 true/false 等价；取值由 E04 语义定）
+副作用                                              -> WARNING "could not create PATH aliases ... temporary dir"，不影响解析结论
+```
+
+## E06 实际修复（最小可逆写入）
+
+```
+备份                                              -> <CODEX_HOME>/model-catalogs/relay-<relay-id>.json.bak-ah-codex-boot-01
+                                                     227,637 B ; sha256 6A179424CBEB282E279F6260C6B615484F3BA7C757F4521E148CEE988E97BA6D
+修改方式                                          -> 逐条模型对象在 "supports_parallel_tool_calls" 之前按原缩进插入
+                                                     "supports_reasoning_summaries": false,
+插入条数                                          -> 5（= 目录内模型数；无重复插入）
+修改后                                            -> 228,222 B ; sha256 E917DBF53D4368CB9D536C58A39F9A95848F34979219B6AA7FBC8C204E93C69B
+JSON 可解析                                       -> True
+写入时进程状态                                     -> Codex++ 仍在运行（未终止、未强杀）；已确认写入后文件未被再生成覆写
+                                                     （mtime = 本轮写入时间）
+```
+
+## E07 修复后零费用验证（真实入口，无模型调用）
+
+```
+& <NPM_GLOBAL>\codex.cmd debug models              -> exit 0 ; 输出 {"models":[...]} ; slug 计数 = 5 ; 无 Error
+& <NPM_GLOBAL>\codex.cmd doctor --summary          -> Configuration: config ✓ loaded / auth ✓ / sandbox ✓
+                                                      Connectivity: network ✓ / websocket ✓ / reachability ✓ HTTP
+                                                      state ✓ databases healthy
+                                                      ✗ install / ✗ updates（npm 全局包根与运行包根不一致，
+                                                      由沙箱内置 node 前缀造成，任务前即存在）
+                                                      ⚠ mcp / ⚠ threads（3 条 rollout 缺失，任务前即存在）
+```
+
+## E08 回滚（可执行）
+
+```
+Copy-Item '<CODEX_HOME>/model-catalogs/relay-<relay-id>.json.bak-ah-codex-boot-01' `
+          '<CODEX_HOME>/model-catalogs/relay-<relay-id>.json' -Force
+→ 文件回到 sha256 6A179424…97BA6D，codex debug models 复现 E03 的 exit 1
+```
+
+## E09 未覆盖 / 未验证
+
+- 真实新会话启动与首轮对话：零付费不可证，按任务书 AC-4 留待用户正常使用后验证（UNKNOWN）。
+- `false` 与 `true` 在真实会话中的行为差异（是否出现 summary item、token 计费差异）：未测（需付费调用）。
+- Codex++ 生成器本体：未修改（任务书禁止改第三方二进制）；若其重新生成目录，会再次产出缺字段文件。
+- 同目录 `codex-plus-gateway.json`：同样缺字段，当前未被 config 引用，未修改。
+- config 活跃模型别名 `model = "gpt-5.6-sol"` 不在该目录 5 个 slug 内：元数据是否回退/告警未验证。
