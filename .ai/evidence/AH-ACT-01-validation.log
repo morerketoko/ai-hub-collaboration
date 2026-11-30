@@ -119,3 +119,17 @@ $ pwsh <adapter>/checkpoint-sync.ps1 -Repo <worktree> -TaskId AH-ACT-01 -Message
 ## E19 公开仓文件脱敏复核
 $ pwsh <adapter>/sanitize-for-upload.ps1 -Repo <worktree>   （只读复核，未改写）
 （结果见回执 §推送与回读）
+
+## E20 公开分支推送与回读
+$ pwsh <adapter>/checkpoint-sync.ps1 -Repo <worktree> -TaskId AH-ACT-01 -Push -AllowPush -Remote origin -Branch task/AH-ACT-01 -AuthorizedRepoUrl https://github.com/morerketoko/ai-hub-collaboration
+push-url verified: https://github.com/morerketoko/ai-hub-collaboration.git
+history scan: range 260f2cbd..76f57b6d -> 3 commit(s), checked -> clean, RESULT: PASS
+push: origin HEAD:task/AH-ACT-01  (260f2cb..76f57b6)
+ls-remote: 76f57b6dae1a8cd2dd571e4d6e41c45d7e67b67a	refs/heads/task/AH-ACT-01
+PUSH: OK (verified)
+exit=0
+$ git ls-remote origin refs/heads/main refs/heads/task/AH-P14-01 refs/heads/task/AH-SR-02
+0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+38dfe0c7748f80b58f6a3d0264e36af333ab6f05	refs/heads/task/AH-P14-01
+b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82	refs/heads/task/AH-SR-02
+（三者在推送前后均未变化）

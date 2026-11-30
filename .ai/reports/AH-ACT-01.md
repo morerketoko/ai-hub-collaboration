@@ -80,5 +80,8 @@
 
 ## 9. 推送与回读
 
-- 公开仓推送：`task/AH-ACT-01`（门禁结果与 SHA 见回执 §5；`main` 未动）。
-- 私有仓：远端 `activity-home` 与本地一致，回读值见 §3。
+- 公开仓：`checkpoint-sync` 门禁（push URL 唯一且与授权一致、precheck PASS、history-scan 3 提交 clean）后推送 `task/AH-ACT-01`，非强制；`260f2cb..76f57b6`。
+- 推送回读：`git ls-remote` = `76f57b6dae1a8cd2dd571e4d6e41c45d7e67b67a refs/heads/task/AH-ACT-01`（已写入 `TASK.md` 的 `remote_head_sha`）。
+- 说明：本报告 §9 与 `TASK.md` 的回读记录产生于推送之后的**记录性提交**，因此远端 HEAD 会再前进一次；`remote_head_sha` 保留的是"推送并当场回读"的观测值，不是最终 HEAD。
+- `main` 未推送、未合并：仍 `0c803610e3194ab359fa7877750206950064fba0`。
+- 私有仓：远端 `activity-home` = `d5d3b54df2bac6fad97615e6dd393faef8824d57`，与本地一致。
