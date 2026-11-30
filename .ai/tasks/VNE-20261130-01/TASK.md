@@ -32,19 +32,22 @@ acceptance:
   - "AC-6 用合成输入和现有授权的本机样本做成功与失败回归，至少包含空字幕、工具拦截、部分覆盖、无时间戳、无素材、既有输出兼容；测试通过方可在授权范围内激活本机改进，回读并给出未验证项"
   - "AC-7 独立分支提交脱敏工程资产，按既有门禁与协议回读固定 SHA；不得把真实视频字幕或私有内容入公开仓"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/VNE-20261130-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-30T23:20:50+08:00"
-artifact_sha: f51e7a678bf3be28886f4a113909ee64e3113348
-receipt_sha: 3e9b797f15540ca620db98e1941ca2824ec6b25d
-remote_head_sha: 3e9b797f15540ca620db98e1941ca2824ec6b25d
-head_sha: f51e7a678bf3be28886f4a113909ee64e3113348
-updated_at: "2026-11-30T23:32:00+08:00"
+claimed_at: "2026-11-30T23:36:01+08:00"
+artifact_sha: a7b66c5d5ab0cb40e09affbc7e61cb79315d2f57
+receipt_sha: 907a39f023f36a8b210e0afc91a96b36da4ed9b6
+remote_head_sha: 907a39f023f36a8b210e0afc91a96b36da4ed9b6
+head_sha: a7b66c5d5ab0cb40e09affbc7e61cb79315d2f57
+updated_at: "2026-11-30T23:51:28+08:00"
 ---
+
+
+
 
 
 
@@ -72,3 +75,5 @@ updated_at: "2026-11-30T23:32:00+08:00"
 | 2026-11-30 23:21 | RUNNING | doubao |  |
 | 2026-11-30 23:24 | SUBMITTED | doubao |  |
 | 2026-11-30 23:32 | CHANGES_REQUESTED | chatgpt | R1：仅补最小实际联调与必要安全验证；见 REVIEW.md。 |
+| 2026-11-30 23:36 | RUNNING | doubao | R2 最小联调：共用合成样本、脚本隔离安全实测 |
+| 2026-11-30 23:51 | SUBMITTED | doubao |  |
