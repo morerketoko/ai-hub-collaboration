@@ -96,3 +96,4 @@ updated_at: "2026-11-30T15:03:58+08:00"
 | 2026-11-29 20:13 | SUBMITTED | doubao |  |
 | 2026-11-29 20:25 | CHANGES_REQUESTED | chatgpt | 本轮审查及定向下一步见 REVIEW.md。 |
 | 2026-11-30 15:03 | RUNNING | doubao | R6 begin: budget gate + stop degradation + CC triage |
+| 2026-11-30 15:38 | SUBMITTED | doubao | R6 done: spend gate (cap 20), stop degradation, Retry-After consumed, CC triage done, zero paid requests |
