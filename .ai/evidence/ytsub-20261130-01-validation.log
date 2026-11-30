@@ -1,0 +1,68 @@
+# YTSUB-20261130-01 validation log
+# 采集时间: 2026-11-30T16:13:28+08:00
+# 说明: 脱敏工程证据；不含私人笔记正文、字幕原文、本机绝对路径、账号明细、Cookie/Token/凭据。
+# 证据分级:
+#   [本轮复跑] = 本会话真实命令 + 退出码 + 回读;
+#   [上一会话观察] = 此前会话实测记录, 本会话未复跑, 结论按原始观察转述, 未重新取证。
+# 目标视频(公开元数据): FORdPIWOH5k · "Is Gemini our path to AGI?" · 频道 Google DeepMind: The Podcast · 46:57 · 上传 2026-11-19
+# 链接: https://www.youtube.com/watch?v=FORdPIWOH5k
+
+## E01 仓库与基线只读核对 [本轮复跑]
+
+- cmd: `git rev-parse --abbrev-ref HEAD`
+  observed: `task/YTSUB-20261130-01`  exit 0
+- cmd: `git rev-parse HEAD` / `git ls-remote --heads origin main`
+  observed: 本地 HEAD = 远端 `main` = `0c803610e3194ab359fa7877750206950064fba0`  exit 0
+- cmd: `git remote get-url origin` / `git remote get-url origin --push`
+  observed: fetch URL 与 push URL 逐字一致（公开协作仓）  exit 0
+- cmd: `git status --porcelain`
+  observed: 仅本任务 scaffold 未跟踪；无既有用户改动  exit 0
+- 工具链: `git version 2.47.1.windows.2`; 协作仓身份已配置（不记录邮箱明文）。
+
+## E02 字幕拉取链路本轮复跑 [本轮复跑]
+
+- cmd: `yt-dlp --version`
+  observed: `2026.11.23`  exit 0
+- cmd: `yt-dlp -J --skip-download --extractor-args "youtube:player_client=android" https://www.youtube.com/watch?v=FORdPIWOH5k`
+  observed: `ERROR: [youtube] FORdPIWOH5k: Sign in to confirm you're not a bot. Use --cookies-from-browser or --cookies for the authentication.`  exit 1
+  判定: CLI 通道被 bot 验证拦截；本轮至少 `android` client 复现该拦截。
+
+## E03 其他通道排查记录 [上一会话观察，本会话未复跑]
+
+下列条目为此前会话在同一台本机、同一工具链下的实测记录；本会话未逐条重跑，状态词沿用当时观察。
+
+- CLI 多客户端: `android / ios / web_safari / web / mweb / tv / tv_embedded / web_embedded / web_safari` 均被 bot 验证拦截（`Sign in to confirm you're not a bot`）。
+- 浏览器 cookie 直读:
+  - Chrome: 无法复制 cookie 数据库（DB 锁定 / App-Bound Encryption）。
+  - Edge: DPAPI 解密失败。
+  - Firefox / Brave / Chromium: 未找到可用 cookie 数据库。
+- 登录态浏览器会话内（用户已亲手完成 Google 登录后回读）:
+  - `captionTracks` 列表可读: `en`（kind=asr, variant=gemini）、`en-GB`，均含签名 `baseUrl`。
+  - timedtext 全格式（`json3 / srv1 / srv3 / ttml / srt`，带签名 URL + withCredentials）返回 HTTP 200，响应体 0 字节。
+  - 播放器实际播放中（7:54 / 46:57）字幕按钮显示"无法显示字幕"；播放器自身发起的 timedtext 请求同样无正文。
+- innertube `get_transcript` 端点: 取自页面 `ytInitialData` 的真实 engagement-panel params（`searchable-transcript-panel`），带完整 INNERTUBE_CONTEXT + visitorData，并附加 `X-Goog-Api-Key` / `X-Youtube-Client-Name` / `X-Youtube-Client-Version` / `X-Goog-Visitor-Id`；params 原样与 URL 解码两种形态均返回 `400 FAILED_PRECONDITION`。
+- 音频降级: `streamingData` 全部格式无直链 URL（SABR-only experiment，`hasUrl=false`），无法转走本地 ASR。
+- 第三方通道:
+  - youtubetranscript.com → 403
+  - tactiq → 404
+  - kome.ai → 522
+  - summarize.tech → 503
+  - Invidious 实例 `inv.nadeko.net`: 字幕列表可见但正文为空，`/api/v1/videos` 端点已禁用
+  - yewtu.be: 返回 HTML（非字幕数据）
+  - nerdvpn: 无响应
+  - f5.si: 530
+
+## E04 对照样本 [上一会话观察]
+
+同期其他公开视频在同机、同链路下正常取得字幕并出稿；故判定问题集中在本视频服务端不下发 ASR 正文，而非本地解析、客户端参数或登录态整体失效。对照样本 ID 不在本仓记录。
+
+## E05 服务端判断（基于 E02–E04）
+
+- 列表轨可读、正文空响应、播放器自身也取不到字幕、接口 `FAILED_PRECONDITION`、音频无直链：五项互相印证，指向服务端对该视频不下发 ASR 正文。
+- 未实测项标 UNKNOWN: 是否存在 POT / proof-of-origin token、专用客户端或 cookies.txt 导出后可解锁；第三方镜像当前可用性本会话未复测。
+
+## E06 脱敏自检（提交前复核）
+
+- 新增文件均落在 `.ai/` 任务白名单范围内。
+- 不含本机绝对路径、私人笔记正文、字幕原文、Cookie / Token / 凭据、二进制或压缩包。
+- 公开元数据仅保留视频 ID、标题、频道、时长、上传日期与公开链接。

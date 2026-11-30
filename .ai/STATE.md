@@ -1,35 +1,27 @@
 # STATE
 
-- 最后更新（ISO 8601，含时区）：2026-11-28T02:05:00+08:00
+- 最后更新（ISO 8601，含时区）：2026-11-30T16:13:28+08:00
 - 项目：AI-Hub 多 Harness 共享资产中心
-- 当前阶段：**Phase 1.2 安全收尾（AH-P12-01）已完成并推送，等上游复核；基础设施建设已冻结**
-- 任务 ID / 轮次：`AH-P12-01` / 第 1 轮
-- 授权等级 / SYNC 模式：`SCOPED_WRITE` / **CHECKPOINT**（本轮以 `NONE` 起步，本地验收后由用户单独授权推送一次；`main` 与 `task/AH-P12-01` 均 = `9b8e134`）
-- 结论：上游点出的两个 P0 均复现并修复；P1 五项加固完成；回归 16/16 PASS；Compass 测试 Vault 闭环通过；真实库 0 写入
-- 最近有效操作：`tests\regression-p12.ps1` exit 0（16 用例）；两次本地提交经门禁校验；`checkpoint-sync.ps1 -Push` exit 0（`97a66fa..9b8e134`），`task/AH-P12-01` 已建；`ls-remote` 复核三条分支
-- 最新验收状态：**PASS 14 / PARTIAL 0 / BLOCKED 0 / FAIL 0**（`AC-1…AC-14`，见 `.ai/REPORT.md` §5）
-- 当前阻塞：无技术阻塞。上游 5 条待决策（见 `HANDOFF.md` §2）不影响冻结状态
-- 下一步（只写一项）：等上游复核 `9b8e134`；若需修正，只做维护性修复，不新开建设阶段
-- 恢复任务所需材料：本文件 + `.ai/REPORT.md` + `HANDOFF.md` + `adapters/doubao/`（`checkpoint-sync.ps1` / `history-scan.ps1` / `patterns.ps1` / `precheck.ps1` / `tests/regression-p12.ps1`）
+- 当前阶段：**回流阻塞 `YTSUB-20261130-01`（YouTube 特定视频字幕服务端不下发），任务包已按 CHECKPOINT 固化，等上游决策**
+- 任务 ID / 轮次：`YTSUB-20261130-01` / R1
+- 授权等级 / SYNC 模式：`SCOPED_WRITE` / **CHECKPOINT（仅 `task/YTSUB-20261130-01`）**——独立任务分支；`main` 不动、不合并不强推
+- 结论：目标视频（`FORdPIWOH5k`）字幕轨列表可读但 timedtext 全格式空响应，播放器自身取不到字幕，转写接口前置条件失败，音频无直链；判定服务端不下发 ASR 正文。底层笔记 **BLOCKED**；回流报告本身 PASS。
+- 最近有效操作：E01 仓库只读核对 exit 0；E02 `yt-dlp 2026.11.23` CLI 复跑 bot 拦截 exit 1；precheck exit 0、`taskctl validate` 无 issue；独立分支推送后 `ls-remote` 回读一致
+- 最新验收状态：回流任务 **PASS 4 / PARTIAL 0 / FAIL 0 / BLOCKED 0**；底层视频笔记 **BLOCKED 1**（平台侧素材不可得）
+- 当前阻塞：该视频字幕/音频素材全通道不可得；解除条件见 `.ai/reports/YTSUB-20261130-01.md` §7
+- 下一步（只写一项）：等上游对 §7 三条决策项拍板；未获路径前不再对该视频重复试同类通道
+- 恢复任务所需材料：本文件 + `.ai/reports/YTSUB-20261130-01.md` + `.ai/evidence/ytsub-20261130-01-validation.log` + `.ai/tasks/YTSUB-20261130-01/TASK.md` + `docs/collab/COLLAB_PROTOCOL_v1.2.md`
 - 已验证基线：
-  - git 2.47.1.windows.2；gh 2.94.0（`morerketoko`）；pwsh 7 + Windows PowerShell 5.1 双宿主
-  - 远端 `main` / `task/AH-P12-01` = `9b8e134`；`task/AH-P11-01` = `97a66fa`（未强推、未改可见性）
-  - DSH 原件未改：`precheck.ps1` SHA256 `A91B9FAC…10D7`，skill 目录 14 项，mtime 2026-11-27
-  - 适配层哈希：`precheck.ps1` `1E11E0280BB8D8E2…`；`checkpoint-sync.ps1` `541011FAD974B596…`；`history-scan.ps1` `3C37517BBE258740…`；`patterns.ps1` `E453DBF8DDA5AEC8…`；`tests/regression-p12.ps1` `AF9C0751D007B055…`
-  - 门禁语义：0 OK / 2 ERROR（无法判定）/ 3 BLOCKED（有命中）/ 4 UNAUTHORIZED / 5 SCOPE
-  - 真实库 `E:\ob`：本轮 0 次写入（最新 md 仍为 2026-11-28 00:20:29）
+  - git 2.47.1.windows.2；yt-dlp 2026.11.23；本机 pwsh 7.6.4
+  - Base：`0c803610e3194ab359fa7877750206950064fba0`（`origin/main`，本地 HEAD 回读一致）
+  - 协议版本：v1.2（三 SHA 模型：artifact / receipt / remote_head 分离）
+  - 门禁语义：0 PASS / 2 ERROR / 3 BLOCKED / 4 UNAUTHORIZED / 5 SCOPE
+  - 本分支基线上无历史任务目录，`index.json` 仅登记本任务；他端任务状态以各自远端分支为准
 
 ## 更正记录
 
-- 2026-11-28 02:05（AH-P12-01）：`SYNC` 由 `NONE` 更新为 `CHECKPOINT`——用户在本地验收完成后明确回复"授权"，据此执行一次受控推送（`main` 与 `task/AH-P12-01` = `9b8e134`，Base `97a66fa`，2 提交 clean，无强推）。下条 01:30 的"回到 NONE"是对**推送前**状态的记录，不撤回，按时间顺序读。
-- 2026-11-28 01:30（AH-P12-01）：
-  1. 上一版写的 `SYNC = CHECKPOINT` 只对 `AH-P11-01` 成立；本轮按上游要求回到 `SYNC = NONE`，`CHECKPOINT` 是"每次推送单独授权"的状态而不是常开状态——措辞已改。
-  2. Phase 1.1 的 `AC-3b`（技能出现在已加载清单）在本会话复验通过，`AC-1…AC-13` 由 `PASS 12 / PARTIAL 1` 更正为 **`PASS 13 / PARTIAL 0`**；同时把 AC-3 拆成"主验收（可实际调用）"与"子验收 AC-3b（持久化可见）"，避免两项混在一格里。
-  3. Phase 1 曾表述"原环境未修改"，但随后经用户授权改过 Codex `enquire` 配置（备份 `backups\codex-config.toml.20261128-004818.bak`）。时间边界：**改造前**未动，**改造后**仅此一处经授权修改；今后引用该结论须带此边界。
-  4. 此前"凭据扫描命中 0"被当成较强结论使用；现明确措辞：**扫描命中 0 只说明已知特征未命中，不构成"没有凭据泄露"的证明**。
-- 2026-11-28 01:55（AH-P11-01）：`SYNC` 由 `NONE` 改为已推送（`1493dcf`），AC-12/AC-13 由 `BLOCKED` 转 `PASS`。
-- 2026-11-28 01:25（AH-P11-01）：`AC-1…AC-13` 由草稿估算的 10/1/2 更正为与报告矩阵一致。
-- 2026-11-28（Phase 1）：`F:\AI-Hub\README.md` 的 "15 项（PASS 12/PARTIAL 1/BLOCKED 1）" 自相矛盾，改为"14 项验收要求 = T1–T14；证据表 16 行 = PASS 14/PARTIAL 1/BLOCKED 1"，另 T17–T19 单独统计。
+- 2026-11-30 16:13（YTSUB-20261130-01）：E03 通道明细来自上一会话观察，本会话未逐条复跑；报告与证据日志已分级标注，不把观察值写成本轮新证据。
+- 2026-11-30 16:13（YTSUB-20261130-01）：本任务由执行端自提（issuer=executor=doubao），依据协议 §8 双向协作模型；验收结论仍须上游（ChatGPT）审查，执行端不自标 ACCEPTED。
 
 ## 说明
 
