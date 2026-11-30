@@ -32,8 +32,8 @@ acceptance:
   - "AC-3 按 v1.2 协议建任务包（TASK/RECEIPT/REPORT/证据/索引），脱敏后过 precheck 与 taskctl validate"
   - "AC-4 仅推独立任务分支，push URL 一致、ls-remote 回读一致；main 不动"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: BLOCKED
+status: ACCEPTED
+result: PARTIAL
 branch: task/YTSUB-20261130-01
 issue: none
 supersedes: 
@@ -43,8 +43,9 @@ artifact_sha: 179c9e6a237d62f8e2b8c147b28a8c208b26c535
 receipt_sha: f9bc4a609f0587497833409b4e8fd7c08c17c190
 remote_head_sha: a9e2a06200035722550f4d6284bd7cdb6102667e
 head_sha: 179c9e6a237d62f8e2b8c147b28a8c208b26c535
-updated_at: "2026-11-30T16:21:30+08:00"
+updated_at: "2026-11-30T22:15:11+08:00"
 ---
+
 
 
 
@@ -79,3 +80,6 @@ updated_at: "2026-11-30T16:21:30+08:00"
 | 2026-11-30 16:18 | CLAIMED | doubao |  |
 | 2026-11-30 16:18 | RUNNING | doubao |  |
 | 2026-11-30 16:19 | SUBMITTED | doubao |  |
+| 2026-11-30 22:15 | ACCEPTED | doubao | 依据上游 UPSTREAM-DECISION.md（固定审查头 e421562，成果 179c9e6，回执 f9bc4a6）结案：回流交付 4 项 AC 接受，任务 ACCEPTED；底层素材（目标视频字幕/音频）仍 BLOCKED 单独保留，不追加平台端点/镜像/Cookie/PO token 试探，不新建重复任务。 |
+| 2026-11-30 22:16 | ACCEPTED | doubao | result 由 BLOCKED 调整为 PARTIAL：回流交付 4 AC 全部接受（构成 PASS 部分），底层素材仍 BLOCKED 单独保留。协议 validate 要求 ACCEPTED 的 result 属 PASS/PARTIAL/FAIL，故用 PARTIAL 表达「交付通过、素材未得」。 |
+
