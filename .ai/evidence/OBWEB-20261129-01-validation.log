@@ -328,3 +328,26 @@
 - 所有改动前均留 `.bak-r5final` 副本（Bridge `data.json`、`appearance.json`、`obsidian.json`）。
 - **限制（如实记录）**：恢复时 Obsidian 仍在运行（窗口标题 `… - imt-test-vault - Obsidian 1.15.1`）。`WM_CLOSE` 与 `CloseMainWindow()` 均已发送但进程未退出，`taskkill` 返回「Access is denied」（当前会话权限不足以终止该进程）。因此**未强杀进程**，上述配置项在**下次启动**生效；若运行实例在退出时重写 `obsidian.json`，以 `.bak-r5final` 为准回置一次即可。正式 Vault 内容、正式扩展目录、既有凭据未作任何写入。
 
+
+---
+
+# R6 证据追加（2026-11-30，全程零真实收费请求）
+
+R6-B1 [2026-11-30T15:34:40+08:00] R6 环境回读：Obsidian 无运行进程（上次会话已正常退出）；9222 端口无监听；无进程带 remote-debugging 参数。R5 结束态配置在下次启动后生效确认——`%APPDATA%\obsidian\obsidian.json` 当前正式 Vault(E:\ob) open:true、试验仓库(F:\tmp\imt-test-vault)无 open 键，与 R5 恢复目标一致（obsidian.json.bak-r5final 留存未动）。
+R6-B2 [2026-11-30T15:34:40+08:00] 试验仓库回读：Bridge data.json `enabled:false`、`autoRunPocUrl:null`；appearance.json 仅 `{"showRibbon":true}`；snippets 内仅 `bridge-popup-host.css.bak-r5final`（未启用）；community-plugins.json 与 R5 结束态一致。测试配置恢复确认完成，无需回置备份。
+R6-B3 [2026-11-30T15:34:40+08:00] 本轮零真实收费请求：全部验证走离线 VM harness（mock endpoint）。未读取、未复制任何真实 Key；未访问 SiliconFlow 付费 API。
+R6-B4 [2026-11-30T15:34:40+08:00] 候选包 R6 改动前备份：adapt\background.js.bak-r6pre sha256=54FD061DB4F999715DC03ADA98D5475863333F87B910741DDAB65872536FF23B（回滚点）。
+R6-C1 [2026-11-30T15:34:40+08:00] 实现：background.js 新增 spend gate（SPEND_CAP=20 构建期常量，storage.session 键 ytdsSpend，chargePaid()/spendInfo()）。chargePaid() 在每次付费 fetch 发出前调用：LLM /chat/completions、DeepL /translate、TTS synthesis、byoTest/ttsTest 探针全部计费；GET /models、/languages、voices 目录读取不计费。计数含重试（withNetRetry/withTtsRetry 的第二次 run 均再过 chargePaid）、批处理二分（每次子请求单独计费）与并发（所有出口统一过 gate）。
+R6-C2 [2026-11-30T15:34:40+08:00] 实现：enqueue() 在 cap 达到时直接拒绝新任务（spendCapped）；pump() catch 中 spendCapped 时清空整条 lane 并逐个 reject，杜绝存量队列再发付费请求。
+R6-C3 [2026-11-30T15:34:40+08:00] 实现：throwForStatus() 在 429 时读取 Retry-After，钳制 [0,60000]ms，附在错误 retryAfterMs 上；pump() 对带 retryAfterMs 的 429 采用该值（不低于既有指数退避），无头 429 保持原 3s 起步指数退避。TTS 侧未动（不影响主干不扩展）。
+R6-C4 [2026-11-30T15:34:40+08:00] 实现（显式停止/错误降级）：translate/translateAligned/exportTranslate 消息错误回执新增 spendCapped 字段；content.js 收到后置位 spendCapped，此后 BYO 引擎 gtxRequest 直接 return（不再发请求），active cue 显示原字幕行（setTranslation("", orig)），已译句子保留缓存显示；导出循环遇 spendCapped 立即 finishExport(cancelled, code=spendCapped)。
+R6-C5 [2026-11-30T15:34:40+08:00] 实现新增消息 spendInfo（count/cap/capped）供状态读取；未改 popup UI 文案（最小收尾）。
+R6-D1 [2026-11-30T15:34:40+08:00] 离线验证（harness/run-r6.js 新增，VM+mock，node v22.23.2，退出码 0，8/8 PASS）：R6-S1 硬计数 20 次后第 21 次拒、HTTP 恰 20、计数=cap；R6-S2 重试/二分计数（预置 18 + 2 发送 + 第 3 次尝试发送前拒，计数 21 含被拒尝试）；R6-S3 Retry-After=12s 消费（backoff 12000）；R6-S4 无头 429 保持 3000；R6-S5 Retry-After=3600s 钳 60000；R6-S6 缓存命中不计费；R6-S7 计数器跨 worker 重启持久（session 预置 15 → 重启后按 20 硬停）；R6-S8 GET /models 不计费。结果文件 harness/results-r6.json。
+R6-D2 [2026-11-30T15:34:40+08:00] 原有回归未破坏：run.js 14/14 PASS；run2.js 6/6 PASS。S19 断言按 R6 新行为更新（Retry-After=5s 被消费 → backoff 5000）；旧断言记录的是 R5"未消费"行为，属行为变更后的断言同步，非掩盖失败。
+R6-D3 [2026-11-30T15:34:40+08:00] 实现中发现并修复 1 个缺陷：chargePaid 最初置于 llmOnce/deeplTranslate/ttsSynthesize 的 try 块内，spendCapped 错误被 catch 改写为 netfail 并被 withNetRetry 重试；已将三处 chargePaid 移到 try 之外（R6-D1 S2 覆盖此路径）。
+R6-E1 [2026-11-30T15:34:40+08:00] CC 只读定位（零付费、无浏览器、公开样本、只读 GET，7 次页面请求 + 3 次端点请求，间隔 ≥2s）：4 个公开视频样本中 dQw4w9WgXcQ playabilityStatus=OK 且含 captionTracks；BaW_jenozKc、jNQXAC9IVRw、kJQP7kiw5Fk 为 LOGIN_REQUIRED（"Sign in to confirm you're not a bot"）。OK 样本 en 轨道 timedtext GET 两次均 HTTP 200 + 0 字节空 body（fmt=json3 同样空）。
+R6-E2 [2026-11-30T15:34:40+08:00] CC 定位结论：三类假设中"轨道不存在"被否（OK 样本确有轨道）、"渲染失败"与本现象无关（Obsidian 渲染层未参与）；"取轨失败"成立——平台 bot 检测对无会话上下文请求拒绝返回字幕内容：captionTracks 列表可被 LOGIN_REQUIRED 整体拦截，即便列表拿到 timedtext 也以 200+空 body 拒绝（与 R5 J.5 的 timedtext 限流假设同源且更精确：非 429 而是 200 空内容）。Obsidian Web Viewer 的 webview 无 YouTube 登录 Cookie，属无会话上下文。
+R6-E3 [2026-11-30T15:34:40+08:00] 不绕过声明：未注入 Cookie、未伪造 PO token、未使用第三方下载器、每样本端点请求 ≤2 次。最小方案建议（未实施，供上游决策）：① inject.js 对 timedtext 空 body 做一次退避重试并如实显示"轨道空"；② 引导宿主浏览器登录 YouTube（会话 Cookie 存在时门控放宽）；③ 接受"原轨不稳即降级单语"并 UI 明示。三项均涉抓取行为变更，按 R6 指令先报方案不动代码。
+R6-F1 [2026-11-30T15:34:40+08:00] 候选包 R6 后关键文件 SHA-256：background.js=5AC962A06AB00392FCC0690175E7D1BFFC5B89F6036347F2262FA26945820C61；content.js=9E71882F6FE5727B2549D111949597461E6BD8F58C9267ABB33F8C4E77834A91；manifest.json=581D2600BB8925E149E9E8DE6212233CA5A2E3F4FF1E6B62F64640E504647831。候选包含第三方 fork 代码不推送公开仓，仅本机留存 + 本条哈希。
+R6-F2 [2026-11-30T15:34:40+08:00] usage 可得性：扩展无请求计数器/无 token 计量/无本地用量日志（R5 J.4 结论复核不变）。保守门禁方案（供上游决策）：请求侧以 SPEND_CAP=20 硬停为准；token 侧按批规模保守上界估算（≤8 句/批、~340 token/批），额度先到先停，费用由用户控制台对账；原授权（≤20 请求 / ¥0.10 / 2万 token）不自动延长。
+R6-G1 [2026-11-30T15:34:40+08:00] 本轮未做：真实请求验证（按 R6 指令零真实请求）；Media Extended 共存测试（超范围）；正式部署（未批准）。本轮日志零原字幕、零真实路径、零凭据。

@@ -82,3 +82,59 @@ R5 只做一件事：把 AC-4 从「BLOCKED」推进到「有真实证据」，�
 ## 8 同步状态
 
 已推送 `origin/task/OBWEB-20261129-01`（唯一授权 URL）；未推 `main`、未合并、未强推、未改历史。三 SHA 分离：成果在前、回执在后、`remote_head_sha` 为 `ls-remote` 观测值。公开仓不含第三方源码、真实字幕、key、Cookie、个人路径、Vault 名或截图。
+
+---
+
+# OBWEB-20261129-01 回执（R6 预算门收尾）
+
+## 1 结论
+
+R6 按 R5 审查指令完成最小收尾，全程零真实收费请求：
+
+1. **请求硬计数已实现**：`SPEND_CAP=20` 构建期常量，计数器存 `storage.session`（跨 worker 重启持久）；`chargePaid()` 在每次付费 fetch 发出前调用，覆盖 LLM `/chat/completions`、DeepL `/translate`、TTS synthesis、`byoTest`/`ttsTest` 探针；重试与批二分的每次子请求单独计费；`GET /models`、`/languages`、voices 目录读取免费。达 cap 发送前抛 `spendCapped`、`enqueue` 拒新任务、`pump` 清空存量队列。
+2. **显式停止/错误降级**：content.js 收到 `spendCapped` 后停止一切 BYO 翻译请求，active cue 显示原字幕行（单行原文，无残留"…"），已译句子保留缓存显示；导出循环立即中止（cancelled + code=spendCapped）。
+3. **Retry-After 已消费**：`throwForStatus()`（LLM/DeepL 共同 choke point）在 429 读取该头、钳制 ≤60s，pump 采用（不低于既有指数退避）；无头 429 保持 3s 起步。TTS 侧未动（不影响主干不扩展）。
+4. **usage 可得性**：扩展无计数器/无 token 计量（R5 J.4 结论复核不变）；保守门禁方案已上报（请求侧硬停 + token 按批上界估算 + 用户控制台对账），原授权不自动延长。
+5. **CC 只读定位完成**：4 公开样本，1 个 OK + timedtext 两次 200 空 body，3 个 LOGIN_REQUIRED（bot 门控）。**取轨失败成立**——平台对无会话上下文请求拒绝返回字幕内容（非 429、非轨道不存在、非渲染失败）；未绕过（无 Cookie 注入/PO token/重试轰炸）；最小方案三选一已上报待决策。
+6. **测试配置恢复确认**：Obsidian 已正常退出，`obsidian.json` 正式 Vault open:true、试验仓库无 open 键；Bridge disabled、snippet 未启用——R5"下次启动生效"已落地，无需回置备份。
+7. **实现中修复 1 个缺陷**：`chargePaid` 曾在 try 块内，`spendCapped` 被 catch 改写为 `netfail` 触发重试；已移出 try（R6-D1 覆盖）。
+
+整体 **PARTIAL**：AC-3 升至 PASS（离线口径）、AC-4 改善（预算门补齐、真机部分维持 R5）、AC-5 恢复项确认；正式部署仍未批准。
+
+## 2 验收矩阵（R6 增量）
+
+| 编号 | R5 | R6 | 依据 |
+|---|---|---|---|
+| AC-3 | PARTIAL | **PASS（离线口径）** | Retry-After 消费 + 钳制（R6-C3）；离线 S3–S5（R6-D1）；真机口径维持 R5 |
+| AC-4 | PARTIAL | PARTIAL（改善） | 预算门补齐（R6-C1/C2/D1）；零真实请求，真机部分与正式部署待上游 |
+| AC-5 | PARTIAL | PARTIAL（恢复确认） | 恢复回读（R6-B1/B2）；候选包 R6 哈希（R6-F1）；回滚点 bak-r6pre |
+
+## 3 改动清单
+
+| 路径 | 动作 | 说明 |
+|---|---|---|
+| `.ai/reports/OBWEB-20261129-01.md` | update | R6 报告（AC 增量、实现细节、CC 定位、恢复确认、哈希） |
+| `.ai/evidence/OBWEB-20261129-01-validation.log` | update | 追加 R6 前缀条目（B/C/D/E/F/G），R5 历史原样保留 |
+| `.ai/tasks/OBWEB-20261129-01/RECEIPT.md` | update | 本回执追加 R6 节 |
+| `.ai/tasks/OBWEB-20261129-01/TASK.md` | update | CHANGES_REQUESTED→RUNNING→SUBMITTED 与三 SHA |
+| `.ai/tasks/index.json` | update | 由 taskctl 同步 |
+
+**候选包（本机留存，不上传）**：`background.js`（spend gate + Retry-After，SHA-256 `5AC962A06AB00392FCC0690175E7D1BFFC5B89F6036347F2262FA26945820C61`）、`content.js`（停止降级，`9E71882F6FE5727B2549D111949597461E6BD8F58C9267ABB33F8C4E77834A91`）；回滚点 `background.js.bak-r6pre`（`54FD061DB4F999715DC03ADA98D5475863333F87B910741DDAB65872536FF23B`）。
+
+## 4 验证证据（全部离线，零真实请求）
+
+- `harness/run-r6.js`（新增）8/8 PASS：硬计数恰 20 次 HTTP、重试/二分计数、Retry-After 12s 消费 / 3600s 钳 60s / 无头保持 3s、缓存命中不计费、跨重启持久、`/models` 免费。
+- 原有回归：`run.js` 14/14、`run2.js` 6/6（S19 断言按 R6 新行为更新，旧断言记录 R5 行为，见 R6-D2）。
+- CC 定位：零付费只读 GET，每样本端点请求 ≤2 次。
+- 环境回读：无 Obsidian 进程、9222 无监听、Bridge disabled、正式 Vault open:true。
+
+## 5 未完成（not_done）
+
+- 真实请求验证与正式部署（待上游批准；本轮按指令零真实请求）。
+- Media Extended 共存、长视频稳定性（超范围）。
+- CC 修复方案实施（先报方案待决策，不动抓取代码）。
+
+## 6 待上游决策（open_questions）
+
+1. CC 最小方案三选一：timedtext 空 body 退避重试并如实报"轨道空" / 引导宿主登录 YouTube / 接受降级单语并 UI 明示。
+2. 保守 token/费用门禁方案（报告 §3.4）是否采纳；真实请求验证与正式部署授权时点。
