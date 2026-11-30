@@ -10,10 +10,10 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/40f1408ff3d703c0985ab2317d9e9cb39d5d64a0/.ai/tasks/VNE-20261130-01/TASK.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/a9e2a06200035722550f4d6284bd7cdb6102667e/.ai/tasks/YTSUB-20261130-01/TASK.md"
 allowed_scope:
-  - ".ai/tasks/PIC-20261130-01/"
-  - ".ai/reports/PIC-20261130-01.md"
-  - ".ai/evidence/pic-20261130-01-validation.log"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/PIC-20261130-01/
+  - .ai/reports/PIC-20261130-01.md
+  - .ai/evidence/pic-20261130-01-validation.log
+  - .ai/tasks/index.json
   - "本机 podcast-ielts-critique 用户级 Skill 的权威文件与两个参考库、该技能的备份及隔离测试目录；只读核对已安装启用的 Obsidian 插件与现有格式规范"
 forbidden_scope:
   - "公开仓中私人 Skill 全文、私人知识与原始素材、私有提案正文、个人路径、凭据、插件私人配置和真实学习记录"
@@ -33,19 +33,22 @@ acceptance:
   - "AC-7 只读核对实际启用的 Obsidian 插件及版本，优先使用 Excalidraw 作为可选可编辑论证/概念图；用合成素材在隔离目录或合成 Vault 验证可打开与编辑；其他插件只在已具备且适合时复用，插件不可用则 Markdown/Mermaid 退化不阻塞核心功能"
   - "AC-8 合成与已授权现有材料回归：正常、多形态输入、缺源、部分源、观点分类、英中配对、Task 2/Part 3 差异、图文一致性、无插件回退及旧格式兼容；核心通过才激活本机 Skill；给出未验证项、回滚点、脱敏 diff 与固定 SHA 回读"
 sync_mode: CHECKPOINT
-status: PENDING
-result:
+status: SUBMITTED
+result: PARTIAL
 branch: task/PIC-20261130-01
 issue: none
-supersedes:
-claimed_by:
-claimed_at:
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2026-11-30T22:52:00+08:00"
+supersedes: 
+claimed_by: doubao
+claimed_at: "2026-11-30T23:00:21+08:00"
+artifact_sha: d4ea6e0c05f97ae2d7bdcef44709031bde32e5e5
+receipt_sha: 43775ae76ede41d22734aaa7dd287dec9d55ed42
+remote_head_sha: 43775ae76ede41d22734aaa7dd287dec9d55ed42
+head_sha: d4ea6e0c05f97ae2d7bdcef44709031bde32e5e5
+updated_at: "2026-11-30T23:18:53+08:00"
 ---
+
+
+
 
 # PIC-20261130-01 · 英文播客思辨学习 Skill（优先主线）
 
@@ -66,3 +69,6 @@ updated_at: "2026-11-30T22:52:00+08:00"
 ## 同步授权
 
 依据既定 AI-Hub 用户授权，CHECKPOINT 只覆盖本任务白名单脱敏工程文件。遵守 v1.2 的 precheck、history-scan、唯一 fetch/push URL、仓库可见性、-SyncVerified 领取、三 SHA 和独立分支回读。不上传完整私有 Skill、真实笔记、插件配置或字幕；不改变 main。上游通过连接器发布，不声称执行本机原生门禁。正式回执列各 AC、真实与合成证据等级、未验证事项。
+| 2026-11-30 23:00 | CLAIMED | doubao |  |
+| 2026-11-30 23:00 | RUNNING | doubao |  |
+| 2026-11-30 23:18 | SUBMITTED | doubao |  |
