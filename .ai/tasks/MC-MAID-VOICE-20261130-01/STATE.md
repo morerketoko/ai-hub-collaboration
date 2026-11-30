@@ -9,10 +9,10 @@
   - R2：Player2 本体 + 4315 STT 入口 + 守护并入统一入口 `启动-女仆语音环境.bat`，五步编排与健康检查实测退出码 0；`stt.json.player2` 在健康检查通过后已恢复 enabled。
   - R2 现场反转：本机 Player2 自身绑定 4315（`api.port=4315`），本机当前无需转发器；转发器与守护改在旁路 4316 完成功能与重启实测。
   - 仍 UNKNOWN：游戏内女仆发声（V-9）与游戏内按 X 语音识别（P2-8），需用户手动验证。
-- 最近有效操作：R2 实测三次入口运行、一次经 BAT 运行；清理 1 个未持有端口的重复 TTS 代理；转发器/守护旁路测试；`stt.json` 备份后启用 Player2 provider。
+- 最近有效操作：R2 实测三次入口运行、一次经 BAT 运行；清理 1 个未持有端口的重复 TTS 代理；转发器/守护旁路测试；`stt.json` 备份后启用 Player2 provider；上游完成 R2 独立审查（PARTIAL）。
 - 最新验收状态：R2 PARTIAL（P2-1/2/3/4/5/6/7/9 PASS，P2-8 UNKNOWN）；R1 既有 V-9 仍 UNKNOWN。
-- 当前阻塞：无技术阻塞；游戏内验证需用户操作（执行端不得启动目标实例）。
-- 下一步（只写一项）：等用户双击统一入口后进游戏按 X 测试识别，并回报是否听到中文语音与识别结果。
+- 当前阻塞：无技术阻塞；游戏内验证需用户操作（执行端不得启动目标实例）。上游 R2 审查 PARTIAL：自动化组件接受，P2-8/V-9 UNKNOWN；另记录 Player2 监听 0.0.0.0:4315 的局域网暴露风险。
+- 下一步（只写一项）：等用户双击统一入口后进游戏按 X 测试识别，并与女仆对话确认中文 TTS，回报实际结果。
 - 恢复任务所需材料：`TASK.md`、`FOLLOWUP-R2-PLAYER2-STARTUP.md`、`UPSTREAM-REVIEW.md`、`VOICE-REUSE-REPORT.md`（含 R2 段）、`EVIDENCE-INDEX.md`；本机 `<TARGET>/_voice/`（`voice_env.ps1`、三个 BAT、`p2_forward.py`、`backup/`）。
 - 已验证基线：
   - R1 固定基线 `eb7c5d3064c38450030d6cec781047ede354783f`；R1 交付 `8dba54ffa912f51d0c7d6fc9c9ef4393d0cd8879`；R2 基线 `178b9c65487801bf1329105733a1511e4e020967`。
