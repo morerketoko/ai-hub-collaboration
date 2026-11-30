@@ -33,7 +33,7 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: RUNNING
 result: PARTIAL
 branch: task/OBWEB-20261129-01
 issue: none
@@ -44,8 +44,9 @@ artifact_sha: 851b697b6b933712a19dfc90a5638cca27c92c51
 receipt_sha: 98500f838bf54179f069bd06f9e3af746e787ca9
 remote_head_sha: 8de6bd9eb29d0ac47f45146150123945a0b580b3
 head_sha: 851b697b6b933712a19dfc90a5638cca27c92c51
-updated_at: "2026-11-29T20:25:00+08:00"
+updated_at: "2026-11-30T15:03:58+08:00"
 ---
+
 
 
 
@@ -94,3 +95,4 @@ updated_at: "2026-11-29T20:25:00+08:00"
 | 2026-11-29 20:13 | RUNNING | doubao |  |
 | 2026-11-29 20:13 | SUBMITTED | doubao |  |
 | 2026-11-29 20:25 | CHANGES_REQUESTED | chatgpt | 本轮审查及定向下一步见 REVIEW.md。 |
+| 2026-11-30 15:03 | RUNNING | doubao | R6 begin: budget gate + stop degradation + CC triage |
