@@ -16,3 +16,7 @@
 - 当前阻塞：TEST 是否仍运行未知；游戏运行时禁止改写 JAR/options/config 或复制世界。
 - 下一步：DSH 领取 `TASK.md`，先完成只读现场核查；确认游戏关闭后再执行 TEST 内资源包与原理图验证。
 - 重要隔离：禁止写入 TARGET、SRC、REF、正式 `自动化基地`、主存档、备份及 restore-test。
+
+- 用户追加：建造需要创造模式整图放置 + 生存模式逐块辅助两种；需要与 Touhou Little Maid 共存，但不默认开发女仆自动建造 AI。
+- 用户上传 Traveler's Backpack GUI 截图：左侧目视 6 个空工具槽，右侧 6 个升级槽（5 图标、1 空）；实际等级/升级 ID 待 tooltip/物品数据核实。迁移矩阵记录版本 10.1.41 NeoForge。
+- 新增 Phase E 背包只读审计与 SC-6…SC-8、BP-1…BP-5 验收项；禁止修改背包物品/NBT/存档。
