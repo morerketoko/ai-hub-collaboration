@@ -1,0 +1,23 @@
+1
+00:00:02,000 --> 00:00:07,400
+HOST: Over the past decade, remote work has cut commuting in some large cities, according to our guest's survey of four metropolitan areas.
+
+2
+00:00:07,800 --> 00:00:13,200
+GUEST: My view is that cities should keep building affordable housing rather than capping rents outright. Rent controls can protect tenants, but they may also slow the supply of new units.
+
+3
+00:00:13,600 --> 00:00:19,000
+GUEST: If housing prices stay unchecked, lower-income families are likely to be priced out of the central districts within a decade.
+
+4
+00:00:19,400 --> 00:00:25,100
+HOST: On the other hand, the same shift toward flexible work has widened the gap between skilled workers who can relocate and those who cannot.
+
+5
+00:00:25,500 --> 00:00:30,800
+GUEST: "Technology raises total output, but who captures that gain is a separate question." That is the trade-off I keep returning to.
+
+6
+00:00:31,200 --> 00:00:36,600
+HOST: Some studies suggest remote work reduces office demand downtown, though local businesses have partly adapted by moving toward smaller, mixed-use spaces.
