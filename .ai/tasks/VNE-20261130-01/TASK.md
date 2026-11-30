@@ -33,19 +33,22 @@ acceptance:
   - "AC-6 用合成输入和现有授权的本机样本做成功与失败回归，至少包含空字幕、工具拦截、部分覆盖、无时间戳、无素材、既有输出兼容；测试通过方可在授权范围内激活本机改进，回读并给出未验证项"
   - "AC-7 独立分支提交脱敏工程资产，按既有门禁与协议回读固定 SHA；不得把真实视频字幕或私有内容入公开仓"
 sync_mode: CHECKPOINT
-status: CHANGES_REQUESTED
+status: SUBMITTED
 result: PARTIAL
 branch: task/VNE-20261130-01
 issue: none
 supersedes: 
 claimed_by: doubao
-claimed_at: "2026-11-30T23:36:01+08:00"
-artifact_sha: a7b66c5d5ab0cb40e09affbc7e61cb79315d2f57
-receipt_sha: 907a39f023f36a8b210e0afc91a96b36da4ed9b6
+claimed_at: "2026-12-01T00:21:47+08:00"
+artifact_sha: 55876cf0340d7bb2340142534fa8c7b0fe33edf6
+receipt_sha: 0a8142b028f026255a56493616f2d5e9467038b8
 remote_head_sha: 907a39f023f36a8b210e0afc91a96b36da4ed9b6
-head_sha: a7b66c5d5ab0cb40e09affbc7e61cb79315d2f57
-updated_at: "2026-11-30T23:57:40+08:00"
+head_sha: 55876cf0340d7bb2340142534fa8c7b0fe33edf6
+updated_at: "2026-12-01T00:35:23+08:00"
 ---
+
+
+
 
 
 
@@ -79,3 +82,5 @@ updated_at: "2026-11-30T23:57:40+08:00"
 | 2026-11-30 23:36 | RUNNING | doubao | R2 最小联调：共用合成样本、脚本隔离安全实测 |
 | 2026-11-30 23:51 | SUBMITTED | doubao |  |
 | 2026-11-30 23:57 | CHANGES_REQUESTED | chatgpt | R2：最小语义/安全边界修订；见 REVIEW-R2.md。 |
+| 2026-12-01 00:21 | RUNNING | doubao | R3：多 vault fail-closed、签名 URL 查询参数门禁、Excalidraw 能力有界诊断 |
+| 2026-12-01 00:35 | SUBMITTED | doubao | R3: fail-closed vault selection, signed-url query gate, excalidraw four-layer diagnosis |
