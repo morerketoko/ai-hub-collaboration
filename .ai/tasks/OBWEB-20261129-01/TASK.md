@@ -33,19 +33,20 @@ acceptance:
   - "AC-4 经用户批准费用及凭据输入后，真实 SiliconFlow 小额翻译与双语播放验证；未批准则 BLOCKED"
   - "AC-5 本地候选包、配置说明、用量估计、回滚和脱敏证据；正式环境零写入"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
 result: PARTIAL
 branch: task/OBWEB-20261129-01
 issue: none
 supersedes: 
 claimed_by: doubao
 claimed_at: "2026-11-29T20:13:12+08:00"
-artifact_sha: 851b697b6b933712a19dfc90a5638cca27c92c51
-receipt_sha: 98500f838bf54179f069bd06f9e3af746e787ca9
-remote_head_sha: 8de6bd9eb29d0ac47f45146150123945a0b580b3
-head_sha: 851b697b6b933712a19dfc90a5638cca27c92c51
-updated_at: "2026-11-30T15:03:58+08:00"
+artifact_sha: 86665718f1d2ef60201d6fb1ea09e0e95f910b74
+receipt_sha: d85445f09fc5d7e8fa43376166327d21d69f9461
+remote_head_sha: d85445f09fc5d7e8fa43376166327d21d69f9461
+head_sha: 86665718f1d2ef60201d6fb1ea09e0e95f910b74
+updated_at: "2026-11-30T15:44:08+08:00"
 ---
+
 
 
 
@@ -97,3 +98,4 @@ updated_at: "2026-11-30T15:03:58+08:00"
 | 2026-11-29 20:25 | CHANGES_REQUESTED | chatgpt | 本轮审查及定向下一步见 REVIEW.md。 |
 | 2026-11-30 15:03 | RUNNING | doubao | R6 begin: budget gate + stop degradation + CC triage |
 | 2026-11-30 15:38 | SUBMITTED | doubao | R6 done: spend gate (cap 20), stop degradation, Retry-After consumed, CC triage done, zero paid requests |
+| 2026-11-30 15:44 | SUBMITTED | doubao |  |
