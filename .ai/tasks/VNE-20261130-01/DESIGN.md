@@ -17,7 +17,7 @@
 
 | 字段 | 含义 | 取值 |
 |---|---|---|
-| `source_kind` | 素材形态 | `user_srt` / `user_ass` / `user_transcript` / `subtitle_json` / `txt_md` / `platform_subtitle` / `asr` / `upstream_material` / `no_source` |
+| `source_kind` | 素材形态（归一集合，别名见 §8） | 归一值：`user_srt` / `user_ass` / `user_transcript` / `subtitle_json` / `txt_md` / `summary` / `platform_subtitle` / `asr` / `upstream_material` / `no_source` |
 | `source_url` / `video_id` | 公开标识（按隐私授权；不写私人路径与带签名 URL） | 字符串 / `unknown` |
 | `language` | 主语言 | `zh` / `en` / `bilingual` / `unknown` |
 | `timestamp_available` | 是否带真实时间锚 | `true` / `false` / `partial` |
@@ -62,3 +62,23 @@
 ## 7 副本拓扑（待上游确认）
 
 本机存在三份一致的 VNE 副本；本轮按保守策略只改当前生效副本，其余两份只读、未跨端传播。权威源归属与是否同步其他副本，留待上游裁决（见回执「待上游决策」）。
+
+## 8 R2 增补：与分析类技能的枚举兼容映射
+
+R1 审查指出两技能 `source_kind` 枚举别名需显式映射。R2 在主规则补同一张归一化映射表，接收分析技能交接素材时按表归一；未列入表内形态标 `unknown`，不强行归类。
+
+| 归一化 `source_kind` | 性质 / 证据状态 | 本技能别名 | 分析技能（PIC）别名 | 时间锚 |
+|---|---|---|---|---|
+| `user_srt` | 用户提供 SRT 正文 | `user_srt` | `srt` | 有（句级） |
+| `user_ass` | 用户提供 ASS 正文 | `user_ass` | `ass` | 有（句级） |
+| `user_transcript` | 带时间逐字稿 | `user_transcript` | `user_transcript` | 有 |
+| `subtitle_json` | 字幕 JSON | `subtitle_json` | `subtitle_json` | 有（句级） |
+| `txt_md` | 无时间纯文本 / MD 纪要 | `txt_md` | `txt_md` | 无 |
+| `summary` | 二手摘要 / 笔记（`second-hand`，非字幕正文） | `txt_md` 接收并标 `second-hand`，归一 `summary` | `summary` | 无 |
+| `platform_subtitle` | 平台官方 / 自动字幕（`provider=platform`） | `platform_subtitle` | `provider=platform` 归一 | 有（句级） |
+| `asr` | 授权 ASR 转写（`asr-unverified`） | `asr` | `provider=asr` 归一 | 段级/句级 |
+| `upstream_material` | 上游分析 / 转述（非视频原话） | `upstream_material` | `upstream_material` | 无 |
+| `no_source` | 缺源 | `no_source` | `no_source` | 无 |
+
+规则要点：`summary` / `upstream_material` 不是字幕正文，导出时不补造时间锚；接收标注 `summary` 的材料即使后缀像字幕，也只按无锚点文本处理；形态与证据状态冲突时以 `evidence_status` 为准并在说明行标出。
+

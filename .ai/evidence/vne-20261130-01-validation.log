@@ -69,3 +69,69 @@
 
 - 只在本机生效副本与隔离 Temp 目录改动；公开仓仅提交脱敏工程说明、报告、证据与回执。
 - 未改 `main`、未强推、未自动合并、未删他端分支；未写入真实知识库、插件配置或复习调度数据；未新增定时任务、付费服务或依赖。
+
+---
+
+# R2 增补证据（2026-11-30，最小联调；与 PIC-20261130-01 共用同一合成样本）
+
+## E07 R2 备份与本机改动（AC-1/AC-4）
+
+- R2 开工前把 R1 后状态备份到隔离 `<temp>/skill-migration-20261130/r2-pre/`，作为 R2 回滚点；回滚=备份覆盖生效副本原路径后重算哈希比对。
+- R2 仅改生效副本 `SKILL.md`（补跨技能枚举映射表）；独立提示词与两脚本未改，哈希与 R1 一致。
+
+| 文件 | R2 前哈希（前16） | R2 后哈希（前16） | R2 后字节 |
+|---|---|---|---|
+| `SKILL.md` | `4EFE45D8C56E7DF5` | `7E40F5155482B70E` | 46886 |
+| `standalone-prompt.md` | `0C4DE42ABC58AF8B` | `0C4DE42ABC58AF8B`（未改） | 9016 |
+| `scripts/diagram.mjs` | `A9CBC835089C4569` | `A9CBC835089C4569`（未改） | 11624 |
+| `scripts/sync-note.ps1` | `2B5D8A3BCDE73056` | `2B5D8A3BCDE73056`（未改） | 9680 |
+
+- 隐私扫描：R2 改动行命中 **0**；另两份只读副本哈希仍为备份前旧值，未被传播。
+
+## E08 共用样本交接导出回读（AC-2/AC-3/AC-6）
+
+输入：与 PIC 同源的虚构 SRT `samples-r2/main-sample.srt`（6 段英文）；PIC 产出的成品作为交接笔记 `samples-r2/handover-note.md`，落到隔离合成 Vault 目录（非真实库）。按 VNE 规则回读：
+
+| 核对项 | 实测值 | 结论 |
+|---|---|---|
+| 唯一时间锚点 | 6 个：`00:02 / 00:07 / 00:13 / 00:19 / 00:25 / 00:31`，与 SRT 6 段起始对齐 | PASS |
+| 锚点形态 | 无源链接，形态 C 裸 `[MM:SS]`；`#t=` 计数 0，未伪造毫秒锚 | PASS |
+| 外部链接 | http 计数 0，未伪造跳转 URL | PASS |
+| 标签行 | `#视频笔记` 必选 + 主旨标签，非空 | PASS |
+| 分层分离 | 原话 3 / 改写 1 / 生成示例 3；作者论点、引文、AI 概括分列 | PASS |
+| 结构 | 标题层级连续；四层思辨齐全；结尾有检索方向表 | PASS |
+
+交接素材契约归一：`user_srt`、`language=en`、`timestamp_available=true`、`coverage=partial`；成品未写真实知识库。
+
+## E09 负向样本：无时间锚 / 空曲目（AC-2/AC-3）
+
+| 样本 | 机械核对 | 规则处置 | 结论 |
+|---|---|---|---|
+| `samples-r2/no-time-sample.txt` | 时间戳模式匹配 0 | 归一 `txt_md`/`summary`，`timestamp_available=false`；不造锚点，顶部注明二手与覆盖边界 | PASS（规则走查 + 输入核对） |
+| `samples-r2/empty-track.json` | `body=[]`、`subtitle_url` 空 | `EMPTY_TRACK`：元数据/空曲目不当字幕，停止生成，不补造正文或锚点 | PASS（规则走查 + 输入核对） |
+
+## E10 同步脚本隔离安全实测（AC-5/AC-6，无真实远端、无真实库写入）
+
+隔离本地 git 仓（无 remote）与隔离临时目录；测试凭据为非真实合成串，样本文件**未进公开仓**，日志只记类别与退出码。
+
+| 编号 | 场景 | 脚本行为（实测输出类别） | 退出码 | 结论 |
+|---|---|---|---|---|
+| T1 | 缺 `-Repo` 且未设 `VN_REPO` | `ERROR`：未提供仓库根 | 1 | PASS（安全失败，无写入） |
+| T2 | 路径不是 git 仓库 | `ERROR`：not a git repo | 1 | PASS |
+| T3a | 传入仓外文件路径 | `BLOCKED`：path outside repo | 1 | PASS（路径越界拦截） |
+| T3b | 成品内含合成凭据串（`sk-` / `gho_` / `SESSDATA`） | `BLOCKED`：疑似凭据命中，记录命中行 | 1 | PASS（门禁拒绝；未暂存、未提交） |
+| T3c | 无 remote 隔离仓 DryRun | `BLOCKED`：`fetch origin/main` 失败；未 commit、未 push，暂存区为空 | 1 | PASS（默认 NONE，无远端写入） |
+| T4 | `diagram.mjs` 缺 `OBSIDIAN_CLI` / `OBSIDIAN_VAULT_ROOT` | 报错提示缺环境变量，不臆测路径 | 2 | PASS（安全失败） |
+| T5 | `diagram.mjs` 隔离合成 Vault 实测 | CLI 返回 `Vault not found`，未生成 `.excalidraw.md` | 1 | 图形 UNKNOWN（宿主 vault 未注册/协议不可用） |
+
+- 实测后核对：隔离仓暂存区为空、无新增提交；`_dgm_tmp` 请求临时目录已清理；无真实远端被访问。
+- 静态校验回归：`diagram.mjs` `node --check` 退出 0；`sync-note.ps1` PowerShell 解析通过。
+- 已知边界：凭据扫描正则不覆盖带签名 URL 的查询参数本身；签名链接仍属写作脱敏责任，规则已注明正则不是完整隐私保证。
+
+## E11 未验证项（R2 仍 UNKNOWN，如实记录）
+
+1. 新会话加载后的 Skill 实际生效状态：本轮仅改磁盘文件，未在新会话重新加载验证。
+2. 真实私有 vault 端到端落盘与同步脚本真实推送演练：本轮隔离无远端，未跑真实 push。
+3. Excalidraw 可编辑图：隔离 Vault `Vault not found`，未实际打开/编辑；退化 Markdown/表格/列表具备。
+4. 三份本机副本权威源归属未确认；本轮只改生效副本，其余只读。
+
