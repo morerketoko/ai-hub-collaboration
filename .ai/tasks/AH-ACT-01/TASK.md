@@ -10,20 +10,20 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/38dfe0c7748f80b58f6a3d0264e36af333ab6f05/.ai/tasks/AH-P14-01/TASK.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/1c16719e9225cf0345f200f6113ecb0d3a1b91e4/.ai/tasks/AH-P13-E/TASK.md"
 allowed_scope:
-  - ".ai/tasks/AH-ACT-01/"
-  - ".ai/reports/AH-ACT-01.md"
-  - ".ai/evidence/AH-ACT-01-validation.log"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/AH-ACT-01/
+  - .ai/reports/AH-ACT-01.md
+  - .ai/evidence/AH-ACT-01-validation.log
+  - .ai/tasks/index.json
 forbidden_scope:
   - "既有仓库 main、其他任务分支、正式 taskctl 状态机、原任务记录；不修改 AH-P14-01"
   - "普通聊天正文、私有知识、会话、凭据、真实本机绝对路径、机器标识、未脱敏原始日志/截图；即使活动仓私有也禁止上传"
   - "现有仓库可见性修改、扩大令牌/MCP权限、强推、删除、批量 Skill Apply、安装新服务、付费、定时器、常驻监控"
 depends_on: []
 deliverables:
-  - ".ai/tasks/AH-ACT-01/RECEIPT.md"
-  - ".ai/tasks/AH-ACT-01/ACTIVITY-PROTOCOL.md"
-  - ".ai/reports/AH-ACT-01.md"
-  - ".ai/evidence/AH-ACT-01-validation.log"
+  - .ai/tasks/AH-ACT-01/RECEIPT.md
+  - .ai/tasks/AH-ACT-01/ACTIVITY-PROTOCOL.md
+  - .ai/reports/AH-ACT-01.md
+  - .ai/evidence/AH-ACT-01-validation.log
   - "独立 private morerketoko/ai-hub-activity：轻量 README、活动规则、Issues 收件箱、合成探针，固定提交及 issue URL"
 acceptance:
   - "AC-1 核实唯一目标仓 private、现有账号及访问权限；如同名存在不得覆盖或改可见性；新仓只初始化专用默认分支 activity-home"
@@ -33,11 +33,15 @@ acceptance:
   - "AC-5 至少一个执行端真实合成探针端到端创建与回读；逐端标注实际可用/未验证，Codex 实际上报优先，不伪造调用"
   - "AC-6 固定私有仓及规则 SHA、探针 issue、部署范围和回滚说明；公开仅脱敏工程证据；原主分支和其他任务不变"
 sync_mode: CHECKPOINT
-status: PENDING
+status: RUNNING
 branch: task/AH-ACT-01
 issue: none
-updated_at: "2026-11-30T16:24:00+08:00"
+claimed_by: doubao
+claimed_at: "2026-11-30T16:35:50+08:00"
+updated_at: "2026-11-30T16:35:53+08:00"
 ---
+
+
 
 # AI-Hub Activity v0.1（上游设计与授权）
 
@@ -64,3 +68,5 @@ updated_at: "2026-11-30T16:24:00+08:00"
 ## 交付
 
 按原 CHECKPOINT 协议领取、回读、提交报告与回执。只提交脱敏设计/规则与结果统计到公共任务分支；私有活动内容留在活动仓；公开记录可以包含仓库及合成探针链接、固定 SHA，不复制私人 Issue 内容。复用原 precheck/history-scan、白名单和唯一远端门禁；非快进停，不强推。明确两个仓的权限、实际端口、未验证事项、最小回滚（撤销新追加规则，停止活动发送；不删除仓/历史）。如发现连接器无法读取新私有仓，记录真实 404/权限状态，不自动扩权。完成即停止，不开发 Dashboard、数据库、消息队列、额外 bot 或新自动化。
+| 2026-11-30 16:35 | CLAIMED | doubao |  |
+| 2026-11-30 16:35 | RUNNING | doubao |  |

@@ -1,0 +1,121 @@
+# AH-ACT-01 验证日志（脱敏）
+# 执行端：豆包（Windows 本机）｜时间：2026-11-30T16:24–16:50+08:00
+# 约定：以下省略本机绝对路径与机器标识；命令按原样记录，输出只保留可复核字段。
+
+## E1 领取（CHECKPOINT 门禁）
+$ pwsh <shared>/taskctl.ps1 -Action claim -TaskId AH-ACT-01 -Repo <worktree> -Executor doubao -SyncVerified
+action: claim
+sync verified: HEAD == refs/remotes/origin/task/AH-ACT-01
+live remote verified: refs/heads/task/AH-ACT-01 = 260f2cbdc1548bb655b71f34e227772b1b0f31e9 (== tracking ref)
+exit=0
+
+## E2 启动
+$ pwsh <shared>/taskctl.ps1 -Action start -TaskId AH-ACT-01 -Repo <worktree> -Executor doubao
+action: start
+exit=0
+
+## E3 目标仓存在性（创建前）
+$ gh repo list morerketoko --limit 200 --json nameWithOwner | Select-String "activity"
+（无输出：0 条命中）
+$ gh api repos/morerketoko/ai-hub-activity
+gh: Not Found (HTTP 404)
+exit=1
+$ gh auth status
+Logged in to github.com account morerketoko (keyring) | Token scopes: 'gist', 'read:org', 'repo'
+
+## E4 创建私有仓
+$ gh repo create morerketoko/ai-hub-activity --private --description "..."
+https://github.com/morerketoko/ai-hub-activity
+exit=0
+
+## E5 初始化 activity-home 并推送
+$ git init -b activity-home && git commit -m "bootstrap: private activity inbox v0.1 ..."
+1bd90d4960e36a478487e87a5c213316126ac437
+$ git push -u origin activity-home
+ * [new branch]      activity-home -> activity-home
+exit=0
+$ git ls-remote origin refs/heads/activity-home
+1bd90d4960e36a478487e87a5c213316126ac437	refs/heads/activity-home
+
+## E6 仓库配置回读
+$ gh api repos/morerketoko/ai-hub-activity --jq '{private,default_branch,has_issues,has_wiki,has_projects}'
+{"default_branch":"activity-home","has_issues":true,"has_projects":false,"has_wiki":false,"private":true,"visibility":"private"}
+（permissions: admin/maintain/push/triage/pull = true）
+
+## E7 合成探针创建（无 Task ID）
+$ pwsh ./scripts/new-activity.ps1 -Reporter doubao -Type discovery -Severity low -MarkTest -EventKey probe-ah-act-01-20261130 ...
+CREATED: ai-hub-activity#1 state=OPEN title=[TEST] [ACTIVITY] [doubao] [discovery] 合成探针：验证无 Task ID 的活动上报链路
+https://github.com/morerketoko/ai-hub-activity/issues/1
+exit=0
+
+## E8 探针回读
+$ gh issue view 1 --json number,state,title,url,createdAt,body,author
+{"author":"morerketoko","createdAt":"2026-11-30T08:37:38Z","number":1,"state":"OPEN",
+ "title":"[TEST] [ACTIVITY] [doubao] [discovery] 合成探针：验证无 Task ID 的活动上报链路",
+ "body":"... event_key: probe-ah-act-01-20261130 ... privacy: redacted"}
+（body 13 个固定字段齐全）
+
+## E9 去重（同 event_key 重试）
+$ pwsh ./scripts/new-activity.ps1 ... -EventKey probe-ah-act-01-20261130 ...
+DUPLICATE: ai-hub-activity#1 (state=OPEN) 复用，不新建
+exit=0
+$ gh issue list --repo ... --state all --json number --jq 'length'
+1
+
+## E10 脱敏负向（路径 + 令牌样本）
+$ pwsh ./scripts/new-activity.ps1 -Type incident -EventKey probe-redaction-20261130 -Facts "<含路径与令牌样本>"
+BLOCKED: 脱敏检查命中 [windows-path,github-token]；未发送，本地草稿：<local-draft>
+exit=3
+（Issue 总数仍为 1；未回显命中内容；测试草稿已删除）
+
+## E11 离线负向（目标仓不可达）
+$ pwsh ./scripts/new-activity.ps1 -Repo morerketoko/ai-hub-activity-probe-offline ...
+BLOCKED: 无法访问活动仓（网络/权限）；未上报。本地草稿：<local-draft>
+exit=2
+（未改投公开仓；测试草稿已删除）
+
+## E12 探针关闭
+$ gh issue close 1 --comment "TEST 探针完成 ... 保留历史，不删除。"
+✓ Closed issue morerketoko/ai-hub-activity#1
+exit=0
+$ gh issue view 1 --json state,closedAt
+{"closedAt":"2026-11-30T08:38:14Z","state":"CLOSED"}
+
+## E13 分支唯一性
+$ gh api repos/morerketoko/ai-hub-activity/branches --jq '[.[].name]'
+["activity-home"]
+
+## E14 探针记录提交与回读
+$ git commit -m "probe: record synthetic end-to-end probe ..." && git push
+1bd90d4..d5d3b54  activity-home -> activity-home
+$ git ls-remote origin refs/heads/activity-home
+d5d3b54df2bac6fad97615e6dd393faef8824d57	refs/heads/activity-home
+（本地 HEAD == 远端 == d5d3b54）
+
+## E15 各端规则接入（追加式，前缀校验）
+$ 备份两份 AGENTS.md → 共享备份目录（不入库）
+$ 计算 [原文件内容是否为追加后内容的前缀] 与 SHA-256 前 12 位
+Codex AGENTS.md: original_prefix_intact=True chars 1500->1964 sha F4CC2E3DA941->A61D2BD87469 added=464
+DSH   AGENTS.md: original_prefix_intact=True chars 10083->10567 sha 2542122AD8DB->454D201DBA59 added=484
+$ 豆包：manage_preference list → 7 条既有；add ×2 → p1_AQUaHDZ2n9c / p1_AQYRNZ5_npk
+
+## E16 Codex CLI 新会话探针（规则可见性）
+$ codex exec -s read-only --skip-git-repo-check -C <scratch> "只回答：指令中是否包含 AI-Hub Activity 上报条款 ..."
+Error: failed to parse model_catalog_json path as JSON: missing field `supports_reasoning_summaries` at line 72 column 5
+exit=1
+（本机 codex CLI 未能启动，未产生会话；Codex 实际上报记 UNVERIFIED）
+
+## E17 未改动项回读
+$ git ls-remote origin refs/heads/main refs/heads/task/AH-P14-01 refs/heads/task/AH-SR-02
+0c803610e3194ab359fa7877750206950064fba0	refs/heads/main
+38dfe0c7748f80b58f6a3d0264e36af333ab6f05	refs/heads/task/AH-P14-01
+b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82	refs/heads/task/AH-SR-02
+（main 与两任务分支 SHA 与开工前一致；协作仓工作区 0 项脏改动）
+
+## E18 公开分支门禁与推送
+$ pwsh <adapter>/checkpoint-sync.ps1 -Repo <worktree> -TaskId AH-ACT-01 -Message "..."
+（结果见回执 §推送与回读）
+
+## E19 公开仓文件脱敏复核
+$ pwsh <adapter>/sanitize-for-upload.ps1 -Repo <worktree>   （只读复核，未改写）
+（结果见回执 §推送与回读）
