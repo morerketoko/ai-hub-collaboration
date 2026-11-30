@@ -178,3 +178,4 @@ C. 不建议迁移或已经在 F 的组件。
 | 2026-11-30 01:45 | RUNNING | dsh | DSH start: claimed, entering read-only inventory |
 | 2026-11-30 02:38 | SUBMITTED | dsh | DSH commits ecf4c4d (inventory+report+log) / fdb7261 (RECEIPT.md), 2 ahead of origin 38dfe0c |
 | 2026-11-30 22:53 | SUBMITTED | dsh | DSH submit: artifact_sha ecf4c4d, receipt_sha fdb7261; TASK→SUBMITTED, index→SUBMITTED/PARTIAL; push + remote readback pending |
+| 2026-11-30 22:59 | SUBMITTED | dsh | DSH push verified: 38dfe0c..48b98e4 on origin/task/AH-P14-01, observed remote_head_sha 48b98e4899961fd876a1ec81419dc7cc7d3371d5 (deliverable push; this bookkeeping row follows) |
