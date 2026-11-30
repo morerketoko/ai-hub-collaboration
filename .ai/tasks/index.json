@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-11-30T16:16:17+08:00",
+  "root": ".ai/tasks",
+  "count": 1,
+  "by_status": {
+    "BLOCKED": 0,
+    "CLAIMED": 0,
+    "RUNNING": 0,
+    "CHANGES_REQUESTED": 0,
+    "REVIEWING": 0,
+    "ACCEPTED": 0,
+    "SUBMITTED": 0,
+    "PENDING": 1
+  },
+  "tasks": [
+    {
+      "task_id": "YTSUB-20261130-01",
+      "status": "PENDING",
+      "result": "",
+      "issuer": "doubao",
+      "executor": "doubao",
+      "claimed_by": "",
+      "base": "0c803610e3194ab359fa7877750206950064fba0",
+      "branch": "task/YTSUB-20261130-01",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2026-11-30T16:11:33+08:00"
+    }
+  ]
+}
