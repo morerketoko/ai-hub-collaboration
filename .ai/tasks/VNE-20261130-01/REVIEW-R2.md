@@ -46,3 +46,19 @@ PIC 合成成品被 VNE 接收并导出到隔离目录，六个锚点与输入 S
 - 合成样本目录由上游补入 allowed_scope，属于修正原任务书遗漏；不授权真实字幕或其他 evidence 路径。
 
 完成上述两项微修后提交回执并停止。
+
+
+## 用户追加：Obsidian / Excalidraw 实际能力自查（与本轮微修合并）
+
+用户怀疑豆包尚未打通 Obsidian Excalidraw 的 Skill/工具链，明确要求自查。本节仅覆盖此前“不再尝试 Excalidraw”的限制：允许一次有界诊断及条件满足时的一次最小隔离绘图验证；原两项安全修订仍有效。无需新任务，不改 PIC 本体、不扩大正式库写入或同步授权。
+
+已知证据：R2 E10 的 T4 缺环境变量返回 2，T5 CLI 返回 Vault not found，未生成可编辑图；不能据此判定 Excalidraw 插件/Skill 缺失。旧 Skills Registry 固定快照 b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82 中可见 obsidian-markdown、obsidian-bases、json-canvas、video-note-exporter 等，未见独立 Excalidraw Skill；快照不是当前能力证明，json-canvas 也不等于 Excalidraw。现有 VNE 的 scripts/diagram.mjs 已有绘图入口，优先复用。
+
+### 自查顺序（一次有界执行）
+1. 在豆包实际生效的 Skill/工具清单及既有 Registry 中定向检查 Obsidian、Excalidraw、diagram、Canvas 能力；记录是否实际加载、版本及可调用入口，区分普通 Markdown、JSON Canvas、Excalidraw 可编辑绘图。不全盘扫描，不上传私有 Skill 源码。
+2. 只读检查当前 Obsidian 版本、现有 CLI/桥接程序的实际入口及其支持的命令、现有 Excalidraw 插件 manifest 版本与启用状态（只读必要元数据）；确认是插件未启用、工具不可调用、Skill 未加载、还是隔离 Vault 未注册。不要猜 CLI 命令、不要把安装插件等同于 Agent 已可调用。
+3. 阅读当前 diagram.mjs 的输入约定及实际调用方式，确认 OBSIDIAN_CLI、OBSIDIAN_VAULT_ROOT 的配置是否在本进程生效，Vault 名称/ID/路径参数是否符合该 CLI 版本实际接口。通过无写入的查询或帮助检查显式隔离目标是否可识别。不得用正式 Vault 作为写入探针，不按 mtime/文件数量选目标；保留原安全修订要求。
+4. 若已有可用的隔离 Vault、已启用的插件及现有绘图入口，则用同一 R2 合成样本建立 3–4 个文本节点与关系箭头，验证实际生成的原生可编辑 Excalidraw 文件、Obsidian 中实际打开及修改一个文本节点后回读。若现有入口支持直接输出原生文件，可复用该方式，仍须区分文件生成与宿主打开编辑。允许在明确隔离目录做本轮可逆测试、修正 VNE 调用参数/环境变量解析等低风险局部问题，先备份；不改真实 Vault、插件配置、系统环境、权限或其他 Skill。若须安装/启用新插件、注册新 Vault 或重新启动用户应用才能继续，仅报告最短必要用户操作；不为测试强制改配置，不开发新工具或安装新依赖，不重复试错。
+5. 输出一张四层诊断表：Skill/工具加载、CLI/宿主连通、Vault 目标识别、原生图生成与打开编辑；逐项 PASS/PARTIAL/FAIL/BLOCKED/UNKNOWN、实际命令/退出码/脱敏证据、根因或未证假设。若独立 Excalidraw Skill 确实缺失，先说明现有 diagram.mjs 能否覆盖需求、是否需要额外 Skill；不自行新增第二套绘图系统。原生图不可用时保留 Markdown/Mermaid 回退，不阻塞 PIC/VNE 文字主线验收。
+
+只在 VNE 本任务允许路径的 REPORT/validation log/RECEIPT 增补诊断，必要时在本任务隔离样本中保存虚构图；同步仍 NONE（工程回执 CHECKPOINT）。已有 R2/R3 核心修订优先，不要求重新执行 PIC 或其全部 AC。当前合成样本、真实库未写入、新会话未验证等边界保持如实记录。完成一次诊断和条件式最小验证即停。
