@@ -26,18 +26,18 @@ acceptance:
   - "AC-4 本地文件回读验证，保留原始录音；不调用 DSH，不产生额外费用；公开仓仅脱敏证据"
   - "AC-5 复用已有工具和门禁，给出实际覆盖范围、疑难段与未验证项；向用户交付两份可读文件"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 result:
 branch: task/AH-ASR-20261130-01
 issue: none
 supersedes:
-claimed_by:
-claimed_at:
+claimed_by: doubao
+claimed_at: "2026-11-30T22:22:46+08:00"
 artifact_sha:
 receipt_sha:
 remote_head_sha:
 head_sha:
-updated_at: "2026-11-30T22:12:04+08:00"
+updated_at: "2026-11-30T22:22:46+08:00"
 ---
 
 # AH-ASR-20261130-01 · 单文件语音转写与整理
@@ -55,3 +55,4 @@ updated_at: "2026-11-30T22:12:04+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-11-30T22:12:04+08:00 | PENDING | chatgpt | 发布 |
+| 2026-11-30T22:22:46+08:00 | CLAIMED | doubao | 同步门禁 -SyncVerified 通过 |
