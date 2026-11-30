@@ -33,17 +33,17 @@ acceptance:
   - "AC-5 至少一个执行端真实合成探针端到端创建与回读；逐端标注实际可用/未验证，Codex 实际上报优先，不伪造调用"
   - "AC-6 固定私有仓及规则 SHA、探针 issue、部署范围和回滚说明；公开仅脱敏工程证据；原主分支和其他任务不变"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-ACT-01
 issue: none
 claimed_by: doubao
 claimed_at: "2026-11-30T17:09:40+08:00"
 artifact_sha: 6ff68298677f96aeef6cd7c287788f7b8d958519
-receipt_sha: 0dc9d1750ec95626ce4037e7f644fa94a5842984
+receipt_sha: 3e2399e5bff0aa3242d5b6376859aa4748f1830b
 remote_head_sha: 7e4f68346693892cd22530513e18bc0742d3bd5d
 head_sha: 6ff68298677f96aeef6cd7c287788f7b8d958519
-updated_at: "2026-11-30T17:48:00+08:00"
+updated_at: "2026-11-30T17:54:24+08:00"
 ---
 
 
