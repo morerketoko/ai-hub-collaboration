@@ -31,7 +31,7 @@ acceptance:
   - "AC-4 真实 CLI 在零付费、无实际模型调用的可用检查入口验证解析/启动；若必须真实新会话，由用户正常使用后另补，不伪造、不擅自付费；Codex 活动上报及 AH-P13-A 独立接手只在用户正常会话时验证"
   - "AC-5 只提交脱敏证据及固定SHA、回滚说明、未覆盖项；不改主分支、不扩大权限"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-CODEX-BOOT-01
 issue: none
@@ -40,7 +40,7 @@ claimed_at: "2026-11-30T22:17:03+08:00"
 artifact_sha: 15cd2d3341d6efa50f337ddc43c6538618b7cc14
 receipt_sha: fe0a2821d03314a01e4e196dc0ff570e56a9e6fb
 head_sha: 15cd2d3341d6efa50f337ddc43c6538618b7cc14
-updated_at: "2026-11-30T22:20:31+08:00"
+updated_at: "2026-11-30T23:29:48+08:00"
 ---
 
 
