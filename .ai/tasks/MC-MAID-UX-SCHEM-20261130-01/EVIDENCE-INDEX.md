@@ -35,3 +35,21 @@
 - 重取 EV-06：在 TEST `logs\debug.log` 中检索 `Reloading ResourceManager`。
 - 重取 EV-12：对 TB JAR 用 `ZipFile.OpenRead` 列 `models/item/*upgrade*` 与 `en_us.json`。
 - 全部命令为只读；游戏运行时不得改写 JAR/options/config 或复制世界。
+
+## R2 联调阶段（2026-11-30 22:27 起）
+
+| ID | 证据 | 取证命令/来源 | 关键结果 | 关联验收 |
+|---|---|---|---|---|
+| EV-20 | 联调前进程 | `Get-Process`（java/javaw） | 0 个进程，可安全复制世界 | UX-1, SAFE-1 |
+| EV-21 | 世界副本隔离 | `Copy-Item saves/UX测试世界 → UX-SCHEM-SANDBOX` | 163 文件 / 30.4 MB；`level.dat` SHA-256 `ECCD34981B47BF51…` 复制前后一致 | SAFE-1, UX-1 |
+| EV-22 | 启动与桥接 | 启动脚本 + `logs/latest.log` | 22:27:27 javaw 起；22:27:56 `HTTP bridge listening on http://127.0.0.1:25599`、`ready (neoforge)` | UX-1, EVD-1 |
+| EV-23 | 权限面 | `config/mcpfabric.config.json` 布尔键 | worldWrite=false / commands=false / uiControl=false / menuUiControl=false；requireAuth、auditLog=true；host=127.0.0.1 | SAFE-1 |
+| EV-24 | 工具发现 | `node mcp_cli.mjs list` | `TOOLS 75` | EVD-1 |
+| EV-25 | 游戏状态 | `get_status` | client / neoforge / 1.21.1 / aiPaused=false | UX-1 |
+| EV-26 | 世界列表与进入 | `list_worlds`、`join_world`、`get_screen` | 3 个单人世界；`worldId` 参数名（`world` 报 bad_request）；进入后 inWorld/none/paused:false | UX-1 |
+| EV-27 | 玩家态 | `get_self` | creative；11.32 / 69 / 62.43；20hp、20 food | UX-1, SC-7 边界 |
+| EV-28 | 女仆实体 | `surroundings radius=24` | `touhou_little_maid:maid` 20hp，5.9 m，16 67 59 | SC-8（实体侧） |
+| EV-29 | 人物栏 | `get_inventory` | 仅 3 格：魂符 / 记忆中的幻想乡 / 云杉树苗；主栏空 → 无建材、无背包物品 | BP-1/2/3, SC-2 |
+| EV-30 | 计划与朝向校验 | `build_plan`（3×2×3，含 stairs[facing=south] / door[facing=east]） | 计划保存成功；`missing from inventory: oak_planks×7 oak_stairs×1 oak_door×1`；3 条朝向/占位告警 | SC-2, SC-3, SC-6 |
+
+未取证（R2 阻断，原因见报告 §9.2）：SC-1/2/3/6/7 世界层放置、SC-4 `//paste`/`//undo`、UX-4 GUI 目视、BP-1/2/3 实物 tooltip。

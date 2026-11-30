@@ -152,3 +152,69 @@ Double Hotbar 配置（只摘 HUD 值）：`shift=21`、`renderCrop=0`、`revers
 1. **B 键三重冲突**的改绑建议已给出，等用户自行改（执行端不代改键位）。
 2. `.nbt` → `.litematic` 的转换：二阶段若要做 Forgematica ghost 预览，将只转换**副本**；源 `.nbt` 不动。
 3. Double Hotbar 1.2.1→1.2.3：维持现状，除非二阶段实测出 1.2.1 的可复现 UI bug。
+
+---
+
+## 9. R2 一次有界联调结果（2026-11-30 22:27–23:0x，同一轮内完成，未重做只读审计）
+
+- 关联 MCP 交付：`c04e59c17a381d236f39339df9a1fe0140dd9596`（STDIO CLI 通道，75 工具）
+- 联调范围：TEST 实例 + 本轮新建的**世界副本** `UX-SCHEM-SANDBOX`；TARGET / SRC / 用户原世界 `UX测试世界` 零写入
+- 总体判定：**PARTIAL（联调通道打通，建造类验收被权限闸门与资产缺位阻断）**
+
+### 9.1 做了什么（实测）
+
+| 项 | 结果 |
+|---|---|
+| 联调前进程核对 | 开始时无 javaw 进程 → 方可复制世界；未在运行中改写任何文件（UX-1 通过） |
+| 世界隔离 | `UX测试世界` → `UX-SCHEM-SANDBOX` 全量复制 163 文件 / 30.4 MB，`level.dat` SHA-256 一致；原目录文件数与 level.dat 哈希在复制前后一致 |
+| 启动与桥接 | TEST 启动脚本（javaw + args.txt，独立 gameDir）22:27:27 起，22:27:56 日志 `HTTP bridge listening on http://127.0.0.1:25599` / `ready (neoforge)` |
+| 权限面复核 | `enableWorldWrite=false`、`enableCommands=false`、`enableUiControl=false`、`enableMenuUiControl=false`；`requireAuth/auditLog=true`；仅 127.0.0.1 |
+| STDIO 接入 | `tools/list` = 75；`get_status` → client/neoforge/1.21.1，aiPaused=false |
+| 进入沙盒 | `list_worlds` 列出 3 个单人世界；`join_world` 需参数 `worldId`（误用 `world` 时返回 `bad_request`）；进入 `sp:UX-SCHEM-SANDBOX` 成功，`get_screen` = inWorld/none/paused:false，`get_self` = creative |
+| 女仆共存 | `surroundings` 读到 `touhou_little_maid:maid` 20hp、5.9 m（16 67 59）；未发任何女仆指令，未改女仆背包/AI |
+| 背包实物 | 玩家栏仅 3 格：魂符 / 记忆中的幻想乡 / 云杉树苗，主栏空——**沙盒世界内没有 Traveler's Backpack 物品**，与正式实例的真实背包无关 |
+| 建造计划校验 | `build_plan` 生成 3×2×3 测试结构（含 `oak_stairs[facing=south]` 与 `oak_door[facing=east]`）成功，并给出面向上的一致性告警（门上半缺失、门两侧被木板堵）——说明计划校验器会检查朝向/占位相关状态 |
+
+### 9.2 为什么建造类验收没做成（阻断条件逐条，均为实测或既有配置事实）
+
+1. **无可用蓝图文件**：TEST 与沙盒世界内 `.litematic` / `.schem` / `.axiom` 数量为 0（仅 15 个 vanilla `.nbt`）。Forgematica 只能读 litematic；WorldEdit 需要 `.schem`。TASK 允许的自给路径是"原生导出"，但导出需要 GUI/命令。
+2. **无建材**：沙盒人物栏无木板/楼梯/门，`build_plan` 明确报 `missing from inventory: oak_planks×7 oak_stairs×1 oak_door×1`；创造模式取物需要打开创造物品栏（GUI）。
+3. **写入与命令闸门关闭**：`method=set` 被 `enableWorldWrite=false` 拒绝（R1 已实测同一闸门）；`//schem load` / `//paste -a` / `//undo` 属命令通道，被 `enableCommands=false` 拒绝。按 R2 要求不为自动化开启这两项。
+4. **UI 控制关闭**：`enableUiControl=false`，无法用 MCP 打开背包/创造物品栏/Forgematica 菜单；桌面截屏授权未开（Computer Use 需用户授权，本轮不申请、不抢占桌面）。
+
+因此 SC-1 / SC-2 / SC-3 / SC-4 / SC-6 / SC-7 在本轮**无证据可采**，按协议保留 UNKNOWN，不做推断；既有 R1 的加载级结论不变。
+
+### 9.3 R2 验收矩阵增量
+
+| ID | R1 | R2 结论 | 依据 |
+|---|---|---|---|
+| UX-1 | PASS | **PASS** | 联调前无进程；复制与启动均有退出码/日志；未在运行中改写配置 |
+| UX-2 | PASS | **PASS（复核）** | `options.txt` 仍为 CozyUI+ / ysnEX / L10nMods / TLM legacy 四条目，`incompatibleResourcePacks` 为空；resourcepacks 三 ZIP 在位（41.0 MB / 4.3 MB / 16.5 KB） |
+| UX-3 | PARTIAL | **PARTIAL** | HUD 像素级复核未取到：MCP `screenshot` 返图在本机 CLI 被脱敏规则改写、桌面截屏需用户授权；既有 Triple-pack 加载日志 + Double Hotbar 配置（displayDoubleHotbar=true, shift=21, renderCrop=0, reverseBars=false）支持"箭头为设计提示"，仍属间接证据 |
+| UX-4 | UNKNOWN | **UNKNOWN** | 背包/箱子/JEI/女仆 GUI 均需按键或 UI 控制，本轮不可达 |
+| UX-5 | PARTIAL | **PARTIAL** | 双排与布局仅有配置与旧证据；`double_hotbar.swap` 仍未绑定；未升级 1.2.1（无复现 UI bug 证据） |
+| SC-1 | PARTIAL | **UNKNOWN** | 无 .litematic 可加载；JAR 在位（0.4.3）不足以证明加载 |
+| SC-2 | UNKNOWN | **UNKNOWN** | 无建材且 set 被禁，两条路径均未实跑 |
+| SC-3 | UNKNOWN | **UNKNOWN** | 同上；计划层朝向告警已能生成，但世界层未放置 |
+| SC-4 | UNKNOWN | **BLOCKED** | `.schem` 缺失 + 命令闸门关闭（双重阻断） |
+| SC-6 | UNKNOWN | **UNKNOWN** | Forgematica 预览/旋转需 GUI；MCP 侧无预览能力 |
+| SC-7 | UNKNOWN | **UNKNOWN** | 生存模式与逐块放置均需 GUI/命令；沙盒为创造且无料 |
+| SC-8 | PARTIAL | **PARTIAL（实体侧 PASS）** | 女仆实体在沙盒可见并可感知；交互 GUI 未打开 |
+| BP-1/2/3 | PARTIAL | **UNKNOWN** | 沙盒内人物栏无背包物品；真实背包在正式实例，按禁止项不触碰 |
+| BP-4 | PARTIAL | **PARTIAL** | 配置/注册表矩阵沿用 R1；键位冲突仍在 options 层 |
+| BP-5 | PASS | **PASS** | 本轮零物品移动、零 NBT/存档写入 |
+| SAFE-1 | PASS | **PASS** | 仅 TEST + 沙盒副本；原世界、TARGET、SRC、备份零写入 |
+| EVD-1 | PASS | **PASS** | 证据索引 EV-20…EV-30 覆盖命令、退出码、哈希与阻断条件 |
+
+### 9.4 本轮产生的本地痕迹（仅沙盒副本内）
+
+- `saves/UX-SCHEM-SANDBOX`（副本，30.4 MB）与其中保存的计划文件 `aihub-dirtest`（3×2×3，9 格，未放置任何方块）。
+- 启动产生的 `logs/latest.log`、`usercache.json` 更新（TEST 实例正常日志，未入库）。
+- 未改：options.txt、Double Hotbar 配置、任何 JAR、mcpfabric 配置、TARGET/SRC、原 `UX测试世界`、备份。
+- 游戏进程由本轮启动并停留在沙盒世界（无 MCP 退出工具，未强杀）。用户可直接退出；沙盒世界可整体删除。
+
+### 9.5 用户一次操作即可解锁的项（按优先级）
+
+1. 在 TEST 里创建/放入 1 个小型 `.litematic`（例如 3×3 的楼梯+门结构）到 `saves/UX-SCHEM-SANDBOX/schematics` 或 Forgematica 的 schematics 目录，再让执行端只读联调一次 —— 解锁 SC-1/SC-2/SC-3。
+2. 或者在沙盒世界用创造物品栏把木板×7、楼梯×1、门×1 放进快捷栏，执行端即可用 MCP 正常放置路径完成 SC-6/SC-7 的世界层验证（仍不开启 set/命令）。
+3. 若要核实背包 BP-1/2/3，需要在**正式实例**打开一次背包让你截图或用 MCP 只读读取 —— 该动作超出本任务禁止项边界，需上游另行授权。
