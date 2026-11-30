@@ -56,3 +56,16 @@
 - 对本项目最合适的现有组合是：Forgematica 用于原理图投影/Easy Place/创造模式粘贴尝试；WorldEdit 作为 .schem 直接粘贴与撤销的稳定备选。
 - 迁移矩阵已记录 TEST 包含 WorldEdit 7.3.8 + Forgematica 0.4.3 + MaFgLib 0.4.3，下一轮应先核验实际 JAR 与运行功能，避免重复安装。
 - 不应在没有实测的情况下增加另一套结构导入器，也不应把 Axiom .axiom 文件直接交给 Forgematica。
+
+
+## 5. Traveler's Backpack 10.1.41（用户截图与功能核验）
+
+- 迁移矩阵记录 TEST 使用 `10.1.41 (NeoForge)`；Modrinth 官方版本页确认 1.21.1、NeoForge、客户端与服务端支持，10.1.41 的本次 release notes 是铁傀儡背包生成概率修复：https://modrinth.com/mod/travelersbackpack/version/1.21.1-10.1.41
+- 1.21.1 升级系统包含多个可插入背包 GUI 的功能升级，例如 Tanks、Crafting、Magnet、Pickup、Feeding、Jukebox、Void；其他功能升级还包括 Furnace、Smoker、Blast Furnace、Refill。具体哪些在 10.1.41 当前 build 可用，以该版本 Mod 文档/注册表/游戏内 tooltip 为准。
+- 最高等级背包可具有 6 个工具槽与 6 个升级槽；功能升级需要放入升级槽才会启用。工具槽需要放入工具后才有实际可切换内容。
+- 用户截图可见左侧 6 个绿色工具槽（目视为空），右侧 6 个升级槽（5 个有图标、1 个空）。这与“最高等级但部分槽未利用”的假设相符；**没有 tooltip 或物品 ID 前，不得识别图标或断言功能已启用**。
+- 官方 Modrinth 项目页功能介绍：https://modrinth.com/mod/travelersbackpack
+- 功能与升级指南（第三方参考，非版本真相）：https://www.minecraft-guides.com/mod/travelers-backpack/
+- 1.21.1 早期升级改动记录：https://modrinth.com/mod/travelersbackpack/version/1.21.1-10.1.4
+
+初步判断：截图更像是升级槽与工具槽尚未充分利用，而不是背包 Mod 本身缺少功能。必须通过 tooltip、物品 ID、配置和按键实测确认；不建议在审计前升级或改动背包物品。
