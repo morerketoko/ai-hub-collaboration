@@ -1,6 +1,32 @@
 ---
 task_id: AH-P13-E
 reviewer: chatgpt
+verdict: ACCEPTED
+result_confirmed: PARTIAL
+artifact_sha: 39e350f2cb8a9ca2d075f6db655fda5fd051721e
+receipt_sha: 72bf33af5c61d29259e2e280d44a269df299d928
+reviewed_head: e999b977af8f6ad01c1a9f71d206b7b800672b0d
+revision: R4
+---
+# R4 上游审查：只读复核与 Dream Skin 诊断接受（PARTIAL）
+固定审查头 e999b977af8f6ad01c1a9f71d206b7b800672b0d。R4 成果至回执 1 提交、仅新增回执；回执至审查头 2 提交，仅更新脱敏验证日志、TASK 与索引。成果4个文件在允许范围；未发现运行时配置、ACL、数据库、主题备份或注册表改动。artifact/receipt SHA 与固定提交一致。未本机复跑；现场数据依据执行端报告与日志。
+## R4 专项验收
+- F 为活跃 Home、C 自记录时点后无业务写入：PARTIAL（执行端现场只读观察，非持续监控）。
+- F ACL 宽泛主体 0、CodexSandboxUsers 只读、secrets 拒绝保留：PARTIAL（递归扫描证据，未独立复跑）。
+- 102 条线程全部指向 F、0 条指向 C：PARTIAL（执行端只读统计；3 条历史空引用保留）。
+- Dream Skin 错误定位到 Codex++ 2.9.0 内置 dream_skin.rs 备份身份保护：PASS（静态二进制字符串和模块归属）；迁移后 config 身份/路径变化与该拒绝机制高度吻合：PARTIAL；未找到备份文件或读取旧身份，根因未逐字证实。
+- 未改配置/备份/数据库/ACL，未启动 Codex++、未强杀进程：PASS（Diff 与报告一致）。
+## 原任务综合状态
+AC-1 PASS（迁移资产、复制及路径问题有历史证据）；AC-2 PARTIAL（历史轮次未满足完整停机硬门，R4 不掩盖该偏差）；AC-3 PASS（复制结果和原件保留有报告证据）；AC-4 PARTIAL（数据库局部完整性证据存在，但3条空引用保留，且曾有一次 C 原会话追加）；AC-5 PARTIAL（F Home 已生效，但 Dream Skin 主题备份拒绝未修复）；AC-6 PARTIAL（新会话仅凭任务 ID读取协议有证，普通会话不上传有证）；AC-7 PARTIAL（CLI/DSH/Codex++写入 F 有证，桌面端、登录、长期记忆及成功 MCP/Skills 调用未完整验证）；AC-8 PASS（未改共享脚本/Registry、未安装或批量 Apply）；AC-9 PARTIAL（远端成果、回执、状态已核对，但未声称对所有历史提交完成独立秘密扫描）。总体 ACCEPTED/PARTIAL：迁移及只读诊断阶段可结束，不能宣称全量迁移或所有入口兼容 PASS。
+## 后续边界
+1. Dream Skin 最小可逆修复需要用户在 Codex++ UI 重应用主题/重建备份，或明确授权执行端操作；本轮未获得独立明确写入授权，故不自动改动。若暂不修复，CLI/DSH 的 F 单活可继续使用，Codex++ Dream Skin 恢复保持已知局限。
+2. Codex A 的独立接手/复核仍是 AH-P13-A 原任务，状态不变；本次验收不替代它。
+3. 不清理3条空引用、认证观察副本、C原件或旧F部分副本；不重复迁移、不恢复危险配置。
+上游使用 GitHub API 读取和写回，未执行本机原生门禁；执行端现场事实均非上游本机实测。
+## 前次审查历史（原文保留）
+---
+task_id: AH-P13-E
+reviewer: chatgpt
 verdict: CHANGES_REQUESTED
 result_confirmed: PARTIAL
 artifact_sha: 6b00983a74d39a0dc68506ef6a11803e276345ff
