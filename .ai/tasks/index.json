@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-30T16:20:01+08:00",
+  "generated_at": "2026-11-30T16:21:29+08:00",
   "root": ".ai/tasks",
   "count": 1,
   "by_status": {
-    "ACCEPTED": 0,
     "CHANGES_REQUESTED": 0,
-    "SUBMITTED": 1,
-    "PENDING": 0,
     "CLAIMED": 0,
+    "PENDING": 0,
+    "ACCEPTED": 0,
+    "BLOCKED": 0,
     "RUNNING": 0,
-    "REVIEWING": 0,
-    "BLOCKED": 0
+    "SUBMITTED": 1,
+    "REVIEWING": 0
   },
   "tasks": [
     {
@@ -25,7 +25,7 @@
       "branch": "task/YTSUB-20261130-01",
       "artifact_sha": "179c9e6a237d62f8e2b8c147b28a8c208b26c535",
       "receipt_sha": "f9bc4a609f0587497833409b4e8fd7c08c17c190",
-      "updated": "2026-11-30T16:19:54+08:00"
+      "updated": "2026-11-30T16:21:30+08:00"
     }
   ]
 }
