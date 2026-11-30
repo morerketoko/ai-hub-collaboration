@@ -33,7 +33,7 @@ acceptance:
   - "AC-7 只读核对实际启用的 Obsidian 插件及版本，优先使用 Excalidraw 作为可选可编辑论证/概念图；用合成素材在隔离目录或合成 Vault 验证可打开与编辑；其他插件只在已具备且适合时复用，插件不可用则 Markdown/Mermaid 退化不阻塞核心功能"
   - "AC-8 合成与已授权现有材料回归：正常、多形态输入、缺源、部分源、观点分类、英中配对、Task 2/Part 3 差异、图文一致性、无插件回退及旧格式兼容；核心通过才激活本机 Skill；给出未验证项、回滚点、脱敏 diff 与固定 SHA 回读"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/PIC-20261130-01
 issue: none
@@ -44,7 +44,7 @@ artifact_sha: d4ea6e0c05f97ae2d7bdcef44709031bde32e5e5
 receipt_sha: 43775ae76ede41d22734aaa7dd287dec9d55ed42
 remote_head_sha: 43775ae76ede41d22734aaa7dd287dec9d55ed42
 head_sha: d4ea6e0c05f97ae2d7bdcef44709031bde32e5e5
-updated_at: "2026-11-30T23:18:53+08:00"
+updated_at: "2026-11-30T23:32:00+08:00"
 ---
 
 
@@ -72,3 +72,4 @@ updated_at: "2026-11-30T23:18:53+08:00"
 | 2026-11-30 23:00 | CLAIMED | doubao |  |
 | 2026-11-30 23:00 | RUNNING | doubao |  |
 | 2026-11-30 23:18 | SUBMITTED | doubao |  |
+| 2026-11-30 23:32 | CHANGES_REQUESTED | chatgpt | R1：仅补最小实际联调与必要安全验证；见 REVIEW.md。 |
