@@ -3,15 +3,15 @@ task_id: AH-ACT-01
 status: SUBMITTED
 result: PARTIAL
 base_sha: 0c803610e3194ab359fa7877750206950064fba0
-artifact_sha: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
+artifact_sha: 6ff68298677f96aeef6cd7c287788f7b8d958519
 artifact_repo: morerketoko/ai-hub-collaboration
 artifact_branch: task/AH-ACT-01
 branch: task/AH-ACT-01
 executor: doubao
-submitted_at: 2026-11-30T16:52:00+08:00
+submitted_at: 2026-11-30T17:42:00+08:00
 sync:
-  local_commit: a2aedfd6ac8bfdb3746a40e8706c0ce33e52648a
-  remote_push: task/AH-ACT-01（门禁后推送，回读值见 §5）
+  local_commit: 6ff68298677f96aeef6cd7c287788f7b8d958519
+  remote_push: task/AH-ACT-01（R1 门禁后推送，回读值见 §R1.5）
   production_sync: disabled
 workspace_state: clean
 ---
@@ -98,3 +98,51 @@ workspace_state: clean
 ## 8. 边界声明
 
 未改 `main`、未合并、未强推、未删除历史、未改任何仓可见性；未扩大令牌/MCP 权限；未安装服务/依赖、未建定时任务；未上传真实路径、机器标识、账号、凭据、会话、截图或私人知识。公开仓仅脱敏工程证据。
+
+# R1 修订回执（2026-11-30）
+
+本轮响应 `REVIEW.md` R1（`CHANGES_REQUESTED`）：修复目标仓未锁定与拒绝草稿保存原文两项阻塞；R1-2 已由审查方 §9 撤回，仍补逐样本回归。任务整体结果保持 **PARTIAL**（跨端运行态未验证）。
+
+## R1.1 结论
+
+R1-AC1～R1-AC6 **6/6 PASS**；活动上报器 v0.2 已可锁定唯一私有目标并 fail-closed，拒绝草稿不再保存原文。
+
+## R1.2 交付元数据
+
+| 项 | 值 |
+|---|---|
+| 本轮成果提交 | `6ff68298677f96aeef6cd7c287788f7b8d958519`（`task/AH-ACT-01`，4 文件） |
+| 本轮基线 | `e0a77d8d6005097bf35539889ca13c0cf3419a89`（R1 审查头） |
+| 私有仓修复提交 | `1d874f2469b7b655f4da9eb0376a4439f2e1ae1b`（`activity-home`，6 文件） |
+| R1 合成探针 | `https://github.com/morerketoko/ai-hub-activity/issues/2`（TEST，已关闭） |
+| 回归测试 | `tests/run-negative-tests.ps1` → 16/16 PASS（mock gh，无网络） |
+
+## R1.3 修改内容
+
+1. `scripts/new-activity.ps1` v0.2：删除 `-Repo`；目标常量化；创建前 `gh api` 断言 `full_name` 精确相等且 `private=true`；失败一律 exit 4 且不创建。
+2. 脱敏命中草稿改为仅元信息（event_key/时间/类别/提示），不写原文；离线草稿只保留已通过脱敏的正文。
+3. 退出码统一：0/2/3/4。
+4. 去重改为枚举最近 200 条 Issue 本地比对 `event_key`（新发现：搜索索引延迟会导致重复创建，实测 #3）。
+5. 新增 `tests/mock-gh.ps1`、`tests/run-negative-tests.ps1`；`ACTIVITY-RULES.md`、`README.md`、`probe/PROBE-20261130-R1.md` 同步更新。
+
+## R1.4 R1 验收对照
+
+| 标准 | 结论 | 证据 |
+|---|---|---|
+| R1-AC1 非目标仓联网前拒绝 | PASS | 无 `-Repo` 参数；T1a/T1b |
+| R1-AC2 发送前存在且 private | PASS | T2–T5 均 exit 4、create=0 |
+| R1-AC3 路径/UNC/POSIX/邮箱/令牌拦截 | PASS | T6–T12 逐样本 exit 3，无原文 |
+| R1-AC4 拒绝草稿无原文；放行草稿可重试 | PASS | T6–T12 `rawInDraft=False`；T15 |
+| R1-AC5 负向无错误提交 + 固定目标探针可用 | PASS | T2–T5 create=0；#2 创建+回读；同 key DUPLICATE |
+| R1-AC6 更新私有规则/脚本/探针；公开仅脱敏；不改 main/可见性/权限 | PASS | 私有 `1d874f2`；`main` 仍 `0c80361` |
+
+## R1.5 推送与回读
+
+- 公开仓：仅推 `task/AH-ACT-01`，门禁（白名单/precheck/history-scan/唯一 push URL）通过；`main` 未推、未合并。
+- 私有仓：`activity-home` 远端 = 本地 = `1d874f2469b7b655f4da9eb0376a4439f2e1ae1b`。
+
+## R1.6 仍未覆盖（不阻塞本轮）
+
+1. Codex 实际上报（CLI 启动失败，未改其配置）；DSH 运行态未验证；豆包新会话识别未独立复测。
+2. 仓库成员排他性 UNKNOWN（private 已确认）。
+3. 真实断网测试仍为 UNKNOWN（仅做目标仓不可达负向）。
