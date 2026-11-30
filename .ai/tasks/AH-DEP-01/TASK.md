@@ -34,13 +34,18 @@ acceptance:
   - "AC-4 真实隔离裸仓/多分支夹具覆盖缺失本地依赖但远端ACCEPTED、陈旧本地状态、远端未验收或缺失、错误SHA/脏工作区，以及正常旧语义；运行原回归及新增最小断言"
   - "AC-5 只推本任务授权工程文件，保持生产未变，预检/历史扫描/远端回读、三SHA与标准回执"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PASS
 branch: task/AH-DEP-01
 issue: none
 claimed_by: dsh
 claimed_at: "2026-11-30T23:13:22+08:00"
-updated_at: "2026-11-30T23:17:52+08:00"
+artifact_sha: 493b8f33de977d42027ba0d77275bdcfe27080f1
+receipt_sha: 199529f26a93be02218369f56fb4f8b29b968bd2
+head_sha: 493b8f33de977d42027ba0d77275bdcfe27080f1
+updated_at: "2026-12-01T00:44:26+08:00"
 ---
+
 
 
 # 实际问题与最小修复
@@ -51,3 +56,4 @@ updated_at: "2026-11-30T23:17:52+08:00"
 固定日志：https://github.com/morerketoko/ai-hub-collaboration/blob/b8e3c744ac37b8602356b46cc9f64cf3d674cf9c/.ai/evidence/ah-db-route-01-validation.log 。E03 另证实行内 YAML 数组 depends_on 被现有 taskctl 写回为单字符串（把多个 ID 当作一个），块列表可用；X 节证实本地 index 整表重写会引入分支陈旧状态。纳入既有 AC-2/3/4 的最小回归：解析/写回合法行内数组与块列表均保持独立 ID，不把合法列表串成单值；错误格式明确拒绝；全局只读摘要不覆盖既有索引。顺带确认 v1.2 head_sha 兼容别名仍等于 artifact_sha，不把 remote_head_sha 写入别名（仅在复用现有相关写回逻辑时修复，非新增功能）。沿用原任务范围、预算与门禁，不新增任务或生产部署。
 | 2026-11-30 23:13 | CLAIMED | dsh | DSH claim: HEAD==origin/task/AH-DEP-01 8ee5a5a |
 | 2026-11-30 23:17 | RUNNING | dsh | DSH start: claimed, local dep AH-P12-A ACCEPTED, begin remote-dep verification patch |
+| 2026-12-01 00:44 | SUBMITTED | dsh |  |
