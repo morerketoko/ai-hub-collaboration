@@ -8,10 +8,10 @@
 
 | 文件（脱敏名） | 改动类别 | 说明 |
 |---|---|---|
-| `SKILL.md` | update | 素材契约字段表、六类失败分类与有限尝试/停止条件、缺源口径、路径参数化、SYNC 默认 NONE、独立提示词一致性声明引用 |
+| `SKILL.md` | update | 素材契约字段表、六类失败分类与有限尝试/停止条件、缺源口径、路径参数化、SYNC 默认 NONE、独立提示词一致性声明引用；R3 增补多 vault 显式优先级与歧义 fail-closed、签名 URL 查询参数脱敏口径 |
 | `standalone-prompt.md` | update | 补一致性声明（真源为 SKILL.md）、失败分类口径、去硬编码 vault/路径/远端、默认不上传 |
 | `scripts/diagram.mjs` | update | Obsidian CLI 与 vault 根改由环境变量传入，缺省为空并报错退出；不再内置私人默认路径 |
-| `scripts/sync-note.ps1` | update | 仓库根改由 `-Repo` 或 `$env:VN_REPO` 传入，空值报错；凭据扫描与既有安全规则保留 |
+| `scripts/sync-note.ps1` | update | 仓库根改由 `-Repo` 或 `$env:VN_REPO` 传入，空值报错；凭据扫描与既有安全规则保留；R3 增补签名 URL / 查询参数型秘密的最小 fail-closed 正则 |
 
 ## 2 素材契约字段（与 PIC 配套对齐）
 
@@ -48,7 +48,8 @@
 
 ## 5 路径与配置参数化
 
-- vault 根由 `obsidian.json` 的 `open: true` 探测；冲突时用目录内文档数量/最新 mtime 佐证；用户指定路径优先；探测不到则先输出可独立阅读 Markdown，不臆造路径。
+- **目标 vault 显式优先级（R3 fail-closed）**：① 用户本轮显式指定路径 > ② 环境变量 `OBSIDIAN_VAULT_ROOT` > ③ `obsidian.json` 中**唯一** `open: true` 的 vault。目录内 `.md` 数量、最新 mtime、目录同名只能作为提示信息，**不能**在多个候选之间决定写入目标。
+- **歧义 fail-closed**：存在多个 `open: true`；`OBSIDIAN_VAULT_ROOT` 与 `open: true` 指向不一致，或显式根不存在 / 不是合法 vault；候选无法唯一识别（无 `open: true`、多候选且无显式根）——任一命中即停止写入任何 vault，只输出可独立阅读的 Markdown，并提示显式指定根路径。探测不到可用 vault 时同样只输出独立 Markdown，不臆造路径。
 - 临时目录取 `$env:VN_TMP`，缺省回退 `$env:TEMP\vn_tmp`；Obsidian CLI 取 `$env:OBSIDIAN_CLI` 或 PATH 探测；vault 根取 `$env:OBSIDIAN_VAULT_ROOT`。
 - 脚本路径相对技能目录定位，不写死盘符；仓库根与远端由现场 `git remote -v` 确认，不在规则内硬编码 URL/账号。
 - 独立提示词 `standalone-prompt.md` 标注真源为 `SKILL.md`，规则冲突以真源为准；修改任一方须回查另一方。
@@ -57,6 +58,7 @@
 
 - 默认 SYNC=NONE：笔记落盘自检通过后只留本地；仅用户本轮显式授权才走 §8 同步脚本。
 - 同步硬规则保留：只推本次产出文件、不 `add -A`、不 force、不自动 merge/rebase、凭据先脱敏、积压超阈值只提交不推送。
+- 凭据扫描除静态令牌前缀（`sk-` / `gho_` / `SESSDATA` 等）外，R3 增补常见签名 URL 查询参数键值（`X-Amz-Signature` / `X-Amz-Credential` / `sig` / `signature` / `access_token` / `refresh_token` / `id_token` 等）的最小 fail-closed 拦截；正则不是完整隐私保证，脱敏仍是写作者责任。
 - 公开仓不含字幕原文、真实笔记、中间产物、私人路径、凭据与带签名 URL。
 
 ## 7 副本拓扑（待上游确认）

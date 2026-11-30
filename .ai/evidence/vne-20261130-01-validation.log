@@ -135,3 +135,67 @@
 3. Excalidraw 可编辑图：隔离 Vault `Vault not found`，未实际打开/编辑；退化 Markdown/表格/列表具备。
 4. 三份本机副本权威源归属未确认；本轮只改生效副本，其余只读。
 
+---
+
+# R3 增补证据（2026-12-01，多 vault fail-closed、签名 URL 查询参数门禁、Excalidraw 有界诊断）
+
+## E12 多 Vault 歧义 fail-closed 隔离走查（AC-4/AC-5，无写入）
+
+R3 开工前把 R2 后状态备份到隔离 `<temp>/skill-migration-20261130/r3-pre/VNE/`，作为 R3 回滚点；回滚=备份覆盖生效副本原路径后重算哈希比对。
+
+在隔离 `<temp>/skill-migration-20261130/tests-r3/` 下构造三个含 `.obsidian` 标记的合成 vault 与两份合成 `obsidian.json` 配置；用隔离判定脚本复刻主规则 §5.1 显式优先级（用户显式路径 > `OBSIDIAN_VAULT_ROOT` > 唯一 `open:true`），四场景均不写入任何真实库：
+
+| 场景 | 配置 | 显式根 | 判定 | 退出码 | 结论 |
+|---|---|---|---|---|---|
+| A | 两个 `open:true` 候选 | 无 | `BLOCKED`：存在 2 个 open:true，多候选歧义 | 1 | PASS（fail-closed，停止写入，仅出独立 Markdown） |
+| B | 唯一 `open:true` | 无 | `RESOLVED`：unique-open | 0 | PASS（唯一候选可解析） |
+| C | 两个 `open:true` | 指向合法合成 vault | `RESOLVED`：explicit | 0 | PASS（显式根优先于 open 标记） |
+| D | 唯一 `open:true` | 指向不存在路径 | `BLOCKED`：显式根不存在或不是合法 vault | 1 | PASS（显式根非法即拒绝） |
+
+- 规则层：目录内 `.md` 数量、最新 mtime、目录同名仅作提示，不参与目标选择；多候选/冲突/无法唯一识别一律 fail-closed。
+- 脚本层：`sync-note.ps1` 只接受显式 `-Repo` / `VN_REPO`，`diagram.mjs` 只认显式 `OBSIDIAN_VAULT_ROOT`，均无候选自动选择逻辑。
+- 隔离核对：合成配置与判定脚本留在 `<temp>/tests-r3/`，未进公开仓；真实 Obsidian 库零写入。
+
+## E13 签名 URL 查询参数门禁隔离实测（AC-5，无真实凭据、样本不进公开仓）
+
+隔离本地 git 仓（无 remote，init commit `c8c3250`）；测试值全部为 `example.invalid` 上的非真实合成串，公开仓不含样本文件，日志只记类别与退出码。
+
+| 编号 | 场景 | 脚本行为（实测输出类别） | 退出码 | 结论 |
+|---|---|---|---|---|
+| T3d | 成品含签名 URL 查询参数：`X-Amz-Signature` / `X-Amz-Credential`、`sig`、`access_token` 假值 | `BLOCKED`：疑似凭据命中，记录 3 个命中行 | 1 | PASS（门禁拒绝；未暂存、未提交） |
+| T3e | 对照：合法无签名 `example.invalid` 链接正文 | 凭据扫描通过；停在无远端 `fetch origin/main` 失败 `BLOCKED`（非凭据命中） | 1 | PASS（无误伤；隔离仓无 remote，无提交无远端写入） |
+
+- 实测后核对：隔离仓仅 init commit，`notes/` 未跟踪，暂存区为空、无新增提交、无真实远端被访问。
+- 静态校验回归：`sync-note.ps1` PowerShell 解析 `parse_errors=0`；`diagram.mjs` `node --check` 退出 0。
+- R3 后 SHA256（前 16）/ 字节（生效副本，脱敏名）：
+
+| 文件 | R3 前哈希 | R3 后哈希 | R3 后字节 |
+|---|---|---|---|
+| `SKILL.md` | `7E40F5155482B70E` | `34798ADF4DA20F84` | 47748 |
+| `standalone-prompt.md` | `0C4DE42ABC58AF8B` | `0C4DE42ABC58AF8B`（未改） | 9016 |
+| `scripts/diagram.mjs` | `A9CBC835089C4569` | `A9CBC835089C4569`（未改） | 11624 |
+| `scripts/sync-note.ps1` | `2B5D8A3BCDE73056` | `2B535620620784FE` | 10232 |
+
+- 边界：本次为最小 fail-closed 关键字段拦截，不是通用 DLP；其他签名 query 变体是否纳入属上游决策项。
+
+## E14 Excalidraw 能力四层诊断（用户追加，一次有界；未装依赖、未改真实库/插件配置/系统环境）
+
+| 层 | 判定 | 命令 / 退出码 | 脱敏证据 | 根因 / 未证假设 |
+|---|---|---|---|---|
+| L1 Skill/工具加载 | PARTIAL | 定向扫描四个 skill roots 目录名；`node --check diagram.mjs` exit 0 | 无独立 Excalidraw Skill；相关仅 `json-canvas`（JSON Canvas，另一系统，不等于 Excalidraw）、`obsidian-markdown`、`obsidian-bases`、`ebook-to-obsidian`；`dreamina-canvas-cli` 为即梦画布，无关。绘图入口仅 VNE 自带 `scripts/diagram.mjs`，语法可加载 | 缺独立 Excalidraw Skill 封装；现有 `diagram.mjs` 可把 spec 展开为 CLI 请求，但依赖外部 CLI 桥接 |
+| L2 CLI/宿主连通 | BLOCKED | 读 env（进程/User/Machine）；`Get-Command` 探测；`npm ls -g`；读插件 `data.json` 键；列 Obsidian 进程监听端口 | Obsidian 桌面 1.15.0 在运行；`obsidian-excalidraw-plugin` 2.29.1 已安装且在启用列表，`excalidraw-extras` 0.2.1；但 `OBSIDIAN_CLI` / `OBSIDIAN_VAULT_ROOT` 进程与持久化 env 均空；PATH 仅 Obsidian 启动 stub，无 obsidian-cli/bridge/mcp 二进制；npm 全局无桥接；插件 `mcpEnabled=false`、`mcpServers` 空；Obsidian 进程虽有内部监听端口，脚本走 `spawnSync(CLI, ['vault=…','obsidian-excalidraw-plugin:…',…])` 可执行形态，无匹配程序 | 阻塞点是命令行桥接缺失，不是插件未安装；安装插件 ≠ Agent 可经 CLI 调用。`diagram.mjs` 缺 env 复测 exit 2（报错提示缺环境变量） |
+| L3 Vault 目标识别 | PASS | 只读解析 `obsidian.json` | 现场唯一 `open:true` vault；R3 规则为显式优先级 + 歧义 fail-closed；两脚本只认显式输入，不按 mtime/文档数选库 | 单 open 现场无歧义；多候选走 E12 fail-closed |
+| L4 原生图生成与打开编辑 | BLOCKED / UNKNOWN | 未执行 create/export（L2 阻塞） | 未生成 `.excalidraw.md`，未在 Obsidian 打开或修改文本节点；历史 `apply`/`group` 有 `SAVE_FAILED` 前科 | 条件不满足，按 Review 不做写入探针；原生图不可用时保留 Markdown/表格/列表回退，不阻塞文字主线 |
+
+- 最短必要用户操作（仅记录，本轮不代做）：若后续要打通原生绘图，需提供与 `diagram.mjs` 调用形态匹配的 Obsidian CLI / MCP 桥接可执行，并配置 `OBSIDIAN_CLI`、`OBSIDIAN_VAULT_ROOT`；不自行安装新插件、注册新 vault、重启应用或新增第二套绘图系统。
+- 旧 Registry 固定快照不是当前能力证明；`json-canvas` 与 Excalidraw 可编辑绘图不是同一能力。
+
+## E15 R3 未验证项（如实记录）
+
+1. 新会话加载后的 Skill 实际生效状态：本轮仅改磁盘文件，未在新会话重新加载验证（UNKNOWN）。
+2. 真实私有 vault 端到端落盘与同步脚本真实推送演练：本轮隔离无远端，未跑真实 push（UNKNOWN）。
+3. Excalidraw 原生图生成 / 宿主打开编辑：L2 CLI 桥接缺失导致 BLOCKED，未取证；退化方案具备。
+4. 三份本机副本权威源归属未确认；本轮只改生效副本，其余只读。
+5. 签名 URL 查询参数其他变体的正则覆盖范围，留待上游决策；当前为最小 fail-closed 检查。
+
+
