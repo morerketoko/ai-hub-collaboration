@@ -138,7 +138,7 @@ R1-AC1～R1-AC6 **6/6 PASS**；活动上报器 v0.2 已可锁定唯一私有目�
 
 ## R1.5 推送与回读
 
-- 公开仓：仅推 `task/AH-ACT-01`，门禁（白名单/precheck/history-scan/唯一 push URL）通过；`main` 未推、未合并。
+- 公开仓：仅推 `task/AH-ACT-01`，门禁（白名单/precheck/history-scan/唯一 push URL）通过；`main` 未推、未合并。`ls-remote` 回读 `refs/heads/task/AH-ACT-01` = `7e4f68346693892cd22530513e18bc0742d3bd5d`（推送当场观测值，非最终 HEAD）。
 - 私有仓：`activity-home` 远端 = 本地 = `1d874f2469b7b655f4da9eb0376a4439f2e1ae1b`。
 
 ## R1.6 仍未覆盖（不阻塞本轮）
