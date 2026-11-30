@@ -17,3 +17,5 @@
 - 当前阻塞：TEST 是否正在运行未知；Doubao Desktop 当前版本是否提供本地 STDIO 连接器待现场确认。
 - 下一步：先执行 TASK.md Phase A 只读核验；确认游戏退出和 TEST 独立后再部署。
 - 重要禁止：不改 TARGET/SRC/正式存档/备份；不开放公网；不上传 token/config/bridge/agent.db/audit log。
+
+- 任务依赖：MC-MAID-UX-SCHEM-20261130-01；与其共用 TEST，MCP 安装/世界内测试不得并发，先完成 UX UI/原理图/背包审计再执行 MCP 写入。
