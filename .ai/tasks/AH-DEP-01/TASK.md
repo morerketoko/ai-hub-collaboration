@@ -34,8 +34,8 @@ acceptance:
   - "AC-4 真实隔离裸仓/多分支夹具覆盖缺失本地依赖但远端ACCEPTED、陈旧本地状态、远端未验收或缺失、错误SHA/脏工作区，以及正常旧语义；运行原回归及新增最小断言"
   - "AC-5 只推本任务授权工程文件，保持生产未变，预检/历史扫描/远端回读、三SHA与标准回执"
 sync_mode: CHECKPOINT
-status: SUBMITTED
-result: PASS
+status: CHANGES_REQUESTED
+result: PARTIAL
 branch: task/AH-DEP-01
 issue: none
 claimed_by: dsh
@@ -43,7 +43,7 @@ claimed_at: "2026-11-30T23:13:22+08:00"
 artifact_sha: 493b8f33de977d42027ba0d77275bdcfe27080f1
 receipt_sha: 199529f26a93be02218369f56fb4f8b29b968bd2
 head_sha: 493b8f33de977d42027ba0d77275bdcfe27080f1
-updated_at: "2026-12-01T00:44:26+08:00"
+updated_at: "2026-12-01T01:07:10+08:00"
 ---
 
 
@@ -57,3 +57,4 @@ updated_at: "2026-12-01T00:44:26+08:00"
 | 2026-11-30 23:13 | CLAIMED | dsh | DSH claim: HEAD==origin/task/AH-DEP-01 8ee5a5a |
 | 2026-11-30 23:17 | RUNNING | dsh | DSH start: claimed, local dep AH-P12-A ACCEPTED, begin remote-dep verification patch |
 | 2026-12-01 00:44 | SUBMITTED | dsh |  |
+| 2026-12-01 01:07 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md |
