@@ -49,7 +49,7 @@ class Chunks:
             path.write_bytes(data)
 
 
-def replace_air(root, pos, name, props):
+def replace_air(root, pos, name, props, *, expected_old='minecraft:air'):
     xpos,ypos,zpos = pos
     section, = [part for part in root['sections'] if int(part['Y']) == ypos//16]
     states = section['block_states']
@@ -59,7 +59,8 @@ def replace_air(root, pos, name, props):
     packed = states.get('data')
     values = [((int(packed[index//per]) >> (bits*(index%per))) & ((1<<bits)-1)) if packed is not None else 0 for index in range(4096)]
     index = ((ypos%16)*16+zpos%16)*16+xpos%16
-    assert palette[values[index]]['Name'] == 'minecraft:air'
+    if palette[values[index]]['Name'] != expected_old:
+        raise ValueError('Unexpected existing block; refusing overwrite')
     entry = nbt.Compound({'Name':nbt.String(name)})
     if props:
         entry['Properties'] = nbt.Compound({key:nbt.String(val) for key,val in props.items()})
