@@ -26,7 +26,7 @@
 25,freecam,已迁移,freecam,已检出,未取得专项实测证据,开关自由视角并确认玩家位置未变
 26,fusion,已迁移,fusion,已检出,未取得专项实测证据,验证已知连接纹理资源样例
 27,geckolib,已迁移,geckolib,已检出,未取得专项实测证据,触发已知依赖实体的动画并核对动作
-28,grindenchantments,已迁移,grindenchantments,已检出,未取得专项实测证据,用源配方核对祛魔前后的附魔和产物
+28,grindenchantments,已迁移,grindenchantments,已检出,源祛魔逻辑核对普通书与附魔书；目标砂轮实取锋利III附魔书一册并保留无附魔铁剑,目标服务端单附魔转移通过；未实跑源版或比较多附魔与费用等价性
 29,icys-better-horses,已迁移,icys_better_horses,已检出,未取得专项实测证据,用源功能样例比较马匹交互
 30,imblocker,已迁移,imblocker,已检出,未取得专项实测证据,在游戏与输入框间切换验证中文输入状态
 31,immediatelyfast,已迁移,immediatelyfast,已检出,未取得专项实测证据,同场景比较渲染输出和帧时间
