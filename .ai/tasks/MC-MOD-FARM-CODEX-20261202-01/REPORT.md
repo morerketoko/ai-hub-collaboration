@@ -246,3 +246,5 @@ Lithium 0.15.4（MC 1.21.1）服务端功能与刻耗时：使用目标客户端
 Balm 服务端依赖配置：在仅装目标 Balm 21.0.67 与 Crafting Tweaks 21.1.11 的全新环回 NeoForge TEST，连续三次正常开服停服。首次生成默认配置，在两次停服期间只将 compressRequiresCraftingGrid 改为 false 再恢复 true。每次启动完成后，用只读探针调用已加载消费者的 CraftingTweaksConfig.getActive()，从返回对象读到 true、false、true；停服后配置文件同样保持对应值。目标消费者字节码确认该入口调用 Balm.getConfig().getActive，结果不是只读磁盘文件。未触发游戏客户端压缩操作，也不替代 Crafting Tweaks 独立的网格旋转专项。临时实例、合成世界、探针编译产物均已清理；仅保留探针源码。
 
 SuperMartijn642 两个依赖库：Rechiseled 目标版本的配置构造器没有注册可切换选项，改用目标包已有的 Trash Cans 1.1.2，搭配 Config Lib 1.1.8 和 Core Lib 1.1.26b，在全新环回 TEST 中三次正常开服停服。停服将 retrieveDeletedItems 从默认 true 改为 false，再恢复 true；每轮从已加载的 TrashCansConfig 的实际 Supplier 读得对应值，磁盘配置一致。此项未打开客户端取回界面。另用真实向下漏斗投入 5 张纸，漏斗清空，垃圾桶方块实体的 data.deletedItems 保存一项、计数 5；之后两次重启均未补货，仍读回相同记录且漏斗为空。目标垃圾桶继承 Core Lib 的 BaseBlockEntity，此证据对应依赖方块交互及保存，不是另一个模组 TrashSlot 的验证，也不把垃圾桶视作普通存储。临时实例已清理。
+
+Rechiseled 1.2.6：隔离合成世界用测试玩家调用已加载凿子的服务端左击逻辑，分别预置大砖纹、边框纹两种石材样式。每次先试上方泥土（均拒绝、保持原状），再作用于石块暴露的侧面；石块按顺序变为 stone_big_tiles、stone_bordered，未用方块放置命令直接写入任一目标花纹。正常保存停服，重启不再次凿刻，最终花纹与泥土均读回一致。初次对被泥土遮挡的顶面试验未取得通过信号，不认定失败根因。此项覆盖服务端变换与持久性，不等同客户端选纹、输入或外观验收。临时实例已清理。
