@@ -158,6 +158,16 @@ def trial(args, egg):
                     here(f'execute store success score egg_left pw if block ~8 ~{height} ~-1 turtle_egg')
                     send('scoreboard players get egg_left pw')
                     print('restart egg', wait('egg_left has', 10), 'inventories matched', flush=True)
+                    if getattr(args, 'fresh', False):
+                        here('fresh_spawner_arm')
+                        wait('FRESH_SPAWNER_ARMED', 15)
+                        for window in (1, 2):
+                            send('tick sprint 2400')
+                            wait('Sprint completed')
+                            send('fresh_spawner_report')
+                            print('fresh window', window, wait('FRESH_COUNTS', 10), flush=True)
+                            read_bins()
+                        verify('if block ~8 ~ ~-1 turtle_egg')
         finally:
             if process.poll() is None:
                 send('stop')
@@ -175,8 +185,11 @@ if __name__ == '__main__':
     parser.add_argument('--collector', action='store_true', help='Build paired drop shafts and empty collector bins only in the runtime copy')
     parser.add_argument('--shield', action='store_true', help='Enclose low lure in a glass pocket without filling its required headroom')
     parser.add_argument('--restart', action='store_true', help='Compare collector inventories after restarting the same copy')
+    parser.add_argument('--fresh', action='store_true', help='Requires fresh-spawner TEST probe, shielded low egg, collector and restart')
     for dimension in ('nether', 'overworld'):
         parser.add_argument('--'+dimension, nargs=3, type=int, required=True)
     args = parser.parse_args()
-    for use_egg in (False, True):
+    if args.fresh and not (args.restart and args.collector and args.shield and args.egg_height == 0):
+        parser.error('Fresh-spawner trial requires --restart --collector --shield --egg-height 0')
+    for use_egg in ((True,) if args.fresh else (False, True)):
         trial(args, use_egg)
