@@ -1,0 +1,106 @@
+"""Paired portal lure test on fresh copies of a stopped, marked TEST cohort."""
+import argparse
+from pathlib import Path
+import queue
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+
+
+def trial(args, egg):
+    server = args.baseline.resolve().parent
+    props = (server / 'server.properties').read_text().splitlines()
+    if args.baseline.name != 'world-pig-cohort-powered-v1' or 'server-ip=127.0.0.1' not in props or 'server-port=0' not in props:
+        raise ValueError('Expected isolated loopback TEST with the known stopped baseline')
+    with tempfile.TemporaryDirectory(dir=server, prefix='world-egg-route-test-') as tmp:
+        world = Path(tmp)
+        if world.resolve().parent != server:
+            raise ValueError('Unsafe world path')
+        shutil.copytree(args.baseline, world, dirs_exist_ok=True)
+        process = subprocess.Popen([args.java, '-Xms512M', '-Xmx4G', '-XX:ActiveProcessorCount=4', '@libraries/net/neoforged/neoforge/21.1.267/win_args.txt', '--nogui', '--world', world.name], cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace')
+        lines = queue.Queue()
+        def drain():
+            for line in process.stdout:
+                lines.put(line)
+        threading.Thread(target=drain, daemon=True).start()
+        def send(command):
+            process.stdin.write(command + '\n')
+            process.stdin.flush()
+        def wait(token, seconds=180):
+            deadline = time.monotonic() + seconds
+            while time.monotonic() < deadline:
+                try:
+                    line = lines.get(timeout=1)
+                except queue.Empty:
+                    if process.poll() is not None:
+                        raise RuntimeError('Server stopped before ' + token)
+                    continue
+                if token in line:
+                    return line.split(token)[-1].strip()
+            raise TimeoutError(token)
+        def here(command, dim='the_nether'):
+            center = args.nether if dim == 'the_nether' else args.overworld
+            send(f'execute in minecraft:{dim} positioned ' + ' '.join(map(str, center)) + ' run ' + command)
+        def verify(test):
+            here('execute ' + test + ' run say ROUTE_BLOCK_OK')
+            wait('ROUTE_BLOCK_OK', 10)
+        def read():
+            counts = {}
+            for tag in ('all', 'pc_east', 'pc_gate', 'pc_exit'):
+                pair = []
+                extra = '' if tag == 'all' else ',tag=' + tag
+                for dim in ('the_nether', 'overworld'):
+                    here('execute store result score audit_count pw if entity @e[type=minecraft:zombified_piglin,distance=..48,tag=pw_new' + extra + ']', dim)
+                    send('scoreboard players get audit_count pw')
+                    pair.append(int(wait('audit_count has', 10).split()[0]))
+                counts[tag] = pair
+            return counts
+        try:
+            wait('Done (')
+            for dim in ('the_nether', 'overworld'):
+                here('forceload add ~-16 ~-16 ~16 ~16', dim)
+            time.sleep(3)
+            send('tick freeze')
+            send('gamerule mobGriefing true')
+            verify('if block ~ ~ ~ minecraft:spawner if block ~8 ~2 ~ minecraft:nether_portal')
+            for dx, dy in ((2,-1),(3,0),(4,1),(5,1),(6,2),(7,2),(8,2)):
+                here(f'fill ~{dx} ~{dy} ~1 ~{dx} ~{dy+2} ~1 air')
+                here(f'setblock ~{dx} ~{dy-1} ~1 nether_bricks')
+                verify(f'if block ~{dx} ~{dy-1} ~1 nether_bricks if block ~{dx} ~{dy} ~1 air if block ~{dx} ~{dy+2} ~1 air')
+            here('fill ~8 ~2 ~-2 ~8 ~4 ~-1 air')
+            here('fill ~8 ~1 ~-2 ~8 ~1 ~-1 nether_bricks')
+            if egg:
+                here('setblock ~8 ~2 ~-1 turtle_egg')
+            verify('if block ~8 ~2 ~ nether_portal if block ~8 ~2 ~-1 ' + ('turtle_egg' if egg else 'air') + ' if block ~8 ~3 ~-1 air if block ~8 ~4 ~-1 air')
+            before = read()
+            if before != {'all':[41,0], 'pc_east':[0,0], 'pc_gate':[0,0], 'pc_exit':[0,0]}:
+                raise ValueError(f'Unexpected cohort: {before}')
+            send('scoreboard players set cohort_ticks pw 0')
+            send('scoreboard players set running pw 1')
+            send('tick sprint 2400')
+            wait('cohort_window_complete')
+            wait('Sprint completed')
+            print('egg', egg, 'final', read(), flush=True)
+            verify('if block ~8 ~2 ~ nether_portal')
+            here('execute store success score egg_left pw if block ~8 ~2 ~-1 turtle_egg')
+            send('scoreboard players get egg_left pw')
+            print('egg remaining', wait('egg_left has', 10), flush=True)
+        finally:
+            if process.poll() is None:
+                send('stop')
+                process.wait(timeout=90)
+        if process.returncode:
+            raise RuntimeError('Unclean exit')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('baseline', type=Path)
+    parser.add_argument('java', type=Path)
+    for dimension in ('nether', 'overworld'):
+        parser.add_argument('--'+dimension, nargs=3, type=int, required=True)
+    args = parser.parse_args()
+    for use_egg in (False, True):
+        trial(args, use_egg)
