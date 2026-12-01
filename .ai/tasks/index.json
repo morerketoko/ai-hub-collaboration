@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-01T18:49:59+08:00",
+  "root": ".ai/tasks",
+  "count": 1,
+  "by_status": {
+    "CLAIMED": 0,
+    "PENDING": 0,
+    "RUNNING": 0,
+    "SUBMITTED": 1,
+    "REVIEWING": 0,
+    "CHANGES_REQUESTED": 0,
+    "ACCEPTED": 0,
+    "BLOCKED": 0
+  },
+  "tasks": [
+    {
+      "task_id": "AH-SKILLS-THEME-20261201",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
+      "issuer": "user",
+      "executor": "codex",
+      "claimed_by": "codex",
+      "base": "0c803610e3194ab359fa7877750206950064fba0",
+      "branch": "task/AH-SKILLS-THEME-20261201",
+      "artifact_sha": "d1ec1dde456559dd7f20460ee625d8583856b584",
+      "receipt_sha": "671b1910abd8d4df11fa5f1f6627783ad2ff489a",
+      "updated": "2026-12-01T18:49:52+08:00"
+    }
+  ]
+}
