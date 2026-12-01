@@ -71,20 +71,29 @@ def trial(args, egg):
                 verify(f'if block ~{dx} ~{dy-1} ~1 nether_bricks if block ~{dx} ~{dy} ~1 air if block ~{dx} ~{dy+2} ~1 air')
             here('fill ~8 ~2 ~-2 ~8 ~4 ~-1 air')
             here('fill ~8 ~1 ~-2 ~8 ~1 ~-1 nether_bricks')
+            height = args.egg_height
+            if height != 2:
+                here(f'fill ~8 ~{height} ~-1 ~8 ~4 ~-1 air')
+                here(f'setblock ~8 ~{height-1} ~-1 nether_bricks')
             if egg:
-                here('setblock ~8 ~2 ~-1 turtle_egg')
-            verify('if block ~8 ~2 ~ nether_portal if block ~8 ~2 ~-1 ' + ('turtle_egg' if egg else 'air') + ' if block ~8 ~3 ~-1 air if block ~8 ~4 ~-1 air')
+                here(f'setblock ~8 ~{height} ~-1 turtle_egg')
+            verify(f'if block ~8 ~2 ~ nether_portal if block ~8 ~{height} ~-1 ' + ('turtle_egg' if egg else 'air') + f' if block ~8 ~{height+1} ~-1 air if block ~8 ~{height+2} ~-1 air')
             before = read()
             if before != {'all':[41,0], 'pc_east':[0,0], 'pc_gate':[0,0], 'pc_exit':[0,0]}:
                 raise ValueError(f'Unexpected cohort: {before}')
             send('scoreboard players set cohort_ticks pw 0')
+            if args.observe:
+                here(f'execute positioned ~8 ~{height} ~-1 run egg_goal_arm')
             send('scoreboard players set running pw 1')
             send('tick sprint 2400')
             wait('cohort_window_complete')
             wait('Sprint completed')
             print('egg', egg, 'final', read(), flush=True)
+            if args.observe:
+                send('egg_goal_report')
+                print('observer', wait('EGG_GOAL', 10), flush=True)
             verify('if block ~8 ~2 ~ nether_portal')
-            here('execute store success score egg_left pw if block ~8 ~2 ~-1 turtle_egg')
+            here(f'execute store success score egg_left pw if block ~8 ~{height} ~-1 turtle_egg')
             send('scoreboard players get egg_left pw')
             print('egg remaining', wait('egg_left has', 10), flush=True)
         finally:
@@ -99,6 +108,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('baseline', type=Path)
     parser.add_argument('java', type=Path)
+    parser.add_argument('--egg-height', type=int, choices=(0, 2), default=2)
+    parser.add_argument('--observe', action='store_true', help='Requires the optional TEST observer mod')
     for dimension in ('nether', 'overworld'):
         parser.add_argument('--'+dimension, nargs=3, type=int, required=True)
     args = parser.parse_args()
