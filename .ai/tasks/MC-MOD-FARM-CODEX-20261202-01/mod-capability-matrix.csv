@@ -30,7 +30,7 @@
 29,icys-better-horses,已迁移,icys_better_horses,已检出,未取得专项实测证据,用源功能样例比较马匹交互
 30,imblocker,已迁移,imblocker,已检出,未取得专项实测证据,在游戏与输入框间切换验证中文输入状态
 31,immediatelyfast,已迁移,immediatelyfast,已检出,未取得专项实测证据,同场景比较渲染输出和帧时间
-32,inventoryprofilesnext,已迁移,inventoryprofilesnext,已检出,快速进入触发配置初始化错误；完整组合从菜单可进档。未验证排序。,故意打乱测试箱；排序后验证顺序及物品总数
+32,inventoryprofilesnext,已迁移,inventoryprofilesnext,已检出,完整组合从菜单进档，点击箱内 Sort Inventory 后泥土5、木棍7归入前两槽，停服回读守恒。快速进入仍失败。,故意打乱测试箱；排序后验证顺序及物品总数
 33,iris,已迁移,iris,已检出,未取得专项实测证据,开关同一兼容光影包并确认渲染变化
 34,ironchest,已迁移,ironchest,已检出,实测原升级件可保存；钻石箱可收集物品。未实测升级动作。,实际使用木箱直升钻石箱升级件并核对库存
 35,itemswapper,未迁移,,未指定,未取得专项实测证据,复测源物品切换菜单及槽位
