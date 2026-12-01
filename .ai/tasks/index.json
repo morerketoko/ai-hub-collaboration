@@ -1,19 +1,32 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-01T01:07:10+08:00",
+  "generated_at": "2026-12-01T22:02:57+08:00",
   "root": ".ai/tasks",
-  "count": 2,
+  "count": 3,
   "by_status": {
-    "REVIEWING": 0,
-    "ACCEPTED": 1,
-    "BLOCKED": 0,
-    "SUBMITTED": 0,
     "CLAIMED": 0,
+    "ACCEPTED": 1,
+    "REVIEWING": 0,
     "PENDING": 0,
     "RUNNING": 0,
+    "BLOCKED": 0,
+    "SUBMITTED": 1,
     "CHANGES_REQUESTED": 1
   },
   "tasks": [
+    {
+      "task_id": "AH-CROSS-R2-20261201",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
+      "issuer": "user",
+      "executor": "codex",
+      "claimed_by": "codex",
+      "base": "79ba2256478e6cdb06b1910fe2b9eb0d6b59c8ba",
+      "branch": "task/AH-CROSS-R2-20261201",
+      "artifact_sha": "5deb8c3e1464d0f5bb22101900185e679b573938",
+      "receipt_sha": "8964713dfa12df9af9a10af87469f695611e9f71",
+      "updated": "2026-12-01T22:02:47+08:00"
+    },
     {
       "task_id": "AH-DEP-01",
       "status": "CHANGES_REQUESTED",

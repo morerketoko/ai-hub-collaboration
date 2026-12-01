@@ -115,6 +115,7 @@ $ROLE = @{
 
 # ---------- 0.1 git helpers (read-only) ----------
 function Invoke-GitOut([string[]]$a) {
+  if ($DryRun -and $Action -eq 'start') { $a = @('--no-lazy-fetch') + $a }
   if (-not $script:Repo) { return [pscustomobject]@{ Code = -1; Out = @('no repo') } }
   $prev = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'
@@ -515,7 +516,16 @@ switch ($Action) {
       # 本地工作树的依赖 TASK.md 只是陈旧快照，缺失/过期不阻塞；远端缺失/未知/非终态/字段不符 fail-closed。
       if (-not (Test-GitRepo)) { Die ("E_NO_GIT: CHECKPOINT dependency check requires a git repository: {0}" -f $script:Repo) 2 }
       $tasksRel = Get-RepoRelPath $script:TasksRoot
+      if ($deps) {
+        $approved = 'https://github.com/morerketoko/ai-hub-collaboration.git'
+        if ($script:Remote -cne 'origin') { Die 'E_DEP_ORIGIN: expected origin' 3 }
+        foreach ($argsList in @(@('remote','get-url','--all','origin'), @('remote','get-url','--push','--all','origin'))) {
+          $urls = Invoke-GitOut $argsList
+          if ($urls.Code -ne 0 -or $urls.Out.Count -ne 1 -or $urls.Out[0] -cne $approved) { Die 'E_DEP_ORIGIN: expected exactly one approved fetch and push URL' 3 }
+        }
+      }
       foreach ($d in $deps) {
+        if ($d -notmatch '\A[A-Za-z0-9][A-Za-z0-9_-]*\z') { Die 'E_DEP_ID: invalid dependency id' 3 }
         $ls = Invoke-GitOut @('ls-remote', '--heads', $script:Remote, ('refs/heads/task/' + $d))
         if ($ls.Code -ne 0) { Die ("E_DEP_REMOTE: ls-remote {0} task/{1} failed" -f $script:Remote, $d) 3 }
         $depHead = $null
@@ -526,10 +536,12 @@ switch ($Action) {
         }
         if (-not $depHead) { Die ("E_DEP_REMOTE: dependency task/{0} not found on remote '{1}' -> BLOCKED-BY-DEP" -f $d, $script:Remote) 3 }
         # 固定读取远端批准版本：拉到任务专用临时 ref（不碰 origin/* 跟踪引用；--force 保证重复执行幂等）
-        $ft = Invoke-GitOut @('fetch', '--no-tags', '--force', $script:Remote, ('refs/heads/task/' + $d + ':refs/taskctl-dep/' + $d))
-        if ($ft.Code -ne 0) { Die ("E_DEP_REMOTE: fetch task/{0} from {1} failed" -f $d, $script:Remote) 3 }
-        $depHead = Resolve-Commit ('refs/taskctl-dep/' + $d)
-        if (-not $depHead) { Die ("E_DEP_REMOTE: fetched ref refs/taskctl-dep/{0} not resolvable" -f $d) 3 }
+        if ($DryRun) {
+          if ((Resolve-Commit $depHead) -cne $depHead) { Die 'E_DEP_CACHE: remote head not cached; dry run cannot verify' 3 }
+        } else {
+          $ft = Invoke-GitOut @('fetch', '--no-tags', '--refmap=', '--force', $script:Remote, ('refs/heads/task/' + $d + ':refs/taskctl-dep/' + $d))
+          if ($ft.Code -ne 0 -or (Resolve-Commit ('refs/taskctl-dep/' + $d)) -cne $depHead) { Die 'E_DEP_REMOTE: fetch failed or remote changed during verification' 3 }
+        }
         $rel = if ($tasksRel) { $tasksRel + '/' + $d + '/TASK.md' } else { '.ai/tasks/' + $d + '/TASK.md' }
         $has = Invoke-GitOut @('cat-file', '-e', ($depHead + ':' + $rel))
         if ($has.Code -ne 0) { Die ("E_DEP_TASKFILE: {0} lacks {1} -> BLOCKED-BY-DEP" -f $depHead.Substring(0, 8), $rel) 3 }
@@ -543,8 +555,10 @@ switch ($Action) {
         if ($rs -ne 'ACCEPTED') { Die ("E_DEP_STATE: remote task/{0} status={1} (need ACCEPTED) -> BLOCKED-BY-DEP" -f $d, $rs) 3 }
         $depArt = Get-Field $parsed.Front 'artifact_sha'
         if (-not $depArt) { Die ("E_DEP_FIELD: remote task/{0} has no artifact_sha -> cannot verify approved artifact" -f $d) 3 }
+        $base = Get-Field $parsed.Front 'base_commit'
+        if ($depArt -cnotmatch '\A[0-9a-f]{40}\z' -or $base -cnotmatch '\A[0-9a-f]{40}\z' -or $base -eq $depArt) { Die 'E_DEP_ARTIFACT: expected distinct fixed base and artifact commits' 3 }
         $full = Resolve-Commit $depArt
-        if (-not $full) { Die ("E_DEP_ARTIFACT: depends_on '{0}' approved artifact {1} is not present locally" -f $d, $depArt) 3 }
+        if ($full -cne $depArt) { Die 'E_DEP_ARTIFACT: fixed artifact commit unavailable' 3 }
         if (-not (Test-Ancestor $full $depHead)) { Die ("E_DEP_ANCESTRY: depends_on '{0}' artifact {1} is not an ancestor of remote head {2}" -f $d, $depArt, $depHead.Substring(0, 8)) 3 }
         Say ("dep ok: task/{0} ACCEPTED at {1} (artifact {2})" -f $d, $depHead.Substring(0, 8), $depArt.Substring(0, 8))
       }
