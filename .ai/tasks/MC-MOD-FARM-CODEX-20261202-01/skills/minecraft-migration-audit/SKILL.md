@@ -35,3 +35,5 @@ description: 跨加载器迁移 Minecraft 整合包与自动农场时，盘点�
 spark 本地采样：先以目标版本核对命令。此次 Windows TEST 用 spark profiler start --force-java-sampler --interval 5 启动，执行已知游戏负载并读回结果，以 spark profiler stop --save-to-file 结束；不要改用默认停止、超时自动提交或在线查看。核对日志的保存完成提示，再离线验证报告含服务端线程、非空调用树与计时字段，不以有文件或字节大小单独判通过。采样可能含环境信息，不上报原文件。
 
 围栏候选更新后须另存新版回退包。在未启动的恢复目录运行 scripts/chicken_fence_boundary.py ARCHIVE BLUEPRINT RESTORED_WORLD，不传写入参数。分别核对边界完整状态、蓝图外围栏、锚点和整张蓝图的匹配数；库存全过不能替代地形核验。恢复入口是归档或 restored-world，不是注入缺槽的 fault-copy。
+
+验证满箱旁路时，先在停服恢复副本逐槽记录原箱及输入漏斗，冻结后仅占用确认空的方块并验证新接收容器为空。两次启动均等到服务端返回“Sprint completed”再刷盘停服；用逐槽读回证明原箱未动，按物品种类核对旁路库存。下接漏斗会抽取混合货物；不据此承诺主箱优先、过滤或自然增产。验证增产须另计植株、地面、运输和所有仓储的总量变化。
