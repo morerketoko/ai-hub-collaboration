@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>NEXUS World Model Lab</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/ui.mjs"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">NW</span>
+        <div>
+          <p class="kicker">NEXUS / LOCAL EXPERIMENT 01</p>
+          <h1>World Model Lab</h1>
+        </div>
+      </div>
+      <p class="boundary-note">
+        教学用 toy model / model-based planning 演示。不是神经世界模型，也不代表通用智能或真实认知机制。
+      </p>
+    </header>
+
+    <section class="control-deck" aria-label="实验控制">
+      <div class="control-field scenario-field">
+        <label for="scenarioSelect">场景</label>
+        <select id="scenarioSelect"></select>
+      </div>
+      <div class="control-field seed-field">
+        <label for="seedInput">Seed</label>
+        <input id="seedInput" type="number" min="0" max="2147483647" step="1" value="0">
+      </div>
+      <div class="control-field agent-field">
+        <label for="agentSelect">Agent</label>
+        <select id="agentSelect">
+          <option value="reactive">Reactive · 反应式</option>
+          <option value="memory" selected>Memory · 记忆型</option>
+          <option value="predictive">Predictive · 预测型</option>
+        </select>
+      </div>
+      <div class="transport" role="group" aria-label="回合控制">
+        <button id="stepButton" type="button">单步</button>
+        <button id="playButton" type="button" class="primary">播放</button>
+        <button id="resetButton" type="button">重置</button>
+      </div>
+      <div class="control-field speed-field">
+        <label for="speedInput">间隔 <output id="speedOutput">420 ms</output></label>
+        <input id="speedInput" type="range" min="120" max="1200" step="60" value="420">
+      </div>
+      <label class="observer-toggle">
+        <input id="observerToggle" type="checkbox">
+        <span>观察者全图</span>
+        <small>仅实验者查看，不进入 Agent 输入</small>
+      </label>
+      <div class="utility-actions">
+        <button id="batchButton" type="button">批量对照</button>
+        <button id="jsonButton" type="button">导出 JSON</button>
+        <button id="csvButton" type="button">导出 CSV</button>
+      </div>
+    </section>
+
+    <main class="lab-layout">
+      <section class="experiment-column" aria-labelledby="experimentHeading">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">LIVE FIELD / 16 × 12</p>
+            <h2 id="experimentHeading">Agent 信念地图</h2>
+          </div>
+          <div id="statusBadge" class="status-badge" data-status="running">RUNNING</div>
+        </div>
+
+        <div class="question-strip">
+          <span>本轮问题</span>
+          <p id="scenarioQuestion"></p>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas
+            id="worldCanvas"
+            width="768"
+            height="576"
+            role="img"
+            aria-label="世界网格，显示 Agent 已知区域、局部观察范围、计划路径和预测位置"
+          >
+            当前浏览器不支持 Canvas。
+          </canvas>
+          <div id="viewModeBadge" class="view-mode-badge">AGENT BELIEF</div>
+        </div>
+
+        <div class="legend" aria-label="图例">
+          <span><i class="swatch known"></i>已观察</span>
+          <span><i class="swatch unknown"></i>未知</span>
+          <span><i class="swatch wall"></i>墙体</span>
+          <span><i class="swatch plan"></i>计划路径</span>
+          <span><i class="swatch forecast"></i>预测占用</span>
+          <span><i class="swatch aperture"></i>5×5 视野</span>
+        </div>
+
+        <section class="metric-rack" aria-label="单局指标">
+          <div class="metric-cell">
+            <span>步数</span>
+            <strong id="metricSteps">0</strong>
+            <small id="metricLimit">上限 90</small>
+          </div>
+          <div class="metric-cell">
+            <span>探索覆盖</span>
+            <strong id="metricCoverage">0%</strong>
+            <small>可通行格</small>
+          </div>
+          <div class="metric-cell">
+            <span>预测样本</span>
+            <strong id="metricSamples">N/A</strong>
+            <small id="metricUpdates">模型更新 0</small>
+          </div>
+          <div class="metric-cell">
+            <span>预测准确率</span>
+            <strong id="metricAccuracy">N/A</strong>
+            <small>仅可核对预测</small>
+          </div>
+        </section>
+
+        <section class="log-panel" aria-labelledby="eventHeading">
+          <div class="panel-heading">
+            <div>
+              <p class="section-index">TRACE</p>
+              <h2 id="eventHeading">事件日志</h2>
+            </div>
+            <span id="eventCount" class="count-chip">0 EVENTS</span>
+          </div>
+          <div class="table-scroll">
+            <table class="event-table">
+              <thead>
+                <tr>
+                  <th scope="col">步</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">事件</th>
+                </tr>
+              </thead>
+              <tbody id="eventBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="batch-panel" aria-labelledby="batchHeading">
+          <div class="panel-heading">
+            <div>
+              <p class="section-index">CONTROL RUN</p>
+              <h2 id="batchHeading">同场景 / 同 seed 集对照</h2>
+            </div>
+            <span id="batchCount" class="count-chip">未运行</span>
+          </div>
+          <div class="table-scroll">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col">样本</th>
+                  <th scope="col">成功率</th>
+                  <th scope="col">碰撞率</th>
+                  <th scope="col">平均步数</th>
+                  <th scope="col">平均覆盖</th>
+                  <th scope="col">预测准确率</th>
+                </tr>
+              </thead>
+              <tbody id="batchBody">
+                <tr>
+                  <td colspan="7" class="empty-cell">运行批量对照后显示统计。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <aside class="inspector" aria-label="Agent 内部状态">
+        <section class="observation-panel" aria-labelledby="observationHeading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-index">OBSERVATION</p>
+              <h2 id="observationHeading">局部观察</h2>
+            </div>
+            <span class="coordinate-chip" id="agentCoordinate">x0 / y0</span>
+          </div>
+          <div id="observationGrid" class="observation-grid" role="table" aria-label="5乘5局部观察"></div>
+          <p class="observation-note">半径 2 的 Chebyshev 视野；视野外保持 unknown。</p>
+        </section>
+
+        <section class="agent-panel" aria-labelledby="agentHeading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-index">POLICY STATE</p>
+              <h2 id="agentHeading">决策状态</h2>
+            </div>
+            <span id="agentKindBadge" class="agent-badge">MEMORY</span>
+          </div>
+          <p id="agentReason" class="decision-copy">等待第一回合观察。</p>
+          <div class="progress-line">
+            <span>记忆覆盖</span>
+            <div class="progress-track"><i id="memoryProgress"></i></div>
+            <output id="memoryProgressValue">N/A</output>
+          </div>
+          <dl class="state-list">
+            <div><dt>计划</dt><dd id="planSummary">无</dd></div>
+            <div><dt>前沿目的地</dt><dd id="planDestination">—</dd></div>
+            <div><dt>转移样本</dt><dd id="transitionCount">N/A</dd></div>
+          </dl>
+        </section>
+
+        <section class="prediction-panel" aria-labelledby="predictionHeading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-index">SHORT HORIZON</p>
+              <h2 id="predictionHeading">未来占用</h2>
+            </div>
+            <span id="forecastBadge" class="count-chip">UNKNOWN</span>
+          </div>
+          <ol id="forecastList" class="forecast-list">
+            <li class="empty-forecast">尚无连续转移样本。</li>
+          </ol>
+          <div id="lastComparison" class="comparison-box">
+            预测误差：尚无可核对结果。
+          </div>
+        </section>
+
+        <section class="hypothesis-panel" aria-labelledby="hypothesisHeading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-index">LOCAL NOTE</p>
+              <h2 id="hypothesisHeading">当前假设</h2>
+            </div>
+          </div>
+          <label for="hypothesisInput" class="sr-only">实验前假设</label>
+          <textarea id="hypothesisInput" rows="4" placeholder="记录本轮预期；仅保留在当前页面并随 JSON 手动导出。"></textarea>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>所有地图、观察与指标均在本页本地计算。刷新页面会清空当前记录。</p>
+      <p id="liveStatus" aria-live="polite">实验已就绪。</p>
+    </footer>
+  </body>
+</html>
