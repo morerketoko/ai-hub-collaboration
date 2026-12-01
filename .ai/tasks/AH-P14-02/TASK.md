@@ -44,14 +44,18 @@ acceptance:
   - "AC-7 公开交付脱敏；本地精确路径与完整命令输出仅留本地，不同步"
   - "AC-8 结果明确区分已证实、推断、未知；若没有安全且官方支持的路径，提出最小用户决策点，不擅自采用 junction/symlink"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/AH-P14-02
 issue: none
 claimed_by: dsh
 claimed_at: "2026-12-01T00:05:53-06:00"
-updated_at: "2026-12-01T00:07:55-06:00"
+artifact_sha: 73afbcb1faf7f024622d4261586e6008d5814b52
+receipt_sha: 0e7bee0603fefe27179e520c4f918d65631fe2e9
+head_sha: 73afbcb1faf7f024622d4261586e6008d5814b52
+updated_at: "2026-12-01T14:43:37+08:00"
 ---
+
 
 
 
@@ -83,3 +87,4 @@ AH-P14-01 已完成只读盘点并由上游 ACCEPTED/PARTIAL。当前最大候�
 只提交本任务允许路径中的脱敏摘要和日志。任何真实路径、原始进程命令行、日志正文、Cookie/Token、私人会话内容均不得进入远端。按 CHECKPOINT 协议完成预检、历史扫描、推送 URL 校验、显式暂存、提交、推送与 ls-remote 回读。执行报告不得把只读复核写成迁移完成。
 | 2026-12-01 00:05 | CLAIMED | dsh |  |
 | 2026-12-01 00:07 | RUNNING | dsh |  |
+| 2026-12-01 14:43 | SUBMITTED | dsh |  |
