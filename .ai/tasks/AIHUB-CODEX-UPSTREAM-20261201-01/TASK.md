@@ -4,20 +4,15 @@ issuer: chatgpt
 executor: codex
 objective: "在 AI Workflow / AI-Hub 项目中正式赋予 Codex 共同上游技术负责人权限，并将用户完整的项目级需求、协作理念、角色分工、工作流程、GitHub/隐私边界和当前状态交付给 Codex；由 Codex 独立审查并在任务分支内更新必要项目约定。"
 base_commit: 0c803610e3194ab359fa7877750206950064fba0
-execution_mode: B
-authorization: SCOPED_WRITE
-sync_mode: CHECKPOINT
-status: PENDING
-context_file: .ai/tasks/AIHUB-CODEX-UPSTREAM-20261201-01/CONTEXT_BRIEF.md
 allowed_scope:
-  - ".ai/tasks/AIHUB-CODEX-UPSTREAM-20261201-01/"
-  - ".ai/PROJECT.md"
-  - ".ai/DECISIONS.md"
-  - ".ai/STATE.md"
-  - "HANDOFF.md"
-  - "README.md"
-  - "AGENTS.md"
-  - "docs/collab/"
+  - .ai/tasks/AIHUB-CODEX-UPSTREAM-20261201-01/
+  - .ai/PROJECT.md
+  - .ai/DECISIONS.md
+  - .ai/STATE.md
+  - HANDOFF.md
+  - README.md
+  - AGENTS.md
+  - docs/collab/
 forbidden_scope:
   - "不得修改 main、合并分支、强推、修改仓库可见性、权限、保护规则或 Secrets"
   - "不得扩大 .ai/upload-scope.txt 全局白名单；本任务只按任务级 allowed_scope 操作"
@@ -43,12 +38,14 @@ acceptance:
   - "AC-7 优先复用现有协议、Skills、taskctl、github-checkpoint-sync 和 Skills Registry，不重复建设"
   - "AC-8 只改 allowed_scope 文件，Diff 经审查；提交前检查敏感信息；只推本任务分支并回读 SHA，main 保持不变"
   - "AC-9 给用户一个简洁的 Codex 领取指令；Codex 领取后可直接读取本任务全部上下文，无需用户再搬运长篇需求"
-stop_conditions:
-  - "发现现有协议与本 brief 有实质冲突且无法在任务范围内兼容时，先写证据与建议，不擅自修改全局权限"
-  - "需要修改 main、仓库设置、全局上传白名单、私有知识仓库或私人数据通道时，停止并交由用户决定"
-  - "发现上下文 brief 中的用户决策与当前有效指令冲突时，以当前有效指令为准并记录"
+sync_mode: CHECKPOINT
+status: CLAIMED
 branch: task/AIHUB-CODEX-UPSTREAM-20261201-01
+claimed_by: codex
+claimed_at: "2026-12-01T18:56:20+08:00"
+updated_at: "2026-12-01T18:56:20+08:00"
 ---
+
 
 # AIHUB-CODEX-UPSTREAM-20261201-01 — Codex 共同上游权限与项目交接
 
@@ -138,3 +135,4 @@ Codex 可提出更好的设计，但必须区分：
 - 仍需用户决定的问题。
 
 本任务目标是让 Codex 真正成为能独立思考和推进工作的共同上游，而不是给它贴一个新标签。请以最小必要变更建立可执行的角色约定。
+| 2026-12-01 18:56 | CLAIMED | codex |  |
