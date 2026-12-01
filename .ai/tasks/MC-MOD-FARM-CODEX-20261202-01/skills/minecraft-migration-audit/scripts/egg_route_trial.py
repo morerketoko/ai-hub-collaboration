@@ -19,12 +19,15 @@ def trial(args, egg):
         if world.resolve().parent != server:
             raise ValueError('Unsafe world path')
         shutil.copytree(args.baseline, world, dirs_exist_ok=True)
-        process = subprocess.Popen([args.java, '-Xms512M', '-Xmx4G', '-XX:ActiveProcessorCount=4', '@libraries/net/neoforged/neoforge/21.1.267/win_args.txt', '--nogui', '--world', world.name], cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace')
-        lines = queue.Queue()
-        def drain():
-            for line in process.stdout:
-                lines.put(line)
-        threading.Thread(target=drain, daemon=True).start()
+        def boot():
+            child = subprocess.Popen([args.java, '-Xms512M', '-Xmx4G', '-XX:ActiveProcessorCount=4', '@libraries/net/neoforged/neoforge/21.1.267/win_args.txt', '--nogui', '--world', world.name], cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace')
+            output = queue.Queue()
+            def drain():
+                for line in child.stdout:
+                    output.put(line)
+            threading.Thread(target=drain, daemon=True).start()
+            return child, output
+        process, lines = boot()
         def send(command):
             process.stdin.write(command + '\n')
             process.stdin.flush()
@@ -52,9 +55,12 @@ def trial(args, egg):
             exit_command('execute '+test+' run say EXIT_CHECK_OK')
             wait('EXIT_CHECK_OK', 10)
         def read_bins():
+            bins = []
             for side in (-1, 1):
                 exit_command(f'data get block ~2 ~-27 ~{side} Items')
-                print('exit bin', side, wait('following block data:', 10), flush=True)
+                bins.append(wait('following block data:', 10))
+            print('exit bins', bins, flush=True)
+            return bins
         def read():
             counts = {}
             for tag in ('all', 'pc_east', 'pc_gate', 'pc_exit'):
@@ -105,6 +111,14 @@ def trial(args, egg):
                 here(f'setblock ~8 ~{height-1} ~-1 nether_bricks')
             if egg:
                 here(f'setblock ~8 ~{height} ~-1 turtle_egg')
+            if getattr(args, 'shield', False):
+                if height != 0:
+                    raise ValueError('Shield layout needs low egg height')
+                for dx, dz in ((7,-1),(9,-1),(8,-2)):
+                    here(f'fill ~{dx} ~ ~{dz} ~{dx} ~2 ~{dz} glass')
+                here('setblock ~8 ~3 ~-1 glass')
+                here('setblock ~8 ~ ~ glass')
+                verify('if block ~8 ~1 ~ obsidian if block ~8 ~2 ~ nether_portal if block ~8 ~3 ~-1 glass')
             verify(f'if block ~8 ~2 ~ nether_portal if block ~8 ~{height} ~-1 ' + ('turtle_egg' if egg else 'air') + f' if block ~8 ~{height+1} ~-1 air if block ~8 ~{height+2} ~-1 air')
             before = read()
             if before != {'all':[41,0], 'pc_east':[0,0], 'pc_gate':[0,0], 'pc_exit':[0,0]}:
@@ -129,7 +143,21 @@ def trial(args, egg):
                 send('tick sprint 600')
                 wait('Sprint completed')
                 print('post-settle', read(), flush=True)
-                read_bins()
+                saved_bins = read_bins()
+                if getattr(args, 'restart', False):
+                    send('save-all flush')
+                    wait('Saved the game')
+                    send('stop')
+                    if process.wait(timeout=90) != 0:
+                        raise RuntimeError('Unclean checkpoint exit')
+                    process, lines = boot()
+                    wait('Done (')
+                    send('tick freeze')
+                    if read_bins() != saved_bins:
+                        raise ValueError('Runtime inventories differ after restart')
+                    here(f'execute store success score egg_left pw if block ~8 ~{height} ~-1 turtle_egg')
+                    send('scoreboard players get egg_left pw')
+                    print('restart egg', wait('egg_left has', 10), 'inventories matched', flush=True)
         finally:
             if process.poll() is None:
                 send('stop')
@@ -145,6 +173,8 @@ if __name__ == '__main__':
     parser.add_argument('--egg-height', type=int, choices=(0, 2), default=2)
     parser.add_argument('--observe', action='store_true', help='Requires the optional TEST observer mod')
     parser.add_argument('--collector', action='store_true', help='Build paired drop shafts and empty collector bins only in the runtime copy')
+    parser.add_argument('--shield', action='store_true', help='Enclose low lure in a glass pocket without filling its required headroom')
+    parser.add_argument('--restart', action='store_true', help='Compare collector inventories after restarting the same copy')
     for dimension in ('nether', 'overworld'):
         parser.add_argument('--'+dimension, nargs=3, type=int, required=True)
     args = parser.parse_args()
