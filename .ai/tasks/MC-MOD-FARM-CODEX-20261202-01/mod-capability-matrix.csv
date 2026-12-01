@@ -62,7 +62,7 @@
 61,sodium,已迁移,sodium,已检出,未取得专项实测证据,对照相同渲染设置下的帧时间与可见方块
 62,sodium-extra,已迁移,sodium_extra,已检出,未取得专项实测证据,切换一个扩展渲染选项并验证生效
 63,spark,已迁移,spark,已检出,未取得专项实测证据,对测试世界进行本地短时采样且不上传
-64,spikyspikes,已迁移,spikyspikes,已检出,未取得专项实测证据,在隔离副本验证尖刺伤害与掉落收集
+64,spikyspikes,已迁移,spikyspikes,已检出,有限实测：3只自然骷髅接触尖刺且线路收到骨箭,尚未按个体实测伤害或归因掉落
 65,subsidy,未迁移,,未指定,未取得专项实测证据,按源补贴规则核对领取和防重复领取
 66,supermartijn642configlib,已迁移,supermartijn642configlib,已检出,未取得专项实测证据,用依赖模组保存并重载一项配置
 67,supermartijn642corelib,已迁移,supermartijn642corelib,已检出,未取得专项实测证据,使用依赖方块交互并验证保存
