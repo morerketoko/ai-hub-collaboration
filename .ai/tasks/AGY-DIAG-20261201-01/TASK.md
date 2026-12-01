@@ -9,7 +9,7 @@ context_refs:
   - "https://github.com/lingye121/antigravity-cli-diagnostics/blob/6c99f91844e0cb5505e217d6402994c2af6f0a81/README.md"
   - "https://github.com/lingye121/antigravity-cli-diagnostics/blob/6c99f91844e0cb5505e217d6402994c2af6f0a81/DIAGNOSTICS.md"
   - "https://github.com/lingye121/antigravity-cli-diagnostics/blob/6c99f91844e0cb5505e217d6402994c2af6f0a81/patch_agy.py"
-  - "https://github.com/lingye121/ai-hub-collaboration/blob/0c803610e3194ab359fa7877750206950064fba0/.ai/PROJECT.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/0c803610e3194ab359fa7877750206950064fba0/.ai/PROJECT.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/737a2ad1a8d758a1c2fabbd1754016f7615d1f1f/docs/collab/COLLAB_PROTOCOL_v1.2.md"
 allowed_scope:
   - tools/agy-diagnostics/
