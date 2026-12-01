@@ -10,8 +10,8 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/d1ec1dde456559dd7f20460ee625d8583856b584/.ai/tasks/AH-SKILLS-THEME-20261201/REPORT.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/b5a725ac78463d68c1ac39284203489bd70f7936/.ai/tasks/AH-SR-02/skills-inventory.json"
 allowed_scope:
-  - ".ai/tasks/NEXUS-WML-20261202-01/"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/NEXUS-WML-20261202-01/
+  - .ai/tasks/index.json
 forbidden_scope:
   - "main、其他任务分支、既有任务成果；禁止合并、强推、覆盖或删除其他分支"
   - "真实 Obsidian Vault、Knowledge Atlas 私有仓库、私人笔记/文件/会话、用户目录及任何本机私人数据"
@@ -20,18 +20,18 @@ forbidden_scope:
   - "将真实路径、用户名、凭据、Cookie、Token、私人数据或原始敏感日志写入公开仓库"
 depends_on: []
 deliverables:
-  - ".ai/tasks/NEXUS-WML-20261202-01/TASK.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/DESIGN.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/RESEARCH-NOTES.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/TEST-PLAN.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/prototype/index.html"
-  - ".ai/tasks/NEXUS-WML-20261202-01/prototype/styles.css"
-  - ".ai/tasks/NEXUS-WML-20261202-01/prototype/src/"
-  - ".ai/tasks/NEXUS-WML-20261202-01/prototype/tests/"
-  - ".ai/tasks/NEXUS-WML-20261202-01/README.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/REPORT.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/RECEIPT.md"
-  - ".ai/tasks/NEXUS-WML-20261202-01/validation.log"
+  - .ai/tasks/NEXUS-WML-20261202-01/TASK.md
+  - .ai/tasks/NEXUS-WML-20261202-01/DESIGN.md
+  - .ai/tasks/NEXUS-WML-20261202-01/RESEARCH-NOTES.md
+  - .ai/tasks/NEXUS-WML-20261202-01/TEST-PLAN.md
+  - .ai/tasks/NEXUS-WML-20261202-01/prototype/index.html
+  - .ai/tasks/NEXUS-WML-20261202-01/prototype/styles.css
+  - .ai/tasks/NEXUS-WML-20261202-01/prototype/src/
+  - .ai/tasks/NEXUS-WML-20261202-01/prototype/tests/
+  - .ai/tasks/NEXUS-WML-20261202-01/README.md
+  - .ai/tasks/NEXUS-WML-20261202-01/REPORT.md
+  - .ai/tasks/NEXUS-WML-20261202-01/RECEIPT.md
+  - .ai/tasks/NEXUS-WML-20261202-01/validation.log
 acceptance:
   - "AC-0 领取前只做零费用运行时自检；Codex CLI/当前执行会话不可用时立即 BLOCKED，不修复启动配置、不改主题、不绕过门禁"
   - "AC-1 原型在本地浏览器运行，无需登录、网络、付费 API、构建工具或第三方依赖；所有资源本地提供"
@@ -45,11 +45,14 @@ acceptance:
   - "AC-9 交付说明明确这是教学用 toy model / model-based planning 演示，不声称代表通用 AI 世界模型、真实认知机制或普遍实验结论"
   - "AC-10 仅在本任务分支提交；完成 precheck、未推送历史扫描、唯一 push URL 核验、固定 SHA 与远端回读；main 与其他任务分支保持不变"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 branch: task/NEXUS-WML-20261202-01
 issue: none
-updated_at: "2026-12-02T01:15:00+08:00"
+claimed_by: codex
+claimed_at: "2026-12-02T01:37:10+08:00"
+updated_at: "2026-12-02T01:37:10+08:00"
 ---
+
 
 # NEXUS-WML-20261202-01 · NEXUS World Model Lab
 
@@ -73,3 +76,4 @@ updated_at: "2026-12-02T01:15:00+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-12-02 01:15 | PENDING | chatgpt | 已发布固定基线任务包，等待 Codex 领取 |
+| 2026-12-02 01:37 | CLAIMED | codex |  |
