@@ -1,6 +1,7 @@
 """Create a new offline TEST copy; never edit an existing destination."""
 import argparse
 import copy
+import gzip
 import io
 import json
 import math
@@ -40,6 +41,11 @@ def main():
     groups = defaultdict(dict)
     birds = {}
     with zipfile.ZipFile(args.source_zip) as archive:
+        levels = [name for name in archive.namelist() if name.split('/')[-1] == 'level.dat']
+        if len(levels) != 1:
+            raise ValueError('Ambiguous source world settings')
+        source_level = nbt.File.parse(io.BytesIO(gzip.decompress(archive.read(levels[0]))))
+        source_cramming = int(source_level['Data']['game_rules']['minecraft:max_entity_cramming'])
         for rx in range(xmin // 512, xmax // 512 + 1):
             for rz in range(zmin // 512, zmax // 512 + 1):
                 name = f'r.{rx}.{rz}.mca'
@@ -71,6 +77,11 @@ def main():
                 raise ValueError('Existing source UUID in baseline')
     target_version = nbt.load(baseline / 'level.dat')['Data']['DataVersion']
     shutil.copytree(baseline, dest)
+    target_level = nbt.load(dest / 'level.dat')
+    target_level['Data']['GameRules']['maxEntityCramming'] = nbt.String(str(source_cramming))
+    target_level.save()
+    if int(nbt.load(dest / 'level.dat')['Data']['GameRules']['maxEntityCramming']) != source_cramming:
+        raise ValueError('Cramming rule readback mismatch')
     for name, slots in groups.items():
         region = dest / 'entities' / name
         data = bytearray(region.read_bytes())
