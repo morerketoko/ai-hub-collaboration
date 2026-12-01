@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-01T05:38:38Z",
+  "root": ".ai/tasks",
+  "count": 1,
+  "by_status": {
+    "REVIEWING": 0,
+    "SUBMITTED": 0,
+    "BLOCKED": 0,
+    "CHANGES_REQUESTED": 0,
+    "ACCEPTED": 0,
+    "PENDING": 1,
+    "RUNNING": 0,
+    "CLAIMED": 0
+  },
+  "tasks": [
+    {
+      "task_id": "AGY-DIAG-20261201-01",
+      "status": "PENDING",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "base": "0c803610e3194ab359fa7877750206950064fba0",
+      "branch": "task/AGY-DIAG-20261201-01",
+      "updated": "2026-12-01T05:38:38Z"
+    }
+  ]
+}
