@@ -52,9 +52,9 @@ claimed_by: doubao
 claimed_at: "2026-12-01T13:46:56+08:00"
 artifact_sha: 27e966f7d3c540bfe0c579ebee79a59447a43817
 head_sha: 27e966f7d3c540bfe0c579ebee79a59447a43817
-receipt_sha: 6570c55c05693e8bb31f749c70d85989ea109df8
-remote_head_sha: 6570c55c05693e8bb31f749c70d85989ea109df8
-updated_at: "2026-12-01T14:14:00+08:00"
+receipt_sha: 9303de464271142d072005b9da5fb55840f7d8b3
+remote_head_sha: 9303de464271142d072005b9da5fb55840f7d8b3
+updated_at: "2026-12-01T00:14:36+08:00"
 ---
 
 # AGY-DIAG-20261201-01 — 豆包执行任务
