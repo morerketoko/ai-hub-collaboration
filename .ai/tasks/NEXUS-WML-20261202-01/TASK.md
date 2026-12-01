@@ -45,13 +45,19 @@ acceptance:
   - "AC-9 交付说明明确这是教学用 toy model / model-based planning 演示，不声称代表通用 AI 世界模型、真实认知机制或普遍实验结论"
   - "AC-10 仅在本任务分支提交；完成 precheck、未推送历史扫描、唯一 push URL 核验、固定 SHA 与远端回读；main 与其他任务分支保持不变"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PASS
 branch: task/NEXUS-WML-20261202-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-02T01:37:10+08:00"
-updated_at: "2026-12-02T01:38:05+08:00"
+artifact_sha: 6932c7421ba8575307dbc4a3840cd94b871e968e
+receipt_sha: a207acb7535a8276116f5722413ed3e0ccc76242
+remote_head_sha: fa9f045442c56fb67a5c237abefa2d0226b55f43
+head_sha: 6932c7421ba8575307dbc4a3840cd94b871e968e
+updated_at: "2026-12-02T02:05:38+08:00"
 ---
+
 
 
 
@@ -79,3 +85,4 @@ updated_at: "2026-12-02T01:38:05+08:00"
 | 2026-12-02 01:15 | PENDING | chatgpt | 已发布固定基线任务包，等待 Codex 领取 |
 | 2026-12-02 01:37 | CLAIMED | codex |  |
 | 2026-12-02 01:38 | RUNNING | codex |  |
+| 2026-12-02 02:05 | SUBMITTED | codex | PASS: 18/18 tests, browser and export smoke complete |

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-02T02:05:49+08:00",
+  "root": ".ai/tasks",
+  "count": 1,
+  "by_status": {
+    "SUBMITTED": 1,
+    "REVIEWING": 0,
+    "PENDING": 0,
+    "BLOCKED": 0,
+    "RUNNING": 0,
+    "CHANGES_REQUESTED": 0,
+    "ACCEPTED": 0,
+    "CLAIMED": 0
+  },
+  "tasks": [
+    {
+      "task_id": "NEXUS-WML-20261202-01",
+      "status": "SUBMITTED",
+      "result": "PASS",
+      "issuer": "chatgpt",
+      "executor": "codex",
+      "claimed_by": "codex",
+      "base": "0c803610e3194ab359fa7877750206950064fba0",
+      "branch": "task/NEXUS-WML-20261202-01",
+      "artifact_sha": "6932c7421ba8575307dbc4a3840cd94b871e968e",
+      "receipt_sha": "a207acb7535a8276116f5722413ed3e0ccc76242",
+      "updated": "2026-12-02T02:05:38+08:00"
+    }
+  ]
+}
