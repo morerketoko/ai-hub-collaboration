@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-01T15:00:00+08:00",
+  "root": ".ai/tasks",
+  "count": 1,
+  "by_status": {
+    "REVIEWING": 0,
+    "SUBMITTED": 0,
+    "BLOCKED": 0,
+    "CHANGES_REQUESTED": 0,
+    "ACCEPTED": 0,
+    "PENDING": 1,
+    "RUNNING": 0,
+    "CLAIMED": 0
+  },
+  "tasks": [
+    {
+      "task_id": "AIHUB-CODEX-UPSTREAM-20261201-01",
+      "status": "PENDING",
+      "issuer": "chatgpt",
+      "executor": "codex",
+      "base": "0c803610e3194ab359fa7877750206950064fba0",
+      "branch": "task/AIHUB-CODEX-UPSTREAM-20261201-01",
+      "sync_mode": "CHECKPOINT",
+      "updated": "2026-12-01T15:00:00+08:00"
+    }
+  ]
+}
