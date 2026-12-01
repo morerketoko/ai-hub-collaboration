@@ -22,19 +22,20 @@ acceptance:
   - "四农场逐块和关键实体比对，94条指令逐槽核验、实际产出及重启持久性"
   - "形成可复用Skill和回退说明；正式切换须另行核准，独立人工验收"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 result: 
 branch: task/MC-MOD-FARM-CODEX-20261202-01
 issue: none
 supersedes: 
-claimed_by: 
-claimed_at: 
+claimed_by: codex
+claimed_at: "2026-12-02T01:40:46+08:00"
 artifact_sha: 
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-12-02T01:40:24+08:00"
+updated_at: "2026-12-02T01:40:46+08:00"
 ---
+
 
 # MC-MOD-FARM-CODEX-20261202-01 · 用户委托 Codex 代行上游签发；独立 TEST 完成全量模组与农场迁移，禁止自验收
 
@@ -63,3 +64,4 @@ updated_at: "2026-12-02T01:40:24+08:00"
 
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
+| 2026-12-02 01:40 | CLAIMED | codex |  |

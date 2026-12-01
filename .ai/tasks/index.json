@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-02T01:40:24+08:00",
+  "generated_at": "2026-12-02T01:40:47+08:00",
   "root": ".ai/tasks",
   "count": 3,
   "by_status": {
-    "REVIEWING": 0,
     "RUNNING": 0,
-    "CLAIMED": 0,
-    "ACCEPTED": 2,
+    "REVIEWING": 0,
+    "CLAIMED": 1,
+    "PENDING": 0,
     "CHANGES_REQUESTED": 0,
-    "SUBMITTED": 0,
-    "PENDING": 1,
-    "BLOCKED": 0
+    "ACCEPTED": 2,
+    "BLOCKED": 0,
+    "SUBMITTED": 0
   },
   "tasks": [
     {
@@ -42,16 +42,16 @@
     },
     {
       "task_id": "MC-MOD-FARM-CODEX-20261202-01",
-      "status": "PENDING",
+      "status": "CLAIMED",
       "result": "",
       "issuer": "user",
       "executor": "codex",
-      "claimed_by": "",
+      "claimed_by": "codex",
       "base": "534a9a024360ebd6c9bf5dc6e8651ca65d46270c",
       "branch": "task/MC-MOD-FARM-CODEX-20261202-01",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2026-12-02T01:40:24+08:00"
+      "updated": "2026-12-02T01:40:46+08:00"
     }
   ]
 }
