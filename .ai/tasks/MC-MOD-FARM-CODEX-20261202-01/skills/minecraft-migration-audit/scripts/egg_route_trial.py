@@ -46,6 +46,15 @@ def trial(args, egg):
         def verify(test):
             here('execute ' + test + ' run say ROUTE_BLOCK_OK')
             wait('ROUTE_BLOCK_OK', 10)
+        def exit_command(command):
+            here(command, 'overworld')
+        def exit_check(test):
+            exit_command('execute '+test+' run say EXIT_CHECK_OK')
+            wait('EXIT_CHECK_OK', 10)
+        def read_bins():
+            for side in (-1, 1):
+                exit_command(f'data get block ~2 ~-27 ~{side} Items')
+                print('exit bin', side, wait('following block data:', 10), flush=True)
         def read():
             counts = {}
             for tag in ('all', 'pc_east', 'pc_gate', 'pc_exit'):
@@ -64,6 +73,25 @@ def trial(args, egg):
             time.sleep(3)
             send('tick freeze')
             send('gamerule mobGriefing true')
+            if getattr(args, 'collector', False):
+                exit_check('if block ~ ~ ~ nether_portal if block ~1 ~ ~ nether_portal')
+                for side in (-1, 1):
+                    exit_command(f'fill ~-1 ~-26 ~{side} ~2 ~2 ~{side} air')
+                    for wall in (-2, 3):
+                        exit_command(f'fill ~{wall} ~-26 ~{side} ~{wall} ~2 ~{side} stone')
+                    exit_command(f'fill ~-1 ~-26 ~{side*2} ~2 ~2 ~{side*2} stone')
+                    exit_command(f'fill ~-1 ~-27 ~{side} ~1 ~-27 ~{side} hopper[facing=east]')
+                    exit_command(f'setblock ~2 ~-27 ~{side} barrel')
+                    exit_command(f'setblock ~2 ~-26 ~{side} hopper[facing=down]')
+                    for dx in (0, 1):
+                        exit_command(f'setblock ~{dx} ~-1 ~{side} oak_trapdoor[open=true,facing={"south" if side == 1 else "north"}]')
+                    exit_check(f'if block ~2 ~-27 ~{side} barrel unless data block ~2 ~-27 ~{side} Items[0]')
+                exit_command('fill ~-1 ~-26 ~ ~2 ~-2 ~ stone')
+                exit_check('if block ~ ~ ~ nether_portal if block ~1 ~ ~ nether_portal')
+                exit_command('kill @e[type=item,distance=..36]')
+                exit_check('unless entity @e[type=item,distance=..36]')
+                for side in (-1, 1):
+                    exit_check(f'unless data block ~2 ~-27 ~{side} Items[0]')
             verify('if block ~ ~ ~ minecraft:spawner if block ~8 ~2 ~ minecraft:nether_portal')
             for dx, dy in ((2,-1),(3,0),(4,1),(5,1),(6,2),(7,2),(8,2)):
                 here(f'fill ~{dx} ~{dy} ~1 ~{dx} ~{dy+2} ~1 air')
@@ -96,6 +124,12 @@ def trial(args, egg):
             here(f'execute store success score egg_left pw if block ~8 ~{height} ~-1 turtle_egg')
             send('scoreboard players get egg_left pw')
             print('egg remaining', wait('egg_left has', 10), flush=True)
+            if getattr(args, 'collector', False):
+                read_bins()
+                send('tick sprint 600')
+                wait('Sprint completed')
+                print('post-settle', read(), flush=True)
+                read_bins()
         finally:
             if process.poll() is None:
                 send('stop')
@@ -110,6 +144,7 @@ if __name__ == '__main__':
     parser.add_argument('java', type=Path)
     parser.add_argument('--egg-height', type=int, choices=(0, 2), default=2)
     parser.add_argument('--observe', action='store_true', help='Requires the optional TEST observer mod')
+    parser.add_argument('--collector', action='store_true', help='Build paired drop shafts and empty collector bins only in the runtime copy')
     for dimension in ('nether', 'overworld'):
         parser.add_argument('--'+dimension, nargs=3, type=int, required=True)
     args = parser.parse_args()
