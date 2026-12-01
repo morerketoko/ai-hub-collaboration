@@ -64,8 +64,8 @@
 63,spark,已迁移,spark,已检出,同版模组在隔离世界本地短时采样；离线验证主线程调用树及计时数据,本地采样专项通过；不是完整模组环境性能基准
 64,spikyspikes,已迁移,spikyspikes,已检出,三对隔离骷髅逐只对照：铁刺组掉血后全部死亡且有骨箭；无刺组全员满血,铁刺伤害与普通掉落已验证；自然线路收集另见报告
 65,subsidy,未迁移,,未指定,未取得专项实测证据,按源补贴规则核对领取和防重复领取
-66,supermartijn642configlib,已迁移,supermartijn642configlib,已检出,未取得专项实测证据,用依赖模组保存并重载一项配置
-67,supermartijn642corelib,已迁移,supermartijn642corelib,已检出,未取得专项实测证据,使用依赖方块交互并验证保存
+66,supermartijn642configlib,已迁移,supermartijn642configlib,已检出,Trash Cans 配置项三次开服由运行中消费者读回 true→false→true,配置加载与恢复通过；未测客户端取回界面
+67,supermartijn642corelib,已迁移,supermartijn642corelib,已检出,漏斗实际送入垃圾桶 5 张纸；方块实体删除记录连续两次重启仍为 5 张,依赖方块自动交互与保存通过；不覆盖其他库接口
 68,taxfreelevels,已迁移,taxfreelevels,已检出,未取得专项实测证据,对照同一铁砧操作的经验消耗
 69,threadtweak,按策略不迁移,,未指定,未取得专项实测证据,验证源线程策略和目标实际调度差异
 70,toms_storage,已迁移,toms_storage,已检出,原终端可取还弓；同一路径从远端普通箱实取标记物7个，未适配钻石箱不显示；专用适配后，槽57可取出7个；容量对照中回存3个，原槽7变10，另90槽不变。,从终端提取再存入物品并核对远端库存
