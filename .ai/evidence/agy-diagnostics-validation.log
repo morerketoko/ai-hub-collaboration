@@ -1,0 +1,76 @@
+# AGY-DIAG-20261201-01 验证证据（脱敏）
+# 采集时间：2026-11-30T23:52:16-06:00（宿主时钟偏移；仓库时间戳统一 +08:00）
+# 说明：命令均为本机实际执行；路径中的用户目录/用户名/主机名/IP/代理地址已在写入前替换。
+# 环境：Windows 11 10.0.26200 x64 | pwsh 7.6.4 | Windows PowerShell 5.1.26100.8875
+[1 语法解析]
+$ Parser::ParseFile x2
+--- output ---
+agy-diagnostics.ps1 parse_errors=0; run-tests.ps1 parse_errors=0
+--- exit: 0 ---
+
+[2 测试 pwsh 7.6.4]
+$ pwsh -NoProfile -File tools/agy-diagnostics/tests/run-tests.ps1
+--- output ---
+PASS  T1 模板配置通过校验  (exit=0)
+PASS  T2 禁止字段被拒绝  (exit=2)
+PASS  T3 脚本不含禁用命令/敏感读取  (hits=)
+PASS  T4 模拟 CLI 存在时识别并计算哈希  (exit=0 sha_match=True)
+PASS  T5 报告已脱敏用户目录  (leak=False)
+PASS  T6 模拟 CLI 缺失时标 UNKNOWN  (exit=0)
+PASS  T7 代理变量存在性记录且值不外泄  (leak=False)
+PASS  T8 网络检查默认关闭  (exit=0)
+
+SUMMARY: pass=8 fail=0
+--- exit: 0 ---
+
+[3 测试 Windows PowerShell 5.1]
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/agy-diagnostics/tests/run-tests.ps1
+--- output ---
+PASS  T1 模板配置通过校验  (exit=0)
+PASS  T2 禁止字段被拒绝  (exit=2)
+PASS  T3 脚本不含禁用命令/敏感读取  (hits=)
+PASS  T4 模拟 CLI 存在时识别并计算哈希  (exit=0 sha_match=True)
+PASS  T5 报告已脱敏用户目录  (leak=False)
+PASS  T6 模拟 CLI 缺失时标 UNKNOWN  (exit=0)
+PASS  T7 代理变量存在性记录且值不外泄  (leak=False)
+PASS  T8 网络检查默认关闭  (exit=0)
+
+SUMMARY: pass=8 fail=0
+--- exit: 0 ---
+
+[4 本机只读运行（默认配置，网络关闭）]
+$ pwsh -File tools/agy-diagnostics/agy-diagnostics.ps1 -OutputDirectory <本地隔离目录>
+--- output ---
+RESULT: COMPLETED
+  host            OK
+  cli             UNKNOWN
+  file_integrity  UNKNOWN
+  proxy_env       OK
+  network         SKIP
+  output          E:\agy-diag-out\run-20261130-235243
+  unknown_items   2
+--- exit: 0 ---
+
+[5 本机只读运行（显式开启网络检查，白名单端点）]
+$ pwsh -File tools/agy-diagnostics/agy-diagnostics.ps1 -ConfigPath <临时配置: network.enabled=true> -OutputDirectory <本地隔离目录>
+--- output ---
+RESULT: COMPLETED
+  host            OK
+  cli             UNKNOWN
+  file_integrity  UNKNOWN
+  proxy_env       OK
+  network         OK
+  output          E:\agy-diag-out\run-20261130-235245
+  unknown_items   1
+--- exit: 0 ---
+
+[6 提交（artifact）]
+$ git commit
+--- output ---
+[task/AGY-DIAG-20261201-01 3721d95] feat(AGY-DIAG-20261201-01): add read-only agy diagnostics tool, config template and tests
+ 5 files changed, 1001 insertions(+)
+--- exit: 0 ---
+
+# 门禁结果（precheck / history-scan / push 回读）见 .ai/tasks/AGY-DIAG-20261201-01/RECEIPT.md
+
+# END OF EVIDENCE
