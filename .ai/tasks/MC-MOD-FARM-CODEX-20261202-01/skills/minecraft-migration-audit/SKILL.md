@@ -37,3 +37,5 @@ spark 本地采样：先以目标版本核对命令。此次 Windows TEST 用 sp
 围栏候选更新后须另存新版回退包。在未启动的恢复目录运行 scripts/chicken_fence_boundary.py ARCHIVE BLUEPRINT RESTORED_WORLD，不传写入参数。分别核对边界完整状态、蓝图外围栏、锚点和整张蓝图的匹配数；库存全过不能替代地形核验。恢复入口是归档或 restored-world，不是注入缺槽的 fault-copy。
 
 验证满箱旁路时，先在停服恢复副本逐槽记录原箱及输入漏斗，冻结后仅占用确认空的方块并验证新接收容器为空。两次启动均等到服务端返回“Sprint completed”再刷盘停服；用逐槽读回证明原箱未动，按物品种类核对旁路库存。下接漏斗会抽取混合货物；不据此承诺主箱优先、过滤或自然增产。验证增产须另计植株、地面、运输和所有仓储的总量变化。
+
+近场随机刻可用 cane_trial/CaneClientTrial.java（位于 scripts 下）的临时客户端模组验证：只在独立完整 TEST 放置编译包，模组 ID 为 cane_client_trial。CANE_TRIAL_WORLD 指向该客户端 saves 内以 trial-cane- 开头的恢复副本，CANE_TRIAL_INPUT 为已核实的输入漏斗三维坐标（逗号分隔）。第一次 CANE_TRIAL_PREPARE=1 验空加旁路，重启同一副本时设为 0。两个窗口的前后均离线运行 observe_cane.py，比对站立株加储运与散落库存总数，并逐槽比较原满箱。切勿把新桶库存增长直接当作新长数量。结束时先断开客户端世界连接再退出，核对全维度已保存和进程正常结束；若超时强停，丢弃该次世界，不拿来证明持久性。此探针只用于浮空近场且安全的测试站位，不放入候选。
