@@ -20,6 +20,12 @@ def collect(folder):
         if depth > 5:
             raise ValueError('Unexpected jar nesting')
         names = set(archive.namelist())
+        if 'fabric.mod.json' in names:
+            fabric = json.loads(archive.read('fabric.mod.json'))
+            ids.add(fabric['id'])
+            for nested in fabric.get('jars', []):
+                with zipfile.ZipFile(io.BytesIO(archive.read(nested['file']))) as inner:
+                    inspect(inner, depth+1)
         for descriptor in ('META-INF/neoforge.mods.toml', 'META-INF/mods.toml'):
             if descriptor in names:
                 text = archive.read(descriptor).decode('utf-8-sig')
