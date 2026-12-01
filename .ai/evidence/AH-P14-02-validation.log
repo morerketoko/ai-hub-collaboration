@@ -1,0 +1,17 @@
+# AH-P14-02 validation log — READ-ONLY 证据链
+# 路径环境变量化；本机带绝对路径的原始输出在 F:\AI-Hub\reports\AH-P14-02-local-collect-A.txt（不入仓）
+[2026-12-01 机器本地] base: origin/task/AH-P14-02 @ 2b83ac1; HEAD == remote（claim 前核）
+[1] claim（-SyncVerified）: HEAD==refs/remotes/origin/task/AH-P14-02 校验 PASS → 提交 b9a5915 → push → ls-remote 回读 b9a5915be9f9580c88ed4a11b8623a57de70da58 ; EXIT 0
+[2] start: 依赖远端首查（AH-P14-01: ls-remote → refs/taskctl-dep fetch → 解析 ACCEPTED@319ca1c2, artifact ecf4c4dc480b7913801626327ed403cc2bbe0452）→ auto-commit 400e0df → push 回读 400e0df ; EXIT 0
+[3] collect-A（Get-Volume / Get-Disk / Get-AppxVolume / Get-AppxDefaultVolume / Get-AppxPackage / Doubao 进程参数 / mtime 采样）→ 唯一 Appx 卷=C; F NTFS Fixed; 落盘 EXIT 0
+[4] collect-A3（命令行引号感知重提）: 仅 PID 55392 携 --user-data-dir（默认路径）→ 无官方重定向证据 ; EXIT 0
+[5] 官方资料查证: MS Learn package-volumes 文档 + Move-AppxPackage（参数/卷语义/加密/PackageOffline/硬链接条款）抓取 ; MCP fetch EXIT 0
+[6] 豆包官方渠道检索（官网/帮助/商店页）: 无 data-dir 重定向文档 → AC-2 = UNKNOWN（按任务规则）
+[7] MSIX 字节探测: robocopy /L 对 %ProgramFiles%\WindowsApps → ACCESS DENIED（非管理员）；任务 STOP 条件禁止 UAC → 字节数维持基线值, 标 UNKNOWN ; RC=1
+[8] 只读复扫: reparse points (depth<=3) = 0；Doubao 进程 = 22；C 空闲 10,391,986,176 B ; EXIT 0（读后）
+[9] F 卷复核: Get-Volume → NTFS / Fixed / 645,606,141,952 B 总 / 271,398,080,512 B 空 ; EXIT 0
+    （注: Get-Disk 一行输出因本地执行端引号笔误丢弃，介质事实改由 collect-A disk0 记录 + Get-Volume 双证，不影响结论）
+[10] 前后对照（AC-6）: 读前=collect-A 采样, 读后=#8 复扫；被测区域无 reparse/结构变化, 仅确认活跃写入（log 区增长 415.7 MiB ≈/30h 为读窗口间自然增长）；未创建任何 junction/symlink；无注册表/环境变量/ACL 写入
+[11] 时钟异常注记: 任务链内两次 PowerShell 探测出现 -06:00（claim claimed_at）与 +08:00（本地 Get-Date）两种偏移，相差整 14h、为同一时刻 → 时区根因未查（只读范围外）; 全部 mtime 相对新度结论与该异常独立, 不受影响
+[12] gates: precheck PASS（提交前/推送前各一轮）；history-scan 推送前以 -AllowPath 复跑（基线 319ca1c2..HEAD）；push 仅限 task/AH-P14-02，URL 唯一且 fetch==push
+[13] 交付物: .ai/tasks/AH-P14-02/{INVENTORY-DELTA.md, RECEIPT.md} + .ai/reports/AH-P14-02.md + 本日志；共 4 文件, 均脱敏
