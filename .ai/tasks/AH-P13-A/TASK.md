@@ -36,19 +36,20 @@ acceptance:
   - "AC-7 负面验证错误角色、过期基线、并发领取、非快进、敏感历史、URL 不一致均安全停止"
   - "AC-8 脱敏交付、无覆盖、无 main 变更，实际测试证据和回滚说明"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
 result: PARTIAL
 branch: task/AH-P13-A
 issue: none
 supersedes: 
 claimed_by: codex
 claimed_at: "2026-11-28T15:04:31+08:00"
-artifact_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
-receipt_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
-remote_head_sha: 1c41ec762c12a3beb3cfb50e6fa5b0559b9faa70
-head_sha: ececcb6bbe4880ae8c33f1cd84585d457d88b756
-updated_at: "2026-11-30T22:27:47+08:00"
+artifact_sha: b46498901303d8cfd5662c1f0f88d90c53fce62a
+receipt_sha: 000ee458376fa8840d3728ade410303017163b84
+remote_head_sha: 000ee458376fa8840d3728ade410303017163b84
+head_sha: b46498901303d8cfd5662c1f0f88d90c53fce62a
+updated_at: "2026-12-01T19:01:53+08:00"
 ---
+
 
 
 
@@ -74,3 +75,4 @@ updated_at: "2026-11-30T22:27:47+08:00"
 
 | 上游审查 | CHANGES_REQUESTED | chatgpt | PARTIAL；见 REVIEW.md；原回执保留 |
 | 2026-11-30 22:27 | RUNNING | codex |  |
+| 2026-12-01 19:01 | SUBMITTED | codex |  |
