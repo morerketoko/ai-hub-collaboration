@@ -45,7 +45,6 @@ acceptance:
   - "AC-10 仅在本任务分支提交；完成 precheck、未推送历史扫描、唯一 push URL 核验、固定 SHA 与远端回读；main 与其他任务分支保持不变"
 sync_mode: CHECKPOINT
 status: PENDING
-result: 
 branch: task/NEXUS-WML-20261202-01
 issue: none
 updated_at: "2026-12-02T01:15:00+08:00"
