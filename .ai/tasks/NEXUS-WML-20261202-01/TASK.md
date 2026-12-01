@@ -22,6 +22,7 @@ depends_on: []
 deliverables:
   - ".ai/tasks/NEXUS-WML-20261202-01/TASK.md"
   - ".ai/tasks/NEXUS-WML-20261202-01/DESIGN.md"
+  - ".ai/tasks/NEXUS-WML-20261202-01/RESEARCH-NOTES.md"
   - ".ai/tasks/NEXUS-WML-20261202-01/TEST-PLAN.md"
   - ".ai/tasks/NEXUS-WML-20261202-01/prototype/index.html"
   - ".ai/tasks/NEXUS-WML-20261202-01/prototype/styles.css"
