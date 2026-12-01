@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-02T01:40:47+08:00",
+  "generated_at": "2026-12-02T01:40:54+08:00",
   "root": ".ai/tasks",
   "count": 3,
   "by_status": {
-    "RUNNING": 0,
+    "RUNNING": 1,
     "REVIEWING": 0,
-    "CLAIMED": 1,
+    "CLAIMED": 0,
     "PENDING": 0,
     "CHANGES_REQUESTED": 0,
     "ACCEPTED": 2,
@@ -42,7 +42,7 @@
     },
     {
       "task_id": "MC-MOD-FARM-CODEX-20261202-01",
-      "status": "CLAIMED",
+      "status": "RUNNING",
       "result": "",
       "issuer": "user",
       "executor": "codex",
@@ -51,7 +51,7 @@
       "branch": "task/MC-MOD-FARM-CODEX-20261202-01",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2026-12-02T01:40:46+08:00"
+      "updated": "2026-12-02T01:40:54+08:00"
     }
   ]
 }
