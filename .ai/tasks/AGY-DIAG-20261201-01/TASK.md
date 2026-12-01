@@ -44,10 +44,12 @@ acceptance:
   - "AC-7 在用户本机完成一次只读诊断运行，报告脱敏结果；原始输出留在本机，不进入公开仓库"
   - "AC-8 只提交 allowed_scope 中的通用代码、模板和脱敏证据；precheck/history-scan 通过，push URL 与 fetch URL 一致，远端 task 分支 SHA 回读一致；main 不变"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 branch: task/AGY-DIAG-20261201-01
 issue: none
-updated_at: "2026-12-01T05:38:38Z"
+claimed_by: doubao
+claimed_at: "2026-12-01T13:46:56+08:00"
+updated_at: "2026-12-01T13:46:56+08:00"
 ---
 
 # AGY-DIAG-20261201-01 — 豆包执行任务
@@ -106,3 +108,9 @@ updated_at: "2026-12-01T05:38:38Z"
 ## 报告要求
 
 按协议提供任务状态与结果，包含实际命令、退出码、版本、文件路径（公开报告脱敏）、测试矩阵、实际 Diff、artifact SHA、receipt SHA、remote head SHA。未执行项标 UNKNOWN；区分本机实际证据与源码作者自述。
+
+## 执行记录
+
+| 时间 | 状态 | 执行端 | 备注 |
+|---|---|---|---|
+| 2026-12-01T13:46:56+08:00 | CLAIMED | doubao | 手动领取（本分支未含 taskctl.ps1），远端 HEAD 已核对 |
