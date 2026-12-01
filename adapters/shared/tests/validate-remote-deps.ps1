@@ -130,7 +130,6 @@ function Commit-All([string]$repo, [string]$msg) {
 
 $script:bomCopy = Join-Path $env:TEMP ('ah-dep-01-taskctl-bom-' + [Guid]::NewGuid().ToString('N') + '.ps1')
 $taskctlText = [IO.File]::ReadAllText($taskctlSrc, [Text.Encoding]::UTF8)
-[IO.File]::WriteAllText($script:bomCopy, $taskctlText, (New-Object Text.UTF8Encoding($true)))
 
 try {
   Out ("== validate-remote-deps ==")
@@ -142,6 +141,9 @@ try {
   $null = Invoke-Git '' @('init', '-q', '--bare', $bare)
   $seed = Join-Path $Sandbox 'seed'
   $null = Invoke-Git '' @('clone', '-q', $bare, $seed)
+  $fixtureUrl = (Invoke-Git $seed @('remote','get-url','origin')).Out[0]
+  $taskctlText = $taskctlText.Replace("`$approved = 'https://github.com/morerketoko/ai-hub-collaboration.git'", ("`$approved = '" + $fixtureUrl.Replace("'", "''") + "'"))
+  [IO.File]::WriteAllText($script:bomCopy, $taskctlText, (New-Object Text.UTF8Encoding($true)))
   $null = Invoke-Git $seed @('config', 'user.email', 'fixture@example.invalid')
   $null = Invoke-Git $seed @('config', 'user.name', 'fixture')
   New-Item -ItemType Directory -Path (Join-Path $seed '.ai\tasks') -Force | Out-Null
@@ -266,6 +268,39 @@ try {
   $m2b = New-MainTask 'AH-DEP-M2B' 'CHECKPOINT' @('AH-DEP-X')
   $r = Start-Main $m2b
   Assert 'T2b start exit 0 without local dep' ($r.Exit -eq 0) ("exit=" + $r.Exit + " out=" + ($r.Out -join ' | '))
+
+  function Snapshot([string]$repo, [string]$id) {
+    $fetch = Join-Path $repo '.git/FETCH_HEAD'
+    @((Invoke-Git $repo @('show-ref')).Out; (Invoke-Git $repo @('count-objects','-v')).Out; if (Test-Path $fetch) { (Get-FileHash $fetch).Hash }; (Get-FileHash (Join-Path $repo ('.ai/tasks/' + $id + '/TASK.md'))).Hash; (Get-FileHash (Join-Path $repo 'dirty.txt')).Hash) -join '|'
+  }
+  $id = 'AH-DEP-MDRY'
+  $probe = New-MainTask $id 'CHECKPOINT' @('AH-DEP-X')
+  Set-Content -LiteralPath (Join-Path $probe 'dirty.txt') -Value 'leave untouched'
+  $before = Snapshot $probe $id
+  $common = @('-Action','start','-Repo',$probe,'-TaskId',$id,'-Actor','dsh')
+  $r = Invoke-Taskctl ($common + '-DryRun')
+  Assert 'cached dry run allowed and unchanged' ($r.Exit -eq 0 -and (Snapshot $probe $id) -ceq $before) ($r.Out -join '|')
+  $r = Invoke-Taskctl ($common + @('-Remote','other'))
+  Assert 'wrong remote refused without writes' ($r.Exit -eq 3 -and ($r.Out -join '|') -match 'E_DEP_ORIGIN' -and (Snapshot $probe $id) -ceq $before) ($r.Out -join '|')
+  foreach ($key in @('pushurl','url')) {
+    $null = Invoke-Git $probe @('config','--add',('remote.origin.' + $key),'unapproved')
+    $r = Invoke-Taskctl $common
+    Assert ("unapproved $key refused without writes") ($r.Exit -eq 3 -and ($r.Out -join '|') -match 'E_DEP_ORIGIN' -and (Snapshot $probe $id) -ceq $before) ($r.Out -join '|')
+    $null = Invoke-Git $probe @('config','--unset-all',('remote.origin.' + $key),'^unapproved$')
+  }
+  $writer = Join-Path $Sandbox 'w-AH-DEP-X'
+  $null = Invoke-Git $writer @('commit','--allow-empty','-qm','advance remote only')
+  $null = Invoke-Git $writer @('push','-q','origin','HEAD:refs/heads/task/AH-DEP-X')
+  $r = Invoke-Taskctl ($common + '-DryRun')
+  Assert 'uncached dry run refused without writes' ($r.Exit -eq 3 -and ($r.Out -join '|') -match 'E_DEP_CACHE' -and (Snapshot $probe $id) -ceq $before) ($r.Out -join '|')
+  foreach ($bad in @('HEAD',$seedSha)) {
+    $suffix = if ($bad -eq 'HEAD') { 'REF' } else { 'BASE' }
+    $badId = 'AH-DEP-' + $suffix
+    $null = New-DepBranch -TaskId $badId -Status 'ACCEPTED' -ArtSha $bad
+    $invalid = New-MainTask ('AH-DEP-M' + $suffix) 'CHECKPOINT' @($badId)
+    $r = Start-Main $invalid
+    Assert ("artifact $suffix refused") ($r.Exit -eq 3 -and ($r.Out -join '|') -match 'E_DEP_ARTIFACT') ($r.Out -join '|')
+  }
 
   # ---------- T3 (remote missing) ----------
   Out ("-- T3 CHECKPOINT dep branch missing on remote -> fail closed")

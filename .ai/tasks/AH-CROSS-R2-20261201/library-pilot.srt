@@ -1,0 +1,11 @@
+1
+00:00:02,000 --> 00:00:06,000
+Our library tried longer opening hours on three Fridays.
+
+2
+00:00:08,000 --> 00:00:13,000
+Evening visits increased, but we did not count how many visitors were new.
+
+3
+00:00:15,000 --> 00:00:21,000
+Before making the change permanent, compare staffing costs and ask people who could not attend.
