@@ -22,3 +22,5 @@ skills_apply=false
 main_write=false
 force_push=false
 sensitive_content_uploaded=false
+R2 2026-12-01 | harness sandbox-name guard: exit 2; unique compliant sandbox: exit 0; 31 PASS, 0 FAIL.
+Observed: relocated home, collaboration guard and registered skill; remote task discovery. No credentials, home copy, database writes or cross-executor takeover.
