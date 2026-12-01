@@ -39,12 +39,18 @@ acceptance:
   - "AC-8 只改 allowed_scope 文件，Diff 经审查；提交前检查敏感信息；只推本任务分支并回读 SHA，main 保持不变"
   - "AC-9 给用户一个简洁的 Codex 领取指令；Codex 领取后可直接读取本任务全部上下文，无需用户再搬运长篇需求"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PASS
 branch: task/AIHUB-CODEX-UPSTREAM-20261201-01
 claimed_by: codex
 claimed_at: "2026-12-01T18:56:20+08:00"
-updated_at: "2026-12-01T18:56:26+08:00"
+artifact_sha: af7ccdf0311c14c5e06ce7344299e4323e61130c
+receipt_sha: 3138b5e9b4b84d4d5a2e70b7d89c404b6f1aa39c
+remote_head_sha: 3138b5e9b4b84d4d5a2e70b7d89c404b6f1aa39c
+head_sha: af7ccdf0311c14c5e06ce7344299e4323e61130c
+updated_at: "2026-12-01T19:05:35+08:00"
 ---
+
 
 
 
@@ -138,3 +144,4 @@ Codex 可提出更好的设计，但必须区分：
 本任务目标是让 Codex 真正成为能独立思考和推进工作的共同上游，而不是给它贴一个新标签。请以最小必要变更建立可执行的角色约定。
 | 2026-12-01 18:56 | CLAIMED | codex |  |
 | 2026-12-01 18:56 | RUNNING | codex |  |
+| 2026-12-01 19:05 | SUBMITTED | codex |  |
