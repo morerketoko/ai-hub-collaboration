@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "notice": "本文件是 agy-diagnostics 诊断工具自有配置模板，不是 Antigravity CLI 官方配置文件，也不会被 agy 读取。本工具不提供、也不接受任何地区、国家、设备定位或资格覆盖字段。",
+  "cli_path": "auto",
+  "timeout_seconds": 5,
+  "checks": {
+    "host": true,
+    "cli": true,
+    "file_integrity": true,
+    "proxy_env": true,
+    "network": {
+      "enabled": false,
+      "endpoints": [
+        "https://antigravity.google"
+      ]
+    }
+  },
+  "output": {
+    "directory": "",
+    "format": [
+      "json",
+      "markdown"
+    ]
+  },
+  "privacy": {
+    "redact": true
+  }
+}
