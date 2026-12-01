@@ -45,13 +45,14 @@ acceptance:
   - "AC-9 交付说明明确这是教学用 toy model / model-based planning 演示，不声称代表通用 AI 世界模型、真实认知机制或普遍实验结论"
   - "AC-10 仅在本任务分支提交；完成 precheck、未推送历史扫描、唯一 push URL 核验、固定 SHA 与远端回读；main 与其他任务分支保持不变"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 branch: task/NEXUS-WML-20261202-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-02T01:37:10+08:00"
-updated_at: "2026-12-02T01:37:10+08:00"
+updated_at: "2026-12-02T01:38:05+08:00"
 ---
+
 
 
 # NEXUS-WML-20261202-01 · NEXUS World Model Lab
@@ -77,3 +78,4 @@ updated_at: "2026-12-02T01:37:10+08:00"
 |---|---|---|---|
 | 2026-12-02 01:15 | PENDING | chatgpt | 已发布固定基线任务包，等待 Codex 领取 |
 | 2026-12-02 01:37 | CLAIMED | codex |  |
+| 2026-12-02 01:38 | RUNNING | codex |  |
