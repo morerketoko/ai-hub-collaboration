@@ -168,6 +168,100 @@ try {
   if ($json8item) { $report8 = [IO.File]::ReadAllText($json8item.FullName) | ConvertFrom-Json }
   $ok8 = [bool]$report8 -and ($report8.checks.network.status -eq 'SKIP')
   Write-Case -Name 'T8 网络检查默认关闭' -Ok $ok8 -Detail ('exit=' + $result.ExitCode)
+
+  # T9 端点凭据夹带必须被拒绝且不外泄（虚构凭据，不联网）
+  $secretUrls = @(
+    'https://fixtureuser:fixturesecret@antigravity.google/',
+    'https://antigravity.google/?token=fixturesecret',
+    'https://antigravity.google/#fixturesecret',
+    'https://antigravity.google:8443/',
+    'https://antigravity.google/docs'
+  )
+  $config9 = Join-Path $workRoot 'config-t9.json'
+  $outDir9 = Join-Path $workRoot 'out-t9'
+  $cfg9 = [ordered]@{
+    schema_version  = '1.0'
+    cli_path        = $missing
+    timeout_seconds = 5
+    checks          = [ordered]@{
+      host           = $true
+      cli            = $true
+      file_integrity = $true
+      proxy_env      = $true
+      network        = [ordered]@{ enabled = $true; endpoints = $secretUrls }
+    }
+    output          = [ordered]@{ directory = $outDir9; format = @('json', 'markdown') }
+    privacy         = [ordered]@{ redact = $true }
+  }
+  [IO.File]::WriteAllText($config9, ($cfg9 | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding($false)))
+  $result9 = Invoke-Tool -Arguments @('-ConfigPath', $config9, '-DryRun')
+  $json9item = (Get-ChildItem -Path $outDir9 -Recurse -Filter 'agy-diagnostics.json' -File -ErrorAction SilentlyContinue | Select-Object -First 1)
+  $raw9 = ''
+  $report9 = $null
+  if ($json9item) {
+    $raw9 = [IO.File]::ReadAllText($json9item.FullName)
+    $report9 = $raw9 | ConvertFrom-Json
+  }
+  $md9 = ''
+  if ($json9item) {
+    $md9item = Join-Path $json9item.DirectoryName 'agy-diagnostics.md'
+    if (Test-Path $md9item) { $md9 = [IO.File]::ReadAllText($md9item) }
+  }
+  $expectedErrors = @('userinfo_not_allowed', 'query_not_allowed', 'fragment_not_allowed', 'port_not_443', 'path_not_root')
+  $observedErrors = @()
+  $requested = $false
+  if ($report9) {
+    foreach ($entry in @($report9.checks.network.results)) {
+      $observedErrors += [string]$entry.error_type
+      if ($null -ne $entry.elapsed_ms) { $requested = $true }
+    }
+  }
+  $allRejected = $false
+  if ($report9) {
+    $allRejected = (@($report9.checks.network.results).Count -eq 5) -and
+      (@($report9.checks.network.results | Where-Object { $_.status -ne 'SKIP' }).Count -eq 0)
+  }
+  $errorsMatch = (@(Compare-Object -ReferenceObject ($expectedErrors | Sort-Object) -DifferenceObject ($observedErrors | Sort-Object)).Count -eq 0)
+  $leak9 = $false
+  foreach ($blob in @($raw9, $md9, $result9.Output)) {
+    if ($blob -and (($blob -match 'fixturesecret') -or ($blob -match 'fixtureuser'))) { $leak9 = $true }
+  }
+  $ok9 = $allRejected -and $errorsMatch -and (-not $requested) -and (-not $leak9)
+  Write-Case -Name 'T9 端点夹带凭据/参数被拒绝且不外泄' -Ok $ok9 -Detail ('rejected=' + $allRejected + ' errors=' + ($observedErrors -join ',') + ' requested=' + $requested + ' leak=' + $leak9)
+
+  # T10 -DryRun：合法根端点只校验，不发请求
+  $config10 = Join-Path $workRoot 'config-t10.json'
+  $outDir10 = Join-Path $workRoot 'out-t10'
+  New-TestConfig -Path $config10 -CliPath $missing -NetworkEnabled $true -OutDir $outDir10
+  $result10 = Invoke-Tool -Arguments @('-ConfigPath', $config10, '-DryRun')
+  $json10item = (Get-ChildItem -Path $outDir10 -Recurse -Filter 'agy-diagnostics.json' -File -ErrorAction SilentlyContinue | Select-Object -First 1)
+  $report10 = $null
+  if ($json10item) { $report10 = [IO.File]::ReadAllText($json10item.FullName) | ConvertFrom-Json }
+  $ok10 = $false
+  if ($report10) {
+    $entry10 = @($report10.checks.network.results)[0]
+    $ok10 = ($entry10.status -eq 'SKIP') -and ($entry10.error_type -eq 'dry_run') -and ($entry10.target -eq 'antigravity.google:443/') -and ($null -eq $entry10.elapsed_ms)
+  }
+  Write-Case -Name 'T10 DryRun 只校验端点不发请求' -Ok $ok10 -Detail ('exit=' + $result10.ExitCode)
+
+  # T11 同秒连续两次运行：目录唯一，旧报告不被覆盖
+  $outDir11 = Join-Path $workRoot 'out-t11'
+  $config11 = Join-Path $workRoot 'config-t11.json'
+  New-TestConfig -Path $config11 -CliPath $missing -NetworkEnabled $false -OutDir $outDir11
+  $r11a = Invoke-Tool -Arguments @('-ConfigPath', $config11)
+  $dirsAfterFirst = @(Get-ChildItem -Path $outDir11 -Directory -ErrorAction SilentlyContinue)
+  $firstFile = $null
+  if ($dirsAfterFirst.Count -ge 1) {
+    $firstFile = Join-Path $dirsAfterFirst[0].FullName 'agy-diagnostics.json'
+  }
+  $hashBefore = $null
+  if ($firstFile -and (Test-Path $firstFile)) { $hashBefore = (Get-FileHash -LiteralPath $firstFile -Algorithm SHA256).Hash }
+  $r11b = Invoke-Tool -Arguments @('-ConfigPath', $config11)
+  $dirsAfterSecond = @(Get-ChildItem -Path $outDir11 -Directory -ErrorAction SilentlyContinue)
+  $hashAfter = $null
+  if ($firstFile -and (Test-Path $firstFile)) { $hashAfter = (Get-FileHash -LiteralPath $firstFile -Algorithm SHA256).Hash }
+  $ok11 = ($dirsAfterSecond.Count -eq 2) -and ($hashBefore -eq $hashAfter) -and ($r11a.ExitCode -eq 0) -and ($r11b.ExitCode -eq 0)
+  Write-Case -Name 'T11 连续两次运行不覆盖既有报告' -Ok $ok11 -Detail ('dirs=' + $dirsAfterSecond.Count + ' unchanged=' + ($hashBefore -eq $hashAfter))
 } finally {
   if (Test-Path -LiteralPath $workRoot) {
     Remove-Item -LiteralPath $workRoot -Recurse -Force -ErrorAction SilentlyContinue

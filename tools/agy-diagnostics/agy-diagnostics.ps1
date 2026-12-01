@@ -29,6 +29,10 @@
 .PARAMETER NoNetwork
   强制关闭网络检查，即使配置里开启。
 
+.PARAMETER DryRun
+  预演：执行本地检查并写入报告，但网络端点只做规格校验（https/白名单主机/443/根路径，
+  拒绝 userinfo、query、fragment），不发起任何请求。
+
 .EXAMPLE
   powershell.exe -NoProfile -File .\agy-diagnostics.ps1 -ValidateOnly -ConfigPath .\diagnostics.config.example.json
 
@@ -43,7 +47,8 @@ param(
   [string]$ConfigPath = '',
   [string]$OutputDirectory = '',
   [switch]$ValidateOnly,
-  [switch]$NoNetwork
+  [switch]$NoNetwork,
+  [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
@@ -150,14 +155,17 @@ function Test-Config {
     } else {
       $enabled = Get-Prop $network 'enabled' $null
       if (-not ($enabled -is [bool])) { [void]$errors.Add('checks.network.enabled 必须是布尔值') }
-      $endpoints = Get-Prop $network 'endpoints' @()
-      foreach ($endpoint in @($endpoints)) {
+      $endpoints = @(Get-Prop $network 'endpoints' @())
+      for ($i = 0; $i -lt $endpoints.Count; $i++) {
         $uri = $null
-        if (-not [Uri]::TryCreate([string]$endpoint, [UriKind]::Absolute, [ref]$uri)) {
-          [void]$errors.Add("checks.network.endpoints 含非法 URL: $endpoint")
+        # 错误信息只带下标，不回显端点原文，避免 userinfo/query 中的凭据进入 stdout。
+        if (-not [Uri]::TryCreate([string]$endpoints[$i], [UriKind]::Absolute, [ref]$uri)) {
+          [void]$errors.Add("checks.network.endpoints[$i] 不是合法绝对 URL（原文不回显）")
           continue
         }
-        if ($uri.Scheme -ne 'https') { [void]$errors.Add("checks.network.endpoints 只允许 https: $endpoint") }
+        if ($uri.Scheme -ne 'https') {
+          [void]$errors.Add("checks.network.endpoints[$i] 只允许 https（原文不回显）")
+        }
       }
     }
   }
@@ -193,15 +201,8 @@ function Protect-Text {
   if ($env:USERPROFILE) { $result = $result.Replace($env:USERPROFILE, '%USERPROFILE%') }
   if ($env:USERNAME) { $result = $result.Replace($env:USERNAME, '%USERNAME%') }
   if ($env:COMPUTERNAME) { $result = $result.Replace($env:COMPUTERNAME, '%COMPUTERNAME%') }
-  $evaluator = [System.Text.RegularExpressions.MatchEvaluator] {
-    param($match)
-    $uri = $null
-    if ([Uri]::TryCreate($match.Value, [UriKind]::Absolute, [ref]$uri)) {
-      if ($script:DocumentedHosts -contains $uri.Host) { return $match.Value }
-    }
-    return '[redacted-url]'
-  }
-  $result = [regex]::Replace($result, '(?i)\bhttps?://[^\s"''<>)]+', $evaluator)
+  # 一律脱敏：报告不保留任何完整 URL（含官方域名），端点只以规范化 host:port/path 形式出现。
+  $result = [regex]::Replace($result, '(?i)\bhttps?://[^\s"''<>)]+', '[redacted-url]')
   $result = [regex]::Replace($result, '\b\d{1,3}(\.\d{1,3}){3}\b', '[redacted-ip]')
   return $result
 }
@@ -363,33 +364,72 @@ function Invoke-ProxyCheck {
   return $result
 }
 
+function Get-EndpointSpec {
+  param([string]$Url)
+  # 纯校验，不发请求、不回显原文。只接受 https + 精确白名单主机 + 443 + 根路径，
+  # 且拒绝 userinfo / query / fragment —— 这些位置是凭据与令牌最常见的夹带点。
+  $spec = [ordered]@{
+    ok     = $false
+    target = $null
+    host   = $null
+    port   = $null
+    path   = $null
+    error  = 'invalid_url'
+  }
+  $uri = $null
+  if (-not [Uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri)) { return $spec }
+  if ($uri.Scheme -ne 'https') { $spec.error = 'scheme_not_https'; return $spec }
+  $hostName = [string]$uri.Host
+  if ([string]::IsNullOrWhiteSpace($hostName) -or $script:DocumentedHosts -notcontains $hostName.ToLowerInvariant()) {
+    $spec.error = 'host_not_documented'
+    return $spec
+  }
+  if (-not [string]::IsNullOrEmpty($uri.UserInfo)) { $spec.error = 'userinfo_not_allowed'; return $spec }
+  if (-not [string]::IsNullOrEmpty($uri.Query)) { $spec.error = 'query_not_allowed'; return $spec }
+  if (-not [string]::IsNullOrEmpty($uri.Fragment)) { $spec.error = 'fragment_not_allowed'; return $spec }
+  if ($uri.Port -ne 443) { $spec.error = 'port_not_443'; return $spec }
+  if ($uri.AbsolutePath -ne '/') { $spec.error = 'path_not_root'; return $spec }
+  $spec.ok = $true
+  $spec.host = $hostName.ToLowerInvariant()
+  $spec.port = 443
+  $spec.path = '/'
+  $spec.target = $spec.host + ':443/'
+  $spec.error = $null
+  return $spec
+}
+
 function Test-Endpoint {
-  param([string]$Url, [int]$TimeoutSeconds)
+  param([string]$Url, [int]$TimeoutSeconds, [bool]$DryRun)
   $result = [ordered]@{
-    endpoint    = $Url
+    target      = $null
+    host        = $null
+    port        = $null
+    path        = $null
     status      = 'UNKNOWN'
     http_status = $null
     error_type  = $null
     elapsed_ms  = $null
   }
-  $uri = $null
-  if (-not [Uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri)) {
-    $result.error_type = 'invalid_url'
-    return $result
-  }
-  if ($uri.Scheme -ne 'https') {
+  $spec = Get-EndpointSpec -Url $Url
+  $result.host = $spec.host
+  $result.port = $spec.port
+  $result.path = $spec.path
+  $result.target = $spec.target
+  if (-not $spec.ok) {
+    # 不合规端点在任何网络请求之前拒绝，错误只报类别，不回显原文。
     $result.status = 'SKIP'
-    $result.error_type = 'scheme_not_https'
+    $result.error_type = $spec.error
     return $result
   }
-  if ($script:DocumentedHosts -notcontains $uri.Host) {
+  if ($DryRun) {
     $result.status = 'SKIP'
-    $result.error_type = 'host_not_documented'
+    $result.error_type = 'dry_run'
     return $result
   }
+  $safeUrl = 'https://' + $spec.host + $spec.path
   $watch = [Diagnostics.Stopwatch]::StartNew()
   try {
-    $response = Invoke-WebRequest -Uri $Url -Method Head -UseBasicParsing -TimeoutSec $TimeoutSeconds -MaximumRedirection 3 -ErrorAction Stop
+    $response = Invoke-WebRequest -Uri $safeUrl -Method Head -UseBasicParsing -TimeoutSec $TimeoutSeconds -MaximumRedirection 0 -ErrorAction Stop
     $result.http_status = [int]$response.StatusCode
     $result.status = 'OK'
   } catch {
@@ -418,7 +458,7 @@ function Test-Endpoint {
 }
 
 function Invoke-NetworkCheck {
-  param($NetworkConfig, [int]$TimeoutSeconds, [bool]$Disabled)
+  param($NetworkConfig, [int]$TimeoutSeconds, [bool]$Disabled, [bool]$DryRun)
   $result = [ordered]@{ status = 'SKIP'; enabled = $false; results = @(); notes = @() }
   $enabled = [bool](Get-Prop $NetworkConfig 'enabled' $false)
   if ($Disabled) {
@@ -437,9 +477,12 @@ function Invoke-NetworkCheck {
   $result.enabled = $true
   $items = New-Object System.Collections.Generic.List[object]
   foreach ($endpoint in $endpoints) {
-    [void]$items.Add((Test-Endpoint -Url ([string]$endpoint) -TimeoutSeconds $TimeoutSeconds))
+    [void]$items.Add((Test-Endpoint -Url ([string]$endpoint) -TimeoutSeconds $TimeoutSeconds -DryRun $DryRun))
   }
   $result.results = $items.ToArray()
+  if ($DryRun) {
+    $result.notes = @('DryRun：只校验端点规格，未发起任何请求')
+  }
   if (@($items | Where-Object { $_.status -eq 'OK' }).Count -gt 0) {
     $result.status = 'OK'
   } elseif (@($items | Where-Object { $_.status -eq 'FAIL' }).Count -gt 0) {
@@ -502,6 +545,17 @@ function ConvertTo-Markdown {
     [void]$lines.Add('- ' + $key + '：' + [string]$proxyInfo.variables[$key])
   }
   [void]$lines.Add('')
+  [void]$lines.Add('## 网络检查（仅规范化目标，不含原始 URL）')
+  [void]$lines.Add('')
+  $networkInfo = $Report.checks['network']
+  [void]$lines.Add('- 总状态：' + [string](Get-Field $networkInfo 'status'))
+  foreach ($item in @(Get-Field $networkInfo 'results' @())) {
+    if ($null -eq $item) { continue }
+    $targetText = [string](Get-Field $item 'target')
+    if ([string]::IsNullOrEmpty($targetText)) { $targetText = '(不合规端点，已拒绝，不记录原文)' }
+    [void]$lines.Add('- ' + $targetText + ' → ' + [string](Get-Field $item 'status') + ' / ' + [string](Get-Field $item 'error_type'))
+  }
+  [void]$lines.Add('')
   [void]$lines.Add('## 未验证项（UNKNOWN）')
   [void]$lines.Add('')
   if (@($Report.unknowns).Count -eq 0) {
@@ -550,11 +604,13 @@ if ($ValidateOnly) {
 
 $script:Redact = [bool](Get-Prop (Get-Prop $config 'privacy' $null) 'redact' $true)
 $startedAt = Get-Date
+$runMode = 'read-only'
+if ($DryRun) { $runMode = 'read-only (dry-run, no network request)' }
 $report = [ordered]@{
   tool         = $script:ToolName
   schema_version = $script:SupportedSchema
   generated_at = $startedAt.ToString('yyyy-MM-ddTHH:mm:sszzz')
-  mode         = 'read-only'
+  mode         = $runMode
   checks       = [ordered]@{}
   unknowns     = @()
 }
@@ -595,7 +651,7 @@ if ([bool](Get-Prop $checksConfig 'proxy_env' $true)) {
 }
 
 $networkConfig = Get-Prop $checksConfig 'network' $null
-$report.checks['network'] = Invoke-NetworkCheck -NetworkConfig $networkConfig -TimeoutSeconds $timeoutSeconds -Disabled ([bool]$NoNetwork)
+$report.checks['network'] = Invoke-NetworkCheck -NetworkConfig $networkConfig -TimeoutSeconds $timeoutSeconds -Disabled ([bool]$NoNetwork) -DryRun ([bool]$DryRun)
 
 # 汇总 UNKNOWN
 $unknowns = New-Object System.Collections.Generic.List[string]
@@ -612,12 +668,23 @@ if ($report.checks['network'].status -eq 'SKIP') {
 }
 $report.unknowns = $unknowns.ToArray()
 
-# 输出目录
+# 输出目录：每次运行必须唯一（毫秒 + 随机后缀）；已存在则换名重试，绝不覆盖既有报告。
 $configuredOutput = [string](Get-Prop (Get-Prop $config 'output' $null) 'directory' '')
 $root = $OutputDirectory
 if (-not $root) { $root = $configuredOutput }
 if (-not $root) { $root = Join-Path $env:TEMP 'agy-diagnostics' }
-$runDirectory = Join-Path $root ('run-' + $startedAt.ToString('yyyyMMdd-HHmmss'))
+$runDirectory = $null
+$attempt = 0
+while (-not $runDirectory) {
+  $attempt++
+  $suffix = [Guid]::NewGuid().ToString('N').Substring(0, 4)
+  $candidate = Join-Path $root ('run-' + $startedAt.ToString('yyyyMMdd-HHmmss-fff') + '-' + $suffix)
+  if (-not (Test-Path -LiteralPath $candidate)) { $runDirectory = $candidate }
+  if ($attempt -ge 5 -and -not $runDirectory) {
+    Write-Output 'ERROR: 无法分配唯一输出目录（连续 5 次冲突），拒绝覆盖既有报告'
+    exit 3
+  }
+}
 
 $formats = @(Get-Prop (Get-Prop $config 'output' $null) 'format' @('json', 'markdown'))
 

@@ -12,7 +12,7 @@
 | `cli` | `agy` 命令能否在 PATH 解析、官方默认安装路径是否存在、文件大小/时间/FileVersion | `Get-Command` + 文件元数据 |
 | `file_integrity` | `agy.exe` 的 SHA-256、Authenticode 签名状态与签名者主体 | `Get-FileHash` + `Get-AuthenticodeSignature` |
 | `proxy_env` | `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` **是否存在** | 只取布尔值，绝不读取或输出变量值 |
-| `network`（默认关闭） | 对**有官方公开文档依据**的端点做 HEAD 连通性检查 | `Invoke-WebRequest -Method Head`，有超时 |
+| `network`（默认关闭） | 对**有官方公开文档依据**的端点做 HEAD 连通性检查；端点须通过严格规格校验（https、精确白名单主机、443、根路径，拒绝 userinfo/query/fragment） | `Invoke-WebRequest -Method Head`，有超时；不合规端点在任何请求前拒绝 |
 
 ## 2. 它明确不做
 
@@ -41,7 +41,12 @@ pwsh -NoProfile -File .\agy-diagnostics.ps1 -ValidateOnly -ConfigPath .\diagnost
 
 # 指定输出目录 / 强制关闭网络检查
 pwsh -NoProfile -File .\agy-diagnostics.ps1 -ConfigPath .\diagnostics.config.example.json -OutputDirectory D:\agy-diag -NoNetwork
+
+# 预演：本地检查照跑，网络端点只校验规格、不发请求
+pwsh -NoProfile -File .\agy-diagnostics.ps1 -ConfigPath .\diagnostics.config.example.json -DryRun
 ```
+
+每次运行都会新建唯一目录 `run-<yyyyMMdd-HHmmss-fff>-<4位随机>`；同名目录已存在时自动换名，**不会覆盖**既有报告。
 
 ## 4. 配置字段
 
@@ -52,7 +57,7 @@ pwsh -NoProfile -File .\agy-diagnostics.ps1 -ConfigPath .\diagnostics.config.exa
 | `timeout_seconds` | int 1–60 | 单项网络检查超时 |
 | `checks.host` / `checks.cli` / `checks.file_integrity` / `checks.proxy_env` | bool | 各项开关 |
 | `checks.network.enabled` | bool | 默认 `false` |
-| `checks.network.endpoints` | string[] | 只允许 `https`，且主机名必须在工具的官方文档白名单内，否则该项标 `SKIP` |
+| `checks.network.endpoints` | string[] | 只允许 `https`、精确白名单主机、443 端口、根路径 `/`；含 userinfo、query、fragment、非 443 端口或子路径者一律 `SKIP`，**不会发起请求**，也不会在报告中保留原文 |
 | `output.directory` | string | 输出根目录，空字符串表示 `%TEMP%\agy-diagnostics` |
 | `output.format` | string[] | `json` / `markdown`，可只选其一 |
 | `privacy.redact` | bool | 默认 `true`：写入前把用户目录、用户名、主机名、IP、非常规 URL 替换为占位符 |
@@ -81,6 +86,8 @@ pwsh -NoProfile -File .\agy-diagnostics.ps1 -ConfigPath .\diagnostics.config.exa
 
 - 工具默认不发任何网络请求；
 - 启用后也只允许白名单主机，仅做 DNS/TLS/HTTP 可达性检查；
+- 端点必须通过严格规格校验：`https` + 精确主机 `antigravity.google` + 端口 443 + 路径 `/`。`https://user:secret@antigravity.google/`、`https://antigravity.google/?token=…`、`https://antigravity.google/#x`、`https://antigravity.google:8443/`、`https://antigravity.google/docs` 全部在请求前被拒绝（`SKIP`），报告只记类别与规范化目标，不保留原文；
+- 报告内所有完整 URL 一律替换为 `[redacted-url]`，端点只以 `host:443/` 形式出现；
 - 任何「账号是否有资格」的结论都不在工具能力范围内，一律 UNKNOWN。
 
 ## 7. 上游背景与证据边界（固定版本）
@@ -107,7 +114,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\run-tests.ps1
 pwsh -NoProfile -File .\tests\run-tests.ps1
 ```
 
-测试覆盖：配置模板校验、禁止字段拦截、脚本静态禁用命令扫描、模拟 CLI 存在/缺失两条路径、脱敏有效性、网络检查关闭路径。测试只在 `%TEMP%` 下建临时文件，跑完清理，不触碰真实安装。
+测试覆盖：配置模板校验、禁止字段拦截、脚本静态禁用命令扫描、模拟 CLI 存在/缺失两条路径、脱敏有效性、网络检查关闭路径、端点凭据夹带拒绝（userinfo/query/fragment/非标准端口/子路径）、`-DryRun` 不发请求、同秒连续两次运行目录不冲突且不覆盖旧报告。测试只在 `%TEMP%` 下建临时文件，跑完清理，不触碰真实安装，也不进行任何真实联网。
 
 ## 9. 已知限制
 
