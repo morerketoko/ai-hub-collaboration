@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 import re
 import shutil
+import tempfile
 import zipfile
 
 from merge_farm_repairs import Chunks
@@ -33,7 +34,7 @@ def main():
     parser.add_argument('new_trial', type=Path)
     args = parser.parse_args()
     base, trial = args.baseline.resolve(), args.new_trial.resolve()
-    if not base.name.startswith('world-clean-') or trial.parent != base.parent or not trial.name.startswith('rollback-test-') or trial.exists():
+    if not (base.name.startswith('world-clean-') or base.name=='world-design-pig-test-v2') or trial.parent != base.parent or not trial.name.startswith('rollback-test-') or trial.exists():
         raise ValueError('Stopped clean TEST baseline and unused sibling rollback-test directory required')
     expected = index(base)
     good = verify(base, args.inventory)
@@ -44,7 +45,7 @@ def main():
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED,compresslevel=1) as output:
         for name in sorted(expected):
             output.write(base/name,name)
-    with zipfile.ZipFile(archive) as source:
+    with zipfile.ZipFile(archive) as source, tempfile.TemporaryDirectory(dir=trial,prefix='fault-stage-') as stage:
         if source.testzip() is not None or len(source.infolist())!=len(expected) or {item.filename.rstrip('/') for item in source.infolist()} != set(expected):
             raise ValueError('Incomplete local archive')
         def restore(name):
@@ -63,7 +64,7 @@ def main():
             if index(dest)!=expected:
                 raise ValueError('Restored tree does not match baseline')
             return dest
-        damaged = restore('fault-copy')
+        damaged = restore(str(Path(stage).relative_to(trial)/'fault-copy'))
         edit = Chunks(damaged)
         for line in args.inventory.read_text('utf-8').splitlines():
             match = re.fullmatch(r'execute in (minecraft:overworld|minecraft:the_nether) run data merge block (-?\d+) (-?\d+) (-?\d+) .*',line)

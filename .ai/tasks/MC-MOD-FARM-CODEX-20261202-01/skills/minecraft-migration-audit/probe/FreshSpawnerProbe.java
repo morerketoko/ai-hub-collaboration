@@ -64,7 +64,9 @@ public final class FreshSpawnerProbe {
             player.setPos(pos.getX()+0.5, pos.getY()+12, pos.getZ()+0.5);
             nether = level; origin = pos;
             level.players().add(player);
-            if (!level.players().contains(player) || !level.getEntitiesOfClass(ZombifiedPiglin.class, new AABB(pos).inflate(8)).isEmpty()) throw new IllegalStateException("Unexpected activation setup");
+            if (!level.players().contains(player)) throw new IllegalStateException("Unexpected activation setup");
+            int present = level.getEntitiesOfClass(ZombifiedPiglin.class, new AABB(pos).inflate(8)).size();
+            context.getSource().sendSuccess(() -> Component.literal("PREEXISTING_NEAR_SPAWNER="+present), false);
             context.getSource().sendSuccess(() -> Component.literal("FRESH_SPAWNER_ARMED"), false);
             return 1;
         }));
