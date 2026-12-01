@@ -77,3 +77,60 @@ revision: R1
 ## 5. 验收结论
 
 **CHANGES_REQUESTED / PARTIAL。** 方案方向正确，工具结构和双宿主测试有价值；但 R1-P1 属隐私泄露风险，R1-P2 可能覆盖既有诊断结果，均应先修复。修复范围限于 `tools/agy-diagnostics/` 与本任务元数据/证据文件；不得改动原版 `agy.exe`、认证状态、系统代理、账号地区或全局权限。修复后由豆包在同一任务分支重新提交并提供新 artifact SHA、receipt SHA 和测试证据。
+
+
+---
+
+# AGY-DIAG-20261201-01 独立验收 R2（R1 修订复核）
+
+## 1. 固定审查点与远端核对
+
+- 仓库：`morerketoko/ai-hub-collaboration`
+- 任务分支：`task/AGY-DIAG-20261201-01`
+- 固定 base：`0c803610e3194ab359fa7877750206950064fba0`
+- R1 工具提交（artifact）：`27e966f7d3c540bfe0c579ebee79a59447a43817`
+- R1 回执提交：`9303de464271142d072005b9da5fb55840f7d8b3`
+- 本次复核时分支 HEAD：`d7221a33c04415a7c14fca22d44ad26d9b216627`
+- `main` 仍为 `0c803610e3194ab359fa7877750206950064fba0`；未合并、未强推。
+- base→当前 head 的 GitHub Compare 显示 11 个变更路径，均属于任务授权的 `.ai/` 交付范围或 `tools/agy-diagnostics/`；没有发现越界文件。
+- R1 相对 R1 审查 head 的代码提交仅修改 `README.md`、`agy-diagnostics.ps1`、`tests/run-tests.ps1` 三个工具文件。
+
+## 2. R1 修复复核
+
+| 修复项 | 判定 | 独立源码审查 |
+|---|---|---|
+| R1-P1 URL 凭据/参数泄露 | PASS | `Get-EndpointSpec` 严格要求 HTTPS、精确白名单主机、443、根路径；拒绝非空 UserInfo/Query/Fragment、非 443 端口和子路径。拒绝发生在请求前。报告对象不再保存原始 URL，合法请求 URL 由固定 host/path 重建；网络错误只记录类别/状态，不回显原始异常文本。 |
+| R1-P2 同秒报告覆盖 | PASS（顺序运行范围） | 运行目录加入毫秒时间戳和随机后缀；候选目录已存在时重试，5 次仍冲突则退出 3；T11 检查两次运行产生两个目录且首份 JSON SHA-256 不变。 |
+| R1-P3 SHA 元数据 | PASS | TASK frontmatter 与 index 已记录本轮 artifact/receipt/remote observation；回执说明 remote_head_sha 是回执提交推送后的观测值，后续索引提交会推进当前分支头。当前真实 head 已在本 R2 记录中单独标明。 |
+| 公开证据路径脱敏 | PASS | 本轮证据使用 `<LOCAL_OUTPUT_DIRECTORY>`，不再暴露上一轮具体本机输出路径。 |
+
+### 非阻塞残余风险
+
+输出目录分配采用 `Test-Path` 后再 `New-Item -Force`。常规串行运行已由 T11 覆盖；但两个进程若在极窄时间窗口内同时选中同一候选名，存在检查—创建竞态，`-Force` 可能复用目录。随机后缀仅取 GUID 的前 4 个十六进制字符，进一步降低但没有从机制上消除并发碰撞。
+
+这不阻塞本轮串行使用；后续若把工具用于并行自动化，建议使用完整 GUID，并以不允许已存在目录的原子创建方式预留目录，再写报告。
+
+## 3. 原始验收矩阵
+
+| AC | 上游判断 | 依据与边界 |
+|---|---|---|
+| AC-1 固定审查第三方源仓库 | PASS | 固定 commit 的源码事实与作者自述已区分；本轮未执行补丁器/安装器。 |
+| AC-2 本机识别 CLI/版本/完整性 | PARTIAL | 豆包环境没有找到 `agy.exe`，故版本、签名、哈希及 Eligibility 复现均为 UNKNOWN。脚本只读取文件元数据，不执行 `agy --version`；Go 二进制缺少 FileVersion 时仍需用户手动确认版本。 |
+| AC-3 代理与官方端点检查 | PASS | 代理只输出四个布尔值；端点严格校验并在请求前拒绝不合规 URL；仅对规范化的官方根端点执行 HEAD。 |
+| AC-4 独立配置模板与脚本 | PASS | 工具自有 schema、配置说明和 README 齐全，明确不是官方 CLI 配置。 |
+| AC-5 只读和凭据边界 | PASS | 静态审查新增逻辑未发现系统/账号/CLI 写入；端点凭据不进入请求、报告或错误输出。 |
+| AC-6 双宿主模拟/静态测试 | PASS（依据执行端证据） | R1 证据日志记录 pwsh 7.6.4 与 Windows PowerShell 5.1 各 11/11、退出码 0。ChatGPT 未在 Windows 宿主独立复跑，故测试运行结果的直接证据来源为豆包日志。 |
+| AC-7 本机只读诊断 | PARTIAL | 执行端记录本机 host/proxy 检查与官方根端点连通性；无 CLI，无法验证用户所关心的 Eligibility 故障。 |
+| AC-8 任务范围与远端同步 | PASS（部分同步门禁依据执行端证据） | GitHub 当前分支、base、main 与文件范围已独立回读；precheck/history-scan 与 fetch/push URL 一致性依据豆包回执及脱敏日志，未在 ChatGPT 环境复跑。 |
+
+## 4. 最终验收结论
+
+**ACCEPTED / PARTIAL（接受工具交付，不宣称原始资格故障已解决）。**
+
+- R1-P1/P2/P3 已按要求修订；没有仍需阻塞本轮串行使用的安全问题。
+- 只读诊断工具、配置模板、说明和双宿主测试交付可接受。
+- 本任务仍为 PARTIAL：执行环境没有 Antigravity CLI，无法完成 CLI 版本/签名/哈希确认，也无法复现 `Eligibility check failed`。
+- 以上 Windows 双宿主测试与本机运行结论依据豆包实际日志/回执；ChatGPT 独立完成的是 GitHub 固定 SHA、Diff、源码和测试设计审查，不声称亲自在 Windows 复跑。
+- 未合并 main、未修改全局上传白名单、未修改用户 CLI/账号/网络设置。
+
+下一步建议：暂时停止工程迭代。等实际装有 `agy.exe` 的环境可用时，再运行已交付工具并回传脱敏报告；不需要为完成本任务而安装 CLI 或执行地区资格补丁。
