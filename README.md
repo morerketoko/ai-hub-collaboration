@@ -1,6 +1,6 @@
 # AI-Hub 上游协作仓库
 
-豆包工作端与上游（ChatGPT）之间的检查点通道。协议继承 DeepSeek Harness 的 AI Workflow v1.1（`github-checkpoint-sync`），不另立标准。
+AI-Hub 共同上游与执行端之间的检查点通道。角色与路由见 `.ai/PROJECT.md`，新增决定见 `.ai/DECISIONS.md`；沿用既有检查点工具与已批准协议，不另立标准。
 
 ## 目录
 
