@@ -20,19 +20,20 @@ acceptance:
   - "AC-2 verify local file parity or report conflicts"
   - "AC-3 verify remote checkpoints and report runtime theme verification separately"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 result: 
 branch: task/AH-SKILLS-THEME-20261201
 issue: none
 supersedes: 
-claimed_by: 
-claimed_at: 
+claimed_by: codex
+claimed_at: "2026-12-01T18:37:10+08:00"
 artifact_sha: 
 receipt_sha: 
 remote_head_sha: 
 head_sha: 
-updated_at: "2026-12-01T18:36:39+08:00"
+updated_at: "2026-12-01T18:37:10+08:00"
 ---
+
 
 # AH-SKILLS-THEME-20261201 · Inventory Doubao-installed skills, update Codex locally, deliver sanitized upstream artifacts and apply a minimal translucent theme.
 
@@ -59,3 +60,4 @@ Inventory Doubao-installed skills, update Codex locally, deliver sanitized upstr
 
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
+| 2026-12-01 18:37 | CLAIMED | codex |  |
