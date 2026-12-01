@@ -33,3 +33,5 @@ description: 跨加载器迁移 Minecraft 整合包与自动农场时，盘点�
 回退演练（限已正常停服的独立 TEST）：使用 scripts/rehearse_world_rollback.py BASELINE INVENTORY NEW_TRIAL。在独占的新目录生成本地世界备份，先校验全树相对路径和各文件内容，再仅在故障副本删除一个非空槽，确认验收器检出恰好一处缺失。由同一备份恢复到另一个全新目录，核对全树及 94 个容器，不覆盖故障副本、原始候选或正式存档。实际启动验证也使用恢复目录的派生副本；保存后的运行世界不应再要求与未运行备份字节相同。该归档只覆盖世界内容，不含游戏运行时、模组安装或配置；不得上传。游戏升级或正式切换前须另行备份并校验相应实例环境。
 
 spark 本地采样：先以目标版本核对命令。此次 Windows TEST 用 spark profiler start --force-java-sampler --interval 5 启动，执行已知游戏负载并读回结果，以 spark profiler stop --save-to-file 结束；不要改用默认停止、超时自动提交或在线查看。核对日志的保存完成提示，再离线验证报告含服务端线程、非空调用树与计时字段，不以有文件或字节大小单独判通过。采样可能含环境信息，不上报原文件。
+
+围栏候选更新后须另存新版回退包。在未启动的恢复目录运行 scripts/chicken_fence_boundary.py ARCHIVE BLUEPRINT RESTORED_WORLD，不传写入参数。分别核对边界完整状态、蓝图外围栏、锚点和整张蓝图的匹配数；库存全过不能替代地形核验。恢复入口是归档或 restored-world，不是注入缺槽的 fault-copy。
