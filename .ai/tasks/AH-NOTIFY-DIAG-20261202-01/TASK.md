@@ -8,8 +8,8 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/15cd2d3341d6efa50f337ddc43c6538618b7cc14/.ai/tasks/AH-CODEX-BOOT-01/RECEIPT.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/0c803610e3194ab359fa7877750206950064fba0/.ai/PROJECT.md"
 allowed_scope:
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/"
-  - ".ai/tasks/index.json"
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/
+  - .ai/tasks/index.json
 forbidden_scope:
   - "main、NEXUS-WML-20261202-01 或任何其他任务分支/工作区；禁止合并、强推、覆盖、删除或切换他端未提交成果"
   - "Codex/Codex++ config.toml、主题备份、model catalog、登录认证、API Key、Token、Cookie、MCP、共享 Skills Registry、安装的 Skills"
@@ -17,12 +17,12 @@ forbidden_scope:
   - "Windows 注册表/系统设置写入、管理员权限操作、安装模块/软件/扩展、修改 Chrome 站点权限或通知订阅"
   - "付费 API、外部服务、上传截图/原始日志/个人路径/用户名/账户标识/凭据"
 deliverables:
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/TASK.md"
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/DESIGN.md"
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/TEST-PLAN.md"
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/REPORT.md"
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/RECEIPT.md"
-  - ".ai/tasks/AH-NOTIFY-DIAG-20261202-01/validation.log"
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/TASK.md
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/DESIGN.md
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/TEST-PLAN.md
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/REPORT.md
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/RECEIPT.md
+  - .ai/tasks/AH-NOTIFY-DIAG-20261202-01/validation.log
 acceptance:
   - "AC-0 领取前只做零费用、只读 Codex 当前入口/会话与 Git 基线检查；若 Codex 不可用或无法建立独立工作区，立即 BLOCKED，不修复 Codex++ 配置，不切换/覆盖 NEXUS 工作区"
   - "AC-1 将通知链路拆分为 ChatGPT 自动化执行/投递记录、ChatGPT 通知偏好、Chrome 站点通知权限、Windows 全局/Chrome 通知与勿扰状态、浏览器本地通知 API、Windows 本地通知展示；逐层记录 PASS/FAIL/UNKNOWN"
@@ -35,11 +35,14 @@ acceptance:
   - "AC-8 报告给出最可能故障层、每层证据、无法验证项和用户最短后续操作；不以猜测补全结果"
   - "AC-9 仅在本任务独立分支提交脱敏报告与回执；执行前后不改变 main、NEXUS 或其他任务分支；固定 SHA 与远端回读一致"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 branch: task/AH-NOTIFY-DIAG-20261202-01
 issue: none
-updated_at: "2026-12-02T09:00:00+08:00"
+claimed_by: codex
+claimed_at: "2026-12-02T09:14:31+08:00"
+updated_at: "2026-12-02T09:14:31+08:00"
 ---
+
 
 # AH-NOTIFY-DIAG-20261202-01 · Windows / ChatGPT 通知链路诊断
 
@@ -63,3 +66,4 @@ updated_at: "2026-12-02T09:00:00+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2026-12-02 09:00 | PENDING | chatgpt | 独立只读通知链路诊断任务已发布，等待 Codex 领取 |
+| 2026-12-02 09:14 | CLAIMED | codex |  |
