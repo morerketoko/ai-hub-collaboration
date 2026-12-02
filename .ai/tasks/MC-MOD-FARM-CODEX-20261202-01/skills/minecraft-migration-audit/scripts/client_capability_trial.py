@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'shulker': ('ShulkerPreviewProbe', 'shulker_preview_audit', 'SHULKER_TEST_WORLD', ['shulkerboxtooltip-*.jar'], ['SHULKER_CONTROL_VERIFIED', 'SHULKER_PREVIEW_VERIFIED']),
     'camera': ('CameraModeProbe', 'camera_mode_audit', 'CAMERA_TEST_WORLD', ['freecam-*.jar', 'ShoulderSurfing-*.jar'], ['CAMERA_FREECAM_VERIFIED', 'CAMERA_SHOULDER_AIM_VERIFIED']),
     'jei': ('JeiClientProbe', 'jei_local_audit', 'JEI_TRIAL_WORLD', ['jei-*.jar'], ['JEI_STICK_OUTPUT_CONFIRMED', 'JEI_STICK_TORCH_USE_CONFIRMED']),
 }
