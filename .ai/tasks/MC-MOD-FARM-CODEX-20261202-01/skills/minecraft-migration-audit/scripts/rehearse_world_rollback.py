@@ -34,7 +34,7 @@ def main():
     parser.add_argument('new_trial', type=Path)
     args = parser.parse_args()
     base, trial = args.baseline.resolve(), args.new_trial.resolve()
-    if not (base.name.startswith('world-clean-') or base.name in ('world-design-pig-test-v2','world-design-combined-test-v1')) or trial.parent != base.parent or not trial.name.startswith('rollback-test-') or trial.exists():
+    if not (base.name.startswith('world-clean-') or base.name in ('world-design-pig-test-v2','world-design-combined-test-v1','world-design-combined-test-v2')) or trial.parent != base.parent or not trial.name.startswith('rollback-test-') or trial.exists():
         raise ValueError('Stopped clean TEST baseline and unused sibling rollback-test directory required')
     expected = index(base)
     good = verify(base, args.inventory)
