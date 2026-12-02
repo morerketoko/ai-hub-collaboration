@@ -1,13 +1,13 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-02T09:20:15+08:00",
+  "generated_at": "2026-12-02T09:25:00+08:00",
   "root": ".ai/tasks",
   "count": 1,
   "by_status": {
     "PENDING": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 0,
     "BLOCKED": 0,
-    "ACCEPTED": 0,
+    "ACCEPTED": 1,
     "CHANGES_REQUESTED": 0,
     "RUNNING": 0,
     "REVIEWING": 0,
@@ -16,7 +16,7 @@
   "tasks": [
     {
       "task_id": "AH-NOTIFY-DIAG-20261202-01",
-      "status": "SUBMITTED",
+      "status": "ACCEPTED",
       "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "codex",
@@ -25,7 +25,7 @@
       "branch": "task/AH-NOTIFY-DIAG-20261202-01",
       "artifact_sha": "80241336ac55c5997ab2125fd80fb17788ac1740",
       "receipt_sha": "36b5654e87805e59cfc29e1e343139d534b78f4c",
-      "updated": "2026-12-02T09:20:07+08:00"
+      "updated": "2026-12-02T09:25:00+08:00"
     }
   ]
 }
