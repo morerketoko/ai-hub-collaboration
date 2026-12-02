@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 65 项 Subsidy：源 1.0.1 清单描述为生存模式下的创造物品栏，命令注册字节码显示入口是 creative_inv，含 enable、disable 两支，并非经济补贴或防重复领取。首次按模组 ID 查命令，不作为证据。修正后在目标 TEST 的集成服务端以服务端命令源查询，根节点确无 creative_inv，两条子命令均未匹配任何节点；同一解析器对 gamemode creative 与 gamemode survival 均完整匹配可执行动作。只解析未执行，无游戏模式或权限改动。全维度保存退出，临时世界和探针已清理。仅证实源入口在目标缺失，未验证源端实机开启关闭或其他入口的等价实现。复测：subsidy_command_trial.py subsidycmd CLIENT LIBRARIES JAVAC JAVA。
+
 第 1 项 Amecs 源端基线：从源清单对应的 bundle 1.6.3 内提取实际嵌套的 key-modifiers 1.0.2，而非按缓存名称任选版本。在独立 JVM 初始化三种修饰键后，测试 Shift、Ctrl、Alt 的 8 种按下状态 × 8 种绑定要求。equals 和按键管理器使用的 contains 均只在 8 个完全相等的组合上通过，其余 56 对均拒绝；逐组清除后 8 次均还原为无修饰键。首轮误以为 contains 允许多按修饰键，被 Shift 对空绑定的反例推翻；核对字节码后复测完整矩阵通过。目标顶层 NeoForge 清单有 Controlling 而无 Amecs，未测目标动作分派，也未通过真实键盘触发源游戏动作；保持未迁移。复测：amecs_combination_trial.py BUNDLE INTERMEDIARY LIBRARIES JAVA TEST。
 
 第 24 项 Forge Config API Port：按固定源清单逐名只读本机 78 个 JAR 的顶层 fabric.mod.json，五个消费者在 depends 中直接声明该库：Open Parties and Claims、Puzzles Lib、Shoulder Surfing、Spiky Spikes、Traveler's Backpack。未将传递依赖计入五项。目标为 NeoForge 原生配置，不宣称运行了源 Fabric 库。已测其中 Shoulder Surfing 的 audio.center_player_sounds：首次 TEST 客户端通过真实配置规格把 false 改为 true 并保存，停服后独立解析 TOML 为 true；第二个全新客户端从消费者 API 读回 true，未重新写值。两次正常保存退出；TEST 原配置逐字节恢复，临时世界及构建产物已清理。复测：shoulder_config_trial.py shouldercfg CLIENT LIBRARIES JAVAC JAVA。其余四个消费者的配置专项与源端运行仍待验。
