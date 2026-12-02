@@ -58,7 +58,7 @@
 57,scalablelux,按策略不迁移,,未指定,未取得专项实测证据,同场景比较光照更新结果与耗时
 58,shouldersurfing,已迁移,shouldersurfing,已检出,完整客户端切换肩视角并测得相机偏移；切换前中后均命中测试墙正面,未验证动态目标及像素级瞄准精度
 59,shulkerboxtooltip,已迁移,shulkerboxtooltip,已检出,完整客户端库存悬停：木棍无预览；紫色潜影盒有非零尺寸预览组件且预览数据的27槽均匹配,未验证物理修饰键或逐像素图像
-60,simple_ender_backpack,已迁移,simple_ender_backpack,已检出,未取得专项实测证据,打开背包验证末影存储联动
+60,simple_ender_backpack,已迁移,simple_ender_backpack,已检出,主手打开背包取出7颗绿宝石，经实体末影箱移入另一槽；重开背包读到一致库存,未验穿戴快捷键或不同玩家间隔离
 61,sodium,已迁移,sodium,已检出,未取得专项实测证据,对照相同渲染设置下的帧时间与可见方块
 62,sodium-extra,已迁移,sodium_extra,已检出,未取得专项实测证据,切换一个扩展渲染选项并验证生效
 63,spark,已迁移,spark,已检出,同版模组在隔离世界本地短时采样；离线验证主线程调用树及计时数据,本地采样专项通过；不是完整模组环境性能基准
