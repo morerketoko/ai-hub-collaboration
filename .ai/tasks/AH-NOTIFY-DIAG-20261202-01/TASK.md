@@ -35,13 +35,14 @@ acceptance:
   - "AC-8 报告给出最可能故障层、每层证据、无法验证项和用户最短后续操作；不以猜测补全结果"
   - "AC-9 仅在本任务独立分支提交脱敏报告与回执；执行前后不改变 main、NEXUS 或其他任务分支；固定 SHA 与远端回读一致"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 branch: task/AH-NOTIFY-DIAG-20261202-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-02T09:14:31+08:00"
-updated_at: "2026-12-02T09:14:31+08:00"
+updated_at: "2026-12-02T09:14:53+08:00"
 ---
+
 
 
 # AH-NOTIFY-DIAG-20261202-01 · Windows / ChatGPT 通知链路诊断
@@ -67,3 +68,4 @@ updated_at: "2026-12-02T09:14:31+08:00"
 |---|---|---|---|
 | 2026-12-02 09:00 | PENDING | chatgpt | 独立只读通知链路诊断任务已发布，等待 Codex 领取 |
 | 2026-12-02 09:14 | CLAIMED | codex |  |
+| 2026-12-02 09:14 | RUNNING | codex |  |
