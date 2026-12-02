@@ -23,7 +23,7 @@
 22,fabric-language-kotlin,已替代,kotlinforforge,已检出,未取得专项实测证据,核对 Fabric Kotlin 消费者，不能用加载 KFF 代替
 23,ferritecore,已迁移,ferritecore,已检出,同快照同 JVM 参数四轮 ABBA：稳定 Full GC 后堆中位数禁用157、启用117 MiB,隔离服务端对照通过；不外推完整客户端或进程总内存
 24,forgeconfigapiport,不适用,,未指定,未取得专项实测证据,按源消费者逐一验证配置读取与保存
-25,freecam,已迁移,freecam,已检出,未取得专项实测证据,开关自由视角并确认玩家位置未变
+25,freecam,已迁移,freecam,已检出,完整客户端分离并移动相机后客户端玩家位置不变；关闭后镜头归位,未验证物理按键或多人网络同步
 26,fusion,已迁移,fusion,已检出,未取得专项实测证据,验证已知连接纹理资源样例
 27,geckolib,已迁移,geckolib,已检出,未取得专项实测证据,触发已知依赖实体的动画并核对动作
 28,grindenchantments,已迁移,grindenchantments,已检出,源祛魔逻辑核对普通书与附魔书；目标砂轮实取锋利III附魔书一册并保留无附魔铁剑,目标服务端单附魔转移通过；未实跑源版或比较多附魔与费用等价性
@@ -56,7 +56,7 @@
 55,quickskin,已迁移,quickskin,已检出,未取得专项实测证据,仅使用测试皮肤验证切换并恢复
 56,rechiseled,已迁移,rechiseled,已检出,服务端凿子交互将石头依次变为大砖纹和边框纹；泥土负对照与重启读回均通过,服务端换纹通过；未测客户端选纹菜单或渲染
 57,scalablelux,按策略不迁移,,未指定,未取得专项实测证据,同场景比较光照更新结果与耗时
-58,shouldersurfing,已迁移,shouldersurfing,已检出,未取得专项实测证据,切换肩视角并验证瞄准位置
+58,shouldersurfing,已迁移,shouldersurfing,已检出,完整客户端切换肩视角并测得相机偏移；切换前中后均命中测试墙正面,未验证动态目标及像素级瞄准精度
 59,shulkerboxtooltip,已迁移,shulkerboxtooltip,已检出,未取得专项实测证据,悬停已知内容的潜影盒核对预览
 60,simple_ender_backpack,已迁移,simple_ender_backpack,已检出,未取得专项实测证据,打开背包验证末影存储联动
 61,sodium,已迁移,sodium,已检出,未取得专项实测证据,对照相同渲染设置下的帧时间与可见方块

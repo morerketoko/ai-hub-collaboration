@@ -1,0 +1,76 @@
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+import zipfile
+
+
+PROFILES = {
+    'camera': ('CameraModeProbe', 'camera_mode_audit', 'CAMERA_TEST_WORLD', ['freecam-*.jar', 'ShoulderSurfing-*.jar'], ['CAMERA_FREECAM_VERIFIED', 'CAMERA_SHOULDER_AIM_VERIFIED']),
+    'jei': ('JeiClientProbe', 'jei_local_audit', 'JEI_TRIAL_WORLD', ['jei-*.jar'], ['JEI_STICK_OUTPUT_CONFIRMED', 'JEI_STICK_TORCH_USE_CONFIRMED']),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('profile', choices=PROFILES)
+    for key in ('client', 'libraries', 'javac', 'java'):
+        parser.add_argument(key, type=Path)
+    args = parser.parse_args()
+    client = args.client.resolve()
+    if (client.parent.name, client.name) != ('codex-mod-farm-20261202-test', 'client-integrated-v1'):
+        raise ValueError('Dedicated TEST client required')
+    source = client.parent / 'server-source-iron/rollback-test-combined-v2/restored-world'
+    classname, mod, variable, patterns, markers = PROFILES[args.profile]
+    with tempfile.TemporaryDirectory(dir=client.parent, prefix='trial-build-') as temp, tempfile.TemporaryDirectory(dir=client/'saves', prefix='trial-'+args.profile+'-') as saved:
+        build, world = Path(temp), Path(saved)
+        dependencies = []
+        for pattern in patterns:
+            dependency, = (client/'mods').glob(pattern)
+            dependencies.append(dependency)
+        front = args.libraries/'net/neoforged/neoforge/21.1.267/neoforge-21.1.267-client.jar'
+        classpath = os.pathsep.join(path.as_posix() for path in [front, *dependencies, *args.libraries.rglob('*.jar')])
+        probe = Path(__file__).resolve().parents[1]/'probe'/(classname+'.java')
+        argfile = build/'compile.args'
+        argfile.write_text(f'-proc:none\n-encoding UTF-8\n-classpath "{classpath}"\n-d "{build.as_posix()}"\n"{probe.as_posix()}"', 'utf8')
+        subprocess.run([args.javac, '@'+str(argfile)], check=True)
+        shutil.copytree(source, world, dirs_exist_ok=True)
+        target = client/'mods'/(mod+'-local.jar')
+        with target.open('xb') as handle:
+            try:
+                with zipfile.ZipFile(handle, 'w') as jar:
+                    for entry in build.glob('audit/probe/*.class'):
+                        jar.write(entry, entry.relative_to(build).as_posix())
+                    jar.writestr('META-INF/neoforge.mods.toml', f'modLoader="javafml"\nloaderVersion="[4,)"\nlicense="All Rights Reserved"\n[[mods]]\nmodId="{mod}"\nversion="1.0"\ndisplayName="Local capability audit"\n')
+                handle.close()
+                proc = subprocess.Popen([args.java, '@test-launch.args'], cwd=client, env=dict(os.environ, **{variable: str(world)}), stdout=-1, stderr=-2, text=True, encoding='utf8', errors='replace')
+                remaining = set([*markers, 'All dimensions are saved'])
+                def drain():
+                    for line in proc.stdout:
+                        for marker in tuple(remaining):
+                            if marker in line:
+                                remaining.remove(marker)
+                                print(marker, flush=True)
+                thread = threading.Thread(target=drain, daemon=True)
+                thread.start()
+                try:
+                    code = proc.wait(240)
+                finally:
+                    if proc.poll() is None:
+                        proc.terminate()
+                        proc.wait(30)
+                thread.join(10)
+                if code or remaining:
+                    raise RuntimeError(f'Exit {code}; missing {sorted(remaining)}')
+            finally:
+                handle.close()
+                target.unlink()
+    assert not world.exists() and not build.exists() and not target.exists()
+    print('Temporary world, compiler output and mod removed')
+
+
+if __name__ == '__main__':
+    main()
