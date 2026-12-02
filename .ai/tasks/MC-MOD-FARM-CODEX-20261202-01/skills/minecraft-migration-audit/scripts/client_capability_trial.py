@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'mouse': ('DragInventoryProbe', 'drag_inventory_audit', 'DRAG_TEST_WORLD', ['MouseTweaks-*.jar'], ['DRAG_SLOT_COUNTS_VERIFIED']),
     'hotbar': ('DoubleBarProbe', 'double_bar_audit', 'HOTBAR_TEST_WORLD', ['double_hotbar-*.jar','cloth-config-*.jar'], ['DOUBLE_BAR_THROW_AND_RESTORE']),
     'cloth': ('ClothSettingsProbe', 'cloth_settings_audit', 'CLOTH_TEST_WORLD', ['cloth-config-*.jar', 'BetterF3-*.jar'], ['CLOTH_PHASE_VERIFIED']),
     'debug': ('DebugInfoProbe', 'debug_info_audit', 'DEBUG_TEST_WORLD', ['BetterF3-*.jar'], ['DEBUG_FPS_VISIBLE_HIDDEN_RESTORED']),

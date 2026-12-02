@@ -47,7 +47,7 @@
 46,modmenu,不适用,,未指定,未取得专项实测证据,对照源界面，验证替代入口能列出并配置模组
 47,modonomicon,已迁移,modonomicon,已检出,未取得专项实测证据,打开依赖手册跳转到指定条目
 48,moreculling,已迁移,moreculling,已检出,未取得专项实测证据,同视角比较遮挡面渲染与可见面完整性
-49,mousetweaks,已迁移,mousetweaks,已检出,未取得专项实测证据,拖动物品分配至多槽并核对计数
+49,mousetweaks,已迁移,mousetweaks,已检出,生存库存右键拖动分配：三槽及游标两端计数一致，不相容物品未变,未覆盖滚轮或物理鼠标事件
 50,mr_nice_admintools,未迁移,,未指定,未取得专项实测证据,在本地测试身份验证源管理命令及权限边界
 51,nochatreports,已迁移,nochatreports,已检出,未取得专项实测证据,仅用合成测试消息验证已配置的签名行为
 52,notenoughcrashes,已迁移,notenoughcrashes,已检出,运行日志已见异常捕获；未验证恢复。,针对已观察异常验证能否返回菜单及再次进档
