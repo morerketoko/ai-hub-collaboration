@@ -1,5 +1,9 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 22 项 Fabric Language Kotlin → Kotlin for Forge：以 `372aa9a` 源清单第 22、32、39 行固定版本，从发布者的 Modrinth 发布记录各唯一匹配到与清单同名的 Fabric 构建。在内存中核对下载文件 SHA-512 与发布记录一致，再读 `fabric.mod.json`：Inventory Profiles Next 2.2.6（发布 ID `YKjWPbto`）要求 Fabric Language Kotlin ≥1.13.10+kotlin.2.3.20 及 libIPN ≥6.6.3 且 <6.7；libIPN 6.6.3（`ByG214OZ`）要求 Fabric Language Kotlin ≥1.13.7+kotlin.2.2.21。源清单载明运行时为 1.14.2+kotlin.2.4.21。这里核对的是同版本公开发布物，并非已对原私人归档内 JAR 做哈希一致性验证，也未运行源客户端。
+
+目标 TEST 已安装的 Inventory Profiles Next 2.2.5 与 libIPN 6.6.3 的 NeoForge 元数据分别指定 `kotlinforforge` 加载器范围 `[5.7,)` 和 `[5.7.0,)`。目标 KFF 5.13.0 组合中，两项真实消费功能有独立证据：第 32 项点击排序后的箱内物品顺序和数量经停服读回；第 39 项将布尔设置落盘，重置内存值后重新加载并取回。此次复用已有测试，不伪称新运行。这证明这两条消费者路径在替代运行时能工作，不证明任意 Fabric Kotlin 模组可直接迁移，也不覆盖全部源消费者。未写入或上传第三方 JAR。
+
 第 39 项 libIPN 6.6.3：目标 Inventory Profiles Next 2.2.5 的元数据明确声明依赖 libIPN。在完整 TEST 客户端通过 libIPN 配置界面加载 IPN 的实际设置，核对该界面绑定 IPN 且包含其 GUI 设置。将“两侧显示按钮”选项切换为非默认值，经界面的保存管理器写入磁盘，再把内存选项恢复默认，经消费方加载管理器重新读取并确认恢复到已保存值。独立检查磁盘 JSON 已变化且包含该布尔字段；退出后逐字节恢复原配置，清理临时副本和构建产物。仅验证配置链路，未模拟鼠标点击。两份目标 JAR 均声明使用 Kotlin for Forge 加载器；此为目标端消费者证据，不代替第 22 项的 Fabric 源端消费者对照。复测入口 `ipn_config_trial.py ipnconfig CLIENT LIBRARIES JAVAC JAVA`。
 
 第 18 项 Effortless Building 4.2：在一次性 TEST 世界已验空的区域搭建石质底板。创造玩家手持金块，先确认该玩家无既有修改器，再配置一条 X 轴镜像规则。两次均经客户端发送模组标准单块放置请求，目标和镜像位置原先皆为空，探针不直接写入金块。第一行关闭镜像，服务端只读到指定侧的金块；第二行启用镜像，一次请求即在对称两侧生成金块，服务端及客户端均读回，中央与第一行对照侧仍为空。覆盖单轴单块放置，不覆盖旋转、撤销或鼠标操作。移除测试修改器，全维度保存并正常退出，临时副本和构建产物已清理。复测入口 `mirror_trial.py mirror CLIENT LIBRARIES JAVAC JAVA`。

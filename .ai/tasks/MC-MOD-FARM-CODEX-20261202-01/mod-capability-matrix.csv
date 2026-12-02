@@ -20,7 +20,7 @@
 19,enchantmentlevelbreak,已迁移,enchantmentlevelbreak,已检出,按源库存锋利 V 金斧样例构造两把输入；实际取出禁用 V、启用 VI,目标配置下铁砧突破锋利上限通过；不外推所有附魔
 20,entityculling,已迁移,entityculling,已检出,未取得专项实测证据,用遮挡与无遮挡实体比较渲染统计
 21,fabric-api,不适用,,未指定,当前声明 fabric_api 与 forgified_fabric_api；源 API 不是同一实现。,用真实 Fabric 依赖验证所需事件接口；不宣称等价
-22,fabric-language-kotlin,已替代,kotlinforforge,已检出,未取得专项实测证据,核对 Fabric Kotlin 消费者，不能用加载 KFF 代替
+22,fabric-language-kotlin,已替代,kotlinforforge,已检出,两个源版本消费者声明已核对；目标端排序与配置持久化有实测,仅覆盖 Inventory Profiles Next 与 libIPN；未运行源端，未证明两套运行时通用等价
 23,ferritecore,已迁移,ferritecore,已检出,同快照同 JVM 参数四轮 ABBA：稳定 Full GC 后堆中位数禁用157、启用117 MiB,隔离服务端对照通过；不外推完整客户端或进程总内存
 24,forgeconfigapiport,不适用,,未指定,未取得专项实测证据,按源消费者逐一验证配置读取与保存
 25,freecam,已迁移,freecam,已检出,完整客户端分离并移动相机后客户端玩家位置不变；关闭后镜头归位,未验证物理按键或多人网络同步
