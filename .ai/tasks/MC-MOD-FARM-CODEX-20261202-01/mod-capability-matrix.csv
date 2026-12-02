@@ -6,7 +6,7 @@
 5,axiom,非等价替代,worldedit;forgematica,已检出,未取得专项实测证据,对照源编辑、选区和预览操作；记录替代缺口
 6,badoptimizations,已迁移,badoptimizations,已检出,未取得专项实测证据,同场景同设置重复测帧时间并与禁用对照
 7,balm,已迁移,balm,已检出,Crafting Tweaks 消费者通过 Balm 活跃配置 API 三次开服读回 true→false→true,依赖配置加载及回退通过；未测客户端网格操作
-8,betterf3,已迁移,betterf3,已检出,未取得专项实测证据,打开调试屏切换一项信息显示
+8,betterf3,已迁移,betterf3,已检出,完整客户端调试屏中FPS行实际出现、隐藏再恢复，隐藏期同侧其他信息仍在,未验证物理快捷键或全部模块
 9,c2me,按策略不迁移,,未指定,未取得专项实测证据,同种子加载新区块比较耗时和区块内容
 10,carryon,已迁移,carryon,已检出,带货钻石箱搬起、携箱重启、放下及逐槽保货通过,专项已验证；未覆盖其他容器或实体搬运
 11,cloth-config,已迁移,cloth_config,已检出,未取得专项实测证据,打开依赖模组设置并验证更改持久化
