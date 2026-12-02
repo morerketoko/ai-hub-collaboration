@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 39 项 libIPN 6.6.3：目标 Inventory Profiles Next 2.2.5 的元数据明确声明依赖 libIPN。在完整 TEST 客户端通过 libIPN 配置界面加载 IPN 的实际设置，核对该界面绑定 IPN 且包含其 GUI 设置。将“两侧显示按钮”选项切换为非默认值，经界面的保存管理器写入磁盘，再把内存选项恢复默认，经消费方加载管理器重新读取并确认恢复到已保存值。独立检查磁盘 JSON 已变化且包含该布尔字段；退出后逐字节恢复原配置，清理临时副本和构建产物。仅验证配置链路，未模拟鼠标点击。两份目标 JAR 均声明使用 Kotlin for Forge 加载器；此为目标端消费者证据，不代替第 22 项的 Fabric 源端消费者对照。复测入口 `ipn_config_trial.py ipnconfig CLIENT LIBRARIES JAVAC JAVA`。
+
 第 18 项 Effortless Building 4.2：在一次性 TEST 世界已验空的区域搭建石质底板。创造玩家手持金块，先确认该玩家无既有修改器，再配置一条 X 轴镜像规则。两次均经客户端发送模组标准单块放置请求，目标和镜像位置原先皆为空，探针不直接写入金块。第一行关闭镜像，服务端只读到指定侧的金块；第二行启用镜像，一次请求即在对称两侧生成金块，服务端及客户端均读回，中央与第一行对照侧仍为空。覆盖单轴单块放置，不覆盖旋转、撤销或鼠标操作。移除测试修改器，全维度保存并正常退出，临时副本和构建产物已清理。复测入口 `mirror_trial.py mirror CLIENT LIBRARIES JAVAC JAVA`。
 
 第 47 项 Modonomicon 1.123.1：使用已安装的 Icy’s Better Horses 随包提供的马厩手册，不构造假书。在完整 TEST 客户端进入一次性恢复世界，从已加载书籍中找到该手册的 `basics/goals` 和 `basics/horse_commands`，确认各有至少两页。经 Modonomicon 打开书籍的入口进入前者，再经条目导航入口跳至后者并返回。三次均在实际条目界面经过更新后，核对界面绑定的是该书和本次预期条目。不据此宣称已模拟鼠标点击、核对所有页面像素或测试全部书籍。全维度保存，正常退出并移除测试副本、编译目录和临时模组；复测入口 `handbook_trial.py handbook CLIENT LIBRARIES JAVAC JAVA`。
