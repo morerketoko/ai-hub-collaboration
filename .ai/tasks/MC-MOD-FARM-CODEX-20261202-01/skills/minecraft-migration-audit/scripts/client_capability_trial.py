@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'jade': ('JadeTargetProbe', 'jade_target_audit', 'JADE_TEST_WORLD', ['Jade-*.jar'], ['JADE_BLOCK_ENTITY_BLOCK_VERIFIED']),
     'waystone': ('WaystoneTripProbe', 'waystone_trip_audit', 'WAYSTONE_TEST_WORLD', ['waystones-*.jar','balm-*.jar'], ['WAYSTONE_ROUND_TRIP_VERIFIED']),
     'ender': ('EnderStorageProbe', 'ender_storage_audit', 'ENDER_TEST_WORLD', ['simple_ender_backpack-*.jar'], ['ENDER_BACKPACK_SHARED_STORAGE_VERIFIED']),
     'artifact': ('CrystalHeartProbe', 'heart_effect_audit', 'HEART_TEST_WORLD', ['curios-*.jar'], ['CRYSTAL_HEART_EQUIP_REMOVE_VERIFIED']),
