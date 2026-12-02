@@ -74,6 +74,6 @@
 73,waystones,已迁移,waystones,已检出,两座测试石由未激活变为已激活；普通传送流程完成同维度往返，两端核对到达,未覆盖传送菜单、费用数值或跨维度
 74,weaponmaster_ydm,已迁移,weaponmaster_ydm,已检出,未取得专项实测证据,切换手持物品检查武器外观
 75,xaerominimap,已迁移,xaerominimap,已检出,坐标显示随玩家往返实测,三阶段均核对服务端位置、客户端玩家位置和小地图坐标文本，未上传位置值
-76,xaeroworldmap,已迁移,xaeroworldmap,已检出,未取得专项实测证据,打开世界地图，移动后验证探索范围更新
+76,xaeroworldmap,已迁移,xaeroworldmap,已检出,实测地图界面及探索数据更新；退出超时,同一地图层的目的地地形采样由 0/9 变为 9/9；保存和重启持久性未确认
 77,yet_another_config_lib_v3,未迁移,cloth_config,已检出,目标栏为 Cloth 配置库，不代表 YACL 已迁移。,验证源 YACL 消费者，不能用 Cloth 界面代替
 78,zoomify,替代,justzoom,已检出,目标端按住缩放和释放恢复实测；未对照源端,渲染器视野收窄超过 5%；灵敏度缩放系数下降；释放后两者恢复基线
