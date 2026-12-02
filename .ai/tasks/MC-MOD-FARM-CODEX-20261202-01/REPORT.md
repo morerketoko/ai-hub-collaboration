@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 69 项 ThreadTweak：从源包 0.1.8 在独立 JVM 实例化默认线程策略，游戏主线程、集成服、后台、I/O、启动池分别为 5、5、1、1、1。另核对源包相应注入代码使用这些优先级。在目标 TEST 完整客户端读游戏线程，并分别向集成服、后台池、I/O 池提交任务，在执行任务的线程内读取 Java 优先级；单轮对应得到 10、4、4、10，四项均不同于源默认值。未改系统或线程设置；未读取源私人配置，也未启动源游戏验证其实际运行值。结果不代表操作系统调度顺序、池内所有线程、性能或差异原因；目标启动池未采样。全维度保存退出，临时产物已清理。复测：thread_policy_trial.py threadpolicy CLIENT LIBRARIES JAVAC JAVA SOURCE_JAR。
+
 第 65 项 Subsidy：源 1.0.1 清单描述为生存模式下的创造物品栏，命令注册字节码显示入口是 creative_inv，含 enable、disable 两支，并非经济补贴或防重复领取。首次按模组 ID 查命令，不作为证据。修正后在目标 TEST 的集成服务端以服务端命令源查询，根节点确无 creative_inv，两条子命令均未匹配任何节点；同一解析器对 gamemode creative 与 gamemode survival 均完整匹配可执行动作。只解析未执行，无游戏模式或权限改动。全维度保存退出，临时世界和探针已清理。仅证实源入口在目标缺失，未验证源端实机开启关闭或其他入口的等价实现。复测：subsidy_command_trial.py subsidycmd CLIENT LIBRARIES JAVAC JAVA。
 
 第 1 项 Amecs 源端基线：从源清单对应的 bundle 1.6.3 内提取实际嵌套的 key-modifiers 1.0.2，而非按缓存名称任选版本。在独立 JVM 初始化三种修饰键后，测试 Shift、Ctrl、Alt 的 8 种按下状态 × 8 种绑定要求。equals 和按键管理器使用的 contains 均只在 8 个完全相等的组合上通过，其余 56 对均拒绝；逐组清除后 8 次均还原为无修饰键。首轮误以为 contains 允许多按修饰键，被 Shift 对空绑定的反例推翻；核对字节码后复测完整矩阵通过。目标顶层 NeoForge 清单有 Controlling 而无 Amecs，未测目标动作分派，也未通过真实键盘触发源游戏动作；保持未迁移。复测：amecs_combination_trial.py BUNDLE INTERMEDIARY LIBRARIES JAVA TEST。
