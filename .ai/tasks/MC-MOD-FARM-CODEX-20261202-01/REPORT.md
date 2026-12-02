@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 24 项 Forge Config API Port：按固定源清单逐名只读本机 78 个 JAR 的顶层 fabric.mod.json，五个消费者在 depends 中直接声明该库：Open Parties and Claims、Puzzles Lib、Shoulder Surfing、Spiky Spikes、Traveler's Backpack。未将传递依赖计入五项。目标为 NeoForge 原生配置，不宣称运行了源 Fabric 库。已测其中 Shoulder Surfing 的 audio.center_player_sounds：首次 TEST 客户端通过真实配置规格把 false 改为 true 并保存，停服后独立解析 TOML 为 true；第二个全新客户端从消费者 API 读回 true，未重新写值。两次正常保存退出；TEST 原配置逐字节恢复，临时世界及构建产物已清理。复测：shoulder_config_trial.py shouldercfg CLIENT LIBRARIES JAVAC JAVA。其余四个消费者的配置专项与源端运行仍待验。
+
 第 61 项 Sodium 帧时间对照未取得有效样本。计划在两个新客户端中各采连续 120 个帧间隔，同一镜头和指定设置下读取渲染器的可见区段计数（不是逐方块可见性）。首轮 240 秒超时，探针报告镜头或设置变化，虽见保存标记却没有样本。一次修订改用独立镜头、状态变化时丢弃窗口；重测仍在第一进程超时，没有采样完成标记，也没有第二组可比较结果。失败原因未确定，不给出帧率、耗时或提速结论。不再自动重试本路径。确认临时世界、结果目录和测试模组均不在，已清除可归属探针的临时崩溃报告。
 
 第 55 项 Quick Skin 5.0.2：在 TEST 完整客户端为随机测试身份登记两张内存生成的 64×64 纯色纹理。初始无覆盖；通过模组外观仓库切换 A→B→A，每次经外观服务取回引用，再从对应 GPU 纹理读一个像素，三次均与该阶段的预期颜色一致；移除测试身份后服务再次返回无覆盖。两张纹理已释放，未读取真实玩家皮肤，未通过界面导入或在角色模型上核对画面，亦未测多人同步。全维度保存、临时世界及探针清理通过。复测入口：skin_switch_trial.py skinswitch CLIENT LIBRARIES JAVAC JAVA。
