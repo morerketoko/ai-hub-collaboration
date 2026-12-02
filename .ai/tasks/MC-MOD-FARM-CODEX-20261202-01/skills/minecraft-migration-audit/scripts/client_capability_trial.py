@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'apple': ('FoodPreviewProbe', 'food_preview_audit', 'FOOD_TEST_WORLD', ['appleskin-*.jar'], ['FOOD_PREVIEW_CONTROLS_CONFIRMED']),
     'light': ('HeldLightProbe', 'held_light_audit', 'LIGHT_TEST_WORLD', ['lambdynamiclights-*.jar'], ['HELD_LIGHT_MOVED_AND_CLEARED']),
     'shulker': ('ShulkerPreviewProbe', 'shulker_preview_audit', 'SHULKER_TEST_WORLD', ['shulkerboxtooltip-*.jar'], ['SHULKER_CONTROL_VERIFIED', 'SHULKER_PREVIEW_VERIFIED']),
     'camera': ('CameraModeProbe', 'camera_mode_audit', 'CAMERA_TEST_WORLD', ['freecam-*.jar', 'ShoulderSurfing-*.jar'], ['CAMERA_FREECAM_VERIFIED', 'CAMERA_SHOULDER_AIM_VERIFIED']),
@@ -38,15 +39,20 @@ def main():
         probe = Path(__file__).resolve().parents[1]/'probe'/(classname+'.java')
         argfile = build/'compile.args'
         argfile.write_text(f'-proc:none\n-encoding UTF-8\n-classpath "{classpath}"\n-d "{build.as_posix()}"\n"{probe.as_posix()}"', 'utf8')
-        subprocess.run([args.javac, '@'+str(argfile)], check=True)
+        extra = [probe.with_name('FoodDrawObserver.java')] if args.profile == 'apple' else []
+        subprocess.run([args.javac, '@'+str(argfile), *extra], check=True)
         shutil.copytree(source, world, dirs_exist_ok=True)
         target = client/'mods'/(mod+'-local.jar')
         with target.open('xb') as handle:
             try:
                 with zipfile.ZipFile(handle, 'w') as jar:
-                    for entry in build.glob('audit/probe/*.class'):
+                    for entry in build.glob('audit/**/*.class'):
                         jar.write(entry, entry.relative_to(build).as_posix())
-                    jar.writestr('META-INF/neoforge.mods.toml', f'modLoader="javafml"\nloaderVersion="[4,)"\nlicense="All Rights Reserved"\n[[mods]]\nmodId="{mod}"\nversion="1.0"\ndisplayName="Local capability audit"\n')
+                    mixins = ''
+                    if args.profile == 'apple':
+                        jar.writestr('food_audit.mixins.json', '{"required":true,"minVersion":"0.8","package":"audit.hudmix","compatibilityLevel":"JAVA_21","client":["FoodDrawObserver"]}')
+                        mixins = '[[mixins]]\nconfig="food_audit.mixins.json"\n'
+                    jar.writestr('META-INF/neoforge.mods.toml', f'modLoader="javafml"\nloaderVersion="[4,)"\nlicense="All Rights Reserved"\n[[mods]]\nmodId="{mod}"\nversion="1.0"\ndisplayName="Local capability audit"\n'+mixins)
                 handle.close()
                 proc = subprocess.Popen([args.java, '@test-launch.args'], cwd=client, env=dict(os.environ, **{variable: str(world)}), stdout=-1, stderr=-2, text=True, encoding='utf8', errors='replace')
                 remaining = set([*markers, 'All dimensions are saved'])
