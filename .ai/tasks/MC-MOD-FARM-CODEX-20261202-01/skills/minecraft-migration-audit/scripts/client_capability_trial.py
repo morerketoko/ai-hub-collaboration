@@ -7,6 +7,8 @@ import tempfile
 import threading
 import zipfile
 
+EXTRA_OBSERVERS = {}
+
 
 PROFILES = {
     'arch': ('ConsumerHandshakeProbe', 'consumer_link_audit', 'ARCH_TEST_WORLD', ['architectury-*.jar','Quick Skin*.jar'], ['ARCH_CONSUMER_NEGOTIATED']),
@@ -69,6 +71,7 @@ def main():
         argfile = build/'compile.args'
         argfile.write_text(f'-proc:none\n-encoding UTF-8\n-classpath "{classpath}"\n-d "{build.as_posix()}"\n"{probe.as_posix()}"', 'utf8')
         observer = {'apple': 'FoodDrawObserver', 'debug': 'DebugTextObserver', 'arch': 'ConsumerWireObserver'}.get(args.profile)
+        observer = observer or EXTRA_OBSERVERS.get(args.profile)
         extra = [probe.with_name(observer+'.java')] if observer else []
         subprocess.run([args.javac, '@'+str(argfile), *extra], check=True)
         shutil.copytree(source, world, dirs_exist_ok=True)
