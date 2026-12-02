@@ -51,7 +51,7 @@
 50,mr_nice_admintools,未迁移,,未指定,未取得专项实测证据,在本地测试身份验证源管理命令及权限边界
 51,nochatreports,已迁移,nochatreports,已检出,未取得专项实测证据,仅用合成测试消息验证已配置的签名行为
 52,notenoughcrashes,已迁移,notenoughcrashes,已检出,运行日志已见异常捕获；未验证恢复。,针对已观察异常验证能否返回菜单及再次进档
-53,openpartiesandclaims,已迁移,openpartiesandclaims,已检出,未取得专项实测证据,用两个测试身份验证领地权限
+53,openpartiesandclaims,已迁移,openpartiesandclaims,已检出,两身份交叉核对领地访问与生存玩家放置实测,同一地点无主可放、归他人不可放、归自己可放、释放后可放；两身份权限随所有权反转
 54,puzzleslib,已迁移,puzzleslib,已检出,未取得专项实测证据,用依赖模组执行动作并验证事件回调
 55,quickskin,已迁移,quickskin,已检出,未取得专项实测证据,仅使用测试皮肤验证切换并恢复
 56,rechiseled,已迁移,rechiseled,已检出,服务端凿子交互将石头依次变为大砖纹和边框纹；泥土负对照与重启读回均通过,服务端换纹通过；未测客户端选纹菜单或渲染
