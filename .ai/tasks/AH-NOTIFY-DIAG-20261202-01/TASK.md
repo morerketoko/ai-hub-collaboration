@@ -35,7 +35,7 @@ acceptance:
   - "AC-8 报告给出最可能故障层、每层证据、无法验证项和用户最短后续操作；不以猜测补全结果"
   - "AC-9 仅在本任务独立分支提交脱敏报告与回执；执行前后不改变 main、NEXUS 或其他任务分支；固定 SHA 与远端回读一致"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-NOTIFY-DIAG-20261202-01
 issue: none
@@ -45,7 +45,7 @@ artifact_sha: 80241336ac55c5997ab2125fd80fb17788ac1740
 receipt_sha: 36b5654e87805e59cfc29e1e343139d534b78f4c
 remote_head_sha: 36b5654e87805e59cfc29e1e343139d534b78f4c
 head_sha: 80241336ac55c5997ab2125fd80fb17788ac1740
-updated_at: "2026-12-02T09:20:07+08:00"
+updated_at: "2026-12-02T09:25:00+08:00"
 ---
 
 
@@ -75,4 +75,5 @@ updated_at: "2026-12-02T09:20:07+08:00"
 | 2026-12-02 09:00 | PENDING | chatgpt | 独立只读通知链路诊断任务已发布，等待 Codex 领取 |
 | 2026-12-02 09:14 | CLAIMED | codex |  |
 | 2026-12-02 09:14 | RUNNING | codex |  |
-| 2026-12-02 09:20 | SUBMITTED | codex |  |
+| 2026-12-02 09:20 | SUBMITTED | codex | PARTIAL: native Toast invoked; visual and service delivery unverified |
+| 2026-12-02 09:25 | ACCEPTED | chatgpt | Accepted PARTIAL; see REVIEW.md. Remaining UI delivery evidence requires user-visible confirmation |
