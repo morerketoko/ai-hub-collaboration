@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'arch': ('ConsumerHandshakeProbe', 'consumer_link_audit', 'ARCH_TEST_WORLD', ['architectury-*.jar','Quick Skin*.jar'], ['ARCH_CONSUMER_NEGOTIATED']),
     'jade': ('JadeTargetProbe', 'jade_target_audit', 'JADE_TEST_WORLD', ['Jade-*.jar'], ['JADE_BLOCK_ENTITY_BLOCK_VERIFIED']),
     'waystone': ('WaystoneTripProbe', 'waystone_trip_audit', 'WAYSTONE_TEST_WORLD', ['waystones-*.jar','balm-*.jar'], ['WAYSTONE_ROUND_TRIP_VERIFIED']),
     'ender': ('EnderStorageProbe', 'ender_storage_audit', 'ENDER_TEST_WORLD', ['simple_ender_backpack-*.jar'], ['ENDER_BACKPACK_SHARED_STORAGE_VERIFIED']),
@@ -67,7 +68,7 @@ def main():
         probe = Path(__file__).resolve().parents[1]/'probe'/(classname+'.java')
         argfile = build/'compile.args'
         argfile.write_text(f'-proc:none\n-encoding UTF-8\n-classpath "{classpath}"\n-d "{build.as_posix()}"\n"{probe.as_posix()}"', 'utf8')
-        observer = {'apple': 'FoodDrawObserver', 'debug': 'DebugTextObserver'}.get(args.profile)
+        observer = {'apple': 'FoodDrawObserver', 'debug': 'DebugTextObserver', 'arch': 'ConsumerWireObserver'}.get(args.profile)
         extra = [probe.with_name(observer+'.java')] if observer else []
         subprocess.run([args.javac, '@'+str(argfile), *extra], check=True)
         shutil.copytree(source, world, dirs_exist_ok=True)
