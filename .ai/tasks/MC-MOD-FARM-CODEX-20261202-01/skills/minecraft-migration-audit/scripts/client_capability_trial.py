@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'waystone': ('WaystoneTripProbe', 'waystone_trip_audit', 'WAYSTONE_TEST_WORLD', ['waystones-*.jar','balm-*.jar'], ['WAYSTONE_ROUND_TRIP_VERIFIED']),
     'ender': ('EnderStorageProbe', 'ender_storage_audit', 'ENDER_TEST_WORLD', ['simple_ender_backpack-*.jar'], ['ENDER_BACKPACK_SHARED_STORAGE_VERIFIED']),
     'artifact': ('CrystalHeartProbe', 'heart_effect_audit', 'HEART_TEST_WORLD', ['curios-*.jar'], ['CRYSTAL_HEART_EQUIP_REMOVE_VERIFIED']),
     'mouse': ('DragInventoryProbe', 'drag_inventory_audit', 'DRAG_TEST_WORLD', ['MouseTweaks-*.jar'], ['DRAG_SLOT_COUNTS_VERIFIED']),
