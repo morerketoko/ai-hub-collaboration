@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'cloth': ('ClothSettingsProbe', 'cloth_settings_audit', 'CLOTH_TEST_WORLD', ['cloth-config-*.jar', 'BetterF3-*.jar'], ['CLOTH_PHASE_VERIFIED']),
     'debug': ('DebugInfoProbe', 'debug_info_audit', 'DEBUG_TEST_WORLD', ['BetterF3-*.jar'], ['DEBUG_FPS_VISIBLE_HIDDEN_RESTORED']),
     'apple': ('FoodPreviewProbe', 'food_preview_audit', 'FOOD_TEST_WORLD', ['appleskin-*.jar'], ['FOOD_PREVIEW_CONTROLS_CONFIRMED']),
     'light': ('HeldLightProbe', 'held_light_audit', 'LIGHT_TEST_WORLD', ['lambdynamiclights-*.jar'], ['HELD_LIGHT_MOVED_AND_CLEARED']),
@@ -24,6 +25,26 @@ def main():
     for key in ('client', 'libraries', 'javac', 'java'):
         parser.add_argument(key, type=Path)
     args = parser.parse_args()
+    if args.profile == 'cloth' and 'CLOTH_PHASE_FILE' not in os.environ:
+        client = args.client.resolve()
+        if (client.parent.name, client.name) != ('codex-mod-farm-20261202-test', 'client-integrated-v1') or (client/'config').resolve() != client/'config':
+            raise ValueError('Isolated test configuration required')
+        files = [client/'config'/('betterf3.'+ext) for ext in ('toml','json')]
+        if any(path.exists() or path.is_symlink() for path in files):
+            raise ValueError('Refusing to change existing BetterF3 configuration')
+        with tempfile.TemporaryDirectory(dir=client.parent, prefix='trial-cloth-') as temp:
+            os.environ['CLOTH_PHASE_FILE'] = str(Path(temp)/'original')
+            try:
+                main()
+                if sum(path.is_file() for path in files) != 1 or not Path(os.environ['CLOTH_PHASE_FILE']).is_file():
+                    raise ValueError('Expected saved setting and comparison value')
+                main()
+            finally:
+                del os.environ['CLOTH_PHASE_FILE']
+                for path in files:
+                    path.unlink(missing_ok=True)
+        print('Both fresh client processes verified; original no-file configuration restored')
+        return
     client = args.client.resolve()
     if (client.parent.name, client.name) != ('codex-mod-farm-20261202-test', 'client-integrated-v1'):
         raise ValueError('Dedicated TEST client required')
