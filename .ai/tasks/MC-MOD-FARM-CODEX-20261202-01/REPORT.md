@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 20 项 Entity Culling 1.12.2：在 v2 一次性恢复世界的验空测试区，固定玩家站位与朝向，生成两头无 AI、无重力的牛。服务端仅在视线中间搭起、随后拆除石墙，不移动牛，不设置模组剔除标记。客户端以同一实体标识追踪目标和无遮挡的旁侧对照；三阶段均要求连续 60 客户端刻里墙的状态和两头牛的剔除状态符合预期，并以各自的生物渲染完成事件计数。目标牛无遮挡及拆墙后各至少渲染三次，受遮挡时仍在世界中、被标记剔除且渲染零次；对照牛三轮都未被剔除且各至少渲染三次。未测整机帧率收益。全维度保存、正常退出并清理临时世界和构建产物；复测入口 `entity_cull_trial.py entitycull CLIENT LIBRARIES JAVAC JAVA`。
+
 第 22 项 Fabric Language Kotlin → Kotlin for Forge：以 `372aa9a` 源清单第 22、32、39 行固定版本，从发布者的 Modrinth 发布记录各唯一匹配到与清单同名的 Fabric 构建。在内存中核对下载文件 SHA-512 与发布记录一致，再读 `fabric.mod.json`：Inventory Profiles Next 2.2.6（发布 ID `YKjWPbto`）要求 Fabric Language Kotlin ≥1.13.10+kotlin.2.3.20 及 libIPN ≥6.6.3 且 <6.7；libIPN 6.6.3（`ByG214OZ`）要求 Fabric Language Kotlin ≥1.13.7+kotlin.2.2.21。源清单载明运行时为 1.14.2+kotlin.2.4.21。这里核对的是同版本公开发布物，并非已对原私人归档内 JAR 做哈希一致性验证，也未运行源客户端。
 
 目标 TEST 已安装的 Inventory Profiles Next 2.2.5 与 libIPN 6.6.3 的 NeoForge 元数据分别指定 `kotlinforforge` 加载器范围 `[5.7,)` 和 `[5.7.0,)`。目标 KFF 5.13.0 组合中，两项真实消费功能有独立证据：第 32 项点击排序后的箱内物品顺序和数量经停服读回；第 39 项将布尔设置落盘，重置内存值后重新加载并取回。此次复用已有测试，不伪称新运行。这证明这两条消费者路径在替代运行时能工作，不证明任意 Fabric Kotlin 模组可直接迁移，也不覆盖全部源消费者。未写入或上传第三方 JAR。

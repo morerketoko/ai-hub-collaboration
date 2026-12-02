@@ -18,7 +18,7 @@
 17,e4mc,按策略不迁移,,未指定,未取得专项实测证据,在另获联网授权的隔离环境验证联机分享
 18,effortlessbuilding,已迁移,effortlessbuilding,已检出,单块模式沿 X 轴镜像放置实测,关闭时仅放指定金块；开启后一次放置产生两侧对称金块，服务端和客户端均读回
 19,enchantmentlevelbreak,已迁移,enchantmentlevelbreak,已检出,按源库存锋利 V 金斧样例构造两把输入；实际取出禁用 V、启用 VI,目标配置下铁砧突破锋利上限通过；不外推所有附魔
-20,entityculling,已迁移,entityculling,已检出,未取得专项实测证据,用遮挡与无遮挡实体比较渲染统计
+20,entityculling,已迁移,entityculling,已检出,同一实体遮挡前后剔除与渲染事件实测,无遮挡→建墙→拆墙：目标牛渲染次数至少3→0→至少3；旁侧对照三轮均渲染
 21,fabric-api,不适用,,未指定,当前声明 fabric_api 与 forgified_fabric_api；源 API 不是同一实现。,用真实 Fabric 依赖验证所需事件接口；不宣称等价
 22,fabric-language-kotlin,已替代,kotlinforforge,已检出,两个源版本消费者声明已核对；目标端排序与配置持久化有实测,仅覆盖 Inventory Profiles Next 与 libIPN；未运行源端，未证明两套运行时通用等价
 23,ferritecore,已迁移,ferritecore,已检出,同快照同 JVM 参数四轮 ABBA：稳定 Full GC 后堆中位数禁用157、启用117 MiB,隔离服务端对照通过；不外推完整客户端或进程总内存
