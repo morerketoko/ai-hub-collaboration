@@ -9,6 +9,7 @@ import zipfile
 
 
 PROFILES = {
+    'artifact': ('CrystalHeartProbe', 'heart_effect_audit', 'HEART_TEST_WORLD', ['curios-*.jar'], ['CRYSTAL_HEART_EQUIP_REMOVE_VERIFIED']),
     'mouse': ('DragInventoryProbe', 'drag_inventory_audit', 'DRAG_TEST_WORLD', ['MouseTweaks-*.jar'], ['DRAG_SLOT_COUNTS_VERIFIED']),
     'hotbar': ('DoubleBarProbe', 'double_bar_audit', 'HOTBAR_TEST_WORLD', ['double_hotbar-*.jar','cloth-config-*.jar'], ['DOUBLE_BAR_THROW_AND_RESTORE']),
     'cloth': ('ClothSettingsProbe', 'cloth_settings_audit', 'CLOTH_TEST_WORLD', ['cloth-config-*.jar', 'BetterF3-*.jar'], ['CLOTH_PHASE_VERIFIED']),

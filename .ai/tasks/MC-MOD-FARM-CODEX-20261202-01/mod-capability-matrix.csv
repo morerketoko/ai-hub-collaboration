@@ -2,7 +2,7 @@
 1,amecs,未迁移,,未指定,未取得专项实测证据,修饰键组合与普通键分别触发不同动作
 2,appleskin,已迁移,appleskin,已检出,完整客户端饥饿状态实测HUD饱和度预览：胡萝卜加3.6、面包加6、切回木棍无正增量,未逐像素对比或穷举其他食物
 3,architectury,已迁移,architectury,已检出,未取得专项实测证据,选依赖此库的模组完成一次跨端交互
-4,artifacts,已迁移,artifacts,已检出,未取得专项实测证据,饰品装备和卸下前后核对效果
+4,artifacts,已迁移,artifacts,已检出,水晶之心仅手持不加生命上限；装备后两端上限提高，卸下后恢复基线,未覆盖其他饰品或人工拖放
 5,axiom,非等价替代,worldedit;forgematica,已检出,未取得专项实测证据,对照源编辑、选区和预览操作；记录替代缺口
 6,badoptimizations,已迁移,badoptimizations,已检出,未取得专项实测证据,同场景同设置重复测帧时间并与禁用对照
 7,balm,已迁移,balm,已检出,Crafting Tweaks 消费者通过 Balm 活跃配置 API 三次开服读回 true→false→true,依赖配置加载及回退通过；未测客户端网格操作
