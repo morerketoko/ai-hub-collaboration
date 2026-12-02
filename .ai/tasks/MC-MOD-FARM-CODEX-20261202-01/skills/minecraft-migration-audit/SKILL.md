@@ -41,3 +41,5 @@ spark 本地采样：先以目标版本核对命令。此次 Windows TEST 用 sp
 近场随机刻可用 cane_trial/CaneClientTrial.java（位于 scripts 下）的临时客户端模组验证：只在独立完整 TEST 放置编译包，模组 ID 为 cane_client_trial。CANE_TRIAL_WORLD 指向该客户端 saves 内以 trial-cane- 开头的恢复副本，CANE_TRIAL_INPUT 为已核实的输入漏斗三维坐标（逗号分隔）。第一次 CANE_TRIAL_PREPARE=1 验空加旁路，重启同一副本时设为 0。两个窗口的前后均离线运行 observe_cane.py，比对站立株加储运与散落库存总数，并逐槽比较原满箱。切勿把新桶库存增长直接当作新长数量。结束时先断开客户端世界连接再退出，核对全维度已保存和进程正常结束；若超时强停，丢弃该次世界，不拿来证明持久性。此探针只用于浮空近场且安全的测试站位，不放入候选。
 
 组合 v2：停服时用 scripts/cane_design_candidate.py 从 v1 新建候选，然后用 scripts/rehearse_world_rollback.py 对 v2 独立归档并恢复。只在隔离客户端已退出时运行 scripts/run_combined_cane.py；按 --help 传恢复点、TEST 客户端、农场统计、依赖目录、编译器、运行时和本地漏斗位置。脚本只打开临时世界，两个窗口都关闭建造模式，合计甘蔗及鸡场六箱库存；因此可排除启动探针补建线路造成的假阳性。未在这两个窗口近场激活的农场须独立验证。
+
+双笼并测：在专用 TEST 已停服且无人使用时运行 scripts/run_dual_spawners.py，参数见 --help。两个观测类共享 Java 包，应放进同一临时 JAR 并声明两个 mod ID；分成两个 JAR 会在模块解析时冲突。原笼新生按生成事件和入世界身份交叉核对，跨维度另计；不要为探针清除已有标签群体。两次重启分别读回库存，报告明确区分模拟近场玩家与真实客户端。

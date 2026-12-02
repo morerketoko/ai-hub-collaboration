@@ -55,11 +55,6 @@ public final class FreshSpawnerProbe {
             var level = context.getSource().getLevel();
             var pos = BlockPos.containing(context.getSource().getPosition());
             if (nether != null || level.dimension() != Level.NETHER || !level.getBlockState(pos).is(Blocks.SPAWNER)) return 0;
-            for (var dimension : level.getServer().getAllLevels()) {
-                for (var entity : dimension.getAllEntities()) {
-                    if (entity instanceof ZombifiedPiglin && entity.getTags().contains("pw_new")) entity.discard();
-                }
-            }
             var player = FakePlayerFactory.getMinecraft(level);
             player.setPos(pos.getX()+0.5, pos.getY()+12, pos.getZ()+0.5);
             nether = level; origin = pos;
