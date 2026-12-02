@@ -1,5 +1,7 @@
 # 隔离世界首次离线审计（未运行重建函数）
 
+第 46 项 Mod Menu：目标不安装 Fabric Mod Menu。完整 TEST 客户端通过标题页真实 Mods 按钮的动作打开 NeoForge 列表，在实际列表项中查到 Jade 和 NeoForge，触发 NeoForge 项的选择动作，再触发已启用的配置按钮。验证当前屏幕是 NeoForge 配置页，并从该页关闭回同一个模组列表。随后打开一次性恢复世界，正常停服保存并清理。仅证明目标替代入口的列举和进入配置功能；未改写配置值、未运行源端界面对照，不计等价迁移。复测入口：`mod_menu_trial.py menu CLIENT LIBRARIES JAVAC JAVA`。
+
 ## v2 恢复点：四场完整方块状态复核（RUNNING 检查点）
 
 骨粉场铁刺专项只读追查：按蓝图去重的 30 处逐一读取原始 ZIP 和 v2 的方块及方块实体（两端均有实体）。源均朝上、未含水、`enchanted=false`，源实体的 `components` 均为空，`spikyspikes:repair_cost` 均为 0，无其他附魔载荷字段。目标均同名、朝上、未含水，但没有 `enchanted` 属性；目标实体除位置外仅有 `id` 和 `keepPacked`。因此没有证据表明这 30 处丢失了原有附魔；确实存在持久化字段差异，且这一对照不证明目标版支持施加附魔或触发附魔效果。未重跑 Puzzles Lib 探针。
