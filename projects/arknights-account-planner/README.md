@@ -1,0 +1,27 @@
+# Arknights Account Planner — isolated prototype
+
+This directory is a sanitized, synthetic-data prototype for
+`ARK-ACCOUNT-PLANNER-20261203-01`. It contains no account identifiers,
+inventory exports, screenshots, logs, MAA configuration, or credentials.
+
+## Run
+
+```powershell
+python -m account_planner.cli --profile data/synthetic_account.json
+python -m unittest discover -s tests -v
+```
+
+The demo normalizes synthetic candidate proposals, prints a ranked bounded
+plan, the best credible alternative, rejected candidates, approval
+requirements, unknown/stale states, and a one-at-a-time weight sensitivity
+report.
+
+## Boundary
+
+- Deterministic code owns arithmetic, feasibility, deadline checks, scoring,
+  approval gates, and audit records.
+- The candidate input represents proposals that an LLM or rules layer may
+  produce; the prototype does not claim autonomous tactical reasoning.
+- No module here can start MAA, touch an emulator, mutate a Skill, or submit a
+  game action. `PermissionContext` is an in-memory policy simulator only.
+- Synthetic operator and resource IDs are intentionally fictional.
