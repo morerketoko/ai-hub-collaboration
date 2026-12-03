@@ -99,3 +99,8 @@ Create/update only files on this task branch:
 ## 8. Synchronization authorization
 
 The user explicitly requested that this task be delivered through GitHub for Codex to collect. This authorizes creating this task branch and publishing the task instructions/deliverables on this branch only. It does **not** authorize merging into `main`, modifying unrelated branches, publishing private data, or expanding permissions.
+
+
+## 9. Ecosystem research addendum (read before implementation)
+
+Read `.ai/tasks/ARK-AGENT-20261203-01/ECOSYSTEM-RESEARCH.md` before choosing architecture. It identifies candidate projects/skills including `arknights-llm-agent`, `MaaPilot`, `arknights-mcp`, `arknights-skill`, and MAA. Treat it as an initial research map, not a verified code audit. Independently inspect current source, commit activity, licenses, actual implementations, tests, and real-game evidence. Reuse existing components where technically and legally appropriate; do not duplicate their functionality. Explicitly record keep/adapt/reject decisions in `MVP.md` and `RECEIPT.md`. In particular, distinguish static攻略, replaying a known copilot JSON, daily-task orchestration, mock simulation, and autonomous solving of an unseen stage.
