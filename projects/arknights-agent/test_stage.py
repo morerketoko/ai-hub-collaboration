@@ -4,7 +4,12 @@ import json
 import unittest
 from unittest.mock import patch
 
-from analyze import analyze, brief
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    Draft202012Validator = None
+
+from analyze import analyze, brief, draft_plan
 from ingest import DATA, defined, enemy, locked, normalize, tile
 from stage import read_fixture
 
@@ -113,6 +118,35 @@ class StageTest(unittest.TestCase):
         self.assertEqual(result['unresolved'],[])
         self.assertIn('[未知]',text); self.assertIn('[草案/部署]',text)
         with self.assertRaises(ValueError): read_fixture(lock|{'commit':'0'*40})
+
+    def test_proposal_cannot_gain_authority(self):
+        args=raw_fixture(); data=normalize(*args); plan=draft_plan(data)
+        self.assertIs(plan['executable'], False); self.assertEqual(plan['authority'],'none')
+        self.assertEqual([a['kind'] for a in plan['actions']],['deploy','deploy','skill'])
+        self.assertTrue(all(a['confirm'] and a['abort'] and a['operator_id'] is None for a in plan['actions']))
+        args[1]['tilesDisallowToLocate']=[{'col':1,'row':0}]
+        self.assertEqual([a['kind'] for a in draft_plan(normalize(*args))['actions']],['wait'])
+
+    @unittest.skipIf(Draft202012Validator is None,'optional jsonschema package unavailable')
+    def test_extension_envelopes(self):
+        schema=json.loads((DATA/'extensions.schema.json').read_bytes())
+        Draft202012Validator.check_schema(schema)
+        validator=Draft202012Validator(schema)
+        plan=draft_plan(normalize(*raw_fixture()))
+        validator.validate(plan)
+        self.assertFalse(validator.is_valid(plan|{'executable':True}))
+        self.assertFalse(validator.is_valid(plan|{'authority':'execute'}))
+        self.assertFalse(validator.is_valid(plan|{'actions':[plan['actions'][0]|{'tile':None}]}))
+        build={key:None for key in ('elite','level','potential','trust','module_id','module_level')}
+        operator=dict(record='operator',operator_id='fixture',profession=None,rarity=None,build=build,stats={},
+                      talent_ids=None,skills=None,range_offsets=[[-1,0]],source_ref='synthetic')
+        validator.validate(operator)
+        self.assertFalse(validator.is_valid(operator|{'rarity':7}))
+        battle=dict(record='battle_state',stage_id='tiny',run_id='synthetic-run',frame_id='synthetic-frame',
+                    observed_at='2000-01-01T00:00:00Z',phase=None,paused=None,speed_multiplier=None,dp=None,life=None,
+                    deployable_cards=None,deployed=None,enemies=None,confidence=None,missing=['dp'])
+        validator.validate(battle)
+        self.assertFalse(validator.is_valid(battle|{'dp':-1}))
 
 
 if __name__=='__main__':

@@ -44,6 +44,28 @@ def analyze(bundle):
                 unresolved=sorted(key for key,row in enemies.items() if row['status']!='base-record'))
 
 
+def draft_plan(bundle):
+    facts, result = bundle['stage'], analyze(bundle)
+    actions = []
+    def offer(kind, role, position, trigger, expected, confirm, abort):
+        actions.append(dict(kind=kind, role=role, operator_id=None, tile=list(position) if position else None,
+                            facing=None, trigger=trigger, expected_effect=expected, confirm=confirm, abort=abort))
+    if result['block']:
+        offer('deploy','ground-block',result['block'],'Before first contact, confirm card, DP, block count and free tile.',
+              'Hold the common marked approach.','Observe the intended ally and stopped enemies.','Occupied, unaffordable or leaking: pause and reassess.')
+    if result['support']:
+        offer('deploy','ranged-support',result['support'],'After the blocker is present, verify card, DP, facing and effective range.',
+              'Support the common approach.','Observe actual target coverage and frontline health.','No coverage or unsafe placement: withhold.')
+    if result['block']:
+        offer('skill','frontline-or-support',None,'Only if a real unit is ready and a dangerous group is approaching.',
+              'Reduce pressure on the blocker.','Observe skill activation and subsequent enemy/ally state.','Unknown skill, readiness or effect: withhold.')
+    else:
+        offer('wait','observer',None,'No shared deployable marked tile.','Avoid ungrounded single-choke advice.',
+              'Re-observe lane coverage.','Do not deploy from this proposal.')
+    return dict(record='action_plan',schema=1,stage_id=facts['id'],source_commit=bundle['provenance']['commit'],
+                executable=False,authority='none',actions=actions)
+
+
 def brief(bundle):
     stage, summary = bundle['stage'], analyze(bundle)
     lines = [f"{stage['code']} {stage['title']} · {stage['mode']} · 静态简报（不是通关记录）",
