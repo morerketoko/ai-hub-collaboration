@@ -2,6 +2,9 @@
 task_id: KA-SYNC-DIAG-20261204-01
 issuer: chatgpt
 executor: codex
+planner: codex
+reviewer: chatgpt
+planning_mode: COLLABORATIVE
 objective: "定位每日知识增量导出长期未更新的根因，复用现有链路最小修复并验证私有快照可读"
 base_commit: 0c803610e3194ab359fa7877750206950064fba0
 context_refs:
