@@ -1,6 +1,6 @@
-# AI-Hub 上游协作仓库
+# AI-Hub 共同规划与协作仓库
 
-豆包工作端与上游（ChatGPT）之间的检查点通道。协议继承 DeepSeek Harness 的 AI Workflow v1.1（`github-checkpoint-sync`），不另立标准。
+ChatGPT 与 Codex 共同规划，Codex 同时承担工程主执行；豆包为第二执行端，DSH 为最后备用。用户保留最终决策权。任务级角色、动态计划修订和独立验收规则见 [`docs/collab/COLLAB_PROTOCOL_v1.3.md`](docs/collab/COLLAB_PROTOCOL_v1.3.md)。检查点继续复用 `github-checkpoint-sync`，不另造同步标准。
 
 ## 目录
 
@@ -16,6 +16,13 @@
 docs/phase1/         Phase 1 九份交付材料的脱敏副本
 HANDOFF.md           交接单：状态、待决策、固定链接
 ```
+
+## 协作模式
+
+- ChatGPT：跨对话目标、跨领域研究、方案讨论、独立验收。
+- Codex：工程共同规划、任务拆分、授权内计划修订、实现与本机验证；可按任务授权分派豆包 / DSH。
+- 动态规划任务在自己的 task 分支维护 `PLAN.md`；Codex 报告计划变化，ChatGPT 可直接审阅、质疑和协商。
+- 目标、授权范围、数据边界、预算、验收标准和重大风险不得由 AI 单方面变更；最终决定权属于用户。
 
 ## 怎么验收
 
