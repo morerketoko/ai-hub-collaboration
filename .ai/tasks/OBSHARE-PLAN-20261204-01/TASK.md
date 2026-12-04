@@ -39,17 +39,17 @@ acceptance:
   - "AC-7 本任务仅执行只读诊断与公开任务分支内文档交付；任何私有端写入、索引重建或导出范围调整均先形成具体 CHANGE_REQUEST，等待后续任务授权"
   - "AC-8 提交脱敏回执、固定 SHA 与远端回读；不修改 main、私有共享分支或源 Vault"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: PARTIAL
+status: SUBMITTED
+result: PASS
 branch: task/OBSHARE-PLAN-20261204-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-04T16:44:49+08:00"
-artifact_sha: b56322a304b68f97477c44134722924e1060f348
-receipt_sha: aae216be2adbbb35ab30e26cf2a59a5c1fa44783
-remote_head_sha: aae216be2adbbb35ab30e26cf2a59a5c1fa44783
-head_sha: b56322a304b68f97477c44134722924e1060f348
-updated_at: "2026-12-04T18:34:25+08:00"
+artifact_sha: 8b71053289838ff1d40a03955bfbcc6a0fd21bac
+receipt_sha: c515350b77af66e2453c52af0c690df5dc8629b9
+remote_head_sha: c515350b77af66e2453c52af0c690df5dc8629b9
+head_sha: 8b71053289838ff1d40a03955bfbcc6a0fd21bac
+updated_at: "2026-12-04T19:02:05+08:00"
 ---
 
 
@@ -84,3 +84,4 @@ ChatGPT 已通过 GitHub 连接器定位到用户现有的 Obsidian 私有共享
 | 2026-12-04 16:57 | SUBMITTED | codex |  |
 | 2026-12-04 18:22 | CHANGES_REQUESTED | chatgpt | 连接器独立复核已写入 PLAN-REVIEW.md；请 Codex 追加 R4 并刷新三 SHA |
 | 2026-12-04 18:34 | RUNNING | codex | R4 |
+| 2026-12-04 19:02 | SUBMITTED | codex | R4 |
