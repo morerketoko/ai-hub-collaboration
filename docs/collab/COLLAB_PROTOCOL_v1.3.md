@@ -86,7 +86,7 @@ open_questions:
 ## 4. 十条硬规则
 
 1. 上游已产出的知识内容，执行端**不做二次总结**，直接使用。
-2. 先查已有规范（`F:\AI-Hub\memory\`、目标目录 README），再动手。
+2. 先查已有规范（`项目私有 memory 目录`、目标目录 README），再动手。
 3. 机械性操作优先脚本，不靠模型逐条处理。
 4. 写之前先读：目标路径已存在的内容一律先看再说。
 5. 不覆盖既有资产；冲突时停下报告，不"顺手修好"。
@@ -305,7 +305,7 @@ v1.2 增补（R12-03，已验证口径）：
 - v1.3 向后兼容 v1.2：旧任务缺少 `planner` / `reviewer` 时分别默认为 issuer；缺少 `planning_mode` 时按 `FIXED` 处理，不追溯赋予动态计划权限。
 - v1.2 及以前任务包缺失字段按原规则读（`sync_mode=NONE`、`depends_on=[]`、`status=PENDING`、`result=空`）。
 - 旧 Skills 不受影响：`github-checkpoint-sync` 语义未改，v1.1 只增加"任务层"（谁发给谁、走到哪一步），不改"检查点层"（怎么提交/推送）。
-- 修改协议需在 `memory\DECISIONS.md` 追加记录，并同步本文件版本号与 `protocols/CHANGELOG.md`。
+- 修改协议需在 `.ai/DECISIONS.md` 追加记录，并同步本文件版本号与 `protocols/CHANGELOG.md`。
 
 
 ---
