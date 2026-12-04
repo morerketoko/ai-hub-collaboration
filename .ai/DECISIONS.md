@@ -53,3 +53,6 @@
 
 **P-05｜二进制/图片类证据如何同步**：上游裁定"暂不增加二进制证据通道"。当前证据只保留文本日志。
 
+
+**D-11｜2026-12-04｜ChatGPT 与 Codex 共同规划，Codex 可动态修订任务计划**：用户明确决定 Codex 不再仅作为执行端，而是 AI-Hub 工程共同规划端与主执行端；Codex 可独立研究、拆分任务、在授权范围内调整执行计划、提出方案变更并向 ChatGPT 报告。ChatGPT 保留跨对话研究引导、独立判断与验收职责，双方保持证据驱动的讨论，不要求机械一致。新 Codex 工程任务建议使用 `planner: codex`、`planning_mode: COLLABORATIVE`、`reviewer: chatgpt`。计划调整不得单方面改变目标、授权范围、隐私/数据流向、预算、验收标准或重大风险；此类变化须形成 CHANGE_REQUEST 并由 issuer / user 正式批准。用户保留最终决策权；D-01…D-09 及既有任务授权不被追溯改变。
+影响：按 `docs/collab/COLLAB_PROTOCOL_v1.3.md` 执行；协作任务在自己的 task 分支维护 PLAN.md，ChatGPT 可直接审阅并持续讨论；不合并 main、不扩大权限、不改变公开/私有数据边界。
