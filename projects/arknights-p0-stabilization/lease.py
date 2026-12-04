@@ -100,7 +100,7 @@ def provision(root, alias, *, readback_key=None):
 
 @contextmanager
 def acquire(root, alias, entry, run, *, ttl=5.0, duration=30.0, clear=False, clock=time.monotonic):
-    if clear is not True or not (0 < ttl <= duration <= 300) or entry not in ('receiver', 'cli') or not run:
+    if clear is not True or not (0 < ttl <= duration <= 300) or entry not in ('receiver', 'cli', 'companion') or not run:
         raise Denied('invalid bounds or occupation')
     key = device_key(alias)
     with guard(root, key), closing(connect(root, key)) as db:
