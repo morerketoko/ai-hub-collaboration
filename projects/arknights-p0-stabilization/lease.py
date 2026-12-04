@@ -74,6 +74,12 @@ def connect(root, key):
     return sqlite3.connect((Path(root) / (key + '.db')).resolve().as_uri() + '?mode=rw', uri=True)
 
 
+def unresolved(db):
+    return db.execute('SELECT op FROM ops WHERE result IS NULL UNION ALL SELECT op FROM holds '
+        'UNION ALL SELECT g.op FROM wire_grants g WHERE NOT EXISTS '
+        "(SELECT 1 FROM readbacks r WHERE r.op=g.op AND r.verdict='corroborated') LIMIT 1").fetchone()
+
+
 def provision(root, alias, *, readback_key=None):
     key = device_key(alias)
     if readback_key is not None and (type(readback_key) is not bytes or len(readback_key) != 32):
@@ -86,6 +92,9 @@ def provision(root, alias, *, readback_key=None):
             db.executescript('''CREATE TABLE owner (slot INTEGER PRIMARY KEY CHECK(slot=1),
                 token TEXT, pid INTEGER, birth TEXT, entry TEXT, run TEXT, beat REAL);
                 CREATE TABLE ops (op TEXT PRIMARY KEY, token TEXT, digest TEXT, result TEXT);
+                CREATE TABLE wire_grants (op TEXT PRIMARY KEY, payload_digest TEXT NOT NULL);
+                CREATE TABLE fixture_effects (op TEXT PRIMARY KEY, payload BLOB NOT NULL, observation TEXT NOT NULL);
+                CREATE TABLE fixture_world (slot INTEGER PRIMARY KEY CHECK(slot=1), bundle BLOB NOT NULL);
                 CREATE TABLE holds (op TEXT PRIMARY KEY);
                 CREATE TABLE readback_source (pin TEXT PRIMARY KEY);
                 CREATE TABLE readbacks (fingerprint TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
@@ -136,7 +145,7 @@ class Lease:
         self.db.execute('INSERT INTO events(kind,token,detail) VALUES(?,?,?)', (kind, self.token, detail))
 
     def pending(self):
-        return self.db.execute('SELECT op FROM ops WHERE result IS NULL UNION ALL SELECT op FROM holds').fetchone()
+        return unresolved(self.db)
 
     def check(self, clear):
         now = self.clock()
@@ -166,7 +175,7 @@ class Lease:
         with self.db:
             self.event('cancel', '')
 
-    def reserve(self, op, bound_digest, observed_digest, *, admitted, clear):
+    def reserve(self, op, bound_digest, observed_digest, *, admitted, clear, payload_digest=None):
         if self.cancelled:
             raise Denied('interval closed')
         if admitted is not True or not re.fullmatch('[a-f0-9]{64}', bound_digest) or bound_digest != observed_digest:
@@ -179,6 +188,10 @@ class Lease:
             if not op or self.pending() or self.db.execute('SELECT 1 FROM ops WHERE op=?', (op,)).fetchone():
                 raise Denied('unsettled or duplicate operation')
             self.db.execute('INSERT INTO ops VALUES(?,?,?,NULL)', (op, self.token, bound_digest))
+            if payload_digest is not None:
+                if type(payload_digest) is not str or not re.fullmatch('[a-f0-9]{64}', payload_digest):
+                    raise Denied('invalid payload digest')
+                self.db.execute('INSERT INTO wire_grants VALUES(?,?)', (op, payload_digest))
             self.event('reserve', op)
 
     def settle(self, op, receipt):
@@ -209,7 +222,7 @@ def recover(root, alias, token, *, manual_clear, queue_idle, evidence):
         row = db.execute('SELECT token,pid,birth FROM owner').fetchone()
         if not row or row[0] != token or identity(row[1]) == row[2]:
             raise Denied('wrong interval or prior process live')
-        if db.execute('SELECT op FROM ops WHERE result IS NULL UNION ALL SELECT op FROM holds').fetchone():
+        if unresolved(db):
             raise Denied('unresolved action: quarantine, never replay')
         db.execute('DELETE FROM owner WHERE token=?', (token,))
         db.execute("INSERT INTO events(kind,token,detail) VALUES('recovered',?,?)", (token, evidence))
