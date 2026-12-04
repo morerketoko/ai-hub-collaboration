@@ -5,3 +5,6 @@ AC-4 PARTIAL: dry-run exit=0 added=37 updated=1 skipped=461 failed=0 secret_hits
 AC-5 PARTIAL: authenticated private snapshot index checked; no new private revision or updated target readback.
 AC-6 PASS (diagnostic trigger only): original scheduler invoked; Ready -> Running -> Ready; last result=3. Recovery not demonstrated.
 AC-7: public evidence restricted to engineering facts; publication identifiers tracked externally in task state.
+R2 AC-1/2: prior diagnostic evidence retained; isolated target index and file mapping present.
+R2 AC-3/4 PARTIAL: isolation confirmed; dry/write exit=0, secret_hits=0; verify_export and verify_map exit=0; precheck exit=0; history-scan exit=3. Raw paths outside approved output prefixes=0/59; quoted path records=31; scanner outside-scope findings=31.
+R2 AC-5/6 NOT RESTORED: no private push, no production action change or new scheduler; target verified locally, not on an updated remote. CR-1 pending.
