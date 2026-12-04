@@ -36,13 +36,14 @@ acceptance:
   - "AC-7 本任务仅执行只读诊断与公开任务分支内文档交付；任何私有端写入、索引重建或导出范围调整均先形成具体 CHANGE_REQUEST，等待后续任务授权"
   - "AC-8 提交脱敏回执、固定 SHA 与远端回读；不修改 main、私有共享分支或源 Vault"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 branch: task/OBSHARE-PLAN-20261204-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-04T16:44:49+08:00"
-updated_at: "2026-12-04T16:44:49+08:00"
+updated_at: "2026-12-04T16:45:37+08:00"
 ---
+
 
 
 # 协作背景与当前问题
@@ -70,3 +71,4 @@ ChatGPT 已通过 GitHub 连接器定位到用户现有的 Obsidian 私有共享
 
 本任务以证据与最小可用闭环为准，不追求新建平台或无限加固。
 | 2026-12-04 16:44 | CLAIMED | codex |  |
+| 2026-12-04 16:45 | RUNNING | codex |  |
