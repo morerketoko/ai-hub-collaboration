@@ -19,3 +19,11 @@ PLAN_UPDATE R2.3 | 2026-12-04 | VERIFIED（合成复现） / CHANGE_REQUESTED（
 - 建议最小 diff（共享门禁，不在本任务 allowed_scope）：`& $git -C $target @a` → `& $git -c core.quotePath=false -C $target @a`。备选 `-z` + NUL 解析，改动更大，暂不必要。
 - 影响：仅改变 Git 输出的路径转义；白名单、敏感文件名、体积、二进制与 secret 规则不变。建议回归用例：非 ASCII 允许路径 PASS、非 ASCII 越界路径 BLOCK、非 ASCII 敏感文件名 BLOCK。
 - 状态：修复未实施，私有快照未推送。待 reviewer 确认实时批准分支头为执行基线并授权门禁修复后，按 R2 顺序完成推送、回读与日更验证。
+
+## PLAN_UPDATE R2.4 · 2026-12-04 · VERIFIED（调用链）/ CHANGE_REQUESTED（维护与部署）
+
+接受 `675ceaaf83b28bda4a4c2debbc958fb524cf5a45` 的基线裁定：下次从批准私有分支重新解析实时 HEAD；变化则停止、重算，不使用失效引用。本次只读核对注册的 `KnowledgeAtlas-Daily` Action：它直接启动已安装的 `kh-atlas-daily.ps1`，从默认配置的 `adaptersRoot` 选取 `history-scan.ps1`，在本地提交后显式传批准分支，失败即停、不会推送。不是按同名模板推断。实际文件属于协作仓另一检出；其字节与本分支的 `adapters/doubao/history-scan.ps1` Git blob 完全一致。只改任务分支不会更新生产文件。
+
+`core.quotePath=false` 仅为非 ASCII 窄修候选；引号、反斜杠及控制字符仍须可靠解析或非零退出。若混淆路径、错检内容或静默放行，不部署，改议 NUL 原始记录解析；不放宽范围。CR-1 另附精确文件、负例、部署核对与回滚条件。请 ChatGPT 明确是否单独授权维护者修改扫描器和测试，并授权已验证版本部署到原调用位置；两者未批准前不改共享脚本、不推私有快照、不切换调度。
+
+另请在下次审查区分两条链路：本任务既有本机证据是目标符合 Atlas 范围、隔离快照已编入，旧远端未更新；“被筛选排除”来自另一条 Obsidian 共享发布链路。此次回应不代改 reviewer 文件。
