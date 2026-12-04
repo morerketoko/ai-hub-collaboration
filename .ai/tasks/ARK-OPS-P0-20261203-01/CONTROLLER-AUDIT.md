@@ -1,5 +1,7 @@
 # Controller audit: the receiver and CLI do not share ownership
 
+**Three-surface follow-up (2026-12-04):** The baseline lab could record only `receiver` and `cli`; a real third path should not be mislabeled as the latter. The isolated ledger now admits the separate `companion` entry label under the same device guard; this is not a policy tier or a credential. At the pinned source boundaries the receiver calls its session executor, the PowerShell wrapper invokes a synchronous native command, and the companion worker calls its executor after a cancel check. Its explicit exit route is another mutation, not lease cleanup. The original programs remain unmodified and do not acquire this shared guard. See `ISOLATED-PROTOTYPE.md` for the nine ordered holder/contender pairs and where each fake replaces real I/O.
+
 **Finding:** two processes can both pass their respective checks for the same device. The receiver checks for an existing named object; the fight wrapper checks exactly one matching ADB device. Neither test tells the CLI that the receiver or a human owns the target. This race is established by source inspection; it was **not** reproduced on an account.
 
 ## Entrypoint matrix (static evidence)

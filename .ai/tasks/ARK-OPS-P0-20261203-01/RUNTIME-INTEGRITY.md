@@ -1,5 +1,19 @@
 # Runtime integrity: three different baselines
 
+## Upstream review of the observed patch and helper — 2026-12-04
+
+**Decision: do not promote the installed patch set.** This is a completed engineering disposition, not a request for someone else to decide. The exact reconstruction remains useful as an offline comparison, not as evidence of authorship. The checks below use pinned program text only; no private job, operator profile or account data was loaded.
+
+| Change family (observed hunk numbers below) | Disposition and reason |
+|---|---|
+| Sign-in closure (2–4), queue observation (12–13) | Retain as candidate safeguards, not as proof of success. Missing closure or an unknown queue means stop and reconcile; it does not authorize a retry. No UI timing evidence was collected. |
+| Selection/profile (17–18), completion text (19) | Do not promote private selectors to defaults. Text detection may be used as an observation, never as a settlement or spending authorization. |
+| Transform/profile/materialization (20–23) | Reject promotion as implemented. The pinned source has three downstream calls that take a job **path**, not the changed in-memory configuration. Bind the reviewed effective bytes to the dispatch boundary instead. |
+
+The extra helper is 1,357 bytes, SHA-256 `a573dea6e8cc9fd23fac7baa46417529a7fcb4c0116a9ce9ba6289ef2769367c`. Static inspection found a deepcopy and in-memory formation/job edits, not a device call. Three shape/selection guards are Python `assert` statements; compiling the same function on CPython 3.12 at optimization levels 0 and 2 produced three and zero assertion raises respectively. This is not evidence that the live interpreter uses optimization. Retain explicit fail-closed validation rather than relying on those assertions; the helper is not attested by the installed manifest.
+
+**Conditional defect actually reproduced:** using the exact pinned `_sss_bounded_job` function with memory-only I/O, a synthetic transform and retry counts **0 / 2 / 3**, the downstream path selected **original / original / transformed-and-capped** payloads. When no retry count exceeds two, the function returns the old path regardless of changes made in memory. No inference about a real account's job or a battle result is needed. The offline reference serializes the entire effective job, checks retry types/range, then hashes the bytes that would be sent. Three valid fixtures preserved inputs and matched the expected output/digest; three invalid retry values were rejected. This reference is not installed or connected to a sender. Implementation and reproduction: `payload_review.py` at `4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e`.
+
 **Upstream disposition (2026-12-04):** use the pinned publisher release as the distribution control and the hash-identical reconstruction as the installed manifest's *isolated* reference. Reject both a one-file production rollback and a manifest refresh of unknown provenance. The repeated source experiment again returned **0 / 2 / 0** (published / installed overlay / reconstruction) and **0** for non-probing preflight, verified 597 publisher entries, compared the four installed inputs unchanged, and removed scratch. This resolves which baselines to use; it does not assign authorship to the later edits or certify the deployed runtime. A separately authorized source change would need a reviewed patch set covering the extra imported helper as well as the main file.
 
 **Decision: PARTIAL.** Release identity, installed manifest identity, expected local runtime bytes and the entire expected→observed source delta are established. The author, review, deployment intent and authorization for the two local revisions are not established. The installed source fails its own check. Do not refresh the manifest, roll back just one live file, or deploy the proposed controller.

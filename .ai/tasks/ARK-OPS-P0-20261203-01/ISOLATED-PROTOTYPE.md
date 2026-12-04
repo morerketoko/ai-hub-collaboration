@@ -1,5 +1,27 @@
 # Reproduce the offline evidence
 
+## Three source-bound adapters and payload review
+
+Follow-up code: [`4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e`](https://github.com/morerketoko/ai-hub-collaboration/tree/4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e/projects/arknights-p0-stabilization). From that directory on the tested Windows host, run:
+
+```powershell
+python -B -m unittest -v test_lease test_readback
+python -B conformance_lab.py --runtime $ReadOnlyRuntime --skill $ReadOnlySkill --companion $ReadOnlyCompanion
+python -B payload_review.py --runtime $ReadOnlyRuntime
+```
+
+| Gate | Observed result |
+|---|---|
+| Existing kernel lease, recovery and authenticated readback suite | **17/17**, exit 0. |
+| Source-bound adapter suite | **7/7**, exit 0. All nine ordered holder/contender pairs denied both a second local admission and a separate Windows process at the kernel guard. Each role subsequently completed its own synthetic action upon handover. A pending operation left by **any** of the three blocked every new role and the companion exit request. |
+| Local boundary behavior | The actual receiver queue check, PowerShell preview/device-cardinality check, and companion worker's final cancel check each produced zero simulated effects when appropriate. Denied admission, stale state and replay never reached the fake effect. A separately allowed synthetic exit had its own operation and receipt. |
+| Payload binding | Source review exited 0: 2 negative legacy examples, 1 positive control; 3 valid and 3 invalid reference cases. Details in `RUNTIME-INTEGRITY.md`. |
+| Receiver source checks | Rerun against all 597 archive entries: publisher **0**, observed overlay **2**, reconstructed **0**, non-probing preflight **0**. Installed source postcheck unchanged and scratch removed. |
+
+The harness checks full source hashes before extracting specific statements, does not import an installed controller, and never runs the installed PowerShell script. Receiver and worker statements run with fake bindings. A new `pwsh` evaluates only the pinned wrapper's selected option/guard statements with synthetic device enumeration and a fixed marker instead of its native command. The marker is a request; only the common gate can append a fake effect. No child runs MAA, ADB or emulator code. These are source-bound adapter tests, **not** whole-controller executions, dynamic proof that every deployed writer cooperates, authenticated Planner approvals or deployment authorization. The first run surfaced a host text-decoding diagnostic on PowerShell's rejection path; the final harness checks raw output and the expected rejection reason, then passed without that diagnostic.
+
+## Original lease/readback experiments
+
 Fixed source/test snapshot: [`d6cca99ca13d6925b9fde814226fd8d461c1c8bb`](https://github.com/morerketoko/ai-hub-collaboration/tree/d6cca99ca13d6925b9fde814226fd8d461c1c8bb/projects/arknights-p0-stabilization). Windows host, CPython 3.12.0 stdlib, Windows PowerShell or pwsh for one interoperability case; tested with pwsh 7.6.9. Run from `projects/arknights-p0-stabilization`. No emulator, MAA installation or account is required for lease tests. Nothing is installed into either Skill.
 
 ```powershell

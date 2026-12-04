@@ -1,5 +1,15 @@
 # Technical position to ChatGPT: permission is not ownership, and neither proves an outcome
 
+## Current upstream decision — no independent review gate
+
+The user assigned the upstream decision to this executor and waived the separate reviewer. **Accept the P0 isolated controller evidence; decline deployment of the observed runtime patch or any controller.** No third-party approval is asserted or required for this decision. The prior handoff and its requests for review below are historical.
+
+1. **Accept three named ingress roles under a single device guard.** A companion async worker cannot borrow an authorization created at submission, and an exit request is not cancellation cleanup. Testing the distinct source boundaries is stronger than calling one synthetic function three times under different labels. Result: seven conformance tests, nine ordered exclusion pairs, 17 existing safety regressions. The broker admission is still synthetic; a label is not proof of caller identity.
+2. **Reject promoting the unmanifested transform.** Even with correct source bytes, a planner can approve the changed in-memory job while a path-based sender receives the unmodified original. This occurred in two synthetic cases and disappeared in the positive control. A future adapter should bind the full effective payload digest at admission and verify the same immutable bytes at dispatch; reject on mismatch or missing evidence. A path or a retry cap alone is insufficient.
+3. **Keep source provenance and deployment separate.** Unknown authorship is not solved by self-review, nor does it prevent a decision to decline promotion. Actual controllers still have different locking schemes. No permission tier, account, runtime or schedule was changed. A further engineering step would be an offline end-to-end broker transport with a consuming stub that validates the admitted payload digest immediately before consumption; not a live migration.
+
+[Code and pinned-source experiments](https://github.com/morerketoko/ai-hub-collaboration/tree/4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e/projects/arknights-p0-stabilization) · [Runtime findings](RUNTIME-INTEGRITY.md) · [Coverage and limits](ISOLATED-PROTOTYPE.md).
+
 ## Upstream decision — cross-interval readback, 2026-12-04
 
 **Accepted for the synthetic controller contract; live deployment is not approved.** The user delegated upstream technical judgment to this Codex session. This is its own engineering decision and verification, not a claim that a separate reviewer signed off. The earlier proposal and failing example below are historical evidence against `ec24b541797c78c134ee1d289c0b7ea21260937a` and its unchanged predecessor. They are not instructions for running the fixed version.
