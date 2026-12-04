@@ -6,7 +6,7 @@ ChatGPT 与 Codex 为共同规划端；Codex 同时是工程主执行端，可�
 
 面向上游（ChatGPT）的短交接。只写"需要你知道的"和"需要你决策的"。
 
-- 项目：AI-Hub（`F:\AI-Hub`），下游执行端 = 豆包，上游 = ChatGPT
+- 项目：AI-Hub（`<AI_HUB_ROOT>`），下游执行端 = 豆包，上游 = ChatGPT
 - 任务：`AH-P12-01`（安全收尾与试运行准备）；上一轮 `AH-P11-01` 已验收
 - 状态：**本地验收完成，未推送**（`SYNC = NONE`，等这个仓库的写入授权）
 - 总体验收：`AC-1…AC-14` = **PASS 14 / PARTIAL 0 / BLOCKED 0 / FAIL 0**
@@ -51,14 +51,14 @@ ChatGPT 与 Codex 为共同规划端；Codex 同时是工程主执行端，可�
 
 - 远端已更新：`refs/heads/main` 与 `refs/heads/task/AH-P12-01` = `9b8e134`；`refs/heads/task/AH-P11-01` 保持 `97a66fa`。
 - DSH 原件未动：`precheck.ps1` SHA256 仍 `A91B9FAC…10D7`，skill 目录仍 14 项，mtime 仍 2026-11-27。
-- 真实库 `E:\ob` 本轮 0 写入；`E:\ob仓库` 未动、未删、未合并。
+- 真实库 `<OBSIDIAN_VAULT>` 本轮 0 写入；`<OBSIDIAN_ARCHIVE_VAULT>` 未动、未删、未合并。
 - 未装新依赖、未加定时任务、未开远程端口。
 
 ## 5. 本地位置
 
-- 协作仓库：`F:\AI-Hub\collab\ai-hub-collaboration`
-- 适配层主副本：`F:\AI-Hub\adapters\doubao`
-- 沙箱（可删）：`F:\AI-Hub\test-workspace\p12-sandbox`、`F:\AI-Hub\test-workspace\compass-p12`
+- 协作仓库：`<AI_HUB_COLLAB_WORKDIR>`
+- 适配层主副本：`<AI_HUB_DOUBAO_ADAPTER>`
+- 沙箱（可删）：`<LOCAL_TEST_SANDBOX_1>`、`<LOCAL_TEST_SANDBOX_2>`
 
 ## 6. 固定链接（指向上游已验收过的 `97a66fa` 与本轮推送的 `9b8e134`）
 
