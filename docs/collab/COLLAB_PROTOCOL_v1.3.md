@@ -137,7 +137,7 @@ v1.0 假设"上游只发、下游只做"。v1.1 承认任一端口可同时是 i
 - 同一任务的所有分支、提交、回执、Issue 都用同一 ID。
 - 提交信息格式 `checkpoint(<task-id>): <摘要>`（沿用 github-checkpoint-sync）。
 
-**任务包字段（TASK.md frontmatter）—— 共 24 项**（v1.1 文档写"19 字段"是笔误，实际为 21；v1.2 增 3 项，`head_sha` 降为兼容别名）：
+**任务包字段（TASK.md frontmatter）—— 共 27 项**（v1.2 为 24 项；v1.3 新增 `planner`、`reviewer`、`planning_mode` 三项）：
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
@@ -159,7 +159,7 @@ v1.0 假设"上游只发、下游只做"。v1.1 承认任一端口可同时是 i
 | `result` | 否 | 见 §3，仅 SUBMITTED 之后写 |
 | `branch` | 否 | 约定 `task/<task-id>` |
 | `issue` | 否 | Issue 编号或 `none` |
-| `reviewer` | 否 | 独立复核者；默认等于 issuer。若与 executor 相同，须明确标记为非独立自检，不得替代上游验收 |
+| `reviewer` | 否 | 独立复核者；默认等于 issuer。不得与 executor 相同；若因工具限制相同，其自检不得触发 ACCEPTED，最终由 issuer 或用户指定独立方验收 |
 | `supersedes` | 否 | 被替代的 task_id |
 | `claimed_by` | 否 | 领取端；仅本人可 `start` / `submit` |
 | `claimed_at` | 否 | 领取时间（ISO 8601 带时区） |
@@ -197,15 +197,15 @@ PENDING ──claim──> CLAIMED ──start──> RUNNING ──submit──
 | `CLAIMED` | 已领取，未开工 | executor | RUNNING, PENDING（释放）, BLOCKED |
 | `RUNNING` | 执行中 | executor | SUBMITTED, BLOCKED |
 | `SUBMITTED` | 已交回执，等审查 | executor | REVIEWING, CHANGES_REQUESTED, ACCEPTED, BLOCKED |
-| `REVIEWING` | 上游审阅中 | issuer | ACCEPTED, CHANGES_REQUESTED, BLOCKED |
-| `ACCEPTED` | 终态：验收通过 | issuer | （不改；返工另发新任务） |
-| `CHANGES_REQUESTED` | 需修改 | issuer | RUNNING, BLOCKED |
+| `REVIEWING` | 独立复核中 | reviewer（若缺省则 issuer） | ACCEPTED, CHANGES_REQUESTED, BLOCKED |
+| `ACCEPTED` | 终态：验收通过 | reviewer（若缺省则 issuer） | （不改；返工另发新任务） |
+| `CHANGES_REQUESTED` | 需修改 | reviewer（若缺省则 issuer） | RUNNING, BLOCKED |
 | `BLOCKED` | 阻塞 | 任一方 | 回原状态（须写明解除条件） |
 
 硬约束：
 1. 领取即冲突检查：`executor` 已被他端 `claimed_by` 时，后到者只能 `BLOCKED` + 报告，不得覆盖。
 2. `SUBMITTED` 必须有 `RECEIPT.md`，且其中 `artifact_sha`（或兼容别名 `head_sha`）能在本仓解析、是交付分支 HEAD 的祖先（v1.2 取代"与 HEAD 一致"的旧写法）。
-3. `ACCEPTED` / `CHANGES_REQUESTED` 只能由 issuer 写，executor 不得自判。
+3. `ACCEPTED` / `CHANGES_REQUESTED` 只能由指定 reviewer 写；若 `reviewer` 缺省则由 issuer 写。reviewer 与 executor 相同时，executor 的自检只能作为建议，最终状态仍须由 issuer 或用户指定的独立方写入。
 4. 状态与结果不同步时，以 `status` 为流程判据、`result` 为质量判据，冲突先报不改。
 5. **角色与领取人前置校验（v1.2/v1.3）**：每个动作先验证调用方身份再验证状态——
    - issuer 动作（发布、修改授权、变更 reviewer）：`issuer` 必须等于任务 `issuer`；
@@ -384,7 +384,7 @@ Codex 可以主动质疑 ChatGPT 的研究结论；ChatGPT 也可以质疑 Codex
 - v1.3 / 2026-12-04：建立 ChatGPT / Codex 共同规划模式；新增 planner / reviewer / planning_mode 角色字段；允许任务范围内动态计划修订；明确变更请求边界、PLAN.md 协商回路及向后兼容规则。
 
 
-## 16. 版本（历史）
+## 19. 历史版本记录
 
 - v1.2 / 2026-11-28 / AH-P12-A-R1：§9 字段数修正（19→21→24）与三 SHA 规则（`artifact_sha` / `receipt_sha` / `remote_head_sha`，`head_sha` 降为别名，禁止自引用）；§10 增加角色/领取人前置校验与 dry-run 无写入；§12 回执字段与 submit 顺序；§13 fetch≠push 升级为硬拦截、CHECKPOINT 领取门禁、sync_mode 与实推关系澄清；§14 并发（双 clone、非快进即停、远端任务发现、依赖批准版本）。
 - v1.1 / 2026-11-28 / AH-P12-A：新增 §8–§15（双向协作、任务包、生命周期、Issue 面、模板、同步安全口径、并发隔离、兼容）；§0–§7 与 v1.0 一致。
