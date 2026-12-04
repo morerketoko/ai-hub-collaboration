@@ -7,9 +7,9 @@ reviewer: chatgpt
 objective: "与 ChatGPT 协作审查现有 Obsidian 私有共享分支与跨端读取链路，形成并迭代一套低成本、可追溯、不过度暴露私人知识的检索与同步方案"
 base_commit: 2388656115ecb0f21f7a7fdd9bad6c0063a10a03
 context_refs:
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/a27e9b0fcd48e8ddedb2b0361168863d0d1c2d8c/docs/collab/COLLAB_PROTOCOL_v1.3.md
+  - https://github.com/morerketoko/ai-hub-collaboration/blob/3df150ea64859271ec6c76e2dfd72b9ae0a0e9e9/docs/collab/COLLAB_PROTOCOL_v1.3.md
   - https://github.com/morerketoko/ai-hub-collaboration/blob/2388656115ecb0f21f7a7fdd9bad6c0063a10a03/docs/collab/templates/PLAN.md
-  - https://github.com/morerketoko/ai-hub-collaboration/blob/6936214868e51665c3e347fe31c3987dac05a635/.ai/tasks/AH-CO-PLAN-20261204-01/TASK.md
+  - https://github.com/morerketoko/ai-hub-collaboration/blob/369890adb3582135db22803ee2756ddb9518a3df/.ai/tasks/AH-CO-PLAN-20261204-01/TASK.md
   - https://github.com/morerketoko/ai-hub-collaboration/blob/2388656115ecb0f21f7a7fdd9bad6c0064fba0/.ai/PROJECT.md
 allowed_scope:
   - .ai/tasks/OBSHARE-PLAN-20261204-01/
