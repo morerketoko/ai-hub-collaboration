@@ -5,8 +5,8 @@
 本仓库是 ChatGPT、Codex、豆包与 DSH 之间的版本化协作与检查点通道。它记录任务授权、动态计划、执行证据、独立审查和待决策事项；不承载私人知识库正文。
 
 - 项目 ID：`AI-HUB-COLLAB`
-- 本地工作目录：`F:\AI-Hub\collab\ai-hub-collaboration`
-- 资产中心（只读来源）：`F:\AI-Hub`
+- 本地工作目录：`<AI_HUB_COLLAB_WORKDIR>`
+- 资产中心（只读来源）：`<AI_HUB_ROOT>`
 - 当前协作协议：[`docs/collab/COLLAB_PROTOCOL_v1.3.md`](../docs/collab/COLLAB_PROTOCOL_v1.3.md)
 - 检查点工具继续复用 DSH `github-checkpoint-sync` 与现有适配层；不重复建设第二套同步系统。
 
