@@ -1,0 +1,10 @@
+--- a/adapters/doubao/history-scan.ps1
++++ b/adapters/doubao/history-scan.ps1
+@@ -56,6 +56,6 @@ function Git([string[]]$a) {
+   $ErrorActionPreference = 'Continue'
+   try {
+-    $o = & $git -C $target @a 2>&1
++    $o = & $git -c core.quotePath=false -C $target @a 2>&1
+     $c = $LASTEXITCODE
+   } catch {
+     $o = @($_.Exception.Message); $c = -1

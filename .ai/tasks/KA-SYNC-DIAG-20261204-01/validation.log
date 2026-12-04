@@ -8,3 +8,4 @@ AC-7: public evidence restricted to engineering facts; publication identifiers t
 R2 AC-1/2: prior diagnostic evidence retained; isolated target index and file mapping present.
 R2 AC-3/4 PARTIAL: isolation confirmed; dry/write exit=0, secret_hits=0; verify_export and verify_map exit=0; precheck exit=0; history-scan exit=3. Raw paths outside approved output prefixes=0/59; quoted path records=31; scanner outside-scope findings=31.
 R2 AC-5/6 NOT RESTORED: no private push, no production action change or new scheduler; target verified locally, not on an updated remote. CR-1 pending.
+R2.3 GATE REPRO: synthetic allowed non-ASCII path -> original gate BLOCKED exit=3; quotePath=false copy PASS exit=0; real out-of-scope non-ASCII path -> BLOCKED exit=3. Patch saved in task dir; shared gate unchanged, private push still withheld.
