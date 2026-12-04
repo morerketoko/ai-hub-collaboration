@@ -47,12 +47,12 @@ result: PASS
 branch: task/AH-CO-PLAN-20261204-01
 issue: none
 artifact_sha: 32105afac878ed38ac54783fe0c2404d550d054d
-receipt_sha: fe7caa30641e9d8be68b81cbd640c563248aa105
-remote_head_sha: fe7caa30641e9d8be68b81cbd640c563248aa105
+receipt_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
+remote_head_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
 receipt_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
 remote_head_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
 head_sha: 32105afac878ed38ac54783fe0c2404d550d054d
-updated_at: "2026-12-04T15:20:00+08:00"
+updated_at: "2026-12-04T15:28:00+08:00"
 ---
 
 # AI-Hub 协作模式升级
