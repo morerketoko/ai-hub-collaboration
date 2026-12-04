@@ -24,6 +24,7 @@ depends_on:
   - KH-AUTO-01
 deliverables:
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/PLAN.md
+  - .ai/tasks/KA-SYNC-DIAG-20261204-01/PLAN-REVIEW.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/REPORT.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/RECEIPT.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/validation.log
@@ -36,7 +37,7 @@ acceptance:
   - "AC-6 真实触发原每日任务并核验运行证据；避免新增或重复调度，保留既有每小时领取任务；若故障无法修复则准确报告阻塞及最短恢复路径"
   - "AC-7 公开回执只含脱敏工程事实、数量、状态、必要修复说明；私有详情与实际私有 SHA 留本机/私有侧；任务分支正常 CHECKPOINT，提交与远端回读一致"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/KA-SYNC-DIAG-20261204-01
 issue: none
@@ -46,7 +47,7 @@ artifact_sha: ccaefa89d46fe8254dc41a9ac73b81dfbf6576dc
 receipt_sha: 52eea10f67f8ead2832b026f6cece7200ad8dcc4
 remote_head_sha: 52eea10f67f8ead2832b026f6cece7200ad8dcc4
 head_sha: ccaefa89d46fe8254dc41a9ac73b81dfbf6576dc
-updated_at: "2026-12-04T16:57:28+08:00"
+updated_at: "2026-12-04T18:25:00+08:00"
 ---
 
 
@@ -75,3 +76,4 @@ updated_at: "2026-12-04T16:57:28+08:00"
 | 2026-12-04 15:12 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md：隔离干净工作副本恢复，不触碰遗留现场 |
 | 2026-12-04 16:45 | RUNNING | codex |  |
 | 2026-12-04 16:57 | SUBMITTED | codex |  |
+| 2026-12-04 18:25 | CHANGES_REQUESTED | chatgpt | 已确认私有基线；要求单独门禁修复 CHANGE_REQUEST、核对生产脚本路径及 R2.4 |
