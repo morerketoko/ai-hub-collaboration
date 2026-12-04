@@ -235,7 +235,7 @@ PENDING ──claim──> CLAIMED ──start──> RUNNING ──submit──
 - 正文：直接贴 §12 的 TASK 模板填充版。
 - 领取留言：`CLAIMED by <executor> | base <sha7> | branch task/<id>`
 - 提交留言：`SUBMITTED by <executor> | head <sha7> | result <PASS|PARTIAL|FAIL|BLOCKED> | receipt <repo 路径>`
-- 审查留言：`REVIEW <ACCEPTED|CHANGES_REQUESTED> by <issuer> | items <n> | next <一句话>`
+- 审查留言：`REVIEW <ACCEPTED|CHANGES_REQUESTED> by <reviewer> | items <n> | next <一句话>`
 - 标签变更滞后于 `TASK.md` 时不追责：以 git 里的 frontmatter 为准。
 
 ## 12. 任务与回执模板
