@@ -46,12 +46,12 @@ status: SUBMITTED
 result: PASS
 branch: task/AH-CO-PLAN-20261204-01
 issue: none
-artifact_sha: a27e9b0fcd48e8ddedb2b0361168863d0d1c2d8c
+artifact_sha: 32105afac878ed38ac54783fe0c2404d550d054d
 receipt_sha: fe7caa30641e9d8be68b81cbd640c563248aa105
 remote_head_sha: fe7caa30641e9d8be68b81cbd640c563248aa105
-receipt_sha: 2553f8647055a7d74a0232909eacd46bd1cc7a84
-remote_head_sha: 2553f8647055a7d74a0232909eacd46bd1cc7a84
-head_sha: a27e9b0fcd48e8ddedb2b0361168863d0d1c2d8c
+receipt_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
+remote_head_sha: ac98c6920f818c12472f0e9cc2690b90fa96e404
+head_sha: 32105afac878ed38ac54783fe0c2404d550d054d
 updated_at: "2026-12-04T15:20:00+08:00"
 ---
 
