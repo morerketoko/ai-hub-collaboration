@@ -5,3 +5,5 @@ AC-4 VERIFIED: initial plan checkpoint and reviewer discussion published before 
 AC-5 PENDING: independent PLAN-REVIEW and connector evidence not yet observed. No reviewer artifact authored by executor.
 AC-6/7 VERIFIED: read-only runbook; no source/private edits, new scheduler, new credential, or index build.
 AC-8 public checkpoint; receipt/status recorded separately.
+R4 supersedes prior AC-3/5 pending qualifiers: independent connector evidence in PLAN-REVIEW at a6f542efaadc580da2412055629e89362a1e9020; fixed tree complete, known-path Contents 200 and matching blob. Executor responded at 258c034967ef83bf211feec8c4d36038cf0ad8ee.
+R4 counts: 1480 total tree entries INCLUDING 1437 Markdown files; no same-unit historical comparison. No inference of growth or trigger success. No private action in R4. AC-8: final receipt and status follow as separate checkpoints.
