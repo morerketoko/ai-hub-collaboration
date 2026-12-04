@@ -50,6 +50,6 @@ HANDOFF.md           交接单：状态、待决策、固定链接
 
 | 资产 | 位置 | SHA256 |
 |---|---|---|
-| Skill 原文 | `F:\DSH\home\skills\github-checkpoint-sync\SKILL.md` | `9592CF68…7EFF` |
-| AI-Hub 主副本 | `F:\AI-Hub\skills\shared\github-checkpoint-sync\` | 与源一致 |
-| 豆包适配层 | `F:\AI-Hub\adapters\doubao\` | precheck fork + 编排 + 脱敏 |
+| Skill 原文 | ``github-checkpoint-sync` 的已安装源 Skill` | `9592CF68…7EFF` |
+| AI-Hub 主副本 | `AI-Hub shared Skill 副本` | 与源一致 |
+| 豆包适配层 | `豆包适配层` | precheck fork + 编排 + 脱敏 |
