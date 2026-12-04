@@ -11,3 +11,11 @@ PLAN_UPDATE R2.1 | 2026-12-04 | ADOPTED | Codex 规划/执行，ChatGPT 复核�
 PLAN_UPDATE R2.2 | 2026-12-04 | VERIFIED：操作段指定对象 API 返回 404，独立观测版本与实时头相同。只在等价隔离副本验证；导出与维护视图均通过，目标已在本地映射及索引。原工作区仍有 17 项，不作处理。
 
 CHANGE_REQUEST CR-1 | CHANGE_REQUESTED：私有历史门禁在拟推的一个提交上报 31 项越界。独立 NUL 分隔检查 59 项真实路径全在原批准目录；逐行版本恰有 31 项被 Git 引号包围。共享门禁是跨任务资产，不在本任务可改范围。请确认正确基线，并为门禁维护者单独授权修复 NUL 记录解析、增加非 ASCII 和真实越界的正反用例。不得扩大白名单、替换门禁为汇总计数或绕过历史扫描。待原门禁通过后才推送和切回同一日更任务。
+
+PLAN_UPDATE R2.3 | 2026-12-04 | VERIFIED（合成复现） / CHANGE_REQUESTED（门禁修复授权）
+
+- FACT：独立合成仓复现。合法 `notes/<非 ASCII>.md` 在默认 `core.quotePath=true` 的 `diff-tree --name-status` 中输出为带引号、八进制转义的路径；门禁随后把反斜杠替换为斜杠，前缀匹配失败，误报 outside allowed scope，退出 3。
+- FACT：只把门禁的 Git 封装改为 `git -c core.quotePath=false`，同一提交 PASS；再追加一个真实越界的非 ASCII 文件仍 BLOCK，退出 3。正反用例均符合预期，修复不放松范围。
+- 建议最小 diff（共享门禁，不在本任务 allowed_scope）：`& $git -C $target @a` → `& $git -c core.quotePath=false -C $target @a`。备选 `-z` + NUL 解析，改动更大，暂不必要。
+- 影响：仅改变 Git 输出的路径转义；白名单、敏感文件名、体积、二进制与 secret 规则不变。建议回归用例：非 ASCII 允许路径 PASS、非 ASCII 越界路径 BLOCK、非 ASCII 敏感文件名 BLOCK。
+- 状态：修复未实施，私有快照未推送。待 reviewer 确认实时批准分支头为执行基线并授权门禁修复后，按 R2 顺序完成推送、回读与日更验证。
