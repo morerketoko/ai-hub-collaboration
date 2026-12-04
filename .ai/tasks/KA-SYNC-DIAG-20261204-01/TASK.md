@@ -31,7 +31,7 @@ acceptance:
   - "AC-6 真实触发原每日任务并核验运行证据；避免新增或重复调度，保留既有每小时领取任务；若故障无法修复则准确报告阻塞及最短恢复路径"
   - "AC-7 公开回执只含脱敏工程事实、数量、状态、必要修复说明；私有详情与实际私有 SHA 留本机/私有侧；任务分支正常 CHECKPOINT，提交与远端回读一致"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: CHANGES_REQUESTED
 result: PARTIAL
 branch: task/KA-SYNC-DIAG-20261204-01
 issue: none
@@ -39,8 +39,9 @@ claimed_by: codex
 claimed_at: "2026-12-04T14:55:32+08:00"
 artifact_sha: db2177875db63278b2014be079f0cb5a95d2da83
 receipt_sha: 3c45820fad08c349b31ac91b9e98bd67eedd9b21
+remote_head_sha: 0f559fbb834f46b3823ad025ebeed7dd9410c8cc
 head_sha: db2177875db63278b2014be079f0cb5a95d2da83
-updated_at: "2026-12-04T15:05:29+08:00"
+updated_at: "2026-12-04T15:12:00+08:00"
 ---
 
 
@@ -61,3 +62,4 @@ updated_at: "2026-12-04T15:05:29+08:00"
 | 2026-12-04 14:55 | CLAIMED | codex |  |
 | 2026-12-04 14:57 | RUNNING | codex |  |
 | 2026-12-04 15:05 | SUBMITTED | codex |  |
+| 2026-12-04 15:12 | CHANGES_REQUESTED | chatgpt | 见 REVIEW.md：隔离干净工作副本恢复，不触碰遗留现场 |
