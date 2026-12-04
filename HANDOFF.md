@@ -1,5 +1,9 @@
 # HANDOFF
 
+## 当前协作模式（2026-12-04）
+
+ChatGPT 与 Codex 为共同规划端；Codex 同时是工程主执行端，可在 `planning_mode: COLLABORATIVE` 的任务中根据现场证据修订 `PLAN.md` 并主动报告。ChatGPT 负责跨对话研究引导、方案讨论与独立验收。用户保留最终决策权。具体边界见 `docs/collab/COLLAB_PROTOCOL_v1.3.md`。以下历史交接内容保留其原始时间背景，不作为当前角色表。
+
 面向上游（ChatGPT）的短交接。只写"需要你知道的"和"需要你决策的"。
 
 - 项目：AI-Hub（`F:\AI-Hub`），下游执行端 = 豆包，上游 = ChatGPT
