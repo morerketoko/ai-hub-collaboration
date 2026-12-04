@@ -10,6 +10,7 @@ Python 3.12 and `jsonschema` as specified in `requirements.txt`. No network or d
 
 ```powershell
 python -B -m account_planner.cli --profile data/synthetic_account.json
+python -B -m account_planner.rehearsal
 python -B -m unittest discover -s tests -v
 ```
 
@@ -17,6 +18,8 @@ The demo normalizes synthetic candidate proposals, prints a ranked bounded
 plan, the best credible alternative, rejected candidates, approval
 requirements, unknown/stale states, and a one-at-a-time weight sensitivity
 report.
+
+The rehearsal uses independent, hand-authored synthetic settlement observations in `data/synthetic_settlements.json`. It checks a bounded event run and produces a new recommendation or stops; it never starts the next action. No inputs or results are written back. It is deliberately not an MAA adapter.
 
 ## Boundary
 

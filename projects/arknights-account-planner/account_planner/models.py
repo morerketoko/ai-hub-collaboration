@@ -192,7 +192,8 @@ class PermissionContext:
     now: datetime | None = None
     routine_limits: Mapping[str, tuple[int, float, datetime]] = field(default_factory=dict)
     consumed_approvals: set[ApprovalToken] = field(default_factory=set)
-    started_targets: set[tuple[str, str]] = field(default_factory=set)
+    started_snapshots: set[str] = field(default_factory=set)
+    pending_snapshots: set[str] = field(default_factory=set)
 
     def validate(self) -> None:
         if self.tier not in {0, 1, 2, 3}:

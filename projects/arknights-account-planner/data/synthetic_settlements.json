@@ -1,0 +1,20 @@
+{
+  "finite_rewards_funded": {
+    "synthetic": true, "operation": "68ce103a1660021c25b53736df832c52b0fe73637534dd90127d28fd7e4fecef",
+    "observed_at": "2026-12-03T22:00:00+08:00", "source": "game_screen", "verification": "verified",
+    "target": "SYN-EVENT-07", "result": "settled", "runs": 6,
+    "balances": {"sanity": 84, "event-currency": 300, "lmd": 600000, "material:chip": 4, "material:module-block": 1}
+  },
+  "short_reward": {
+    "synthetic": true, "operation": "68ce103a1660021c25b53736df832c52b0fe73637534dd90127d28fd7e4fecef",
+    "observed_at": "2026-12-03T22:00:00+08:00", "source": "game_screen", "verification": "verified",
+    "target": "SYN-EVENT-07", "result": "settled", "runs": 6,
+    "balances": {"sanity": 84, "event-currency": 270, "lmd": 600000, "material:chip": 4, "material:module-block": 1}
+  },
+  "unbudgeted_module_block": {
+    "synthetic": true, "operation": "68ce103a1660021c25b53736df832c52b0fe73637534dd90127d28fd7e4fecef",
+    "observed_at": "2026-12-03T22:00:00+08:00", "source": "game_screen", "verification": "verified",
+    "target": "SYN-EVENT-07", "result": "settled", "runs": 6,
+    "balances": {"sanity": 84, "event-currency": 300, "lmd": 600000, "material:chip": 4, "material:module-block": 0}
+  }
+}

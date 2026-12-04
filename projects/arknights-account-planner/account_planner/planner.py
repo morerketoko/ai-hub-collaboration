@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 
 from .economics import resource_shortfalls
 from .models import (
+    ActionClass,
     Candidate,
     GoalWeights,
     PermissionContext,
@@ -282,10 +283,13 @@ def simulate_start(profile, candidate, config, context, now) -> str:
     decision = plan(profile, [candidate], config, context, now)
     if decision.execution_status != 'ALLOWED':
         return decision.execution_status
-    key = (profile.state_fingerprint(), candidate.target)
-    if key in context.started_targets:
+    if candidate.action_class in {ActionClass.READ_ONLY, ActionClass.RESEARCH}:
+        return 'SIMULATED_ONLY'
+    key = profile.state_fingerprint()
+    if context.pending_snapshots or key in context.started_snapshots:
         return 'BLOCKED'
-    context.started_targets.add(key)
+    context.started_snapshots.add(key)
+    context.pending_snapshots.add(key)
     approval = context.approvals.get(candidate.action_id)
     if approval is not None:
         context.consumed_approvals.add(approval)

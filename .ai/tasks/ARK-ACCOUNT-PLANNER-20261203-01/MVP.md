@@ -31,6 +31,17 @@ Synthetic fixture → validate → generate → reject physical infeasibility �
 
 ## Integration backlog (not authorization)
 
+### Release sequence and evidence owners
+
+| Step | Owner and input | Exit evidence / stop rule |
+|---|---|---|
+| 1. Freeze offline review candidate | Planner executor; task branch and fixed artifact/receipt | All five designs, runnable synthetic settlement replay, regression suite and complete diff. Do not move the candidate merely to refresh its date. |
+| 2. Independently review Planner | Upstream reviewer other than its implementer; fixed final SHA from handoff | Reproduce the suite and three `account_planner.rehearsal` scenarios. Record reviewed SHA, AC-01–11 findings, decision and any requested changes. A green test count, Git push or planning authority is not acceptance. Changes requested return to step 1 with a new SHA. |
+| 3. Verify separate P0 dependency | Independent P0 reviewer; P0 artifact SHA and verdict | Require provenance for the accepted controller/preflight contract and its exact revision. A `start` commit or absence of `REVIEW.md` does not establish either acceptance or rejection. No dependency on this step for steps 1–2. |
+| 4. Open a separately scoped integration task | Upstream owner, only after the two reviews | Specify read-only shadow scope, data minimization, owner checks, expected signals and rollback before any integration. Start with observation only. Supervised execution would require its own permitted class, budget and stop criteria. No live integration under this task. |
+
+**Offline milestone:** the event reference case now accepts independent settlement records instead of treating the plan as an outcome. One session admits one outstanding synthetic mutation, even across different targets or a timestamp-only refresh. It checks the observed run/target and net balance changes, closes admission and returns an unexecuted next recommendation. A short reward stops and lowers simulated T3 to T2; an observed out-of-budget material loss stops at T0. Duplicate identical receipts cannot double credit. This is a single-process, synthetic fixture with no regeneration, a known event yield, and a bounded observed inventory; it is neither a general accounting service nor evidence about unobserved resources.
+
 Only after independent P0 acceptance **and a separately scoped integration decision**: specify the actual lease owner/expiry/preflight interface and local observation/provenance adapter. Start recommendation-only. A later supervised transaction must reacquire state and lease, atomically consume one approval, post the actual resource delta once and record settlement before the next operation. For unexplained failure stop, downgrade immediately and require supervised requalification. Never start a second controller. No automatic promotions or schedule changes.
 
-This isolated implementation does not validate real mechanics/drop rates, calibrate weights, persist approvals across restarts, collect screenshots, optimize a multi-period portfolio, or implement the future lease. Session-local synthetic approver objects are test inputs, not a trust boundary for real financial or game actions. No live integration test has been run.
+This isolated implementation does not validate real mechanics/drop rates, calibrate weights, persist approvals or settlement records across restarts, collect screenshots, optimize a multi-period portfolio, or implement the future lease. Session-local synthetic approver objects are test inputs, not a trust boundary for real financial or game actions. No live integration test has been run.

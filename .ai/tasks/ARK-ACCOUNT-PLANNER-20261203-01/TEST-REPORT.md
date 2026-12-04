@@ -11,14 +11,18 @@ python -B -m unittest discover -s tests -v
 python -B -m account_planner.cli --profile data/synthetic_account.json
 python -B -m account_planner.cli --profile data/synthetic_account.json --tier 3 --simulate-lease
 python -B -m account_planner.cli --profile data/synthetic_account.json --tier 3 --simulate-lease --controller-busy
+python -B -m account_planner.rehearsal
 ```
 
 | Command | Exit | Observed |
 |---|---:|---|
-| `unittest` | 0 | 30 cases, 0 failures/errors; schema meta-validation, instance validation and negative cases included |
+| `unittest` | 0 | 39 cases, 0 failures/errors; includes the prior 30 plus 9 settlement/ownership regressions |
 | CLI default | 0 | Recommends `event-farm-page1`, bounded at 6 runs / 126 sanity; execution `BLOCKED` |
 | CLI T3, synthetic lease | 0 | Same recommendation; simulated gate `ALLOWED`; module alternative `APPROVAL_REQUIRED` |
 | CLI T3, busy controller | 0 | Same recommendation; admission `BLOCKED` |
+| Offline settlement exercise | 0 | Three independent fixture outcomes: `RECONCILED`, `STOP/T2`, `STOP/T0` |
+
+At prior submission `172b87a4b3cc0e367f8e193a3f2cf7bffe4e8f33`, one simulated session could admit both the event and story targets from the same unchanged snapshot. `test_second_target_or_new_observation_does_not_clear_in_flight` now checks different targets and different observations while an admission remains outstanding. The `test_rehearsal` suite also checks independent observed totals (210→84 sanity and 120→300 event currency), a correctly smaller batch, duplicate and conflicting records, late protected-resource evidence, stale/malformed outputs and failure to acquire simulated authority. The success fixture yields a story recommendation with admission **blocked**; the failure fixtures produce no next action. No account or recorded game observations were used.
 
 CLI exit zero means it produced a decision, **not** game success. The event utility is 22.09 vs story 9.95; 10/10 one-at-a-time perturbations retain the event. A separate story-only setting changes the selection. Snapshot/checkpoint numbers describe this fixture only.
 
