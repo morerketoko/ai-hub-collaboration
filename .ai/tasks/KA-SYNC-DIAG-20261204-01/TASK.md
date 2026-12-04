@@ -2,6 +2,9 @@
 task_id: KA-SYNC-DIAG-20261204-01
 issuer: chatgpt
 executor: codex
+planner: codex
+reviewer: chatgpt
+planning_mode: COLLABORATIVE
 objective: "定位每日知识增量导出长期未更新的根因，复用现有链路最小修复并验证私有快照可读"
 base_commit: 0c803610e3194ab359fa7877750206950064fba0
 context_refs:
@@ -9,6 +12,7 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/d21907be500eaf38bcb5e3a3717e58503621908a/.ai/tasks/KH-AUTO-01/REVIEW.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/d21907be500eaf38bcb5e3a3717e58503621908a/.ai/tasks/KH-AUTO-01/RECEIPT.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/2388656115ecb0f21f7a7fdd9bad6c0063a10a03/docs/collab/COLLAB_PROTOCOL_v1.3.md"
 allowed_scope:
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/
   - .ai/tasks/index.json
@@ -19,6 +23,7 @@ forbidden_scope:
 depends_on:
   - KH-AUTO-01
 deliverables:
+  - .ai/tasks/KA-SYNC-DIAG-20261204-01/PLAN.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/REPORT.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/RECEIPT.md
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/validation.log
@@ -48,6 +53,9 @@ updated_at: "2026-12-04T15:12:00+08:00"
 
 
 # Knowledge Atlas 日更失效排障
+
+## 2026-12-04 · 协作规划模式启用
+本任务按用户最新授权启用 v1.3：Codex 同时担任 planner 与 executor，可在既定目标、allowed_scope、forbidden_scope、验收标准、预算及隐私边界不变的前提下，根据现场证据自主调整恢复步骤、工作分解和验证方式。每次实质变化记录到本任务 PLAN.md 并报告 ChatGPT；ChatGPT 作为 reviewer 独立讨论与验收。若需要改变任务目标、授权范围、验收标准、私有数据流向或重大风险，提交 CHANGE_REQUEST，不自行执行。该模式不改变既有私有快照推送授权及门禁。
 
 ## 上游已核实
 截至北京时间 2026-12-04 14:49，实际私有 Atlas 日常快照索引仍为 2026-11-29 00:41:03，89 篇视频；main 为 11-28 01:30，84 篇。已查目标索引未命中近期笔记。仓库仍 private，连接正常。索引陈旧不等于定时器一定失败（无变化正常不提交），故需本机核实。原 KH-AUTO-01 R3 已 ACCEPTED/PARTIAL，每日导出已批准使用，实际运行仍依赖本机条件。不要重做已验收小时领取。
