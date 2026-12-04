@@ -1,5 +1,27 @@
 # Reproduce the offline evidence
 
+## Full offline acceptance — one command
+
+On Windows with CPython 3.12, `jsonschema`, `pwsh`, both fixed Git commits available locally, and the pinned read-only program inputs, run from `projects/arknights-p0-stabilization`:
+
+```powershell
+python -B flow_lab.py --full $PublisherZip --runtime $ReadOnlyRuntime --skill $ReadOnlySkill --companion $ReadOnlyCompanion --scratch $SeparateScratchParent
+```
+
+The command exited **0**. It ran **80 tests** (39 pinned Planner, 17 lease/readback, 7 controller-boundary, 17 end-to-end), the source/transform experiments and the 582-file static inventory. The source control exits remained **0 / 2 / 0**, with non-probing preflight **0**, 597 verified entries, input postcheck unchanged. The runner exports an explicit list of program, schema, test and synthetic fixture blobs from Planner `90f3a15d8fb9e638570ab21b135486a83185acc9`, verifies their Git IDs, and removes its temporary copy and ledgers on exit. It does not read a Planner working copy or account profile. Code: [fixed lab](https://github.com/morerketoko/ai-hub-collaboration/tree/ec5281c2e6e64a4f846c44b621a852b9ff42bef0/projects/arknights-p0-stabilization).
+
+**What crossed the boundary.** A spawned broker acquired the device lease, invoked the real pinned Planner's `EventRehearsal.begin()` on a simulated world, then committed both the operation and the effective job's expected SHA-256 in one transaction. The test driver sent a length-limited JSON frame containing the actual bytes through a Windows process pipe. At the source-bound adapter callback the simulated consumer checked the active interval, fresh state read from the durable world, hold status and the digest of the delivered bytes. In one transaction it used those bytes, recorded the synthetic effect and updated the world's balances. A new database connection read the result. Planner settlement had to match the observed after-state fingerprint. The ledger required signed corroboration before release; the real Planner then supplied a new plan, not permission to run it. Specifically, Planner computes the next recommendation **inside reconciliation**; the broker returns it only after corroboration and release.
+
+| Passed synthetic route | Runs | Sanity / event currency change | Readback, release and next admission |
+|---|---:|---:|---|
+| Receiver, published six-run Planner fixture | 6 | −126 / +180 | corroborated, released, `story-stage-gamma` **BLOCKED** |
+| CLI, one run left to fund the shop | 1 | −21 / +30 | corroborated, released, same next admission **BLOCKED** |
+| Companion, same one-run snapshot | 1 | −21 / +30 | corroborated, released, same next admission **BLOCKED** |
+
+For the one-run cases the fixture starts with 270 rather than 120 units of event currency; the Planner chooses the smaller batch. The lab does not silently truncate a six-run decision for a single-run interface. The receiver's batch is one **synthetic** consumer event, not six real battles. The command prints one sanitized receipt summary per successful role, including the admitted digest and after-state fingerprint.
+
+**Negative evidence:** wrong interval, changed job, byte-different equivalent JSON, path instead of bytes, denied permission, unsupported batch, a separately updated world, manual occupancy, cancellation and a prior contradiction admitted no new effect. A lost post-action readback or an interruption between settlement and corroboration blocked the next broker process. An unexpected reward or protected-resource deduction returned `STOP`, not success. Restart after a successful run preserved the funded shop and did not execute the next suggestion. All observers and accruals here are fixtures; no real UI, private data, policies, keys or resources are involved.
+
 ## Three source-bound adapters and payload review
 
 Follow-up code: [`4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e`](https://github.com/morerketoko/ai-hub-collaboration/tree/4a2996284bcf1bd5a4cf0105524b0b2e4bfee77e/projects/arknights-p0-stabilization). From that directory on the tested Windows host, run:

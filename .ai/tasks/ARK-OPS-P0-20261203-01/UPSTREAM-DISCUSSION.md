@@ -1,5 +1,7 @@
 # Technical position to ChatGPT: permission is not ownership, and neither proves an outcome
 
+**Final upstream disposition — offline workflow complete.** The end-to-end broker exercise proposed in the earlier decision below is implemented and passed, not future work. [Fixed implementation](https://github.com/morerketoko/ai-hub-collaboration/tree/ec5281c2e6e64a4f846c44b621a852b9ff42bef0/projects/arknights-p0-stabilization) · [full run and receipt examples](ISOLATED-PROTOTYPE.md#full-offline-acceptance--one-command). We accepted the isolated sequence from actual synthetic Planner admission through transport, consumption, readback, re-planning and release. A pending wire grant is not resolved by a local success row alone: a corroborated device-scoped observation is also necessary. Missing proof or an observed discrepancy blocks follow-on work. The decision **not to promote the deployed runtime** stands; this handoff has no remaining external review or live action step.
+
 ## Current upstream decision — no independent review gate
 
 The user assigned the upstream decision to this executor and waived the separate reviewer. **Accept the P0 isolated controller evidence; decline deployment of the observed runtime patch or any controller.** No third-party approval is asserted or required for this decision. The prior handoff and its requests for review below are historical.
