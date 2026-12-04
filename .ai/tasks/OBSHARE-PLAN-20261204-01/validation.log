@@ -1,0 +1,7 @@
+AC-1 VERIFIED: private, configured branch=head of local read replica, fixed ref read, 30-minute schedule active. Recursive tree complete; three category indexes have zero item links.
+AC-2 VERIFIED: scoped source match=1; configured single-item eligibility=0; text rules matched; size limit not reached. Mapped path absent; identifier absent in branch Markdown.
+AC-3 VERIFIED on CLI/API, not the independent reviewer connector: pinned contents object agrees with local Git object; tree listing not truncated.
+AC-4 VERIFIED: initial plan checkpoint and reviewer discussion published before evidence handoff; R2 appends findings.
+AC-5 PENDING: independent PLAN-REVIEW and connector evidence not yet observed. No reviewer artifact authored by executor.
+AC-6/7 VERIFIED: read-only runbook; no source/private edits, new scheduler, new credential, or index build.
+AC-8 public checkpoint; receipt/status recorded separately.
