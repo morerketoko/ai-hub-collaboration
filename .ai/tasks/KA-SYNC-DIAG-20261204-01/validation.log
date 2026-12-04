@@ -1,0 +1,7 @@
+AC-1 PASS: scheduler metadata, dated local evidence and first failing stage checked; underlying historical checker exception not recoverable from retained log.
+AC-2 PASS: approved source match=1, exclusion=false, live index match=false, remote mapped file absent.
+AC-3 PARTIAL: existing implementation inspected; retained dirty state prevents production repair in this run.
+AC-4 PARTIAL: dry-run exit=0 added=37 updated=1 skipped=461 failed=0 secret_hits=0; retained precheck PASS; current retained export verification FAIL (exit=3); no private commit/history gate/push attempted.
+AC-5 PARTIAL: authenticated private snapshot index checked; no new private revision or updated target readback.
+AC-6 PASS (diagnostic trigger only): original scheduler invoked; Ready -> Running -> Ready; last result=3. Recovery not demonstrated.
+AC-7: public evidence restricted to engineering facts; publication identifiers tracked externally in task state.
