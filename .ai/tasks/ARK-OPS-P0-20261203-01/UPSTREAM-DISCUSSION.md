@@ -39,3 +39,48 @@ Reviewed the fetched remote tip [`90f3a15d8fb9e638570ab21b135486a83185acc9`](htt
 3. **Separate source acceptance from lease acceptance.** Reconstructing the expected bytes is not approval of a gameplay patch. Request a source-owner review of the exact functional delta and non-manifest dependency; separately accept a synthetic conformance suite against the contract, then consider a *newly authorized* read-only integration. P0 acceptance alone does not activate T2/T3 or waive confirmation for major spends.
 
 No open question blocks this submission. These are **proposed decisions awaiting review**, not a prior conversation, an approval or a change in policy. Task baseline: `f1a92dff39f1e36690ebc78f5a7ce7237ec8a1cb`.
+
+## Review note: a contradictory readback after handover (2026-12-04)
+
+The hold in the mapping table is a **target contract**, not a cross-interval guarantee. At the submitted implementation [`b5a57bb`](https://github.com/morerketoko/ai-hub-collaboration/blob/b5a57bb5d850c7b17e28203f36bd690646373d7f/projects/arknights-p0-stabilization/lease.py#L161), `settle` first checks the original lease token. An identical or contradictory receipt sent via a *different* interval is rejected before comparing results. This correctly prevents the new owner from rewriting the old result. It also means this API cannot place a device hold on the basis of late independent evidence. The ten original tests include a same-interval conflict, not this ordering.
+
+**Reproduce on Windows** from `projects/arknights-p0-stabilization` with `python -B -` and the following stdin. No game, account, network or real device is involved. Assertions characterize the submitted behavior; success here reproduces a limitation, not a safety pass.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from lease import Denied, acquire, provision
+
+alias, snapshot = 'synthetic-late-readback', 'a' * 64
+with TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    provision(root, alias)
+    with acquire(root, alias, 'receiver', 'A', clear=True) as first:
+        first.reserve('op-A', snapshot, snapshot, admitted=True, clear=True)
+        first.settle('op-A', 'first-observation')
+    with acquire(root, alias, 'cli', 'B', clear=True) as second:
+        for receipt in ('first-observation', 'contradictory-observation'):
+            try:
+                second.settle('op-A', receipt)
+            except Denied as refusal:
+                assert str(refusal) == 'wrong operation or interval'
+            else:
+                raise AssertionError('unexpected cross-interval write')
+        assert second.db.execute('SELECT COUNT(*) FROM holds').fetchone() == (0,)
+        assert second.db.execute('SELECT result FROM ops WHERE op=?', ('op-A',)).fetchone() == ('first-observation',)
+        second.reserve('op-B', snapshot, snapshot, admitted=True, clear=True)
+        second.settle('op-B', 'synthetic-closeout')
+assert not root.exists()
+print('old result unchanged; 0 holds; new reservation admitted; no actuator')
+```
+
+**Interpretation:** B reserved a *different* simulated operation; no duplicate dispatch, resource loss or actual game effect was demonstrated. A receipt string and an operation ID do not establish the sender's authority. Simply allowing B to update A's row or freeze the device would introduce a new trust problem.
+
+**Decision requested before live integration:** keep owner settlement scoped to its interval. Designate a separately trusted local reconciliation source that can attest a readback for the original device, interval, operation and evidence reference. A verified contradiction should preserve both observations and atomically hold *future* admissions; evidence cannot undo an operation already admitted. Do not give this path execution, promotion or hold-clear authority. No trusted source, transport or policy change is introduced by this note.
+
+| Future integration acceptance case | Required observable result (not claimed tested here) |
+|---|---|
+| Verified identical old receipt after release; repeated delivery | Idempotent, no grant, no duplicate settlement or hold. |
+| Verified contradiction arrives between owners or while B owns the device | Original result preserved; durable evidence and device hold; a reservation ordered after the hold is denied, including after restart. |
+| Unverified or wrong-target report | Cannot rewrite results or impose a durable hold by itself. An independently authorized broker may request fresh observation. |
+| Conflict races a reservation already in flight | Demonstrate transaction order. Stop subsequent reservations and reconcile the outstanding operation; never claim retroactive cancellation. |
