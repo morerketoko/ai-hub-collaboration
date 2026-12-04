@@ -4,7 +4,7 @@ executor: chatgpt
 status: SUBMITTED
 result: PASS
 base_sha: 0c803610e3194ab359fa7877750206950064fba0
-artifact_sha: a27e9b0fcd48e8ddedb2b0361168863d0d1c2d8c
+artifact_sha: 32105afac878ed38ac54783fe0c2404d550d054d
 branch: task/AH-CO-PLAN-20261204-01
 changed:
   - docs/collab/COLLAB_PROTOCOL_v1.3.md
@@ -21,13 +21,13 @@ evidence:
   - "项目角色、决策记录、README、HANDOFF 已更新"
   - "任务分支独立提交；main 未修改"
 artifacts:
-  - "docs/collab/COLLAB_PROTOCOL_v1.3.md @ a27e9b0fcd48e8ddedb2b0361168863d0d1c2d8c"
+  - "docs/collab/COLLAB_PROTOCOL_v1.3.md @ 3df150ea64859271ec6c76e2dfd72b9ae0a0e9e9"
   - "docs/collab/templates/PLAN.md @ 880951a41a7710bf5cdde2f228af3a0658d2b5d9"
   - "docs/collab/CHANGELOG.md @ ddb3674a74969996bd935b3f86bb02eba83c2e22"
-  - ".ai/PROJECT.md @ 929027e69dd55de9a46e323aa673e84c759a5361"
+  - ".ai/PROJECT.md @ 901c14f42bf0bb744b4c98c45d5732da8c7a4867"
   - ".ai/DECISIONS.md @ 9440e69999929140d7f9e8bdd87015ac43141989"
-  - "README.md @ cfa24dd373ca9a1c5a42f15018efc6bcbf86762e"
-  - "HANDOFF.md @ 70ab3bad8c2c70f2bd59e9a03dca5bfc1acf9b12"
+  - "README.md @ 0a87b5d1273a8f37a5e0749e7da433dec800fb66"
+  - "HANDOFF.md @ 32105afac878ed38ac54783fe0c2404d550d054d"
 sync:
   local_commit: true
   remote_push: true
