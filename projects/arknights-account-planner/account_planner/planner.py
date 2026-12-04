@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from .economics import resource_shortfalls
@@ -74,6 +74,14 @@ def evaluate_candidates(
     preliminary: dict[str, CandidateEvaluation] = {}
     for candidate in candidates:
         reasons = resource_shortfalls(profile, candidate, now)
+        if candidate.snapshot and candidate.snapshot != context.state_fingerprint:
+            reasons.append('snapshot:CHANGED:regenerate candidates')
+        if candidate.evidence_until is not None and now >= candidate.evidence_until:
+            reasons.append('snapshot:STALE:refresh facts')
+        if candidate.resources.get('sanity', 0) > config.sanity_budget or candidate.wall_time_hours > config.wall_time_budget_hours:
+            reasons.append('budget:EXCEEDED')
+        if candidate.training_slot_required and (not profile.training_provenance or profile.training_provenance.decision_state(now) != 'FRESH'):
+            reasons.append('training_slot:UNKNOWN_OR_STALE')
         if candidate.training_slot_required and profile.training_operator_id:
             reasons.append(
                 f"training_slot:OCCUPIED:{profile.training_operator_id}"
@@ -88,9 +96,7 @@ def evaluate_candidates(
                 reasons.append(
                     "deadline:INFEASIBLE:expected completion after deadline"
                 )
-        permission = evaluate_permission(candidate, context, now)
-        if permission.status == "BLOCKED":
-            reasons.extend(permission.reasons)
+        permission = evaluate_permission(candidate, context, now, config)
         if reasons:
             preliminary[candidate.action_id] = CandidateEvaluation(
                 candidate=candidate,
@@ -114,7 +120,7 @@ def evaluate_candidates(
     for candidate in feasible_candidates:
         raw, benefit = prescores[candidate.action_id]
         opportunity, displaced_by = opportunity_cost(
-            candidate, feasible_candidates, prescores, config
+            candidate, feasible_candidates, prescores, config, profile, now
         )
         utility = raw - opportunity
         feasible_evaluations.append(
@@ -122,7 +128,7 @@ def evaluate_candidates(
                 candidate=candidate,
                 feasible=True,
                 feasibility_reasons=(),
-                permission=evaluate_permission(candidate, context, now),
+                permission=evaluate_permission(candidate, context, now, config),
                 benefit=benefit,
                 utility=utility,
                 opportunity_cost=opportunity,
@@ -130,12 +136,13 @@ def evaluate_candidates(
                 deadline_band=_deadline_band(candidate, benefit, config),
             )
         )
+    feasible_evaluations.sort(key=lambda item: item.candidate.action_id)
     feasible_evaluations.sort(
         key=lambda item: (
             item.deadline_band == "critical",
             item.utility if item.utility is not None else float("-inf"),
             item.benefit.deadline_points if item.benefit else 0.0,
-            -sum(item.candidate.resources.values()),
+            item.candidate.confidence,
         ),
         reverse=True,
     )
@@ -164,15 +171,7 @@ def plan(
 ) -> PlanResult:
     if not profile.synthetic:
         raise ValueError("this prototype refuses non-synthetic profiles")
-    context = PermissionContext(
-        tier=context.tier,
-        lease_active=context.lease_active,
-        controller_clear=context.controller_clear,
-        supervisor_present=context.supervisor_present,
-        approvals=context.approvals,
-        state_fingerprint=context.state_fingerprint or profile.state_fingerprint(),
-        now=context.now or now,
-    )
+    context = replace(context, state_fingerprint=profile.state_fingerprint(), now=now, routine_limits=profile.routine_windows(now))
     feasible, rejected = evaluate_candidates(
         profile, candidates, config, context, now
     )
@@ -191,13 +190,17 @@ def plan(
     alternatives = tuple(feasible[1:3])
     if alternatives:
         alt = alternatives[0]
+        if selected.deadline_band == 'critical' and alt.deadline_band != 'critical':
+            reason = 'the critical deadline takes precedence over utility'
+        elif selected.utility == alt.utility:
+            reason = 'equal utility; deadline points, confidence and stable action ID break ties'
+        else:
+            reason = 'its utility exceeds the best credible alternative'
         explanation = (
-            f"Selected {selected.candidate.action_id} because its final utility "
-            f"{selected.utility:.1f} exceeds the best credible alternative "
-            f"{alt.candidate.action_id} at {alt.utility:.1f}. The selected action "
-            f"keeps the deadline band {selected.deadline_band} and uses "
-            f"{sum(selected.candidate.resources.values()):g} total resource units "
-            f"in {selected.candidate.bounded_runs} bounded run(s)."
+            f"Recommended {selected.candidate.action_id} over {alt.candidate.action_id}: {reason}. "
+            f"Utilities {selected.utility:.2f} vs {alt.utility:.2f}; costs {dict(selected.candidate.resources)} "
+            f"vs {dict(alt.candidate.resources)}; at most {selected.candidate.bounded_runs} run(s). "
+            f"Execution gate: {selected.permission.status}."
         )
     else:
         explanation = (
@@ -233,6 +236,7 @@ def sensitivity_report(
     now: datetime,
 ) -> list[dict[str, object]]:
     base = config.weights.normalized()
+    baseline = plan(profile, candidates, config, context, now).selected
     rows: list[dict[str, object]] = []
     for dimension in base.as_dict():
         for direction, delta in (("down", -0.10), ("up", 0.10)):
@@ -267,12 +271,22 @@ def sensitivity_report(
                         if scenario.selected
                         else None
                     ),
-                    "stable": bool(
-                        scenario.selected
-                        and scenario.selected.candidate.action_id
-                        == plan(profile, candidates, config, context, now)
-                        .selected.candidate.action_id
-                    ),
+                    "stable": (scenario.selected.candidate.action_id if scenario.selected else None) == (baseline.candidate.action_id if baseline else None),
                 }
             )
     return rows
+
+
+def simulate_start(profile, candidate, config, context, now) -> str:
+    """Single-threaded, in-memory admission rehearsal; no adapter or real action."""
+    decision = plan(profile, [candidate], config, context, now)
+    if decision.execution_status != 'ALLOWED':
+        return decision.execution_status
+    key = (profile.state_fingerprint(), candidate.target)
+    if key in context.started_targets:
+        return 'BLOCKED'
+    context.started_targets.add(key)
+    approval = context.approvals.get(candidate.action_id)
+    if approval is not None:
+        context.consumed_approvals.add(approval)
+    return 'SIMULATED_ONLY'

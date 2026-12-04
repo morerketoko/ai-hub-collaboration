@@ -1,103 +1,39 @@
-# TEST REPORT — isolated Account Planner prototype
+# Test evidence — 2026-12-04 isolated recheck
 
-- Date: `2026-12-03`
-- Scope: synthetic data only
-- Live game/MAA/emulator/Skill/runtime actions: `0`
-- Overall prototype result: `PASS`
-- Design acceptance: pending independent upstream review
+**Scope:** synthetic-only Python process; no execution adapter. **Observed:** Python 3.12.0, `jsonschema` 4.26.0. No fixtures or observations drawn from an account or deployed Skill in this recheck. Independent acceptance is pending.
 
-## 1. Environment
+## Reproduce
 
-| Item | Value |
-|---|---|
-| OS | Windows |
-| Python | 3.12 |
-| Test framework | standard-library `unittest` |
-| Network use | none during tests |
-| Account data | synthetic fixture only |
-| Execution adapter | absent by design |
+From `projects/arknights-account-planner/` on the delivered commit (dependency in `requirements.txt`):
 
-## 2. Commands and results
+```sh
+python -B -m unittest discover -s tests -v
+python -B -m account_planner.cli --profile data/synthetic_account.json
+python -B -m account_planner.cli --profile data/synthetic_account.json --tier 3 --simulate-lease
+python -B -m account_planner.cli --profile data/synthetic_account.json --tier 3 --simulate-lease --controller-busy
+```
 
-All commands were run from
-`projects/arknights-account-planner/`:
-
-| Command | Exit | Result |
+| Command | Exit | Observed |
 |---|---:|---|
-| `python -m unittest discover -s tests -v` | 0 | 13 tests, 0 failures, 0 errors |
-| `python -m account_planner.cli --profile data/synthetic_account.json` | 0 | Ranked plan, alternative, rejection reasons and sensitivity output |
-| `python -m compileall -q account_planner tests` | 0 | Syntax/bytecode compilation passed; caches removed afterward |
-| `python -m json.tool data/synthetic_account.json` | 0 | Fixture JSON syntax valid |
-| `python -m json.tool schema/account-state.schema.json` | 0 | Schema JSON syntax valid |
-| `git diff --check` | 0 | No whitespace errors |
-| restricted privacy/path scan | no hits | No absolute-drive paths, file URLs, credential assignments, or authorization-header values |
+| `unittest` | 0 | 30 cases, 0 failures/errors; schema meta-validation, instance validation and negative cases included |
+| CLI default | 0 | Recommends `event-farm-page1`, bounded at 6 runs / 126 sanity; execution `BLOCKED` |
+| CLI T3, synthetic lease | 0 | Same recommendation; simulated gate `ALLOWED`; module alternative `APPROVAL_REQUIRED` |
+| CLI T3, busy controller | 0 | Same recommendation; admission `BLOCKED` |
 
-The privacy scan is a known-pattern check, not proof that no sensitive data can
-ever be present. Manual review also confirmed synthetic IDs only.
+CLI exit zero means it produced a decision, **not** game success. The event utility is 22.09 vs story 9.95; 10/10 one-at-a-time perturbations retain the event. A separate story-only setting changes the selection. Snapshot/checkpoint numbers describe this fixture only.
 
-## 3. Test matrix
+## Baseline vs repaired behavior
 
-| ID | Scenario | Expected | Result |
-|---|---|---|---|
-| T01 | Synthetic event deadline versus story | Event ranks first and alternative is shown | PASS |
-| T02 | `quantity.value = null` | Required action blocked as `UNKNOWN` | PASS |
-| T03 | Required inventory observed but unverified | Consumption blocked as `UNVERIFIED` | PASS |
-| T04 | `valid_until` in the past | Required action blocked as `STALE` | PASS |
-| T05 | Required sanity exceeds observed amount | `SHORTFALL` block | PASS |
-| T06 | Equal goals, 12 h vs 71 h deadlines | 12 h action wins and enters critical band | PASS |
-| T07 | Deadline-sensitive action without deadline | `deadline:UNKNOWN` block | PASS |
-| T08 | Scarce module step | Approval required; matching state-bound token allows; wrong state fingerprint stays gated | PASS |
-| T09 | Premium action without authorization | Approval required with “prohibited by default” reason | PASS |
-| T10 | Tier 3 without P0 lease | Blocked | PASS |
-| T11 | Tier 1 free-UI game mutation | Blocked | PASS |
-| T12 | Active training slot | New training action blocked | PASS |
-| T13 | Weight sensitivity | Ten deterministic one-at-a-time scenarios | PASS |
+At `bf2f3e542e194a46fb8dbf0b5495b18ac8233083` the original 13 tests passed. Five direct synthetic probes additionally found: a module block disguised as routine and a zero-run request returned `ALLOWED`; unknown training occupancy allowed training; T0 observation and eligible T3 free navigation returned `BLOCKED`. The new assertions exercise both sides, including a valid bounded run. The old CLI assumed a lease by default and its schema was syntax-checked only. Neither is used as evidence of live authority.
 
-## 4. Demo observations
-
-Synthetic fixture time: `2026-12-03T20:00:00+08:00`.
-
-| Observation | Value |
+| Coverage | Evidence (test names or groups) |
 |---|---|
-| Selected action | `event-farm-page1` |
-| Final utility | `21.15` |
-| Best alternative | `story-stage-gamma`, utility `7.88` |
-| Selected execution | `ALLOWED` under a simulated active lease and tier 3 |
-| Pending approval in ranked set | `module-upgrade-beta` |
-| Mastery rejection | `material:rare:UNVERIFIED` and occupied training slot |
-| Premium fixture rejection | `originium:UNKNOWN:not observed` |
-| Sensitivity | all ten ±0.10 one-at-a-time perturbations retained the same top action |
+| Schema, freshness, unknown != zero, conflicting/inferred spend inputs | `test_schema_and_provenance_on_individual_fields`, `test_reject_bad_rarity_and_timestamp`, null/stale/unverified inventory and inferred/unknown training cases. Conflicting evidence uses the same unknown gate; private OCR was not tested. |
+| Ranking and real displacement | `test_reservations_and_true_displacement`, `test_critical_band_explained_even_when_score_lower`, `test_user_weights_can_reverse_the_order`, sensitivity and alternative tests |
+| Generated candidate depends on state | `test_smaller_tail_and_finite_shop_already_covered`, `test_unknown_shop_never_generates_farm`, `test_verified_substitute_reduces_marginal_gain` |
+| Permission independent of utility | `test_recommendation_without_lease_or_promoted_tier`, `test_routine_does_not_inherit_spending_authority`, `test_medicine_and_irreversible_require_confirmation`, read-only/navigation and premium tests |
+| Approval scope and replay | `test_changed_state_approval_replay_and_class_binding`, `test_changed_snapshot_requires_new_proposals`, `test_same_routine_cannot_restart_without_readback` |
 
-The result demonstrates deterministic ranking and explanation. It does not prove
-that the provisional weights are optimal or that the synthetic expected result
-matches a live account.
+During recheck, a regression revealed that optional date-time validation was not active in the local validator: a bad offset-less value reached the loader rather than failing schema validation. A named format checker now enforces timezone-aware timestamps in the schema path; the negative test passes.
 
-## 5. Acceptance-oriented evidence
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| AC-01 tunable five dimensions | PASS | `OBJECTIVE-MODEL.md` §§3, 12; `GoalWeights` |
-| AC-02 deadline urgency explicit | PASS | Hard gate, critical band, loss term; T06/T07 |
-| AC-03 provenance/freshness/unknown | PASS | `STATE-SCHEMA.md`; machine schema; T02-T04 |
-| AC-04 incremental operator growth | PASS | `OBJECTIVE-MODEL.md` §9; synthetic mastery/module actions |
-| AC-05 resource-class separation | PASS | `OBJECTIVE-MODEL.md` §§5-8; permission matrix §8 |
-| AC-06 alternatives and explanation | PASS | T01 and CLI output |
-| AC-07 permission gates and tiers | PASS | `PERMISSION-MATRIX.md`; T08-T12 |
-| AC-08 role separation | PASS | `MVP.md` §§2-3 |
-| AC-09 synthetic prototype tests | PASS | 13/13 tests |
-| AC-10 no live changes | PASS | No execution adapter; zero game actions; privacy scan |
-| AC-11 remote readback | PENDING at report-writing time | Final branch SHA is recorded after push/readback in the handoff |
-
-## 6. Limitations and untested items
-
-- Machine JSON Schema was syntax-checked but not validated with a full
-  `jsonschema` implementation in this environment.
-- Protected-floor reservation ledger and multi-period portfolio optimization
-  are designed but not implemented in the MVP prototype.
-- Full Pareto-frontier presentation is designed but not implemented.
-- No live OCR, MAA, emulator, account, purchase, gacha, medicine, material,
-  battle, or schedule path was exercised.
-- P0 lease is represented by a boolean gate for demonstration only.
-- Provisional score weights and shadow prices are not empirically calibrated.
-
-These are implementation limitations, not claims of live verification.
+**Not tested / not claimed:** live lease, account gains, drop-rate accuracy, externally authenticated approvals, or autonomous gameplay. The future promotion and downgrade policy is specified, not deployed. See `RECEIPT.md` for fixed baseline/artifact IDs and the scope/acceptance matrix; the final receipt SHA is external to the receipt itself.

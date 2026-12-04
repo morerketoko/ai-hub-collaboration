@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from enum import Enum
 from hashlib import sha256
 import json
+from math import isfinite
 from typing import Mapping
 
 
@@ -47,13 +48,13 @@ class Provenance:
     def decision_state(self, now: datetime) -> str:
         if self.verification in {Verification.UNKNOWN, Verification.CONFLICTING}:
             return "UNKNOWN"
-        if self.confidence is None:
+        if not self.source or self.confidence is None or not 0 < self.confidence <= 1:
             return "UNKNOWN"
         if self.observed_at > now:
             return "UNKNOWN"
-        if self.valid_until is not None and now > self.valid_until:
+        if self.valid_until is not None and now >= self.valid_until:
             return "STALE"
-        if self.verification == Verification.UNVERIFIED:
+        if self.verification != Verification.VERIFIED or self.source == 'historical_inference':
             return "UNVERIFIED"
         return "FRESH"
 
@@ -84,7 +85,7 @@ class GoalWeights:
 
     def normalized(self) -> "GoalWeights":
         values = self.as_dict()
-        if any(value < 0 for value in values.values()):
+        if any(not isfinite(value) or value < 0 for value in values.values()):
             raise ValueError("goal weights must be non-negative")
         total = sum(values.values())
         if total <= 0:
@@ -144,16 +145,18 @@ class Candidate:
     loss_if_missed: float = 0.0
     irreversible_loss: bool = True
     training_slot_required: bool = False
+    snapshot: str = ''
+    evidence_until: datetime | None = None
 
     def validate(self) -> None:
         unknown_goals = set(self.goal_deltas) - set(GOAL_NAMES)
         if unknown_goals:
             raise ValueError(f"unknown goal dimensions: {sorted(unknown_goals)}")
-        if any(value < 0 or value > 1 for value in self.goal_deltas.values()):
+        if any(not 0 <= value <= 1 for value in self.goal_deltas.values()):
             raise ValueError("goal deltas must be in [0, 1]")
-        if any(value < 0 for value in self.resources.values()):
+        if any(not isfinite(value) or value < 0 for value in self.resources.values()):
             raise ValueError("resource requirements must be non-negative")
-        if self.wall_time_hours < 0 or self.bounded_runs < 0:
+        if not isfinite(self.wall_time_hours) or self.wall_time_hours < 0 or type(self.bounded_runs) is not int or self.bounded_runs < 0:
             raise ValueError("time and run bounds must be non-negative")
         if not 0 <= self.confidence <= 1:
             raise ValueError("confidence must be in [0, 1]")
@@ -162,16 +165,11 @@ class Candidate:
         # A missing deadline is preserved as UNKNOWN and rejected by the planner.
 
     def fingerprint(self) -> str:
-        payload = {
-            "action_id": self.action_id,
-            "target": self.target,
-            "resources": dict(sorted(self.resources.items())),
-            "deadline_at": self.deadline_at.isoformat() if self.deadline_at else None,
-            "bounded_runs": self.bounded_runs,
-        }
-        return sha256(
-            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
+        return digest(asdict(self))
+
+
+def digest(record: dict) -> str:
+    return sha256(json.dumps(record, sort_keys=True, separators=(',', ':'), default=str, allow_nan=False).encode()).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -192,6 +190,9 @@ class PermissionContext:
     approvals: Mapping[str, ApprovalToken] = field(default_factory=dict)
     state_fingerprint: str = ""
     now: datetime | None = None
+    routine_limits: Mapping[str, tuple[int, float, datetime]] = field(default_factory=dict)
+    consumed_approvals: set[ApprovalToken] = field(default_factory=set)
+    started_targets: set[tuple[str, str]] = field(default_factory=set)
 
     def validate(self) -> None:
         if self.tier not in {0, 1, 2, 3}:
@@ -207,22 +208,13 @@ class Profile:
     training_completes_at: datetime | None
     training_provenance: Provenance | None
     synthetic: bool = True
+    reserved: Mapping[str, float] = field(default_factory=dict)
+    stage_windows: Mapping[str, tuple[int, float, datetime, Provenance]] = field(default_factory=dict)
+    source_revision: str = ''
+
+    def routine_windows(self, now: datetime) -> dict:
+        return {target: (limit, cost, cutoff) for target, (limit, cost, cutoff, evidence) in self.stage_windows.items()
+                if evidence.decision_state(now) == 'FRESH' and cutoff > now}
 
     def state_fingerprint(self) -> str:
-        inventory_state = {
-            key: quantity.value
-            for key, quantity in sorted(self.inventory.items())
-        }
-        payload = {
-            "profile_id": self.profile_id,
-            "inventory": inventory_state,
-            "training_operator_id": self.training_operator_id,
-            "training_completes_at": (
-                self.training_completes_at.isoformat()
-                if self.training_completes_at
-                else None
-            ),
-        }
-        return sha256(
-            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
+        return digest(asdict(self))

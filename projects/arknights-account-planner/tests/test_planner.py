@@ -114,7 +114,7 @@ def candidate(
 class PlannerTests(unittest.TestCase):
     def test_synthetic_plan_selects_deadline_action_and_alternative(self) -> None:
         p, candidates, config = load_profile(ROOT / "data" / "synthetic_account.json")
-        result = plan(p, candidates, config, context(), NOW)
+        result = plan(p, candidates, config, replace(context(), routine_limits=p.routine_windows(NOW)), NOW)
         self.assertIsNotNone(result.selected)
         self.assertEqual(result.selected.candidate.action_id, "event-farm-page1")
         self.assertGreaterEqual(len(result.alternatives), 1)
@@ -246,7 +246,7 @@ class PlannerTests(unittest.TestCase):
         p = profile()
         result = plan(p, [candidate()], PlannerConfig(), context(lease=False), NOW)
         self.assertEqual(result.execution_status, "BLOCKED")
-        self.assertIn("lease", result.rejected[0].feasibility_reasons[0])
+        self.assertIn("lease", result.selected.permission.reasons[0])
 
     def test_tier1_cannot_mutate_free_ui(self) -> None:
         p = profile()
@@ -260,7 +260,7 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(result.execution_status, "BLOCKED")
         self.assertIn(
             "tier 2",
-            result.rejected[0].feasibility_reasons[0],
+            result.selected.permission.reasons[0],
         )
 
     def test_occupied_training_slot_blocks_new_training(self) -> None:

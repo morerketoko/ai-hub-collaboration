@@ -1,86 +1,67 @@
 {
   "synthetic": true,
   "profile": {
-    "profile_id": "synthetic-balanced-001",
+    "schema_version": "1.1",
+    "profile_id": "SYN-BALANCED-001",
     "observed_at": "2026-12-03T20:00:00+08:00",
-    "inventory": {
-      "sanity": {
-        "value": 210,
-        "unit": "sanity",
-        "provenance": {
-          "source": "synthetic_game_screen",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "verified",
-          "confidence": 0.99,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
+    "synthetic": true,
+    "facts": {
+      "inventory/sanity": {
+        "balance": {"value": 210, "unit": "sanity", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
       },
-      "lmd": {
-        "value": 600000,
-        "unit": "lmd",
-        "provenance": {
-          "source": "synthetic_maa_ocr",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "verified",
-          "confidence": 0.97,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
+      "inventory/lmd": {
+        "balance": {"value": 600000, "unit": "lmd", "provenance": {"source": "maa_ocr", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.97, "valid_until": "2026-12-04T02:00:00+08:00"}}
       },
-      "material:chip": {
-        "value": 4,
-        "unit": "count",
-        "provenance": {
-          "source": "synthetic_maa_ocr",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "verified",
-          "confidence": 0.95,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
+      "inventory/material:chip": {
+        "balance": {"value": 4, "unit": "count", "provenance": {"source": "maa_ocr", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.95, "valid_until": "2026-12-04T02:00:00+08:00"}}
       },
-      "material:module-block": {
-        "value": 1,
-        "unit": "count",
-        "provenance": {
-          "source": "synthetic_game_screen",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "verified",
-          "confidence": 0.98,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
+      "inventory/material:module-block": {
+        "balance": {"value": 1, "unit": "count", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.98, "valid_until": "2026-12-04T02:00:00+08:00"}}
       },
-      "material:rare": {
-        "value": 3,
-        "unit": "count",
-        "provenance": {
-          "source": "synthetic_maa_ocr",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "unverified",
-          "confidence": 0.75,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
+      "inventory/material:rare": {
+        "balance": {"value": 3, "unit": "count", "provenance": {"source": "maa_ocr", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "unverified", "confidence": 0.75, "valid_until": "2026-12-04T02:00:00+08:00"}}
       },
-      "event-currency": {
-        "value": 120,
-        "unit": "event-currency",
-        "provenance": {
-          "source": "synthetic_game_screen",
-          "observed_at": "2026-12-03T19:58:00+08:00",
-          "verification": "verified",
-          "confidence": 0.99,
-          "valid_until": "2026-12-04T02:00:00+08:00"
-        }
-      }
-    },
-    "training": {
-      "operator_id": "SYN-OP-ALPHA",
-      "skill": "S3",
-      "completes_at": "2026-12-04T06:00:00+08:00",
-      "provenance": {
-        "source": "synthetic_game_screen",
-        "observed_at": "2026-12-03T19:59:00+08:00",
-        "verification": "verified",
-        "confidence": 0.98,
-        "valid_until": "2026-12-04T02:00:00+08:00"
+      "inventory/event-currency": {
+        "balance": {"value": 120, "unit": "event-currency", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "training/slot": {
+        "training_occupied": {"value": true, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "training_target": {"value": "SYN-OP-ALPHA", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "finishes_at": {"value": "2026-12-04T06:00:00+08:00", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "stage/SYN-EVENT-07": {
+        "sanity_per_run": {"value": 21, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "max_runs": {"value": 6, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "battle_closes_at": {"value": "2026-12-05T03:59:00+08:00", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "yield_per_run": {"value": 30, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "stage/SYN-STORY-12-4": {
+        "sanity_per_run": {"value": 72, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "max_runs": {"value": 1, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "battle_closes_at": {"value": "2026-12-05T03:59:00+08:00", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "shop/SYN-EVENT-07": {
+        "stock": {"value": 3, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "price": {"value": 100, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "finite": {"value": true, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "currency_id": {"value": "event-currency", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "shop_closes_at": {"value": "2026-12-05T06:00:00+08:00", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "operator/SYN-OP-BETA": {
+        "owned": {"value": true, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "rarity": {"value": 6, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "elite": {"value": 2, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "level": {"value": 60, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "operator/SYN-OP-BETA/module-1": {
+        "module_level": {"value": 0, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "mode": {"value": "SYN-LANE", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "mechanic": {"value": "one additional simulated block", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "capability_coverage": {"value": 0.25, "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}},
+        "substitute": {"value": "SYN-LANE-ALT", "provenance": {"source": "game_screen", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "verified", "confidence": 0.99, "valid_until": "2026-12-04T02:00:00+08:00"}}
+      },
+      "goals/collection": {
+        "configured_goal": {"value": null, "provenance": {"source": "user_supplied", "observed_at": "2026-12-03T19:58:00+08:00", "verification": "unknown", "confidence": null, "valid_until": "2026-12-04T02:00:00+08:00"}}
       }
     }
   },

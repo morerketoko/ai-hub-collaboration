@@ -6,9 +6,11 @@ inventory exports, screenshots, logs, MAA configuration, or credentials.
 
 ## Run
 
+Python 3.12 and `jsonschema` as specified in `requirements.txt`. No network or device is used by the planner or tests. The default CLI recommends without a controller lease. `--tier 3 --simulate-lease` demonstrates a fictional bounded grant, not deployment.
+
 ```powershell
-python -m account_planner.cli --profile data/synthetic_account.json
-python -m unittest discover -s tests -v
+python -B -m account_planner.cli --profile data/synthetic_account.json
+python -B -m unittest discover -s tests -v
 ```
 
 The demo normalizes synthetic candidate proposals, prints a ranked bounded

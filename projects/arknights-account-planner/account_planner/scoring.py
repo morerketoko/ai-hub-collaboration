@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
-from .economics import direct_resource_cost, time_cost, uncertainty_cost
+from .economics import direct_resource_cost, resource_snapshot, time_cost, uncertainty_cost
 from .models import Candidate, GoalWeights, PlannerConfig
 
 
@@ -78,20 +78,19 @@ def pre_score(
     return score, benefit
 
 
-def conflict_ratio(left: Candidate, right: Candidate) -> float:
-    shared = set(left.resources) & set(right.resources)
-    if not shared:
-        return 0.0
-    ratios = []
-    for resource_id in shared:
-        left_amount = left.resources[resource_id]
-        right_amount = right.resources[resource_id]
-        denominator = max(left_amount, right_amount, 1.0)
-        ratios.append(min(left_amount, right_amount) / denominator)
-    time_overlap = min(left.wall_time_hours, right.wall_time_hours) / max(
-        left.wall_time_hours, right.wall_time_hours, 1.0
-    )
-    return clamp(max(ratios) * 0.7 + time_overlap * 0.3)
+def displaces(first, other, profile, config, now) -> bool:
+    hours = first.wall_time_hours + other.wall_time_hours
+    if hours > config.wall_time_budget_hours:
+        return True
+    if other.deadline_at and now + timedelta(hours=hours + config.deadline_safety_hours) > other.deadline_at:
+        return True
+    for resource in first.resources.keys() & other.resources.keys():
+        available = resource_snapshot(profile, resource, now).value
+        if resource == 'sanity':
+            available = min(available, config.sanity_budget)
+        if first.resources[resource] + other.resources[resource] > available:
+            return True
+    return False
 
 
 def opportunity_cost(
@@ -99,17 +98,18 @@ def opportunity_cost(
     competing: list[Candidate],
     prescores: dict[str, tuple[float, WeightedBenefit]],
     config: PlannerConfig,
+    profile,
+    now: datetime,
 ) -> tuple[float, str | None]:
     best_id: str | None = None
     best_value = 0.0
     for other in competing:
         if other.action_id == candidate.action_id:
             continue
-        conflict = conflict_ratio(candidate, other)
-        if conflict <= 0:
+        if not displaces(candidate, other, profile, config, now):
             continue
         raw = max(0.0, prescores[other.action_id][0])
-        displaced = conflict * raw / 100.0
+        displaced = raw / 100.0
         if displaced > best_value:
             best_value = displaced
             best_id = other.action_id

@@ -58,7 +58,7 @@ Legend: `A` allowed, `C` confirmation, `P` prohibited, `R` read-only.
 | Annihilation unknown/leaky proxy | P | P | P | P | manual/verified plan only until 400 and replay verified |
 | Originium / premium currency | P | P | P | P | exact fresh override only |
 | Paid purchase / cash | P | P | P | P | no override in routine product scope |
-| Gacha | P | P | P | P | exception only for a clearly labeled free single pull |
+| Gacha, including a free pull | P | P | P | P | no inherited exception; requires fresh explicit action-specific authorization |
 | Account binding / credential change | P | P | P | P | outside product |
 | Skill/runtime/schedule mutation | P | P | P | P | separate scoped task |
 | Live integration or permission-tier change | P | P | P | P | separate authorization and review |
@@ -245,8 +245,7 @@ The request must include:
 - default is prohibited;
 - no routine tier can permit them;
 - only a fresh, specific, user-authored authorization can permit a named action;
-- the free-single-pull exception requires a clearly labeled free attempt and
-  must not consume tickets, synthetic jade, Originium, or paid currency;
+- a free label is evidence of cost, never permission; require fresh explicit consent even when the cost is zero;
 - no ten-pull, no follow-up pull, no paid refresh.
 
 ## 9. Audit record

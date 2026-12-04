@@ -51,7 +51,7 @@ The intended progression is:
 `observe-only -> recommend -> supervised execution -> bounded routine autonomy`
 
 This does not grant blanket authorization. Premium currency, paid purchases,
-gacha outside an explicitly free single pull, scarce materials, irreversible
+all gacha (including a free pull), scarce materials, irreversible
 choices, and policy/schedule changes remain separately gated. A higher autonomy
 tier can remove per-run prompting for a bounded routine class; it cannot waive
 a resource permission gate.
@@ -137,7 +137,7 @@ Why: deadline approaching; best balanced gain per resource unit
 Alternative: clear one unfinished story stage (lower final utility)
 Verification: event currency delta, sanity delta, shop stock delta
 Unknowns: none
-Execution: allowed under bounded routine autonomy
+Execution: recommendation only by default; allowed only in the separate bounded T3 simulation
 ```
 
 ### 7.2 Approval required
@@ -145,9 +145,9 @@ Execution: allowed under bounded routine autonomy
 ```text
 Action: unlock one module step for synthetic operator BETA
 Consumes: 1 module block, 80,000 LMD, 48 sanity
-Expected: module level 1; tactical score +0.60
-Alternative displaced: event farming
-Worst case: material is consumed even if the stage fails
+Expected: module level 1; tactical delta +0.45 after substitute overlap
+Alternative considered: event farming; the shared budget fits both in this snapshot
+Worst case: the listed resources are spent without the expected tactical improvement; no guaranteed refund
 Approval: exact action + current state fingerprint; expires in 20 minutes
 Execution: blocked until approval
 ```

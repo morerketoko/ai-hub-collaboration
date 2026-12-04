@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from math import isfinite
 
 from .models import Candidate, Profile, PlannerConfig
 
@@ -23,13 +24,16 @@ def resource_snapshot(
     if quantity is None:
         return ResourceSnapshot(resource_id, None, "UNKNOWN", "not observed")
     state = quantity.provenance.decision_state(now)
-    if quantity.value is None:
+    if quantity.value is None or not isfinite(quantity.value) or quantity.value < 0:
         return ResourceSnapshot(resource_id, None, "UNKNOWN", "value is null")
     if state in {"UNKNOWN", "STALE"}:
         return ResourceSnapshot(resource_id, None, state, "provenance unusable")
     if state == "UNVERIFIED":
         return ResourceSnapshot(resource_id, quantity.value, state, "unverified provenance")
-    return ResourceSnapshot(resource_id, quantity.value, state, "usable")
+    reserved = profile.reserved.get(resource_id, 0)
+    if reserved is None or not isfinite(reserved) or not 0 <= reserved <= quantity.value:
+        return ResourceSnapshot(resource_id, None, "UNKNOWN", "inconsistent reservation")
+    return ResourceSnapshot(resource_id, quantity.value - reserved, state, "net of reservations")
 
 
 def resource_shortfalls(
