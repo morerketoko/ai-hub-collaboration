@@ -12,7 +12,7 @@ context_refs:
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/d21907be500eaf38bcb5e3a3717e58503621908a/.ai/tasks/KH-AUTO-01/REVIEW.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/d21907be500eaf38bcb5e3a3717e58503621908a/.ai/tasks/KH-AUTO-01/RECEIPT.md"
   - "https://github.com/morerketoko/ai-hub-collaboration/blob/5fccfba00d679ec0d019131f2718e710b3645c58/.ai/tasks/AH-SR-02/skills-inventory.json"
-  - "https://github.com/morerketoko/ai-hub-collaboration/blob/2388656115ecb0f21f7a7fdd9bad6c0063a10a03/docs/collab/COLLAB_PROTOCOL_v1.3.md"
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/3df150ea64859271ec6c76e2dfd72b9ae0a0e9e9/docs/collab/COLLAB_PROTOCOL_v1.3.md"
 allowed_scope:
   - .ai/tasks/KA-SYNC-DIAG-20261204-01/
   - .ai/tasks/index.json
