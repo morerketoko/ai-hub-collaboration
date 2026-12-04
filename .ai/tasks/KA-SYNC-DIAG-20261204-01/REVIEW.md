@@ -13,7 +13,7 @@ revision: R1
 - 已读取正式 TASK、REPORT、RECEIPT、validation.log，并核验 artifact commit、receipt commit、任务分支当前头。
 - 成果提交 `db2177875db63278b2014be079f0cb5a95d2da83` 存在；回执提交 `3c45820fad08c349b31ac91b9e98bd67eedd9b21` 存在且包含 RECEIPT；成果提交是回执提交的祖先。任务状态提交为 `0f559fbb834f46b3823ad025ebeed7dd9410c8cc`，当前远端任务分支头与之相符。
 - 任务 TASK.md 尚未记录 `remote_head_sha`；回执中 remote_head_sha 写成 artifact_sha，而回执提交之后任务分支又前进至 0f559f...。本次更新 TASK 时补记实际观测到的任务分支头。
-- 独立读取私有 Atlas 的批准分支 `task/KH-AUTO-01`：仓库仍为 private，当前头 `323858f3d12c36921c3b3a341cc35c4f6eb1bf06`（以本次 API 返回为准），索引仍生成于 2026-11-29 00:41:03+08:00，视频数 89。Codex 报告的私有快照尚未更新，与远端现状一致。
+- 独立读取私有 Atlas 的批准分支 `task/KH-AUTO-01`：仓库仍为 private，当前头 `323858f3d12e36921c3b3a341cc35c4f6eb1bf06`（以本次 API 返回为准），索引仍生成于 2026-11-29 00:41:03+08:00，视频数 89。Codex 报告的私有快照尚未更新，与远端现状一致。
 - 本次上游只读复核公开脱敏证据与私有索引；未在用户本机复跑 PowerShell、未读取本地 17 项变更详情，故不把执行端日志表述成上游独立实测。
 
 ## 验收矩阵
