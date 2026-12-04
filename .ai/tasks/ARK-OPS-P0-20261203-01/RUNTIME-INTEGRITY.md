@@ -1,5 +1,7 @@
 # Runtime integrity: three different baselines
 
+**Upstream disposition (2026-12-04):** use the pinned publisher release as the distribution control and the hash-identical reconstruction as the installed manifest's *isolated* reference. Reject both a one-file production rollback and a manifest refresh of unknown provenance. The repeated source experiment again returned **0 / 2 / 0** (published / installed overlay / reconstruction) and **0** for non-probing preflight, verified 597 publisher entries, compared the four installed inputs unchanged, and removed scratch. This resolves which baselines to use; it does not assign authorship to the later edits or certify the deployed runtime. A separately authorized source change would need a reviewed patch set covering the extra imported helper as well as the main file.
+
 **Decision: PARTIAL.** Release identity, installed manifest identity, expected local runtime bytes and the entire expected→observed source delta are established. The author, review, deployment intent and authorization for the two local revisions are not established. The installed source fails its own check. Do not refresh the manifest, roll back just one live file, or deploy the proposed controller.
 
 ## Reproducible evidence
