@@ -168,3 +168,42 @@ Return:
 ## 9. Synchronization authorization
 
 The user has authorized this task to be published and executed through the existing AI-Hub collaboration repository. This authorizes writes only to this task branch and the deliverables/prototype paths above. It does not authorize live runtime changes, account/game actions, schedule changes, merging, force-pushing or publication of private data.
+
+
+## 10. Execution mode and upstream peer review (2026-12-04 addendum)
+
+### Recommended Codex configuration
+- Use **Goal mode** to complete this entire task book, including investigation, isolated prototype, tests, documentation, and final receipt. Do not stop for approval between ordinary in-scope substeps.
+- Recommended model: **Astra Ultra**, reasoning effort **High**. This task combines Windows process/locking semantics, runtime provenance investigation, and reliability analysis. If unavailable, use the strongest available coding/reasoning model and record the actual model/effort; do not claim a model that was not selected.
+- Goal completion does not expand permissions. All original read-only live boundaries and stop conditions remain binding.
+
+### ChatGPT is a peer upstream technical colleague, not merely a command source
+The user explicitly authorizes treating ChatGPT as another upstream technical colleague for this project. Codex should exercise independent technical judgment and engage in a substantive written design review, not simply execute instructions mechanically.
+
+Create:
+`.ai/tasks/ARK-OPS-P0-20261203-01/UPSTREAM-DISCUSSION.md`
+
+This document must:
+1. Summarize the current evidence and its confidence, separating observed facts, hypotheses, and unknowns.
+2. Present Codex's own proposed root-cause analysis for the runtime mismatch and shared-controller race.
+3. Review the latest Account Planner contracts from branch `task/ARK-ACCOUNT-PLANNER-20261203-01`, especially its requirements for P0 lease acquire/renew/release, state-bound approvals, action admission, post-action readback, and fail-closed behavior. Read the latest remote documents directly; do not assume the older version.
+4. Identify interface mismatches, missing contract fields, race windows, recovery ambiguity, and any unnecessary complexity. Do not silently change either task's scope.
+5. Propose a minimal cross-project interface contract that P0 can actually verify in isolation and Account Planner can consume later. Include lease identity, device-key strategy, owner/run ID, TTL/heartbeat, acquisition atomicity, process liveness, release, stale recovery, cancellation/deadline, operation ID/idempotency, and audit evidence. Mark what cannot be safely guaranteed.
+6. Explicitly challenge ChatGPT's prior proposals where evidence suggests a better approach. Record disagreements and rationale respectfully; independent disagreement is desirable.
+7. Ask ChatGPT no more than three concrete architecture questions only if genuinely blocking. Otherwise make a reasoned recommendation and continue.
+8. Provide a short “proposal to upstream” section with decisions requested, trade-offs, and exact evidence links/commit SHAs.
+
+Codex cannot directly invoke ChatGPT as a live peer inside this execution. The written discussion artifact on this task branch is the handoff surface; ChatGPT will read it and respond with an independent review. Do not claim a discussion or approval occurred until a response is actually received.
+
+### Coordination boundaries
+- P0 remains the active reliability task. It may define and test the lease contract in isolation.
+- Account Planner remains a separate design/prototype task. Do not modify its branch or files from this task.
+- P0 acceptance is still required before any live Account Planner integration.
+- If Account Planner's proposed contract conflicts with observed implementation, report the mismatch; do not retrofit live code in this task.
+- The P0 task may include a recommended contract version and a mapping table for future integration, but no live deployment.
+
+### Additional acceptance criteria
+- AC-11: Goal-mode execution completes all in-scope steps and records actual selected model/reasoning effort, or accurately records unavailability.
+- AC-12: `UPSTREAM-DISCUSSION.md` is delivered with evidence-backed independent critique and proposed interface contract.
+- AC-13: Latest Account Planner remote documents were read and their relevant contract requirements mapped to P0.
+- AC-14: No other task branch or live environment was modified.
