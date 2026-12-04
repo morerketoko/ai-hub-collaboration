@@ -1,0 +1,10 @@
+{
+  "repository": "Kengxxiao/ArknightsGameData",
+  "commit": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
+  "selector": "main_01-07",
+  "sources": {
+    "stage": ["zh_CN/gamedata/levels/obt/main/level_main_01-07.json", 89057, "53d7ccbd1fe93b270ca64b3b259114ff8589cf36", "b3dd22a0a30fbf787949b2fa92e03e40078c5a4d24e7afcbdc47a57d6f21148c"],
+    "index": ["zh_CN/gamedata/excel/stage_table.json", 20222414, "9c03d839e42c4551a03544f07ab065e9c2386bde", "e991e4b09a2c5d9e0d538da5bc058dc971e9c0a49da6cd431a16373a209b0d0b"],
+    "enemies": ["zh_CN/gamedata/levels/enemydata/enemy_database.json", 16285142, "fd0bf5e24e3f29a069ee8ea82d9f7be25224ccf9", "ece6fca47ebc76e534cabb7a705f154bed0dfcda12956a9156628143f0ff4af3"]
+  }
+}
