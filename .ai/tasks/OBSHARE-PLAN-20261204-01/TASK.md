@@ -2,6 +2,9 @@
 task_id: OBSHARE-PLAN-20261204-01
 issuer: chatgpt
 executor: codex
+planner: codex
+reviewer: chatgpt
+planning_mode: COLLABORATIVE
 objective: "与 ChatGPT 协作审查现有 Obsidian 私有共享分支与跨端读取链路，形成并迭代一套低成本、可追溯、不过度暴露私人知识的检索与同步方案"
 base_commit: 2388656115ecb0f21f7a7fdd9bad6c0063a10a03
 context_refs:
