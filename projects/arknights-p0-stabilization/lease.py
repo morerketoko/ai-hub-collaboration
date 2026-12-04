@@ -74,8 +74,10 @@ def connect(root, key):
     return sqlite3.connect((Path(root) / (key + '.db')).resolve().as_uri() + '?mode=rw', uri=True)
 
 
-def provision(root, alias):
+def provision(root, alias, *, readback_key=None):
     key = device_key(alias)
+    if readback_key is not None and (type(readback_key) is not bytes or len(readback_key) != 32):
+        raise Denied('expected a 32-byte synthetic readback key')
     with guard(root, key):
         path = Path(root) / (key + '.db')
         with path.open('xb'):
@@ -85,7 +87,15 @@ def provision(root, alias):
                 token TEXT, pid INTEGER, birth TEXT, entry TEXT, run TEXT, beat REAL);
                 CREATE TABLE ops (op TEXT PRIMARY KEY, token TEXT, digest TEXT, result TEXT);
                 CREATE TABLE holds (op TEXT PRIMARY KEY);
+                CREATE TABLE readback_source (pin TEXT PRIMARY KEY);
+                CREATE TABLE readbacks (fingerprint TEXT PRIMARY KEY, evidence_id TEXT NOT NULL,
+                    op TEXT NOT NULL, original_interval TEXT NOT NULL, state_digest TEXT NOT NULL,
+                    observed TEXT NOT NULL, verdict TEXT NOT NULL);
+                CREATE INDEX readback_evidence_id ON readbacks(evidence_id);
                 CREATE TABLE events (seq INTEGER PRIMARY KEY, kind TEXT, token TEXT, detail TEXT);''')
+            if readback_key is not None:
+                with db:
+                    db.execute('INSERT INTO readback_source VALUES(?)', (hashlib.sha256(readback_key).hexdigest(),))
 
 
 @contextmanager
@@ -96,6 +106,7 @@ def acquire(root, alias, entry, run, *, ttl=5.0, duration=30.0, clear=False, clo
     with guard(root, key), closing(connect(root, key)) as db:
         interval = Lease(db, clock, ttl, duration)
         with db:
+            db.execute('BEGIN IMMEDIATE')
             if db.execute('SELECT 1 FROM owner').fetchone() or interval.pending():
                 raise Denied('prior interval needs review')
             db.execute('INSERT INTO owner VALUES(1,?,?,?,?,?,?)',
@@ -106,6 +117,7 @@ def acquire(root, alias, entry, run, *, ttl=5.0, duration=30.0, clear=False, clo
         finally:
             interval.cancelled = True
             with db:
+                db.execute('BEGIN IMMEDIATE')
                 if interval.pending():
                     interval.event('hold', 'unsettled')
                 else:
@@ -137,9 +149,15 @@ class Lease:
         return now
 
     def renew(self, *, clear):
-        stamp = self.check(clear)
-        self.until = min(stamp + self.ttl, self.end)
+        if self.cancelled:
+            raise Denied('interval closed')
         with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            stamp = self.check(clear)
+            if self.db.execute('SELECT 1 FROM holds LIMIT 1').fetchone():
+                self.cancelled = True
+                raise Denied('device quarantined')
+            self.until = min(stamp + self.ttl, self.end)
             self.db.execute('UPDATE owner SET beat=? WHERE token=?', (stamp, self.token))
             self.event('renew', '')
 
@@ -149,10 +167,15 @@ class Lease:
             self.event('cancel', '')
 
     def reserve(self, op, bound_digest, observed_digest, *, admitted, clear):
-        self.check(clear)
+        if self.cancelled:
+            raise Denied('interval closed')
         if admitted is not True or not re.fullmatch('[a-f0-9]{64}', bound_digest) or bound_digest != observed_digest:
             raise Denied('missing simulated policy admission or stale state')
         with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            self.check(clear)
+            if self.db.execute('SELECT count(*) FROM readback_source').fetchone() != (1,):
+                raise Denied('no unique readback source enrolled')
             if not op or self.pending() or self.db.execute('SELECT 1 FROM ops WHERE op=?', (op,)).fetchone():
                 raise Denied('unsettled or duplicate operation')
             self.db.execute('INSERT INTO ops VALUES(?,?,?,NULL)', (op, self.token, bound_digest))
@@ -162,6 +185,7 @@ class Lease:
         if not receipt:
             raise Denied('missing observation')
         with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
             row = self.db.execute('SELECT token,result FROM ops WHERE op=?', (op,)).fetchone()
             if not row or row[0] != self.token:
                 raise Denied('wrong operation or interval')
@@ -181,6 +205,7 @@ def recover(root, alias, token, *, manual_clear, queue_idle, evidence):
         raise Denied('missing independent recovery evidence')
     key = device_key(alias)
     with guard(root, key), closing(connect(root, key)) as db, db:
+        db.execute('BEGIN IMMEDIATE')
         row = db.execute('SELECT token,pid,birth FROM owner').fetchone()
         if not row or row[0] != token or identity(row[1]) == row[2]:
             raise Denied('wrong interval or prior process live')

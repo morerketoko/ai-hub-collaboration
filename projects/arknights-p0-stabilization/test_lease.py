@@ -36,7 +36,7 @@ class LeaseLab(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        provision(self.root, DEVICE)
+        provision(self.root, DEVICE, readback_key=os.urandom(32))
 
     def owner(self, **kwargs):
         return acquire(self.root, DEVICE, 'receiver', 'trial', clear=True, **kwargs)
