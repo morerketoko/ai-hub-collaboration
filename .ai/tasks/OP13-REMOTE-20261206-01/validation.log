@@ -16,3 +16,6 @@ ChatGPT firstInstallTime date 2025-07-04 installerPackageName=com.android.vendin
 settings get global <key> rc=0 EACH auto_time=true auto_time_zone=true airplane_mode_on=false mobile_data=true wifi_on=true
 Get-AppxPackage -Name OpenAI.Codex success Version=26.1123.13983.0 (installed package only)
 No logcat or session data accessed. No pairing attempts, launches, network switches or configuration writes.
+Controlled pair: cmd package resolve-activity --brief --user 0 -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://<public-host>/ rc=0 each; example.invalid and auth.openai.com both resolved com.android.chrome. No request sent.
+OpenAI help 6825453, 7910461, 7426629 and developers training working-on-your-phone returned documentation. Official-domain exact error search returned no matching result. Web tool has no shell rc. Two guessed documentation paths unavailable, not used.
+Not performed: connection list observation, account match, live callback, request replay, log extraction. Results UNKNOWN.
