@@ -44,10 +44,15 @@ acceptance:
   - "AC-7 形成明确的分阶段建议：数据备份前可做什么、备份后哪些操作会清除数据、重锁前必须满足哪些固件/槽位/签名条件；不实际执行任何修改"
   - "AC-8 交付脱敏命令、退出码、官方来源、验收矩阵、固定 SHA 和远端回读；未验证项标 UNKNOWN"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PARTIAL
 claimed_by: codex
 claimed_at: "2026-12-06T13:25:45+08:00"
-updated_at: "2026-12-06T13:26:03+08:00"
+artifact_sha: 41041972a7609223c060cf018d12350bad072f6c
+receipt_sha: 4d56570ac7680e4868e5262db59c923b89397780
+remote_head_sha: 4d56570ac7680e4868e5262db59c923b89397780
+head_sha: 41041972a7609223c060cf018d12350bad072f6c
+updated_at: "2026-12-06T13:31:15+08:00"
 branch: task/OP13-DATA-20261206-01
 ---
 
@@ -118,3 +123,4 @@ AOSP 官方 Verified Boot device-state 文档说明，设备在 LOCKED/UNLOCKED 
 给出一张“操作类型 × 数据风险 × 认证效果 × 证据等级”表；明确哪些可以安全先做、哪些必须备份、哪些必须用户另行批准。不得执行任何恢复动作。报告按 AI Workflow v1.1 七节，记录固定 base/artifact/receipt/remote head SHA 和回读证据。
 | 2026-12-06 13:25 | CLAIMED | codex |  |
 | 2026-12-06 13:26 | RUNNING | codex |  |
+| 2026-12-06 13:31 | SUBMITTED | codex |  |
