@@ -44,7 +44,7 @@ acceptance:
   - "AC-7 形成明确的分阶段建议：数据备份前可做什么、备份后哪些操作会清除数据、重锁前必须满足哪些固件/槽位/签名条件；不实际执行任何修改"
   - "AC-8 交付脱敏命令、退出码、官方来源、验收矩阵、固定 SHA 和远端回读；未验证项标 UNKNOWN"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 claimed_by: codex
 claimed_at: "2026-12-06T13:25:45+08:00"
@@ -52,8 +52,13 @@ artifact_sha: 41041972a7609223c060cf018d12350bad072f6c
 receipt_sha: 4d56570ac7680e4868e5262db59c923b89397780
 remote_head_sha: 4d56570ac7680e4868e5262db59c923b89397780
 head_sha: 41041972a7609223c060cf018d12350bad072f6c
-updated_at: "2026-12-06T13:31:15+08:00"
+updated_at: "2026-12-06T13:52:00+08:00"
 branch: task/OP13-DATA-20261206-01
+result: PARTIAL
+artifact_sha: 41041972a7609223c060cf018d12350bad072f6c
+head_sha: 41041972a7609223c060cf018d12350bad072f6c
+receipt_sha: 4d56570ac7680e4868e5262db59c923b89397780
+remote_head_sha: 01094d392a9d1e16d9a8041a0f7a35081eb488bf
 ---
 
 # OP13-DATA-20261206-01 — PJZ110 原厂恢复与数据安全评估
@@ -124,3 +129,5 @@ AOSP 官方 Verified Boot device-state 文档说明，设备在 LOCKED/UNLOCKED 
 | 2026-12-06 13:25 | CLAIMED | codex |  |
 | 2026-12-06 13:26 | RUNNING | codex |  |
 | 2026-12-06 13:31 | SUBMITTED | codex |  |
+
+| 2026-12-06 13:52 | ACCEPTED | chatgpt | 独立验收：PARTIAL；国行保资料恢复路径仍无厂商承诺，CDD OTA 条款引用需更正说明 |
