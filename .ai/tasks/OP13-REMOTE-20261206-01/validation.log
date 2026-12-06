@@ -1,0 +1,18 @@
+UTC+8 2026-12-06 | No identifiers | rc = exit code
+git status --porcelain rc=0 clean
+adb devices -l rc=0 unique non-network PJZ110 candidate; second transport online loopback excluded. No commands sent to loopback.
+All phone commands below use adb -s <selected> shell with identity rechecked per batch.
+getprop ro.product.model / ro.product.device rc=0 each PJZ110 / OP5D0DL1
+cmd package resolve-activity --brief --user 0 -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://example.invalid rc=0 com.android.chrome (resolution only, no URL opened)
+dumpsys webviewupdate rc=0 current=preferred=com.google.android.webview 158.0.8127.92
+pm list packages -e --user 0 <pkg> rc=0 EACH exact enabled match EACH
+dumpsys package <pkg> rc=0 EACH installed=true enabled=0 (DEFAULT) EACH
+pkg | version | code | last update date
+com.openai.chatgpt | 1.2026.328 | 2632815 | 2026-12-04
+com.android.chrome | 158.0.8127.92 | 812709204 | 2026-11-29
+com.google.android.webview | 158.0.8127.92 | 812709203 | 2026-12-06
+com.google.android.gms | 26.46.33 | 264633035 | 2026-12-06
+ChatGPT firstInstallTime date 2025-07-04 installerPackageName=com.android.vending
+settings get global <key> rc=0 EACH auto_time=true auto_time_zone=true airplane_mode_on=false mobile_data=true wifi_on=true
+Get-AppxPackage -Name OpenAI.Codex success Version=26.1123.13983.0 (installed package only)
+No logcat or session data accessed. No pairing attempts, launches, network switches or configuration writes.
