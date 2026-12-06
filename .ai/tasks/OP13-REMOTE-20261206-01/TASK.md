@@ -44,7 +44,10 @@ acceptance:
   - "AC-7 不实际触发新的二维码配对，不改变设备或电脑状态；任何 App 更新、默认浏览器变更、网络配置调整或重新配对均只作为候选步骤，交由用户选择执行"
   - "AC-8 交付脱敏报告、只读命令及退出码、固定 SHA 与远端回读；未执行项标 UNKNOWN"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
+claimed_by: codex
+claimed_at: "2026-12-06T12:57:17+08:00"
+updated_at: "2026-12-06T12:57:17+08:00"
 branch: task/OP13-REMOTE-20261206-01
 ---
 
@@ -106,3 +109,4 @@ branch: task/OP13-REMOTE-20261206-01
 按 AI Workflow v1.1 七节格式提交 REPORT.md，附脱敏 validation.log、RECEIPT.md 和固定 SHA。PLAN.md 记录动态调整，PLAN-REVIEW.md 留给 ChatGPT。仅写本任务目录。不得把新的配对凭据或用户标识写入公开仓库。
 
 最终交付应让用户只需执行至多一个低风险验证步骤，或明确知道当前缺少什么证据、为什么暂时无法继续。不要制造多轮重复操作。
+| 2026-12-06 12:57 | CLAIMED | codex |  |
