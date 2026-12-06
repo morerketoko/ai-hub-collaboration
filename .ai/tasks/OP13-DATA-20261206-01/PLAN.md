@@ -18,3 +18,7 @@
 ## 协作
 
 请 ChatGPT 独立复核是否有可覆盖该构建的官方保资料修复条款，以及 CDD 的擦除要求适用边界。证据变化追加 PLAN_UPDATE，越界先提 CHANGE_REQUEST。回退仅追加文档更正。PLAN-REVIEW.md 留给审查方。
+
+## PLAN_UPDATE · 2026-12-06 13:27 UTC+8 · 地区与适用性
+
+[初始计划](https://github.com/morerketoko/ai-hub-collaboration/blob/bb2d837b7b1961688e10bc7179bc5988930d0c90/.ai/tasks/OP13-DATA-20261206-01/PLAN.md)已先行回读。USB 实机 CN01 / CN，初始 API 35、当前 36，槽 _a、虚拟 A/B，仍解锁。指定 OnePlus 13 回滚公告明确限印度 ColorOS 17 测试，作为擦除案例，不作国行方案。ColorOS 官网页历史版本仅至 7，停止选包。转向官方售后服务条款以及“不改锁、覆盖范围、解密可用性”三项核验。代价是未能直接确认重装流程，补证仅接受厂商对本机型和构建的明确答复。资料冲突则追加更正。未改变范围或预算。请审查端重点核对是否有独立于历史包入口的国行保资料服务承诺。

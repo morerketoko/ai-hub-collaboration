@@ -1,0 +1,31 @@
+2026-12-06 UTC+8 | read-only | adb devices -l and adb -d get-serialno compared in memory, serial omitted
+Only the unique USB match was addressed by adb -s <USB> shell getprop <key>. No shell to loopback. Empty values mean unset. Build identifiers are release metadata.
+devices rc=0 total=2 loopbacks=1 USB unique rc=0
+ro.product.model=PJZ110 rc=0
+ro.product.brand=OnePlus rc=0
+ro.product.device=OP5D0DL1 rc=0
+ro.product.name=PJZ110 rc=0
+ro.build.display.id=PJZ110_16.0.10.501(CN01) rc=0
+ro.build.id=BP2A.250605.015 rc=0
+ro.build.fingerprint=OnePlus/PJZ110/OP5D0DL1:16/BP2A.250605.015/V.3205195-ced00f-d0523d:user/release-keys rc=0
+ro.build.version.incremental=V.3205195-ced00f-d0523d rc=0
+ro.build.version.ota=PJZ110_11.C.93_1930_202608031342 rc=0
+ro.build.version.release=16 rc=0
+ro.build.version.sdk=36 rc=0
+ro.product.first_api_level=35 rc=0
+ro.build.version.security_patch=2026-08-01 rc=0
+ro.vendor.build.security_patch=2026-08-01 rc=0
+ro.build.version.oplusrom=V16.1.0 rc=0
+ro.oplus.version.my_region=(nonempty, omitted) rc=0
+ro.oplus.regionmark= rc=0
+ro.vendor.oplus.regionmark=CN rc=0
+ro.boot.slot_suffix=_a rc=0
+ro.build.ab_update=true rc=0
+ro.virtual_ab.enabled=true rc=0
+ro.boot.flash.locked=0 rc=0
+ro.boot.vbmeta.device_state=unlocked rc=0
+ro.boot.verifiedbootstate=orange rc=0
+ro.boot.veritymode=enforcing rc=0
+ro.boot.avb_version=1.3 rc=0
+ro.boot.vbmeta.avb_version=1.2 rc=0
+No access to user storage, accounts or apps. No downloaded packages, writes, reboots or state changes on device.
