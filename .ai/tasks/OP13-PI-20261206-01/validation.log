@@ -21,3 +21,5 @@ com.android.vending 43.7.20-23 code=84372000 installed=true enabled=1
 com.google.android.gms 26.46.33 code=264633035 installed=true enabled=0 (default)
 com.google.android.gsf 16-15304122 code=36 installed=true enabled=0 (default)
 No logcat, bugreport, account access, elevation, device writes or pairing attempts.
+Public documentation check: Python urllib GET Google Play Help 1727131 rc=0; linked supported_devices.html rc=0 HTTP 200, Last-Modified 2026-12-05 UTC, PJZ110 and OP5D0DL1 each matched once in the same OnePlus 13 row. Parsed in memory only.
+Web tool: Google verdicts, additional tools, certification help, AOSP boot flow/device state, OnePlus support/specs, OpenAI troubleshooting and mobile workflow returned pages. No shell exit code for web tool. Exact references in REPORT.md.
