@@ -4,10 +4,14 @@ executor: codex
 base_commit: 110586f0407e9c551c16cd90b460f44093063029
 branch: task/AIHUB-COLLAB-STYLE-20261206-01
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PARTIAL
+artifact_sha: 60fbbe6dfb39688d9a075755fdb4aa94b1e3fa19
+receipt_sha: 72491bcfdc9982e30501f8e54fb688495dc74f50
+remote_head_sha: 72491bcfdc9982e30501f8e54fb688495dc74f50
 claimed_by: codex
 claimed_at: 2026-12-06T15:20:07+08:00
-updated_at: 2026-12-06T15:20:20+08:00
+updated_at: 2026-12-06T15:26:22+08:00
 ---
 # TASK — Persist outcome-first, risk-based collaboration policy
 
