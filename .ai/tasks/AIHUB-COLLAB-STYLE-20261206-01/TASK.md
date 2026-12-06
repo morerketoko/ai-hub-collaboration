@@ -1,3 +1,14 @@
+---
+task_id: AIHUB-COLLAB-STYLE-20261206-01
+executor: codex
+base_commit: 110586f0407e9c551c16cd90b460f44093063029
+branch: task/AIHUB-COLLAB-STYLE-20261206-01
+sync_mode: CHECKPOINT
+status: CLAIMED
+claimed_by: codex
+claimed_at: 2026-12-06T15:20:07+08:00
+updated_at: 2026-12-06T15:20:07+08:00
+---
 # TASK — Persist outcome-first, risk-based collaboration policy
 
 - Task ID: AIHUB-COLLAB-STYLE-20261206-01
