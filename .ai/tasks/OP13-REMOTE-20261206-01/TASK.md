@@ -44,11 +44,16 @@ acceptance:
   - "AC-7 不实际触发新的二维码配对，不改变设备或电脑状态；任何 App 更新、默认浏览器变更、网络配置调整或重新配对均只作为候选步骤，交由用户选择执行"
   - "AC-8 交付脱敏报告、只读命令及退出码、固定 SHA 与远端回读；未执行项标 UNKNOWN"
 sync_mode: CHECKPOINT
-status: RUNNING
+status: ACCEPTED
 claimed_by: codex
 claimed_at: "2026-12-06T12:57:17+08:00"
-updated_at: "2026-12-06T12:57:48+08:00"
+updated_at: "2026-12-06T13:10:00+08:00"
 branch: task/OP13-REMOTE-20261206-01
+result: PARTIAL
+artifact_sha: c40489939356798b21d08f909ac765ab8ac9716c
+head_sha: c40489939356798b21d08f909ac765ab8ac9716c
+receipt_sha: 2de58a85c8d3282b0ca2f3633fb71137b01b7f13
+remote_head_sha: 2de58a85c8d3282b0ca2f3633fb71137b01b7f13
 ---
 
 # OP13-REMOTE-20261206-01 — 无第二台设备条件下的 Remote 补充诊断
@@ -111,3 +116,5 @@ branch: task/OP13-REMOTE-20261206-01
 最终交付应让用户只需执行至多一个低风险验证步骤，或明确知道当前缺少什么证据、为什么暂时无法继续。不要制造多轮重复操作。
 | 2026-12-06 12:57 | CLAIMED | codex |  |
 | 2026-12-06 12:57 | RUNNING | codex |  |
+
+| 2026-12-06 13:10 | ACCEPTED | chatgpt | 独立验收：PARTIAL；电脑端既有配对条目是否可见尚未实测 |
