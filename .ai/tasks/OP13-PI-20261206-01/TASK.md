@@ -38,7 +38,7 @@ acceptance:
   - "AC-8 形成最小、分阶段、官方优先的恢复决策树，先处理低风险软件/服务问题；任何涉及刷机、分区写入、Bootloader 状态改变或清除数据的步骤必须单独交由用户批准"
   - "AC-9 交付脱敏报告、命令与退出码、必要的最小日志摘录、来源链接、验收矩阵和固定 SHA；未执行/无法验证的项目标 UNKNOWN 或 BLOCKED"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 claimed_by: codex
 claimed_at: "2026-12-06T12:19:45+08:00"
@@ -46,7 +46,7 @@ artifact_sha: f517a86490b7f098b8b769638011efb42a3945c7
 receipt_sha: e995f43676967ef19537f4c32ff0eb1d4d151f34
 remote_head_sha: e995f43676967ef19537f4c32ff0eb1d4d151f34
 head_sha: f517a86490b7f098b8b769638011efb42a3945c7
-updated_at: "2026-12-06T12:25:33+08:00"
+updated_at: "2026-12-06T12:34:15.036+08:00"
 branch: task/OP13-PI-20261206-01
 ---
 
@@ -142,3 +142,5 @@ PLAN.md 先行；REPORT.md 按 AI Workflow v1.1 七节报告；RECEIPT.md 给出
 | 2026-12-06 12:19 | CLAIMED | codex |  |
 | 2026-12-06 12:20 | RUNNING | codex |  |
 | 2026-12-06 12:25 | SUBMITTED | codex |  |
+
+| 2026-12-06 12:34 | ACCEPTED | chatgpt | 独立验收：PARTIAL；AC-7 精确固件适配仍待厂商核验 |
