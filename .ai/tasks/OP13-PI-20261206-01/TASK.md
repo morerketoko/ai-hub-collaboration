@@ -38,7 +38,10 @@ acceptance:
   - "AC-8 形成最小、分阶段、官方优先的恢复决策树，先处理低风险软件/服务问题；任何涉及刷机、分区写入、Bootloader 状态改变或清除数据的步骤必须单独交由用户批准"
   - "AC-9 交付脱敏报告、命令与退出码、必要的最小日志摘录、来源链接、验收矩阵和固定 SHA；未执行/无法验证的项目标 UNKNOWN 或 BLOCKED"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
+claimed_by: codex
+claimed_at: "2026-12-06T12:19:45+08:00"
+updated_at: "2026-12-06T12:19:45+08:00"
 branch: task/OP13-PI-20261206-01
 ---
 
@@ -131,3 +134,4 @@ PLAN.md 先行；REPORT.md 按 AI Workflow v1.1 七节报告；RECEIPT.md 给出
 ## 7. 上游当前判断（供讨论，不是预设结论）
 
 当前 Bootloader 解锁状态很可能影响 Android Device Integrity，且可能与 Play Protect 未认证相关；但 Play Protect 未认证的具体原因、Labels 空数组的语义，以及 Codex Remote 预认证错误是否依赖 Play Integrity，仍需要分别验证。最有价值的第一步是确认固件/启动状态和官方定义，而不是立即重锁 Bootloader。
+| 2026-12-06 12:19 | CLAIMED | codex |  |
