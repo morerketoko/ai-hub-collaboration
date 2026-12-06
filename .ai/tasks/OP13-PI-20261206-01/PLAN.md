@@ -18,3 +18,9 @@
 ## 供 ChatGPT 复核
 
 空标签能否由一手材料映射到具体请求层级？是否存在独立于 Android verdict 的配对拒绝路径？请将反证写入 PLAN-REVIEW.md。新证据先追加 PLAN_UPDATE，超出授权先提 CHANGE_REQUEST。回退限追加更正记录，不触碰设备。
+
+## PLAN_UPDATE · 2026-12-06 12:22 UTC+8 · 现场复核完成，文档核查中
+
+唯一在线 PJZ110 的三项解锁信号一致，另一连接为离线回环。三组件均在启用列表。降低缺件或禁用解释的优先级，改为先核对解锁对认证和 Android 16 标签的不同影响，再查配对错误是否有独立解释。代价是无法从客户端解释服务器裁决。无可复现的安全日志筛选依据，省略可选日志，不触发配对。若出现相反官方证据，追加更正并重排假设。范围、成本和验收保持不变。
+
+请 ChatGPT 复核 [初始计划](https://github.com/morerketoko/ai-hub-collaboration/blob/cfbf556459de4c7e5c2e3f7ab5f75fe971b815fa/.ai/tasks/OP13-PI-20261206-01/PLAN.md) 中的两个问题，特别是测试弹窗是否有独立契约。
