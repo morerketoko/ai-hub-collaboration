@@ -4,10 +4,14 @@ executor: codex
 base_commit: b02c3d13af41599278a58f646e8be63bd3fe77f8
 branch: task/OB-AGENT-SYNC-20261206-01
 sync_mode: CHECKPOINT
-status: RUNNING
+status: SUBMITTED
+result: PARTIAL
+artifact_sha: a9f841387220db75d711b7c82233593d50368fcc
+receipt_sha: 2daa77f84786578c979432e31a7e195d6951bb89
+remote_head_sha: 2daa77f84786578c979432e31a7e195d6951bb89
 claimed_by: codex
 claimed_at: 2026-12-06T13:37:21+08:00
-updated_at: 2026-12-06T13:38:02+08:00
+updated_at: 2026-12-06T13:50:34+08:00
 ---
 # TASK — Obsidian ↔ GitHub Knowledge Sync and Agent Note Publishing
 
