@@ -2,23 +2,28 @@
 task_id: VVS-MVP-20261207-01
 issuer: chatgpt
 executor: codex
-planner: joint
-reviewer: chatgpt
 objective: "建立可复用的 HyperFrames 本机生产链并交付中文短片"
 base_commit: 0c803610e3194ab359fa7877750206950064fba0
-context_refs: ["https://github.com/heygen-com/hyperframes/blob/main/docs/guides/with-codex.mdx"]
-allowed_scope: [".ai/tasks/VVS-MVP-20261207-01/"]
-forbidden_scope: ["main", "other branches", "credentials", "private content", "paid services"]
+context_refs:
+  - "[\"https://github.com/heygen-com/hyperframes/blob/main/docs/guides/with-codex.mdx\"]"
+allowed_scope:
+  - "[\".ai/tasks/VVS-MVP-20261207-01/\"]"
+forbidden_scope:
+  - "[\"main\", \"other branches\", \"credentials\", \"private content\", \"paid services\"]"
 depends_on: []
-deliverables: [".ai/tasks/VVS-MVP-20261207-01/RECEIPT.md"]
-acceptance: ["原生 doctor 与真实 10 秒渲染","实播 45–60 秒 1080p30：字幕旁白同步、画面合规、无明显重叠","可编辑源、自然语言局部修改重新渲染、资源和费用报告"]
+deliverables:
+  - "[\".ai/tasks/VVS-MVP-20261207-01/RECEIPT.md\"]"
+acceptance:
+  - "[\"原生 doctor 与真实 10 秒渲染\",\"实播 45–60 秒 1080p30：字幕旁白同步、画面合规、无明显重叠\",\"可编辑源、自然语言局部修改重新渲染、资源和费用报告\"]"
 sync_mode: CHECKPOINT
-planning_mode: COLLABORATIVE
-status: PENDING
+status: CLAIMED
 branch: task/VVS-MVP-20261207-01
 issue: none
-updated_at: "2026-12-07T13:55:06.985Z"
+claimed_by: codex
+claimed_at: "2026-12-07T22:00:11+08:00"
+updated_at: "2026-12-07T22:00:11+08:00"
 ---
+
 
 # VVS-MVP-20261207-01 · 建立可复用的 HyperFrames 本机生产链并交付中文短片
 
@@ -31,3 +36,4 @@ updated_at: "2026-12-07T13:55:06.985Z"
 本机工程、可编辑源和 MP4 保留本机用户指定 SSD 类别目录下独立子目录，真实位置仅在可见任务内回报，不进公开仓。仅回执与脱敏证据进本任务分支。用现有 taskctl/协议领取、记录 RUNNING、单独提交交付与回执后 SUBMITTED 或 BLOCKED。独立验收由 ChatGPT 负责。不要重复修改其他执行端范围。
 
 此为公开脱敏任务书，仅允许按现有 AI-Hub 流程向本分支快进写入任务回执。禁止公开私有素材、路径或密钥；不直接改 main。
+| 2026-12-07 22:00 | CLAIMED | codex |  |
