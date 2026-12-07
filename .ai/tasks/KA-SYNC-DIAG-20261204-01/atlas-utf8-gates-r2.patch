@@ -1,0 +1,38 @@
+diff --git a/adapters/doubao/history-scan.ps1 b/adapters/doubao/history-scan.ps1
+index e33b4fe..759464a 100644
+--- a/adapters/doubao/history-scan.ps1
++++ b/adapters/doubao/history-scan.ps1
+@@ -55,7 +55,13 @@ function Git([string[]]$a) {
+   $prev = $ErrorActionPreference
+   $ErrorActionPreference = 'Continue'
+   try {
+-    $o = & $git -C $target @a 2>&1
++    $priorConsoleEncoding = [Console]::OutputEncoding
++    try {
++      [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
++      $o = & $git --literal-pathspecs -c core.quotepath=false -C $target @a 2>&1
++    } finally {
++      [Console]::OutputEncoding = $priorConsoleEncoding
++    }
+     $c = $LASTEXITCODE
+   } catch {
+     $o = @($_.Exception.Message); $c = -1
+diff --git a/adapters/doubao/precheck.ps1 b/adapters/doubao/precheck.ps1
+index 4a946dc..1677305 100644
+--- a/adapters/doubao/precheck.ps1
++++ b/adapters/doubao/precheck.ps1
+@@ -44,7 +44,13 @@ function Invoke-Git {
+   $ErrorActionPreference = 'Continue'
+   $target = if ($Cwd) { $Cwd } elseif ($script:repoRoot) { $script:repoRoot } else { $Repo }
+   try {
+-    $out = & git -C $target @GitArgs 2>&1
++    $priorConsoleEncoding = [Console]::OutputEncoding
++    try {
++      [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
++      $out = & git --literal-pathspecs -C $target @GitArgs 2>&1
++    } finally {
++      [Console]::OutputEncoding = $priorConsoleEncoding
++    }
+     $code = $LASTEXITCODE
+   } catch {
+     $out = @($_.Exception.Message)
