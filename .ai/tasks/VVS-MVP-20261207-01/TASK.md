@@ -16,13 +16,14 @@ deliverables:
 acceptance:
   - "[\"原生 doctor 与真实 10 秒渲染\",\"实播 45–60 秒 1080p30：字幕旁白同步、画面合规、无明显重叠\",\"可编辑源、自然语言局部修改重新渲染、资源和费用报告\"]"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 branch: task/VVS-MVP-20261207-01
 issue: none
 claimed_by: codex
 claimed_at: "2026-12-07T22:00:11+08:00"
-updated_at: "2026-12-07T22:00:11+08:00"
+updated_at: "2026-12-07T22:00:44+08:00"
 ---
+
 
 
 # VVS-MVP-20261207-01 · 建立可复用的 HyperFrames 本机生产链并交付中文短片
@@ -37,3 +38,4 @@ updated_at: "2026-12-07T22:00:11+08:00"
 
 此为公开脱敏任务书，仅允许按现有 AI-Hub 流程向本分支快进写入任务回执。禁止公开私有素材、路径或密钥；不直接改 main。
 | 2026-12-07 22:00 | CLAIMED | codex |  |
+| 2026-12-07 22:00 | RUNNING | codex |  |
