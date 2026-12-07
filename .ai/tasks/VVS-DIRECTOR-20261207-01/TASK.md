@@ -41,3 +41,5 @@ Reuse the accepted Windows HyperFrames pipeline and its project-level producer s
 Store the handbook, style library, motion glossary, prompt drafts and private notes locally. Keep all eight original style demos. The lightweight skill should support autonomous ideation, collaborative design with a visual storyboard/preview, and precise targeted changes without forcing technical forms. Do not infer permanent taste from a single edit. Save only sanitized state and evidence to this task branch; do not publish original handbook, edited skill source, local paths, real preferences or renders. Review against original byte hash and observed browser actions before reporting success.
 | 2026-12-08 01:50 | CLAIMED | codex |  |
 | 2026-12-08 01:50 | RUNNING | codex |  |
+## 执行端脱敏检查点
+原件在活动库逐字节校验通过。8 个风格、9 项动效、3 种模式、复制回贴、导出回读已测；15 秒定点修改前后样例均可完整解码。详细结果见执行回执。
