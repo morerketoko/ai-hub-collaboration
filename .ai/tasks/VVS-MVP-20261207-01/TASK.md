@@ -16,7 +16,7 @@ deliverables:
 acceptance:
   - "[\"原生 doctor 与真实 10 秒渲染\",\"实播 45–60 秒 1080p30：字幕旁白同步、画面合规、无明显重叠\",\"可编辑源、自然语言局部修改重新渲染、资源和费用报告\"]"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/VVS-MVP-20261207-01
 issue: none
@@ -25,7 +25,7 @@ claimed_at: "2026-12-07T22:00:11+08:00"
 artifact_sha: d56f42778b3ca9b7c56ad5e9f59179a8b5c970f2
 receipt_sha: 1718fdd502041faeef9bc19b4a9f27077a7ed30e
 head_sha: d56f42778b3ca9b7c56ad5e9f59179a8b5c970f2
-updated_at: "2026-12-07T22:17:23+08:00"
+updated_at: "2026-12-07T14:30:47.516Z"
 ---
 
 
