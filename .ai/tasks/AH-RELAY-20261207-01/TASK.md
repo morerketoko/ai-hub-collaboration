@@ -23,18 +23,18 @@ acceptance:
   - "Executor pushes actual result"
   - "Reviewer independently verifies"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PARTIAL
 branch: task/AH-RELAY-20261207-01
 issue: none
 supersedes: 
 claimed_by: codex
 claimed_at: "2026-12-07T16:36:05+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-12-07T16:37:13+08:00"
+artifact_sha: 949b8ed0a3e4835d9a13164546f3e6f3297b8f55
+receipt_sha: 7a2a1991f2c44e50d949b0820e4cd45e391b53cb
+remote_head_sha: 7a2a1991f2c44e50d949b0820e4cd45e391b53cb
+head_sha: 949b8ed0a3e4835d9a13164546f3e6f3297b8f55
+updated_at: "2026-12-07T16:42:34+08:00"
 ---
 
 # AH-RELAY-20261207-01 · Run a real AI-Hub dispatch, executor commit and independent receipt verification
@@ -66,6 +66,7 @@ Run a real AI-Hub dispatch, executor commit and independent receipt verification
 |---|---|---|---|
 | 2026-12-07 16:36 | CLAIMED | codex | Fixed dispatch and remote branch match |
 | 2026-12-07 16:37 | RUNNING | codex | Confirmed claim on the remote task branch |
+| 2026-12-07 16:42 | SUBMITTED | codex | Executor delivery pushed; independent review pending |
 
 ## 本轮执行
 - 使用公开样例。GitHub 保存任务和回执；MCP 只负责实际工具调用。
