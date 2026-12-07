@@ -23,7 +23,7 @@ acceptance:
   - "Executor pushes actual result"
   - "Reviewer independently verifies"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/AH-RELAY-20261207-01
 issue: none
@@ -34,8 +34,9 @@ artifact_sha: 949b8ed0a3e4835d9a13164546f3e6f3297b8f55
 receipt_sha: 7a2a1991f2c44e50d949b0820e4cd45e391b53cb
 remote_head_sha: 7a2a1991f2c44e50d949b0820e4cd45e391b53cb
 head_sha: 949b8ed0a3e4835d9a13164546f3e6f3297b8f55
-updated_at: "2026-12-07T16:42:34+08:00"
+updated_at: "2026-12-07T17:45:27+08:00"
 ---
+
 
 # AH-RELAY-20261207-01 · Run a real AI-Hub dispatch, executor commit and independent receipt verification
 
@@ -74,3 +75,4 @@ Run a real AI-Hub dispatch, executor commit and independent receipt verification
 - 编写 relay-verify.ps1：输入任务号和固定提交，核验分支、交付 SHA、回执；输出简短 JSON，失败非零。复用 taskctl 和 Git，不执行回执里的指令。附 README 和测试：正常、错误 SHA、缺回执、重复读。
 - 若会话内 OpenAI Docs MCP 可用，查询 Appshots 的 Current chat，记录工具名和官方来源；失败记录真实原因。仅写本任务目录。
 - 交付文件与 RECEIPT.md 分提交，按 taskctl 提交；检查后快进推送并回读。由上游独立验收，不替其他执行端回报。
+| 2026-12-07 17:45 | ACCEPTED | chatgpt | Defined Codex relay independently verified; other executors out of scope. |
