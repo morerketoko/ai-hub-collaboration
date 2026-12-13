@@ -1,0 +1,7 @@
+# AH-RELAY-20261207-01 · transport options
+
+Status: source-verified options; no automated live run. Native Windows window was listed but its access check did not bind; no UI input was dispatched by the controller.
+
+- Fastest experimental transport for text-only work: xinyu68/codex-doubao-bridge, upstream HEAD examined at bd523168f6c8bdf5cd9f07040077e20271c74f67. Its MCP uses stdio and the extension operates on signed-in Doubao web pages plus loopback. This does not prove native Windows Work or native file access. The upstream extension has tabs, scripting, alarms, storage and downloads; run only in a separate browser profile after explicit review/approval, with one test tab and only fixed text. No public port, real repository content, downloads, uploads, or persistent service in pilot.
+- Prefer platform-supported API/connector for a durable deployment. Official plugin CLI and event subscriptions have distinct roles: calling an authorized command from the desktop and waking a previously configured task, respectively. The current account's eligibility and Windows execution context remain unverified. Do not equate an official remote task card with local execution.
+- Keep AI-Hub as the only queue of record. An already authorized task with a fixed ID and immutable source revision can be sent once; verify real response from the selected conversation plus nonce before accepting. A timeout is unknown, not an instruction to resubmit. A2A lifecycle semantics are useful, but adding an A2A server does not make Doubao reachable.
