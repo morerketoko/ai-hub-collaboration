@@ -1,0 +1,17 @@
+SKILLS-ADAPTIVE-0101 | aggregate validation only
+issued a1a901101e364c175af093ff1173754426c9f7dc
+claim readback edc82b1664a0a30895e4c44ebead9cacb34a8569
+start readback 1834d0f89b972a616190790790ebaffa5709bdc9
+catalog before/after rc=0 skills/list errors=0 registered=264 enabled=260 distinct=231 prior_paths=338 changed_entries_in_run=3
+prompt-input before/after rc=0 probes=5+5 preview_each=254 targets_each=3 full_descriptions_seen=0 heading_markers_seen=0
+static before unmet samples=16/18 scope=8 evidence=6 guard=0 unrelated=14 condition=1 arithmetic=1 (overlap allowed)
+static initial candidate unmet samples=1/18 guard=1
+static final candidate unmet samples=0/18
+static without reference unmet samples=3/18 evidence=3 guard=1
+static installed unmet samples=0/18 identical_to_candidate=yes
+isolated install / repeat / selective rollback x3 / drift refusal PASS
+installed file hash checks 5/5; original nonempty lines retained outside reviewed edits 294
+offline tool B1-B9 rc=0 harness before=9/9 after=9/9 same observations
+B2 grouped first page=4 B3 ungrouped first page=3; printed=bookmark=actual
+model selection / task output / billing tokens UNKNOWN; no paid model experiment
+independent review PENDING
