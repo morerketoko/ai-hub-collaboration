@@ -29,17 +29,17 @@ acceptance:
   - "AC-3 从本机最终文件读回，核对正文完整、属性、来源、标题和内部锚点，未将手动操作误报成定时任务"
   - "AC-4 本地结果和公开回执分开，按既有协议提交脱敏证据，远端读回"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 result:
 branch: task/KH-NOTE-03
 issue: none
-claimed_by:
-claimed_at:
+claimed_by: codex
+claimed_at: "2026-12-31T08:16:54+08:00"
 artifact_sha:
 receipt_sha:
 remote_head_sha:
 head_sha:
-updated_at: "2026-12-31T06:33:21+08:00"
+updated_at: "2026-12-31T08:16:54+08:00"
 ---
 
 # KH-NOTE-03 · 指定执行端领取
@@ -59,3 +59,4 @@ updated_at: "2026-12-31T06:33:21+08:00"
 ## 同步范围
 
 本任务的 CHECKPOINT 同步仅限上述公开白名单的脱敏报告、状态和回执。只写通用计数、核验结果、必要限制及本任务公开提交引用。禁止泄露真实正文、主题、标题、私有文件名、私有提交号、内容摘要值、路径、原始日志或图片。按现有协议运行本机检查、记录成果与回执的独立提交、置 SUBMITTED 并读回，交上游复核。上游通过连接器核对私有发布的范围、提交差异和固定字节，未运行 Windows 原生检查。
+| 2026-12-31 08:16 | CLAIMED | codex |  |
