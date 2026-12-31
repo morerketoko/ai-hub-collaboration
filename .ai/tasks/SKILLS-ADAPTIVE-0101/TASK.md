@@ -28,7 +28,7 @@ acceptance:
   - "AC-4 仅有证据且回归通过的自有技能小范围实装，前后哈希和备份可回退；无证据不改"
   - "AC-5 公开脱敏证据、固定提交读回，main不变，其他任务不动"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result:
 branch: task/SKILLS-ADAPTIVE-0101
 issue: none
@@ -39,7 +39,7 @@ artifact_sha:
 receipt_sha:
 remote_head_sha:
 head_sha:
-updated_at: "2027-01-01T05:21:13+08:00"
+updated_at: "2027-01-01T05:22:01+08:00"
 ---
 
 # SKILLS-ADAPTIVE-0101 · 按需加载技能经验，保留必要约束，证据驱动非僵化改进
@@ -78,3 +78,4 @@ updated_at: "2027-01-01T05:21:13+08:00"
 
 不得改受管、第三方、归属不明的技能；不得修改全局配置、权限、正式笔记或账户数据、其他协作任务或生产同步。既有 Skills 写作模板仅在确认自有且验证有收益时修改。不得向公开仓上传私人 Skill 原文、私有能力名称、安全敏感配置、凭据、绝对路径、截图或会话/原始日志。公开材料仅作脱敏结果；真实安装改动及带私有信息的证据保留本机。只在本任务分支同步，按既有状态机提交回执并核查固定 SHA，不变更 main。
 | 2027-01-01 05:21 | CLAIMED | codex |  |
+| 2027-01-01 05:22 | RUNNING | codex |  |

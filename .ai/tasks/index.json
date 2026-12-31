@@ -1,13 +1,13 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2027-01-01T05:21:13+08:00",
+  "generated_at": "2027-01-01T05:22:01+08:00",
   "root": ".ai/tasks",
   "count": 6,
   "by_status": {
-    "RUNNING": 0,
+    "RUNNING": 1,
     "REVIEWING": 0,
     "PENDING": 0,
-    "CLAIMED": 1,
+    "CLAIMED": 0,
     "ACCEPTED": 3,
     "BLOCKED": 0,
     "CHANGES_REQUESTED": 1,
@@ -81,7 +81,7 @@
     },
     {
       "task_id": "SKILLS-ADAPTIVE-0101",
-      "status": "CLAIMED",
+      "status": "RUNNING",
       "result": "",
       "issuer": "chatgpt",
       "executor": "codex",
@@ -90,7 +90,7 @@
       "branch": "task/SKILLS-ADAPTIVE-0101",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2027-01-01T05:21:13+08:00"
+      "updated": "2027-01-01T05:22:01+08:00"
     }
   ]
 }
