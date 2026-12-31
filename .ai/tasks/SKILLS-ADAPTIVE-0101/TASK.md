@@ -1,0 +1,79 @@
+---
+task_id: SKILLS-ADAPTIVE-0101
+issuer: chatgpt
+executor: codex
+objective: "按需加载技能经验，保留必要约束，证据驱动非僵化改进"
+base_commit: b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82
+context_refs:
+  - docs/collab/COLLAB_PROTOCOL_v1.2.md
+  - "https://github.com/morerketoko/ai-hub-collaboration/blob/24b62b853b7c18d68a35d525bd6d914241ed5105/.ai/reports/SKILLS-AUDIT-BV-1231.md"
+allowed_scope:
+  - .ai/tasks/SKILLS-ADAPTIVE-0101/
+  - .ai/reports/SKILLS-ADAPTIVE-0101.md
+  - .ai/evidence/SKILLS-ADAPTIVE-0101-validation.log
+  - .ai/tasks/index.json
+forbidden_scope:
+  - main
+  - "其他任务及自动化、私人内容、凭据、原始日志、绝对路径"
+  - "受管及非自有技能、全局配置及权限修改、付费请求"
+depends_on: []
+deliverables:
+  - .ai/reports/SKILLS-ADAPTIVE-0101.md
+  - .ai/tasks/SKILLS-ADAPTIVE-0101/RECEIPT.md
+  - .ai/evidence/SKILLS-ADAPTIVE-0101-validation.log
+acceptance:
+  - "AC-1 复用前次实际技能清单及回执，区分已装、启用、模型实际暴露/加载、真实触发及未知"
+  - "AC-2 对硬约束、默认建议和条件参考分类，按需加载；保留安全、权限、来源、完整性和验收"
+  - "AC-3 至少三项有代表性的自建高频技能隔离对照/消融，覆盖直接命中、显式选择、自然意图、近负例、组合和异常；真实模型与模拟分列"
+  - "AC-4 仅有证据且回归通过的自有技能小范围实装，前后哈希和备份可回退；无证据不改"
+  - "AC-5 公开脱敏证据、固定提交读回，main不变，其他任务不动"
+sync_mode: CHECKPOINT
+status: PENDING
+result:
+branch: task/SKILLS-ADAPTIVE-0101
+issue: none
+supersedes:
+claimed_by:
+claimed_at:
+artifact_sha:
+receipt_sha:
+remote_head_sha:
+head_sha:
+updated_at: "2027-01-01T05:19:18+08:00"
+---
+
+# SKILLS-ADAPTIVE-0101 · 按需加载技能经验，保留必要约束，证据驱动非僵化改进
+
+## 目标
+
+按需加载技能经验，保留必要约束，证据驱动非僵化改进
+
+## 范围
+
+- 允许写：.ai/tasks/SKILLS-ADAPTIVE-0101/、.ai/reports/SKILLS-ADAPTIVE-0101.md、.ai/evidence/SKILLS-ADAPTIVE-0101-validation.log、.ai/tasks/index.json
+- 禁止写：main、其他任务及自动化、私人内容、凭据、原始日志、绝对路径、受管及非自有技能、全局配置及权限修改、付费请求
+
+## 验收标准
+
+| 编号 | 条目 | 判定方式 |
+|---|---|---|
+| AC-1 | （见 frontmatter acceptance） | 命令 + 退出码 + 回读 |
+
+## 交付物
+
+- .ai/reports/SKILLS-ADAPTIVE-0101.md
+- .ai/tasks/SKILLS-ADAPTIVE-0101/RECEIPT.md
+- .ai/evidence/SKILLS-ADAPTIVE-0101-validation.log
+
+## 状态记录
+
+| 时间 | 状态 | 执行端 | 备注 |
+|---|---|---|---|
+
+## 单次明确授权与执行边界
+
+手动领取、回读后开工，使用既有 Windows Codex 会话；本轮实际权限须符合用户指定的完全访问、无需审批，否则停止本地业务写入。不加入自动任务队列。当前前置核验结果可复用，不重复盘点无变化的旧成果；任务 id 不变。
+
+用户要求检查技能作为可按需调用的外置经验、思路参考而非僵化流程。先把该经验作为待验证假设，不机械删除 MUST/必须或弱化安全、权限、来源、数据完整性、验收和明确用户要求。分类默认建议、条件参考、必要硬约束；针对任务意图选最少足够技能，允许复杂任务组合，长参考渐进加载，触发描述包含适用边界与近负例。对实际启用、所有权清晰的自建高频技能，依据隔离对照、可验证缺陷和回归结果作有限改进；先副本、逐文件备份、预后哈希、回滚和独立验收。未找到证据不改。以实际模型的原生调用证据与可见/加载字段区分纯静态判断；无真实环境或会产生额外费用时报告未知，不冒充实测。前次教材合订修复保留。
+
+不得改受管、第三方、归属不明的技能；不得修改全局配置、权限、正式笔记或账户数据、其他协作任务或生产同步。既有 Skills 写作模板仅在确认自有且验证有收益时修改。不得向公开仓上传私人 Skill 原文、私有能力名称、安全敏感配置、凭据、绝对路径、截图或会话/原始日志。公开材料仅作脱敏结果；真实安装改动及带私有信息的证据保留本机。只在本任务分支同步，按既有状态机提交回执并核查固定 SHA，不变更 main。
