@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T00:58:02+08:00",
+  "generated_at": "2026-12-31T08:55:30+08:00",
   "root": ".ai/tasks",
-  "count": 11,
+  "count": 12,
   "by_status": {
     "REVIEWING": 0,
     "PENDING": 0,
@@ -10,7 +10,7 @@
     "ACCEPTED": 9,
     "CHANGES_REQUESTED": 1,
     "RUNNING": 0,
-    "SUBMITTED": 1,
+    "SUBMITTED": 2,
     "CLAIMED": 0
   },
   "tasks": [
@@ -93,6 +93,19 @@
       "updated": "2026-11-28T21:17:50+08:00"
     },
     {
+      "task_id": "KH-NOTE-02",
+      "status": "ACCEPTED",
+      "result": "PASS",
+      "issuer": "chatgpt",
+      "executor": "doubao",
+      "claimed_by": "doubao",
+      "base": "14fb004eb517faeba88843afd4a5562e72fff905",
+      "branch": "task/KH-NOTE-02",
+      "artifact_sha": "6d019858e83f6e63e15cdc1a149bf87fbcb0e185",
+      "receipt_sha": "96099baff1a0f8ca4f4db5db9e6818cb553271f7",
+      "updated": "2026-11-29T00:58:02+08:00"
+    },
+    {
       "task_id": "KH-PILOT-01",
       "status": "ACCEPTED",
       "result": "PARTIAL",
@@ -145,17 +158,17 @@
       "updated": "2026-11-28T20:13:00+08:00"
     },
     {
-      "task_id": "KH-NOTE-02",
-      "status": "ACCEPTED",
+      "task_id": "KH-SYNC-AGENT-1231",
+      "status": "SUBMITTED",
       "result": "PASS",
-      "issuer": "chatgpt",
-      "executor": "doubao",
-      "claimed_by": "doubao",
-      "base": "14fb004eb517faeba88843afd4a5562e72fff905",
-      "branch": "task/KH-NOTE-02",
-      "artifact_sha": "6d019858e83f6e63e15cdc1a149bf87fbcb0e185",
-      "receipt_sha": "96099baff1a0f8ca4f4db5db9e6818cb553271f7",
-      "updated": "2026-11-29T00:58:02+08:00"
+      "issuer": "user",
+      "executor": "codex",
+      "claimed_by": "codex",
+      "base": "b5955a667e9cfb5ea382cdab959a8cf5e11389d8",
+      "branch": "task/KH-SYNC-AGENT-1231",
+      "artifact_sha": "6df2d62f9f594c8f698e0f5b0aab8a34ca4bb541",
+      "receipt_sha": "6371ee7fc7d7932514a85a94736247185626e903",
+      "updated": "2026-12-31T08:54:55+08:00"
     }
   ]
 }
