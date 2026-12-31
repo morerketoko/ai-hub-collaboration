@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-31T08:16:54+08:00",
+  "generated_at": "2026-12-31T08:18:03+08:00",
   "root": ".ai/tasks",
   "count": 12,
   "by_status": {
@@ -9,9 +9,9 @@
     "BLOCKED": 0,
     "ACCEPTED": 9,
     "CHANGES_REQUESTED": 1,
-    "RUNNING": 0,
+    "RUNNING": 1,
     "SUBMITTED": 1,
-    "CLAIMED": 1
+    "CLAIMED": 0
   },
   "tasks": [
     {
@@ -159,7 +159,7 @@
     },
     {
       "task_id": "KH-NOTE-03",
-      "status": "CLAIMED",
+      "status": "RUNNING",
       "result": "",
       "issuer": "chatgpt",
       "executor": "codex",
@@ -168,7 +168,7 @@
       "branch": "task/KH-NOTE-03",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2026-12-31T08:16:54+08:00"
+      "updated": "2026-12-31T08:18:03+08:00"
     }
   ]
 }
