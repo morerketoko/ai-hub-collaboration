@@ -27,19 +27,20 @@ acceptance:
   - "AC-2 Authorization integrity conflict replay restart and offline controls"
   - "AC-3 Single instance Windows CLI stop rollback and explicit production gaps"
 sync_mode: CHECKPOINT
-status: RUNNING
-result: 
+status: SUBMITTED
+result: PASS
 branch: task/KH-SYNC-AGENT-1231
 issue: none
 supersedes: 
 claimed_by: codex
 claimed_at: "2026-12-31T08:20:05+08:00"
-artifact_sha: 
-receipt_sha: 
-remote_head_sha: 
-head_sha: 
-updated_at: "2026-12-31T08:47:36+08:00"
+artifact_sha: 6df2d62f9f594c8f698e0f5b0aab8a34ca4bb541
+receipt_sha: 6371ee7fc7d7932514a85a94736247185626e903
+remote_head_sha: 6371ee7fc7d7932514a85a94736247185626e903
+head_sha: 6df2d62f9f594c8f698e0f5b0aab8a34ca4bb541
+updated_at: "2026-12-31T08:54:55+08:00"
 ---
+
 
 
 
@@ -76,3 +77,4 @@ Build and verify a synthetic bidirectional Knowledge Handoff watcher without liv
 Fixed plan. Synthetic local Git and disposable notes only. No live transport, background registration, account changes or automatic export. Reviewer defaults to issuer. Existing approved workflows and frozen tools remain unchanged. Publish only sanitized implementation and synthetic evidence. Production requires separate approval.
 | 2026-12-31 08:20 | CLAIMED | codex |  |
 | 2026-12-31 08:47 | RUNNING | codex |  |
+| 2026-12-31 08:54 | SUBMITTED | codex |  |
