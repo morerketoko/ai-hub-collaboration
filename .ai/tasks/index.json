@@ -1,16 +1,16 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-31T08:55:30+08:00",
+  "generated_at": "2026-12-31T08:57:13+08:00",
   "root": ".ai/tasks",
   "count": 12,
   "by_status": {
     "REVIEWING": 0,
     "PENDING": 0,
     "BLOCKED": 0,
-    "ACCEPTED": 9,
+    "ACCEPTED": 10,
     "CHANGES_REQUESTED": 1,
     "RUNNING": 0,
-    "SUBMITTED": 2,
+    "SUBMITTED": 1,
     "CLAIMED": 0
   },
   "tasks": [
@@ -159,7 +159,7 @@
     },
     {
       "task_id": "KH-SYNC-AGENT-1231",
-      "status": "SUBMITTED",
+      "status": "ACCEPTED",
       "result": "PASS",
       "issuer": "user",
       "executor": "codex",
@@ -168,7 +168,7 @@
       "branch": "task/KH-SYNC-AGENT-1231",
       "artifact_sha": "6df2d62f9f594c8f698e0f5b0aab8a34ca4bb541",
       "receipt_sha": "6371ee7fc7d7932514a85a94736247185626e903",
-      "updated": "2026-12-31T08:54:55+08:00"
+      "updated": "2026-12-31T08:57:12+08:00"
     }
   ]
 }
