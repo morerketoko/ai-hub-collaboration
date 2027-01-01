@@ -23,7 +23,7 @@ acceptance:
   - "AC-3 首次实发、远端文件逐项读回与哈希/条目/链接验证，后续既有自动化在生成后同步检查点，失败不污染旧版、回读后才报告；已有历史周次不得覆盖丢失，未实测未来周更明确标记，避免公开私有数据。"
   - "AC-4 私有分支稳定链接和固定发布SHA，正式脱敏回执仅含结果、范围和验证，不披露个人信息，主分支不动。"
 sync_mode: CHECKPOINT
-status: CLAIMED
+status: RUNNING
 result:
 branch: task/RECRUIT-CALENDAR-SYNC-0102
 issue: none
@@ -34,8 +34,9 @@ artifact_sha:
 receipt_sha:
 remote_head_sha:
 head_sha:
-updated_at: "2027-01-02T07:52:56+08:00"
+updated_at: "2027-01-02T07:54:41+08:00"
 ---
+
 
 
 # RECRUIT-CALENDAR-SYNC-0102 · 建立已有招考周历的私有远端同步入口，加入全年重要考试持续更新区
@@ -65,3 +66,4 @@ updated_at: "2027-01-02T07:52:56+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2027-01-02 07:52 | CLAIMED | codex |  |
+| 2027-01-02 07:54 | RUNNING | codex |  |
