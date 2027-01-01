@@ -24,19 +24,20 @@ acceptance:
   - "AC-3 持续模式如原会话支持则设置明确目标，按候选→实渲→对照→回归迭代；避免无收益循环，最多先进行至北京时间20:00，完成条件或阻塞即停，若两连续迭代无实质改进则保留最佳候选并报告。"
   - "AC-4 独立候选、可回滚、静态/闭眼/局部姿态及蒙皮检查，完整动态未测如实标注；交付实际文件、参考旧新图、剩余误差和脱敏固定回执，main不动。"
 sync_mode: CHECKPOINT
-status: RUNNING
-result:
+status: SUBMITTED
+result: PARTIAL
 branch: task/QWEN-REFINE-0101
 issue: none
 supersedes:
 claimed_by: codex
 claimed_at: "2027-01-01T14:25:09+08:00"
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2027-01-01T14:25:25+08:00"
+artifact_sha: b3dd3311e26ef5b2c2cceed5182093dc71fadde1
+receipt_sha: 55df862432c0b2c52e560efcde1bfa0f932c89a2
+remote_head_sha: 55df862432c0b2c52e560efcde1bfa0f932c89a2
+head_sha: b3dd3311e26ef5b2c2cceed5182093dc71fadde1
+updated_at: "2027-01-01T20:16:33+08:00"
 ---
+
 
 
 
@@ -68,3 +69,4 @@ updated_at: "2027-01-01T14:25:25+08:00"
 |---|---|---|---|
 | 2027-01-01 14:25 | CLAIMED | codex |  |
 | 2027-01-01 14:25 | RUNNING | codex |  |
+| 2027-01-01 20:16 | SUBMITTED | codex |  |
