@@ -81,16 +81,16 @@
     },
     {
       "task_id": "RECRUIT-CALENDAR-SYNC-0102",
-      "status": "PENDING",
+      "status": "CLAIMED",
       "result": "",
       "issuer": "chatgpt",
       "executor": "codex",
-      "claimed_by": "",
+      "claimed_by": "codex",
       "base": "b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82",
       "branch": "task/RECRUIT-CALENDAR-SYNC-0102",
       "artifact_sha": "",
       "receipt_sha": "",
-      "updated": "2027-01-02T07:50:11+08:00"
+      "updated": "2027-01-02T07:52:56+08:00"
     }
   ]
 }
