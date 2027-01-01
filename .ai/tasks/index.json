@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2027-01-01T11:07:00+08:00",
+  "generated_at": "2027-01-01T11:20:40+08:00",
   "root": ".ai/tasks",
   "count": 6,
   "by_status": {
@@ -81,16 +81,16 @@
     },
     {
       "task_id": "QWEN-FACE-FIT-0101",
-      "status": "PENDING",
-      "result": "",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "codex",
-      "claimed_by": "",
+      "claimed_by": "codex",
       "base": "b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82",
       "branch": "task/QWEN-FACE-FIT-0101",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2027-01-01T11:07:00+08:00"
+      "artifact_sha": "3cbfe889473820a8605b62e19518dda15c0c23e6",
+      "receipt_sha": "6b32ce498ec40248cd78102c3542ea2b6aa86819",
+      "updated": "2027-01-01T11:20:14+08:00"
     }
   ]
 }
