@@ -1,17 +1,17 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T00:27:01+08:00",
+  "generated_at": "2027-01-02T07:50:23+08:00",
   "root": ".ai/tasks",
-  "count": 5,
+  "count": 6,
   "by_status": {
+    "PENDING": 1,
     "REVIEWING": 0,
-    "RUNNING": 0,
     "CLAIMED": 0,
-    "BLOCKED": 0,
-    "ACCEPTED": 3,
-    "SUBMITTED": 1,
     "CHANGES_REQUESTED": 1,
-    "PENDING": 0
+    "SUBMITTED": 1,
+    "ACCEPTED": 3,
+    "RUNNING": 0,
+    "BLOCKED": 0
   },
   "tasks": [
     {
@@ -78,6 +78,19 @@
       "artifact_sha": "00b87286d810fae0f41198254d1d31d421d6a743",
       "receipt_sha": "7d1b125bdbc70662a63e6e5ee83fea13caa93e8f",
       "updated": "2026-11-28T04:23:42+08:00"
+    },
+    {
+      "task_id": "RECRUIT-CALENDAR-SYNC-0102",
+      "status": "PENDING",
+      "result": "",
+      "issuer": "chatgpt",
+      "executor": "codex",
+      "claimed_by": "",
+      "base": "b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82",
+      "branch": "task/RECRUIT-CALENDAR-SYNC-0102",
+      "artifact_sha": "",
+      "receipt_sha": "",
+      "updated": "2027-01-02T07:50:11+08:00"
     }
   ]
 }
