@@ -1,0 +1,22 @@
+{
+ "noise": {
+  "hcqt": 0.0,
+  "mel": 0.0,
+  "frames": 87,
+  "disagree": 0,
+  "maxDelta": 0.0,
+  "sameInputDelta": 0.0,
+  "silence": 474,
+  "openLowE": 46
+ },
+ "open": {
+  "hcqt": 0.0,
+  "mel": 0.0,
+  "frames": 87,
+  "disagree": 0,
+  "maxDelta": 0.0,
+  "sameInputDelta": 0.0,
+  "silence": 520,
+  "openLowE": 0
+ }
+}
