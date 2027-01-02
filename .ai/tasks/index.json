@@ -1,16 +1,16 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2027-01-01T14:17:13+08:00",
+  "generated_at": "2027-01-01T20:17:06+08:00",
   "root": ".ai/tasks",
-  "count": 7,
+  "count": 8,
   "by_status": {
-    "RUNNING": 0,
-    "PENDING": 0,
     "ACCEPTED": 5,
-    "BLOCKED": 0,
-    "REVIEWING": 0,
-    "SUBMITTED": 1,
     "CHANGES_REQUESTED": 1,
+    "SUBMITTED": 1,
+    "REVIEWING": 0,
+    "RUNNING": 0,
+    "PENDING": 1,
+    "BLOCKED": 0,
     "CLAIMED": 0
   },
   "tasks": [
@@ -91,6 +91,19 @@
       "artifact_sha": "3cbfe889473820a8605b62e19518dda15c0c23e6",
       "receipt_sha": "6b32ce498ec40248cd78102c3542ea2b6aa86819",
       "updated": "2027-01-01T11:22:39+08:00"
+    },
+    {
+      "task_id": "QWEN-REFINE-0101",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
+      "issuer": "chatgpt",
+      "executor": "codex",
+      "claimed_by": "codex",
+      "base": "6c8e8f23fe482f8301dcc04b4923a725d53979a3",
+      "branch": "task/QWEN-REFINE-0101",
+      "artifact_sha": "b3dd3311e26ef5b2c2cceed5182093dc71fadde1",
+      "receipt_sha": "55df862432c0b2c52e560efcde1bfa0f932c89a2",
+      "updated": "2027-01-01T20:16:33+08:00"
     },
     {
       "task_id": "QWEN-VROID-NATIVE-0101",
