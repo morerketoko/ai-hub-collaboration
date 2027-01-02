@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2027-01-01T05:35:38+08:00",
+  "generated_at": "2027-01-02T08:06:45+08:00",
   "root": ".ai/tasks",
-  "count": 6,
+  "count": 7,
   "by_status": {
     "CLAIMED": 0,
     "ACCEPTED": 4,
-    "PENDING": 0,
+    "PENDING": 1,
     "BLOCKED": 0,
     "SUBMITTED": 1,
     "RUNNING": 0,
@@ -65,6 +65,19 @@
       "artifact_sha": "b5a725ac78463d68c1ac39284203489bd70f7936",
       "receipt_sha": "31b18dd54a57deb5f32d3cd05b92047002161cf4",
       "updated": "2026-11-29T00:27:01+08:00"
+    },
+    {
+      "task_id": "EDU-DIAG-0102",
+      "status": "PENDING",
+      "result": null,
+      "issuer": "chatgpt",
+      "executor": "codex",
+      "claimed_by": null,
+      "base": "c7e255da194015f597cf41305f878055a1db951e",
+      "branch": "task/EDU-DIAG-0102",
+      "artifact_sha": null,
+      "receipt_sha": null,
+      "updated": "2027-01-02T08:06:45+08:00"
     },
     {
       "task_id": "KA-P20-01",
