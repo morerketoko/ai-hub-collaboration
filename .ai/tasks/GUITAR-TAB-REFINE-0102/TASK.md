@@ -24,18 +24,18 @@ acceptance:
   - "AC3 严格弦品和可替代同音指法分开，按时间和置信度提供单一候选及 Top-K，排除不可演奏的同弦并发和不合理跨品位；复音、延音、推弦/滑音/揉弦局部检测独立计分。"
   - "AC4 专模 B 必须核对官方特征与弦序、静音类别、帧对齐、模型配置；若无法修正，保留失败证据，不强行融合。真实新结果、回读谱面和独立复核可复现。"
 sync_mode: CHECKPOINT
-status: RUNNING
-result:
+status: SUBMITTED
+result: PASS
 branch: task/GUITAR-TAB-REFINE-0102
 issue: none
 supersedes:
 claimed_by: codex
 claimed_at: "2027-01-02T14:53:13+08:00"
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2027-01-02T14:54:29+08:00"
+artifact_sha: 0a70d5bda3a4cd1c3bc0e91276d8e27f4a2e51cd
+receipt_sha: 10aeab5d1fb2820fe9fa2d01592f6e4dd0ff494a
+remote_head_sha: 10aeab5d1fb2820fe9fa2d01592f6e4dd0ff494a
+head_sha: 0a70d5bda3a4cd1c3bc0e91276d8e27f4a2e51cd
+updated_at: "2027-01-02T15:08:20+08:00"
 ---
 
 # 扒谱准确率专项第二轮
@@ -52,3 +52,4 @@ updated_at: "2027-01-02T14:54:29+08:00"
 7. 依据正式 AI-Hub 协议执行：确认 PENDING/依赖 ACCEPTED/完全访问 never，唯一领取与 RUNNING 快进回读后启动实验；只同步本任务目录脱敏脚本、报告和指标，先成果后回执再 TASK 状态，复用本次标准草稿PR，不改 main、不合并、不公开素材权重或私人路径。执行端可在用户批准范围内自主调整科学方案，注明理由。上游独立复算留出样本，再实际复跑取样推理和谱面回读。若未能提高也交付有效负结果，不能声称达到生产级或真实录音泛化。
 | 2027-01-02 14:53 | CLAIMED | codex |  |
 | 2027-01-02 14:54 | RUNNING | codex |  |
+| 2027-01-02 15:08 | SUBMITTED | codex |  |
