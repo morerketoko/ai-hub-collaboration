@@ -26,18 +26,18 @@ acceptance:
   - "AC-3 两类均导出真实弦品六线谱、回读校验并提供带时间的校谱提示。"
   - "AC-4 可复现、可独立核验、同一草稿 PR 回执，明确适用边界。"
 sync_mode: CHECKPOINT
-status: RUNNING
-result:
+status: SUBMITTED
+result: PASS
 branch: task/GUITAR-TAB-PILOT-0102
 issue: none
 supersedes:
 claimed_by: codex
 claimed_at: "2027-01-02T14:20:21+08:00"
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2027-01-02T14:20:43+08:00"
+artifact_sha: d9895b5e2196de8d91c8c36cf412b639a8072a89
+receipt_sha: 856c1da1db1dfe2a96359d4094ea49f35ec107b5
+remote_head_sha: 856c1da1db1dfe2a96359d4094ea49f35ec107b5
+head_sha: d9895b5e2196de8d91c8c36cf412b639a8072a89
+updated_at: "2027-01-02T14:34:28+08:00"
 ---
 
 # 电吉他与指弹六线谱对照实验
@@ -58,3 +58,4 @@ updated_at: "2027-01-02T14:20:43+08:00"
 限同仓同分支同目录，按 v1.2 白名单、precheck、历史扫描、远端一致与快进要求同步脱敏脚本和汇总。领取后先同步并固定 SHA 回读，再启动。保留本机素材、权重与成品，仅经已有私下通道交付。先成果、后回执、再更新 TASK，复用原草稿 PR，不合并。部分成功如实列 PARTIAL，受阻写明具体原因与已完成证据。序独立抽算一例并检查谱文件后向用户汇报；没有收件凭据时不重复投递。
 | 2027-01-02 14:20 | CLAIMED | codex |  |
 | 2027-01-02 14:20 | RUNNING | codex |  |
+| 2027-01-02 14:34 | SUBMITTED | codex |  |
