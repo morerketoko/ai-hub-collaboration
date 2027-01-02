@@ -28,19 +28,20 @@ acceptance:
   - "AC-4 独立计分，模拟填答验证科目总分、分模块诊断与缺考处理，无虚构的考生数据。"
   - "AC-5 成品实际打开、回读核验，私下交付可用文件，远端仅脱敏回执及证据，主分支不动。"
 sync_mode: CHECKPOINT
-status: PENDING
+status: CLAIMED
 result:
 branch: task/EDU-DIAG-0102
 issue: none
 supersedes:
-claimed_by:
-claimed_at:
+claimed_by: codex
+claimed_at: "2027-01-02T08:10:20+08:00"
 artifact_sha:
 receipt_sha:
 remote_head_sha:
 head_sha:
-updated_at: "2027-01-02T08:06:45+08:00"
+updated_at: "2027-01-02T08:10:20+08:00"
 ---
+
 
 # EDU-DIAG-0102 教师招聘考前诊断
 
@@ -71,3 +72,4 @@ updated_at: "2027-01-02T08:06:45+08:00"
 | 时间 | 状态 | 执行端 | 备注 |
 |---|---|---|---|
 | 2027-01-02T08:06:45+08:00 | PENDING | chatgpt | 已发布，指定 codex 领取 |
+| 2027-01-02 08:10 | CLAIMED | codex |  |

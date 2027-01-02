@@ -68,7 +68,7 @@
     },
     {
       "task_id": "EDU-DIAG-0102",
-      "status": "PENDING",
+      "status": "CLAIMED",
       "result": null,
       "issuer": "chatgpt",
       "executor": "codex",
@@ -77,7 +77,7 @@
       "branch": "task/EDU-DIAG-0102",
       "artifact_sha": null,
       "receipt_sha": null,
-      "updated": "2027-01-02T08:06:45+08:00"
+      "updated": "2027-01-02T08:10:20+08:00"
     },
     {
       "task_id": "KA-P20-01",
