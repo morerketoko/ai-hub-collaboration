@@ -23,7 +23,7 @@ acceptance:
   - "AC-3 首次实发、远端文件逐项读回与哈希/条目/链接验证，后续既有自动化在生成后同步检查点，失败不污染旧版、回读后才报告；已有历史周次不得覆盖丢失，未实测未来周更明确标记，避免公开私有数据。"
   - "AC-4 私有分支稳定链接和固定发布SHA，正式脱敏回执仅含结果、范围和验证，不披露个人信息，主分支不动。"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PARTIAL
 branch: task/RECRUIT-CALENDAR-SYNC-0102
 issue: none
@@ -34,8 +34,9 @@ artifact_sha: 0f3144485f55052b9c399114e8e24fcef6054d69
 receipt_sha: d09c5076ae9f9e8059b610b350ffe4f356e76a59
 remote_head_sha: d09c5076ae9f9e8059b610b350ffe4f356e76a59
 head_sha: 0f3144485f55052b9c399114e8e24fcef6054d69
-updated_at: "2027-01-02T08:04:39+08:00"
+updated_at: "2027-01-02T08:18:38+08:00"
 ---
+
 
 
 
@@ -69,3 +70,4 @@ updated_at: "2027-01-02T08:04:39+08:00"
 | 2027-01-02 07:52 | CLAIMED | codex |  |
 | 2027-01-02 07:54 | RUNNING | codex |  |
 | 2027-01-02 08:04 | SUBMITTED | codex | Remote verified. First scheduled run pending. |
+| 2027-01-02 08:18 | ACCEPTED | chatgpt | ACCEPTED/PARTIAL，仅关闭首次发布及配置阶段，确认私有数据分支固定版本已通过独立核验。独立全新取远端提交，10个授权文件，清单9/9 SHA256一致；5期404事项、最新108、年度17项（已公告6、待公告11），latest与最新周相同，年度内嵌JSON与独立文件相同；待公告无confirmed节点、所有来源为HTTP(S)，未见本机绝对路径或常见密钥模式。独立本地Chrome无外网模式1280/390宽，两组5/5周次切换时17项年度保持、各7日、无横向溢出及页面错误；筛选为执行端报告。抽核湖北2026教师统招、省直事业单位、省考官方公告的历史报名日期吻合，宜昌原文此入口受阻，不将所有日期及未来覆盖宣称通过；历史日期不作为2027提醒，24:00按翌日00:00理解。现存heartbeat原线程、ACTIVE、周一08:00和原提示词保留，新增年度核验、预检、同分支正常快进与读回规则已独立读回；下一次1月4日真实调度端到端未发生，AC-3 PARTIAL。AC-1/AC-4 PASS，AC-2功能与抽核PASS但全量公告持续核实，AC-3 PARTIAL。公开从发行到当前五次提交、仅4条允许路径，未附私人文件，默认分支/可见性未改。之后只验证首次自然周更，不重复发布。 |
