@@ -1,0 +1,98 @@
+[
+  {
+    "repo": "spotify/basic-pitch",
+    "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+    "path": "LICENSE",
+    "blob": "dc22a7345838b69ab77a02ff021584383b52d0e8",
+    "sha256": "929c910bae2152fa87199a5d0660e09263419b7eee6d4b301d05ee2aaf211c37",
+    "size": 11384
+  },
+  {
+    "repo": "spotify/basic-pitch",
+    "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+    "path": "basic_pitch/constants.py",
+    "blob": "c2b717aa14ffa4e5cfa463dd8879b12e13a6f3e8",
+    "sha256": "4dab8b61240dbf3320bc4983b9a215d93254df84caf19adef3859d1390189181",
+    "size": 2415
+  },
+  {
+    "repo": "spotify/basic-pitch",
+    "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+    "path": "basic_pitch/inference.py",
+    "blob": "06fa54f0c3e1bdda4fa60bca1374d81c57cd7b84",
+    "sha256": "b85aeaa13d421861378d8bd5e841d9087cecd3dc4bfd15abc1f40c1ea2b8abc9",
+    "size": 23346
+  },
+  {
+    "repo": "spotify/basic-pitch",
+    "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+    "path": "basic_pitch/note_creation.py",
+    "blob": "753f5a18aa616012372c5e4cc641d47b023c2a9e",
+    "sha256": "83346193f834edfc37aeadbed91a4092b574727dd2b4535e03e5ad89d2e89506",
+    "size": 19121
+  },
+  {
+    "repo": "spotify/basic-pitch",
+    "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+    "path": "basic_pitch/saved_models/icassp_2022/nmp.onnx",
+    "blob": "c30e5f9438e798604b7177aa26be1fe64482f767",
+    "sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "size": 230444
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription",
+    "commit": "ec63f36b3329020211665ae4be18a949647edf8f",
+    "path": "LICENSE",
+    "blob": "095143a874cd30429f32d28ce3e69887d3c779d6",
+    "sha256": "c15eb3963d9de54beb8a86cc6a9bb01bdb503e13d2f74ceec739fe07d6c2cede",
+    "size": 1079
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription",
+    "commit": "ec63f36b3329020211665ae4be18a949647edf8f",
+    "path": "configs/cnn_mtl_config.yaml",
+    "blob": "d2096c99c019a0f293687be799076b9c7503c05a",
+    "sha256": "a18cd9aecff0a1ce6ccb11723b237921668adc79b72f9890b5a444b66b43343d",
+    "size": 5834
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription",
+    "commit": "ec63f36b3329020211665ae4be18a949647edf8f",
+    "path": "extract_features.py",
+    "blob": "dc0759c4c0d62d275c06643ed833aa5dd68dc88f",
+    "sha256": "7f0593fa897084877cbc0b8b839615864cdba577d7f5d70a9c581dbf7d4066ac",
+    "size": 13819
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription",
+    "commit": "ec63f36b3329020211665ae4be18a949647edf8f",
+    "path": "src/models/cnn_mtl.py",
+    "blob": "d64f19261f4965eef21474d6b15b4f2116b8d421",
+    "sha256": "5eecdffd0b3bd07a9632fa284a2c2766771119a54d9e351596a13cee6ed7e955",
+    "size": 13725
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription",
+    "commit": "ec63f36b3329020211665ae4be18a949647edf8f",
+    "path": "src/models/base_model.py",
+    "blob": "2dc5077d66fe1dacac2cfc5a15618038a9b43519",
+    "sha256": "c1b02583410eb8bdf0a9c3f1924f2c8511ecd6891960539355a572d21b474b68",
+    "size": 1458
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription-Weights",
+    "commit": "a03b4470a69bffa7799b1926da8eea21b5d3c204",
+    "path": "LICENSE",
+    "blob": "095143a874cd30429f32d28ce3e69887d3c779d6",
+    "sha256": "c15eb3963d9de54beb8a86cc6a9bb01bdb503e13d2f74ceec739fe07d6c2cede",
+    "size": 1079
+  },
+  {
+    "repo": "ErenReyhanlioglu/Guitar-Transcription-Weights",
+    "commit": "a03b4470a69bffa7799b1926da8eea21b5d3c204",
+    "path": "cnn_mtl_20260929_191206/fold_1/model_best.pt",
+    "blob": "4e8a1fb57b82586e1f7e9df9cecfc46078f596bb",
+    "sha256": "3562b9fae650a407e8889d1bf860556dc82a7920e3b66fbc15d47c2cbcb5270e",
+    "size": 26763099
+  }
+]
