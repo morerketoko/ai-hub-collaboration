@@ -26,7 +26,7 @@ acceptance:
   - "AC-3 两类均导出真实弦品六线谱、回读校验并提供带时间的校谱提示。"
   - "AC-4 可复现、可独立核验、同一草稿 PR 回执，明确适用边界。"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/GUITAR-TAB-PILOT-0102
 issue: none
@@ -35,9 +35,9 @@ claimed_by: codex
 claimed_at: "2027-01-02T14:20:21+08:00"
 artifact_sha: d9895b5e2196de8d91c8c36cf412b639a8072a89
 receipt_sha: 856c1da1db1dfe2a96359d4094ea49f35ec107b5
-remote_head_sha: 856c1da1db1dfe2a96359d4094ea49f35ec107b5
+remote_head_sha: 34ef052b5d5a23dc3faee80d22fb47bfc277e3b6
 head_sha: d9895b5e2196de8d91c8c36cf412b639a8072a89
-updated_at: "2027-01-02T14:34:28+08:00"
+updated_at: "2027-01-02T14:38:00+08:00"
 ---
 
 # 电吉他与指弹六线谱对照实验
