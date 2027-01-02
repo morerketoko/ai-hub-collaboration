@@ -24,7 +24,7 @@ acceptance:
   - "AC3 严格弦品和可替代同音指法分开，按时间和置信度提供单一候选及 Top-K，排除不可演奏的同弦并发和不合理跨品位；复音、延音、推弦/滑音/揉弦局部检测独立计分。"
   - "AC4 专模 B 必须核对官方特征与弦序、静音类别、帧对齐、模型配置；若无法修正，保留失败证据，不强行融合。真实新结果、回读谱面和独立复核可复现。"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/GUITAR-TAB-REFINE-0102
 issue: none
@@ -33,9 +33,9 @@ claimed_by: codex
 claimed_at: "2027-01-02T14:53:13+08:00"
 artifact_sha: 0a70d5bda3a4cd1c3bc0e91276d8e27f4a2e51cd
 receipt_sha: 10aeab5d1fb2820fe9fa2d01592f6e4dd0ff494a
-remote_head_sha: 10aeab5d1fb2820fe9fa2d01592f6e4dd0ff494a
+remote_head_sha: ff1c51ef855e7e62129e6357d99df4607c8da0a7
 head_sha: 0a70d5bda3a4cd1c3bc0e91276d8e27f4a2e51cd
-updated_at: "2027-01-02T15:08:20+08:00"
+updated_at: "2027-01-02T15:12:00+08:00"
 ---
 
 # 扒谱准确率专项第二轮
