@@ -28,7 +28,7 @@ acceptance:
   - "AC-4 独立计分，模拟填答验证科目总分、分模块诊断与缺考处理，无虚构的考生数据。"
   - "AC-5 成品实际打开、回读核验，私下交付可用文件，远端仅脱敏回执及证据，主分支不动。"
 sync_mode: CHECKPOINT
-status: SUBMITTED
+status: ACCEPTED
 result: PASS
 branch: task/EDU-DIAG-0102
 issue: none
@@ -39,8 +39,9 @@ artifact_sha: 535f3cc7c4dc3b2d9b02908e9157dedb2086805a
 receipt_sha: e265e823d39b5d6a9a19087efcf75563740fff0e
 remote_head_sha: e265e823d39b5d6a9a19087efcf75563740fff0e
 head_sha: 535f3cc7c4dc3b2d9b02908e9157dedb2086805a
-updated_at: "2027-01-02T08:26:29+08:00"
+updated_at: "2027-01-02T08:50:17+08:00"
 ---
+
 
 
 
@@ -77,3 +78,4 @@ updated_at: "2027-01-02T08:26:29+08:00"
 | 2027-01-02 08:10 | CLAIMED | codex |  |
 | 2027-01-02 08:10 | RUNNING | codex |  |
 | 2027-01-02 08:26 | SUBMITTED | codex | Private delivery verified locally. Pending independent review. |
+| 2027-01-02 08:50 | ACCEPTED | chatgpt | 准入为原创模拟练习；独立复核结构、分包、渲染、答案映射、计分与数值题，完整语义二次审题及实体打印仍未验证，不等同于官方真题或难度标定。 |
