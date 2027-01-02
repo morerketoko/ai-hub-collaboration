@@ -38,3 +38,8 @@
 序读回真实证据及本机灰模图，私下交付用户，独立复算中性面部折角与 Blender 禁用自动执行重开检查。阶段判定 PARTIAL，固定 [独立审查](https://github.com/morerketoko/ai-hub-collaboration/blob/b29e1fd25d4c6151f404c4fbad05c094aa737f2c/.ai/tasks/QWEN-REFINE-0101/GrayFace/REVIEW.md) 已同步回读。审核提交自身触发 synchronize（01:17:46.981Z），没有重复审查或派单；保留旧候选。
 
 依据用户已明确授权的有限持续精修，登记唯一下一步，确认原桌面会话空闲、先前真实完整访问/never，单次续接鼻尖与颏底局部修形；读取到真实新 turn inProgress，运行元数据 danger-full-access/never/Astra High 一致。已向用户汇报结果。此为真实有边界的 PARTIAL 回执 → 事件 → 独立评估 → 同一会话续修闭环，验证至后续实际运行，尚无后续修订终态证据。不涉及新人任务首次派发、平台原子必达或任意外部任务权限；后续仍凭实测去重、10分钟对账补漏。
+## 09:30 真实续修终态与再验收
+
+上述唯一续单实际完成两个有界候选，执行端同 PR #9 先提交 G7 证据 0bab61ee0da79be4af35bb4ca63f2bc39ba2258b（01:27:44.197Z 自动收到 synchronize），后提交固定 GrayFace-G7 回执 c43959f67a6caac5d10fa81a34d5cce4765da287（01:28:40.347Z 自动收到 synchronize），receipt blob 87cfe541ec4b5cc403a15b6b41ba908376017d01。序独立实图、Blender 安全重开、几何与形态相对位移复核、私下交付图像，正式阶段 PARTIAL 审查 [04ad5c7](https://github.com/morerketoko/ai-hub-collaboration/blob/04ad5c7f0c76e5d051fffded513c916079a5b003/.ai/tasks/QWEN-REFINE-0101/GrayFace/G7/REVIEW.md) 已写回读回。该独立审查写回又触发 01:31:10.106Z synchronize，仅核对，未重验或重派。
+
+真实授权范围内的“执行回执 → 即时接收 → 独立评估 → 原会话一次续修 → 新回执 → 独立结果交付”已完整实跑到续修终态。阶段按两轮边界停止，保留候选，整体还原仍未达成，不制造无收益续单。该真实例子验证流程，不证明所有事件可靠送达、跨入口原子互斥或首次新正式任务的自动派发；保持十分钟补漏与可核验去重。
