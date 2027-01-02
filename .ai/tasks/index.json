@@ -81,16 +81,16 @@
     },
     {
       "task_id": "RECRUIT-CALENDAR-SYNC-0102",
-      "status": "RUNNING",
-      "result": "",
+      "status": "SUBMITTED",
+      "result": "PARTIAL",
       "issuer": "chatgpt",
       "executor": "codex",
       "claimed_by": "codex",
       "base": "b924e136c80b1f0121a5aa8e2b0ebc20f7e6af82",
       "branch": "task/RECRUIT-CALENDAR-SYNC-0102",
-      "artifact_sha": "",
-      "receipt_sha": "",
-      "updated": "2027-01-02T07:54:41+08:00"
+      "artifact_sha": "0f3144485f55052b9c399114e8e24fcef6054d69",
+      "receipt_sha": "d09c5076ae9f9e8059b610b350ffe4f356e76a59",
+      "updated": "2027-01-02T08:04:39+08:00"
     }
   ]
 }

@@ -23,19 +23,20 @@ acceptance:
   - "AC-3 首次实发、远端文件逐项读回与哈希/条目/链接验证，后续既有自动化在生成后同步检查点，失败不污染旧版、回读后才报告；已有历史周次不得覆盖丢失，未实测未来周更明确标记，避免公开私有数据。"
   - "AC-4 私有分支稳定链接和固定发布SHA，正式脱敏回执仅含结果、范围和验证，不披露个人信息，主分支不动。"
 sync_mode: CHECKPOINT
-status: RUNNING
-result:
+status: SUBMITTED
+result: PARTIAL
 branch: task/RECRUIT-CALENDAR-SYNC-0102
 issue: none
 supersedes:
 claimed_by: codex
 claimed_at: "2027-01-02T07:52:56+08:00"
-artifact_sha:
-receipt_sha:
-remote_head_sha:
-head_sha:
-updated_at: "2027-01-02T07:54:41+08:00"
+artifact_sha: 0f3144485f55052b9c399114e8e24fcef6054d69
+receipt_sha: d09c5076ae9f9e8059b610b350ffe4f356e76a59
+remote_head_sha: d09c5076ae9f9e8059b610b350ffe4f356e76a59
+head_sha: 0f3144485f55052b9c399114e8e24fcef6054d69
+updated_at: "2027-01-02T08:04:39+08:00"
 ---
+
 
 
 
@@ -67,3 +68,4 @@ updated_at: "2027-01-02T07:54:41+08:00"
 |---|---|---|---|
 | 2027-01-02 07:52 | CLAIMED | codex |  |
 | 2027-01-02 07:54 | RUNNING | codex |  |
+| 2027-01-02 08:04 | SUBMITTED | codex | Remote verified. First scheduled run pending. |
